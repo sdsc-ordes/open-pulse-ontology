@@ -335,6 +335,16 @@
           "message": "fix(provenance): make same-as links subPropertyOf skos:exactMatch, not owl:sameAs"
         }
       ]
+    },
+    "feature/snapshot-lineage-and-retrieval-status": {
+      "commits": [
+        {
+          "hash": "5266021",
+          "date": "2026-12-07",
+          "author": "rmfranken",
+          "message": "feat(raw): let an extraction output say how its source answered"
+        }
+      ]
     }
   },
   "latestRelease": "v2.1.2",
