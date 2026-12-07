@@ -23,6 +23,7 @@ pulse:SpaceSdkEnumeration a rdfs:Class ; rdfs:subClassOf schema:Enumeration ; sk
 pulse:SpaceRuntimeStatusEnumeration a rdfs:Class ; rdfs:subClassOf schema:Enumeration ; skos:prefLabel "Space Runtime Status Enumeration" ; skos:definition "Enumeration of runtime statuses a Hugging Face Space can be in." .
 pulse:MembershipTypeEnumeration a rdfs:Class ; rdfs:subClassOf schema:Enumeration ; skos:prefLabel "Membership Type Enumeration" ; skos:definition "Enumeration of the kinds of affiliation an org:Membership can represent." .
 pulse:IdentifierSchemeEnumeration a rdfs:Class ; rdfs:subClassOf schema:Enumeration ; skos:prefLabel "Identifier Scheme Enumeration" ; skos:definition "Enumeration of external identifier registries/schemes." .
+pulse:RetrievalStatusEnumeration a rdfs:Class ; rdfs:subClassOf schema:Enumeration ; skos:prefLabel "Retrieval Status Enumeration" ; skos:definition "Enumeration of how a source responded to the lookups one extraction run made of it." .
 
 # Enumeration Instances - Visibility
 pulse:PublicVisibility a pulse:VisibilityEnumeration ; skos:prefLabel "Public"@en ; skos:definition "The repository is visible to anyone."@en .
@@ -79,3 +80,9 @@ pulse:Image a pulse:PublicationTypeEnumeration ; skos:prefLabel "Image"@en ; sko
 pulse:Video a pulse:PublicationTypeEnumeration ; skos:prefLabel "Video"@en ; skos:definition "A video or audiovisual deposit."@en .
 pulse:Workflow a pulse:PublicationTypeEnumeration ; skos:prefLabel "Workflow"@en ; skos:definition "A computational workflow deposit."@en .
 pulse:PhysicalObject a pulse:PublicationTypeEnumeration ; skos:prefLabel "Physical Object"@en ; skos:definition "A physical object deposit (e.g. a 3D-printable design)."@en .
+
+# Enumeration Instances - Retrieval Status
+pulse:AnsweredRetrieval a pulse:RetrievalStatusEnumeration ; skos:prefLabel "Answered"@en ; skos:definition "The source answered every lookup the run made of it, counting an answer that it holds no such record. A value absent from the output was looked for and not found."@en .
+pulse:PartiallyAnsweredRetrieval a pulse:RetrievalStatusEnumeration ; skos:prefLabel "Partially Answered"@en ; skos:definition "The source answered some lookups and refused or failed others. What the output holds is real, but a value absent from it may be one the source never answered for."@en .
+pulse:RefusedRetrieval a pulse:RetrievalStatusEnumeration ; skos:prefLabel "Refused"@en ; skos:definition "Every lookup the run made of the source failed or was refused (an error, a rate limit, an access challenge). An empty output says nothing about the source's records."@en .
+pulse:SkippedRetrieval a pulse:RetrievalStatusEnumeration ; skos:prefLabel "Skipped"@en ; skos:definition "The run made no lookup of the source: it was disabled, not configured, or there was nothing to ask it. Anything the output holds was attributed to the source from another source's data."@en .

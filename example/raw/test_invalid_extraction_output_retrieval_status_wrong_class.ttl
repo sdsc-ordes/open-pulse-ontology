@@ -1,0 +1,12 @@
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+pulse:GitHub a pulse:PlatformEnumeration .
+
+# INVALID EXTRACTION OUTPUT - Should FAIL (pulse:retrievalStatus must be a
+# pulse:RetrievalStatusEnumeration member; a platform is not a status)
+pulse:Run2026W02 a pulse:ExtractionRun .
+
+pulse:BadStatusOutput a pulse:ExtractionOutput ;
+    prov:wasGeneratedBy pulse:Run2026W02 ;
+    pulse:platform pulse:GitHub ;
+    pulse:retrievalStatus pulse:GitHub .

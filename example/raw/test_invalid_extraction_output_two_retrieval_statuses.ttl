@@ -1,0 +1,14 @@
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+pulse:GitHub a pulse:PlatformEnumeration .
+pulse:AnsweredRetrieval a pulse:RetrievalStatusEnumeration .
+pulse:RefusedRetrieval a pulse:RetrievalStatusEnumeration .
+
+# INVALID EXTRACTION OUTPUT - Should FAIL (an output has at most one
+# retrieval status: one platform's slice of one run answered one way)
+pulse:Run2026W02 a pulse:ExtractionRun .
+
+pulse:TwoStatusOutput a pulse:ExtractionOutput ;
+    prov:wasGeneratedBy pulse:Run2026W02 ;
+    pulse:platform pulse:GitHub ;
+    pulse:retrievalStatus pulse:AnsweredRetrieval , pulse:RefusedRetrieval .
