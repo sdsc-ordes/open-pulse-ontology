@@ -5,19 +5,85 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.0.0] - 2026-12-07
+
+### Bug Fixes
+
+- **(provenance)** Make same-as links subPropertyOf skos:exactMatch, not owl:sameAs
+- **(shapes)** Let closed canonical shapes ignore schema:identifier
+- README.md file
+- Add --clobber option to release upload command
+- Move platform ID's to core, update tests
+- File naming
+- Make raw completely devoid of mincounts
+- Ontology statements specific to raw, canonical and prov
+- Reusable "description" shape
+
+### Features
+
+- **(canonical)** Add pulse:platformInstance for self-hosted platform base URIs
+- **(enumerations)** Restore the coarse discipline tiers as enumeration members
+- **(enumerations)** Add pulse:ROR as a platform
+- **(enumerations)** Add OpenAlex, ETHZ, SNSF, RenkuLab, SWISSUbase and EPFL Graph platforms
+- **(ontology)** [**breaking**] Model per-platform identities with PlatformProfile
+- **(ontology)** Add Project concept for research endeavors
+- **(ontology)** Add publication type and access right enumerations; update related properties and examples
+- **(ontology)** Update schema identifiers to use ROR and DOI properties
+- **(ontology)** Deepen discipline tree, rename files
+- **(provenance)** Add pulse:sameOrganizationAs beside samePersonAs
+- **(raw)** Add RawContributionShape
+- **(raw)** Add SourceSnapshot so an output can name the source version it read
+- **(raw)** Let an extraction output say how its source answered
+- **(shapes)** Let a run use several source snapshots and a snapshot name its upstream export
+- Regen, fix spelling mistake, rename files
+- Update organization profile structure and replace githubOrganizationHandle with hasOrganizationProfile
+- Introduce "verbose" ontology extension
+- Make article generic
+- Raw - processed - provenance graph
+- Provenance graph shapes + prefix fixes
+
+### Fix
+
+- Formatting and add permissions to workflow
+
+### Miscellaneous Tasks
+
+- **(cliff)** Integrate cliff config into pyproject.toml
+- **(cliff)** Drop deprecated commit.github -> commit.remote
+- **(cliff)** Integrate cliff config into pyproject.toml
+- **(cliff)** Drop deprecated commit.github -> commit.remote
+- **(workflow)** Update docs-versioned.yml to handle release events and improve version parsing logic
+- Remove main.py file and associated Flask application code
+- Clean up repo
+- Fix toml's and readme
+- Clean up ci and fix some depricated stuff
+- Ignore pycache shit
+- Bump actions to Node 24-compatible majors
+- Comments cleanup
+- Remove old file and fix spelling mistake
+- Regen
+- Remove comments
+- Remove "why" in descriptions or definitions
+- Spelling mistake
+- Open the release PR from develop instead of cherry-picking the bump onto main
+
+### Refactoring
+
+- **(ontology)** Split ontology into classes/enumerations/shapes under src/ontology/
+- Fix some silly python things
+- Make repo generic and update related tests
+
 ## [2.1.2] - 2026-02-24
 
 ### Miscellaneous Tasks
 
 - **(release)** Bump version and update changelog to v2.1.1
+- **(release)** Bump version and update changelog to v2.1.2
 - Bump main to v2.1.0
 - Add publish release action for post merge release promotion
 - Hotfix the release/changelog workflow
 - Fix git cliff permissions here too
 - Fix read permission for PR's
-- Prepare a release
-- Fix git cliff deprecated keywords
-- One more ci fix
 
 ## [2.1.0-develop] - 2026-02-23
 
@@ -34,7 +100,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Remove unused terms from ontology
 - Remove relatedPublications object
 - Schema1 thing + add to inject script
-- Fix schema org
 - Add URLshape to avoid redundancy
 - Add git hash shape with regex + fix role cardinality
 - Create Gender and Email shape for Person Properties
@@ -56,7 +121,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Replace rdfs label with skos:prefLabel for repository and Organization type enumerations
 - Replace rdfs label with skos:prefLabel for discipline enumeration
 - Replace rdfs:comment with skos:definition, and rdfs:label with skos:prefLabel
-- Fix + feat: update tests with new properties
 - Rename revised_ontology file as ontology_combined
 - Fix name of ontology-combined.ttl
 - Fix ontology file name and add 'ontology-revision' branch in list of branches
