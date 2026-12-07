@@ -48,17 +48,27 @@ jobs:
           git-cliff --tag "${{ steps.bump.outputs.clean_version }}" --output CHANGELOG.md
 
       - name: Create PR to Main
-        uses: peter-evans/create-pull-request@v8
-        with:
-          branch: release/${{ steps.bump.outputs.clean_version }}
-          base: main
-          title: "Release ${{ steps.bump.outputs.clean_version }}"
-          commit-message: "chore(release): bump version and update changelog to ${{ steps.bump.outputs.clean_version }}"
-          body: |
-            This PR was automatically generated to promote the ontology from **develop** to **main**.
-            
-            ### 📦 Release Details
-            - **New Version:** `${{ steps.bump.outputs.clean_version }}`
-            - The `CHANGELOG.md` has been automatically generated using `git-cliff`.
-            
-            Merging this will trigger a **Stable Release** via the publish workflow.
+        # The release branch is develop plus the bump commit, so the PR promotes all
+        # of develop. peter-evans/create-pull-request instead cherry-picked only the
+        # bump commit onto main, which conflicts as soon as develop adds, renames or
+        # deletes a file main still has (and otherwise leaves develop's work behind).
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.bump.outputs.clean_version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "release/$VERSION"
+          git add -A
+          git commit -m "chore(release): bump version and update changelog to $VERSION"
+          git push origin "release/$VERSION"
+          {
+            echo "This PR was automatically generated to promote the ontology from **develop** to **main**."
+            echo
+            echo "### 📦 Release Details"
+            echo "- **New Version:** \`$VERSION\`"
+            echo "- The \`CHANGELOG.md\` has been automatically generated using \`git-cliff\`."
+            echo
+            echo "Merging this will trigger a **Stable Release** via the publish workflow."
+          } > "$RUNNER_TEMP/pr-body.md"
+          gh pr create --base main --head "release/$VERSION" --title "Release $VERSION" --body-file "$RUNNER_TEMP/pr-body.md"
