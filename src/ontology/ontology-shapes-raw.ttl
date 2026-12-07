@@ -492,6 +492,12 @@ pulse:ExtractionOutputShape
         sh:class pulse:SourceSnapshot ;
         sh:maxCount 1 ;
         sh:name "Used"
+    ] ;
+    sh:property [
+        sh:path pulse:retrievalStatus ;
+        sh:class pulse:RetrievalStatusEnumeration ;
+        sh:maxCount 1 ;
+        sh:name "Retrieval Status"
     ] .
 
 pulse:SourceSnapshotShape
@@ -499,6 +505,12 @@ pulse:SourceSnapshotShape
     sh:targetClass pulse:SourceSnapshot ;
     sh:closed true ;
     sh:ignoredProperties ( rdf:type owl:sameAs ) ;
+    sh:property [
+        sh:path prov:wasDerivedFrom ;
+        sh:nodeKind sh:IRI ;
+        sh:class prov:Entity ;
+        sh:name "Derived From"
+    ] ;
     sh:property [
         sh:path schema:name ;
         sh:datatype xsd:string ;

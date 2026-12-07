@@ -1,0 +1,11 @@
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# INVALID EXTRACTION RUN - Should FAIL (prov:used on a run must name a
+# pulse:SourceSnapshot, not some other entity)
+pulse:Run2026W02 a pulse:ExtractionRun ;
+    prov:startedAtTime "2026-01-12T02:00:00"^^xsd:dateTime ;
+    prov:used pulse:SomethingElse .
+
+pulse:SomethingElse a prov:Entity .
