@@ -17,7 +17,7 @@
     dct:abstract "The provenance layer of the Open Pulse Ontology: for a canonical triple, which platform-specific extraction it was derived from. Shares its vocabulary with the canonical ontology (see <https://open-pulse.epfl.ch/ontology#>) but is combined and validated as its own document." ;
     dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
     dct:title "Open Pulse Ontology - Provenance" ;
-    owl:versionInfo "v3.0.0-develop"^^xsd:string .
+    owl:versionInfo "v3.0.0"^^xsd:string .
 
 # ---------------------------------------------------------
 # PROVENANCE SCHEMA (graph:prov)
