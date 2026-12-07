@@ -1,0 +1,11 @@
+@prefix schema: <http://schema.org/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+# INVALID SOURCE SNAPSHOT - Should FAIL (prov:wasDerivedFrom must point
+# to the upstream export as its own prov:Entity node, not a string
+# naming it)
+
+<urn:pulse:snapshot:rete:9f2c> a pulse:SourceSnapshot ;
+    schema:name "infoscience" ;
+    prov:wasDerivedFrom "Infoscience export 2026-11" .
