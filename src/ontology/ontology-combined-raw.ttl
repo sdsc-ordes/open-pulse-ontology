@@ -23,7 +23,7 @@
     dct:abstract "The Open Pulse Ontology to model contributions to open source scientific software and research articles from EPFL." ;
     dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
     dct:title "Open Pulse Ontology" ;
-    owl:versionInfo "v3.0.0"^^xsd:string .
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
 
 # Classes
 schema:Person a rdfs:Class ; skos:prefLabel "Person" ; skos:definition "An individual researcher or contributor." .
@@ -1848,7 +1848,7 @@ wd:Q2878974 a pulse:DisciplineEnumeration; skos:prefLabel "Theoretical computer 
     dct:abstract "The provenance layer of the Open Pulse Ontology: for a canonical triple, which platform-specific extraction it was derived from. Shares its vocabulary with the canonical ontology (see <https://open-pulse.epfl.ch/ontology#>) but is combined and validated as its own document." ;
     dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
     dct:title "Open Pulse Ontology - Provenance" ;
-    owl:versionInfo "v3.0.0"^^xsd:string .
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
 
 # ---------------------------------------------------------
 # PROVENANCE SCHEMA (graph:prov)
@@ -2120,7 +2120,7 @@ pulse:extractionSeed
     dct:abstract "The raw substrate of the Open Pulse Ontology: data as extractors emit it, pre-unification, one PlatformProfile per source. Shares its vocabulary with the canonical ontology (see <https://open-pulse.epfl.ch/ontology#>) but is combined and validated as its own document." ;
     dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
     dct:title "Open Pulse Ontology - Raw" ;
-    owl:versionInfo "v3.0.0"^^xsd:string .
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
 
 # ---------------------------------------------------------
 # VERBOSE CLASS & PROPERTY SECTION
