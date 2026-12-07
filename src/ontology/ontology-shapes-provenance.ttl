@@ -26,6 +26,12 @@ pulse:ExtractionRunShape
     sh:closed true ;
     sh:ignoredProperties ( rdf:type owl:sameAs ) ;
     sh:property [
+        sh:path prov:used ;
+        sh:nodeKind sh:IRI ;
+        sh:class pulse:SourceSnapshot ;
+        sh:name "Used Snapshot"
+    ] ;
+    sh:property [
         sh:path prov:startedAtTime ;
         sh:datatype xsd:dateTime ;
         sh:maxCount 1 ;

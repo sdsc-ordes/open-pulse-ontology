@@ -1,0 +1,26 @@
+@prefix schema: <http://schema.org/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# VALID - a SourceSnapshot (a Rete file served by the sources service)
+# and the original upstream export it was converted from as its own
+# prov:Entity.
+#
+# The export carries the original dataset's version and date; the
+# snapshot only describes the converted file. Shaped like
+# git-metadata-extractor output, where these IRIs are sha256 hashes.
+
+<urn:pulse:snapshot:rete:9f2c> a pulse:SourceSnapshot ;
+    schema:name "infoscience" ;
+    schema:softwareVersion "2026-11-14" ;
+    schema:url <https://sources.example.org/snapshots/infoscience.rete> ;
+    prov:generatedAtTime "2026-11-14T09:00:00Z"^^xsd:dateTime ;
+    prov:wasDerivedFrom <urn:pulse:upstream:7b> .
+
+<urn:pulse:upstream:7b> a prov:Entity ;
+    schema:name "Infoscience export" ;
+    schema:url <https://example.org/infoscience-export> ;
+    schema:version "2026-11" ;
+    dcterms:date "2026-11-01" .
