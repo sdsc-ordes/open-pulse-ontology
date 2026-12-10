@@ -63,6 +63,17 @@ relate and how each is combined):
 All three share the base classes/properties/enumerations declared in
 `ontology-definitions-canonical.ttl` / `ontology-enumerations-canonical.ttl`.
 
+### Platform Ontologies (`src/platforms/`)
+
+Alongside the three core pipeline ontologies, `src/platforms/<name>/` provides standalone, **source-faithful** vocabularies and open SHACL shapes for all 33 upstream platforms and scholarly datasets ingested by Open Pulse Sources. See [**docs/platform-ontologies-and-mapping.md**](docs/platform-ontologies-and-mapping.md) for the full architecture and ontology-guided mapping specification.
+
+Every platform uses the `https://openpulse.science/ontology/platforms/<name>#` namespace with a collision-free camelCase prefix (`gitHub:`, `huggingFace:`, `zenodo:`, `orcid:`, `ror:`, `infoScience:`, `openAlex:`, `dataCite:`, etc.), keeps **verbatim upstream API / schema field names** on properties (so raw JSON payloads validate directly via JSON-LD `@vocab` with zero key renaming) and PascalCase on classes, aligns to `pulse:` and standard vocabularies (`schema:`, `org:`, `dct:`, `prov:`, `skos:`, `foaf:`, `fabio:`, `cito:`, `frapo:`, `s66:`), and follows a uniform 4-file layout:
+
+- `<name>-definitions.ttl` — `owl:Ontology` header, PascalCase classes (`rdfs:Class`, `owl:Class`), verbatim-wire-named properties (`rdf:Property`, `owl:DatatypeProperty` / `owl:ObjectProperty`), `skos:*Match` / `rdfs:subPropertyOf` mapping alignments, and `skos:editorialNote` semantic trap guards
+- `<name>-enumerations.ttl` — controlled vocabularies (`schema:Enumeration` subclasses whose members carry `skos:notation` wire values and `skos:exactMatch` links to `pulse:*Enumeration`)
+- `<name>-shapes.ttl` — standalone open SHACL node and property shapes (`sh:NodeShape` with `sh:node` for nested JSON objects, devoid of `sh:minCount` requirements so partial upstream records validate cleanly)
+- `<name>-combined.ttl` — generated single-file bundle produced by `tools/python/build/combine_ontology.py`
+
 ## Validation
 
 ### Running Validation
@@ -71,8 +82,15 @@ All three share the base classes/properties/enumerations declared in
 # Validate test data against any one of the three ontologies
 uv run python tools/python/checks/shacl.py example/test_dataset_large_example.ttl src/ontology/ontology-combined-canonical.ttl
 
-# Run the full test suite (all three ontologies)
+# Run the full test suite (all three core ontologies)
 uv run python tools/python/checks/test_validation.py
+
+# Validate all platform ontologies under src/platforms/ against shacl-shacl.ttl
+uv run python tools/python/checks/validate_platforms.py
+
+# Regenerate all combined ontologies (core + platforms) or check for drift
+uv run python tools/python/build/combine_ontology.py
+uv run python tools/python/build/combine_ontology.py --check
 ```
 
 ### Example Test Cases
