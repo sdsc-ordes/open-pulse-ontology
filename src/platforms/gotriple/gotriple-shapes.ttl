@@ -1,458 +1,329 @@
-@prefix gtr: <https://openpulse.science/ontology/platforms/gotriple#> .
+@prefix goTriple: <https://openpulse.science/ontology/platforms/gotriple#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 
 # ---------------------------------------------------------
-# PLATFORM SHACL SHAPES — GoTriple Social Sciences & Humanities Discovery Graph
+# PLATFORM SHACL SHAPES — GoTRIPLE SSH Discovery Platform API
 # ---------------------------------------------------------
+# Standalone open shapes (sh:closed false, zero sh:minCount) validating
+# verbatim GoTRIPLE /documents, /profiles, /projects JSON and Zenodo 18185971 rows.
 
-gtr:AuthorShape
+goTriple:DocumentShape
     a sh:NodeShape ;
-    sh:targetClass gtr:Author ;
+    sh:targetClass goTriple:Document ;
     sh:closed false ;
-    rdfs:label "Author Shape"@en ;
-    rdfs:comment "Open SHACL shape validating Author nodes in GoTriple Social Sciences & Humanities Discovery Graph."@en ;
+    rdfs:label "GoTRIPLE Document Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim GoTRIPLE GET /documents/{id} JSON payloads and Zenodo 18185971 document rows."@en ;
+    sh:property [ sh:path goTriple:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:doi ; sh:name "doi" ; sh:datatype xsd:string ] ;
     sh:property [
-        sh:path gtr:authorName ;
-        sh:name "author name" ;
-        sh:description "Author name property in GoTriple Social Sciences & Humanities Discovery Graph." ;
-        sh:datatype xsd:string
+        sh:path goTriple:pids ;
+        sh:name "pids" ;
+        sh:or (
+            [ sh:datatype xsd:string ]
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node goTriple:PidEntryShape ]
+        )
     ] ;
     sh:property [
-        sh:path gtr:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in GoTriple Social Sciences & Humanities Discovery Graph." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] .
-
-gtr:DocumentShape
-    a sh:NodeShape ;
-    sh:targetClass gtr:Document ;
-    sh:closed false ;
-    rdfs:label "GoTriple document Shape"@en ;
-    rdfs:comment "Open SHACL shape validating GoTriple document nodes in GoTriple Social Sciences & Humanities Discovery Graph."@en ;
+        sh:path goTriple:identifier ;
+        sh:name "identifier" ;
+        sh:or (
+            [ sh:datatype xsd:string ]
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node goTriple:PidEntryShape ]
+        )
+    ] ;
+    sh:property [ sh:path goTriple:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
     sh:property [
-        sh:path gtr:abstract ;
+        sh:path goTriple:headline ;
+        sh:name "headline" ;
+        sh:or (
+            [ sh:datatype xsd:string ]
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node goTriple:HeadlineShape ]
+        )
+    ] ;
+    sh:property [
+        sh:path goTriple:abstract ;
         sh:name "abstract" ;
-        sh:description "An abstract (multilingual; GoTriple keeps detected-language + machine translations)." ;
-        sh:datatype xsd:string
+        sh:or (
+            [ sh:datatype xsd:string ]
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node goTriple:AbstractTextShape ]
+        )
     ] ;
     sh:property [
-        sh:path gtr:conditionsOfAccess ;
-        sh:name "conditions of access" ;
-        sh:description "Access status (e.g. acr_open-access / acr_closed-access)." ;
-        sh:datatype xsd:string
+        sh:path goTriple:author ;
+        sh:name "author" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node goTriple:AuthorProfileShape
     ] ;
     sh:property [
-        sh:path gtr:datePublished ;
-        sh:name "date published" ;
-        sh:description "Date published property in GoTriple Social Sciences & Humanities Discovery Graph." ;
+        sh:path goTriple:contributor ;
+        sh:name "contributor" ;
+        sh:or (
+            [ sh:datatype xsd:string ]
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node goTriple:AuthorProfileShape ]
+        )
+    ] ;
+    sh:property [ sh:path goTriple:provider ; sh:name "provider" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path goTriple:aggregator ; sh:name "aggregator" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path goTriple:publisher ; sh:name "publisher" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path goTriple:producer ; sh:name "producer" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path goTriple:in_language ; sh:name "in_language" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path goTriple:language ; sh:name "language" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:date_published ; sh:name "date_published" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:date_created ; sh:name "date_created" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:date_modified ; sh:name "date_modified" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:datestamp ; sh:name "datestamp" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:conditions_of_access ; sh:name "conditions_of_access" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path goTriple:license ; sh:name "license" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path goTriple:document_type ; sh:name "document_type" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path goTriple:additional_type ; sh:name "additional_type" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path goTriple:is_free_to_read ; sh:name "is_free_to_read" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path goTriple:keywords ;
+        sh:name "keywords" ;
+        sh:or (
+            [ sh:datatype xsd:string ]
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node goTriple:KeywordShape ]
+        )
+    ] ;
+    sh:property [
+        sh:path goTriple:knows_about ;
+        sh:name "knows_about" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node goTriple:SubjectAuthorityShape
+    ] ;
+    sh:property [
+        sh:path goTriple:topic ;
+        sh:name "topic" ;
+        sh:or (
+            [ sh:datatype xsd:string ]
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node goTriple:DisciplineShape ]
+        )
+    ] ;
+    sh:property [
+        sh:path goTriple:primary_topic ;
+        sh:name "primary_topic" ;
         sh:datatype xsd:string ;
+        sh:in (
+            "anthro-bio" "anthro-se" "archeo" "archi" "art" "class" "demo" "droit"
+            "eco" "edu" "envir" "genre" "geo" "hisphilso" "hist" "info" "lang"
+            "litt" "manag" "museo" "musiq" "phil" "psy" "relig" "scipo" "socio" "stat"
+        ) ;
         sh:maxCount 1
     ] ;
     sh:property [
-        sh:path gtr:doi ;
-        sh:name "DOI" ;
-        sh:description "The DOI of the document (first non-empty value). Primary cross-dataset join key; lowercase on join. ~69% of records carry one." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path gtr:fullTextUrl ;
-        sh:name "full-text URL" ;
-        sh:description "The document's landing / full-text URL." ;
-        sh:datatype xsd:anyURI
-    ] ;
-    sh:property [
-        sh:path gtr:gotripleId ;
-        sh:name "GoTriple id" ;
-        sh:description "The native GoTriple document id (e.g. oai:doaj.org/article:…)." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path gtr:hasAuthor ;
-        sh:name "has author" ;
-        sh:description "Has author property in GoTriple Social Sciences & Humanities Discovery Graph." ;
-        sh:class gtr:Author
-    ] ;
-    sh:property [
-        sh:path gtr:inDiscipline ;
-        sh:name "in discipline" ;
-        sh:description "The GoTriple discipline the document is grouped under." ;
-        sh:class gtr:DisciplineEnumeration
-    ] ;
-    sh:property [
-        sh:path gtr:keyword ;
-        sh:name "keyword" ;
-        sh:description "Keyword property in GoTriple Social Sciences & Humanities Discovery Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path gtr:knowsAbout ;
-        sh:name "knows about" ;
-        sh:description "A linked SSH-LCSH subject authority the document is about." ;
-        sh:class gtr:Subject
-    ] ;
-    sh:property [
-        sh:path gtr:language ;
-        sh:name "language" ;
-        sh:description "Language property in GoTriple Social Sciences & Humanities Discovery Graph." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path gtr:license ;
-        sh:name "license" ;
-        sh:description "License property in GoTriple Social Sciences & Humanities Discovery Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path gtr:provider ;
-        sh:name "provider" ;
-        sh:description "The source aggregator/repository the record was harvested from (e.g. DOAJ, DNB, serval.unil.ch)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path gtr:publisherName ;
-        sh:name "publisher" ;
-        sh:description "Publisher property in GoTriple Social Sciences & Humanities Discovery Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path gtr:spatialCoverage ;
-        sh:name "spatial coverage" ;
-        sh:description "Spatial coverage property in GoTriple Social Sciences & Humanities Discovery Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path gtr:temporalCoverage ;
-        sh:name "temporal coverage" ;
-        sh:description "Temporal coverage property in GoTriple Social Sciences & Humanities Discovery Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path gtr:title ;
-        sh:name "title" ;
-        sh:description "Title property in GoTriple Social Sciences & Humanities Discovery Graph." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path gtr:id ;
-        sh:name "id" ;
-        sh:description "Native GoTriple document id (e.g. oai:doaj.org/article:…). Primary key." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path gtr:type ;
-        sh:name "type" ;
-        sh:description "schema.org @type (Document)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path gtr:discipline ;
+        sh:path goTriple:discipline ;
         sh:name "discipline" ;
-        sh:description "GoTriple discipline the record is grouped under (the source filename label): hist, socio, droit, psy, …" ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
+        sh:or (
+            [
+                sh:datatype xsd:string ;
+                sh:in (
+                    "anthro-bio" "anthro-se" "archeo" "archi" "art" "class" "demo" "droit"
+                    "eco" "edu" "envir" "genre" "geo" "hisphilso" "hist" "info" "lang"
+                    "litt" "manag" "museo" "musiq" "phil" "psy" "relig" "scipo" "socio" "stat"
+                )
+            ]
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node goTriple:DisciplineShape ]
+        )
+    ] ;
+    sh:property [ sh:path goTriple:spatial_coverage ; sh:name "spatial_coverage" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path goTriple:temporal_coverage ; sh:name "temporal_coverage" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path goTriple:mentions ; sh:name "mentions" ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path goTriple:funding ;
+        sh:name "funding" ;
+        sh:or (
+            [ sh:datatype xsd:string ]
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node goTriple:ProjectShape ]
+        )
+    ] ;
+    sh:property [ sh:path goTriple:url ; sh:name "url" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path goTriple:main_entity_of_page ; sh:name "main_entity_of_page" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path goTriple:is_cluster ; sh:name "is_cluster" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:is_duplicate ; sh:name "is_duplicate" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:cluster_id ; sh:name "cluster_id" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path goTriple:cluster_children_count ; sh:name "cluster_children_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:n_authors ; sh:name "n_authors" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:original_languages ; sh:name "original_languages" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path goTriple:original_document_types ; sh:name "original_document_types" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path goTriple:original_license ; sh:name "original_license" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path goTriple:original_conditions_of_access ; sh:name "original_conditions_of_access" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path goTriple:doi_json ; sh:name "doi_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:headline_json ; sh:name "headline_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:abstract_json ; sh:name "abstract_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:author_json ; sh:name "author_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:contributor_json ; sh:name "contributor_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:keywords_json ; sh:name "keywords_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:knows_about_json ; sh:name "knows_about_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:topic_json ; sh:name "topic_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:provider_json ; sh:name "provider_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:publisher_json ; sh:name "publisher_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:producer_json ; sh:name "producer_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:in_language_json ; sh:name "in_language_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:license_json ; sh:name "license_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:conditions_of_access_json ; sh:name "conditions_of_access_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:identifier_json ; sh:name "identifier_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:url_json ; sh:name "url_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:main_entity_of_page_json ; sh:name "main_entity_of_page_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:spatial_coverage_json ; sh:name "spatial_coverage_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:temporal_coverage_json ; sh:name "temporal_coverage_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:mentions_json ; sh:name "mentions_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:additional_type_json ; sh:name "additional_type_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:original_languages_json ; sh:name "original_languages_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:original_document_types_json ; sh:name "original_document_types_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:original_license_json ; sh:name "original_license_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:original_conditions_of_access_json ; sh:name "original_conditions_of_access_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:cluster_id_json ; sh:name "cluster_id_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:discarded_keywords_json ; sh:name "discarded_keywords_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:discarded_authors_json ; sh:name "discarded_authors_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:extra_json ; sh:name "extra_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+goTriple:AuthorProfileShape
+    a sh:NodeShape ;
+    sh:targetClass goTriple:AuthorProfile ;
+    sh:closed false ;
+    rdfs:label "GoTRIPLE AuthorProfile Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /profiles/{id} payloads and nested document.author[] entries."@en ;
+    sh:property [ sh:path goTriple:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:fullname ; sh:name "fullname" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:agg ; sh:name "agg" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:orcid ; sh:name "orcid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:affiliations ; sh:name "affiliations" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path goTriple:biography ; sh:name "biography" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:url ; sh:name "url" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path goTriple:date_created ; sh:name "date_created" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:date_modified ; sh:name "date_modified" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path goTriple:pids ;
+        sh:name "pids" ;
+        sh:or (
+            [ sh:datatype xsd:string ]
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node goTriple:PidEntryShape ]
+        )
     ] ;
     sh:property [
-        sh:path gtr:primaryTopic ;
-        sh:name "primary topic" ;
-        sh:description "Highest-confidence topic discipline id (full scored list in topic_json)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path gtr:datestamp ;
-        sh:name "datestamp" ;
-        sh:description "OAI datestamp of the record." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path gtr:publisher ;
-        sh:name "publisher" ;
-        sh:description "First publisher name." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path gtr:url ;
-        sh:name "url" ;
-        sh:description "First full-text / landing URL." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path gtr:isCluster ;
-        sh:name "is cluster" ;
-        sh:description "Whether the record is a duplicate-cluster representative." ;
-        sh:datatype xsd:boolean ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path gtr:isDuplicate ;
-        sh:name "is duplicate" ;
-        sh:description "Whether GoTriple flagged the record as a duplicate." ;
-        sh:datatype xsd:boolean ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path gtr:clusterChildrenCount ;
-        sh:name "cluster children count" ;
-        sh:description "Number of records in the cluster (null if not a cluster)." ;
-        sh:datatype xsd:integer ;
-        sh:minInclusive 0 ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path gtr:nAuthors ;
-        sh:name "n authors" ;
-        sh:description "Number of authors (convenience; full list in author_json)." ;
-        sh:datatype xsd:integer ;
-        sh:minInclusive 0 ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path gtr:doiJson ;
-        sh:name "doi json" ;
-        sh:description "JSON array of all DOIs." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path gtr:headlineJson ;
-        sh:name "headline json" ;
-        sh:description "JSON array of titles as CommonTranslatedLabel (lang + text + translation flags)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path gtr:abstractJson ;
-        sh:name "abstract json" ;
-        sh:description "JSON array of abstracts as CommonTranslatedLabel (multilingual, with machine translations)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path gtr:authorJson ;
-        sh:name "author json" ;
-        sh:description "JSON array of authors {agg, fullname, id}." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path gtr:contributorJson ;
-        sh:name "contributor json" ;
-        sh:description "JSON array of contributors." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path gtr:keywordsJson ;
-        sh:name "keywords json" ;
-        sh:description "JSON array of keywords as CommonTranslatedLabel." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path gtr:knowsAboutJson ;
-        sh:name "knows about json" ;
-        sh:description "JSON array of linked SSH-LCSH subject authorities {uri, labels:[{lang,text}]} (semantics.gr)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path gtr:topicJson ;
-        sh:name "topic json" ;
-        sh:description "JSON array of confidence-scored topics {id (discipline), confidence}." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path gtr:providerJson ;
-        sh:name "provider json" ;
-        sh:description "JSON array of source providers." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path gtr:publisherJson ;
-        sh:name "publisher json" ;
-        sh:description "JSON array of publishers." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path gtr:producerJson ;
-        sh:name "producer json" ;
-        sh:description "JSON array of producers." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path gtr:inLanguageJson ;
-        sh:name "in language json" ;
-        sh:description "JSON array of language codes." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path gtr:licenseJson ;
-        sh:name "license json" ;
-        sh:description "JSON array of licenses." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path gtr:conditionsOfAccessJson ;
-        sh:name "conditions of access json" ;
-        sh:description "JSON array of access conditions (acr_open-access / acr_closed-access / …)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path gtr:identifierJson ;
-        sh:name "identifier json" ;
-        sh:description "JSON array of identifiers (ISSN, DOI, …)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path gtr:urlJson ;
-        sh:name "url json" ;
-        sh:description "JSON array of URLs." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path gtr:mainEntityOfPageJson ;
-        sh:name "main entity of page json" ;
-        sh:description "JSON array of main-entity-of-page URLs." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path gtr:spatialCoverageJson ;
-        sh:name "spatial coverage json" ;
-        sh:description "JSON array of spatial coverage codes." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path gtr:temporalCoverageJson ;
-        sh:name "temporal coverage json" ;
-        sh:description "JSON array of temporal coverage values." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path gtr:mentionsJson ;
-        sh:name "mentions json" ;
-        sh:description "JSON array of mentioned entities." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path gtr:additionalTypeJson ;
-        sh:name "additional type json" ;
-        sh:description "JSON array of additional GoTriple type codes (e.g. typ_article)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path gtr:originalLanguagesJson ;
-        sh:name "original languages json" ;
-        sh:description "JSON array of the source record's original languages." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path gtr:originalDocumentTypesJson ;
-        sh:name "original document types json" ;
-        sh:description "JSON array of the source record's original document types." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path gtr:originalLicenseJson ;
-        sh:name "original license json" ;
-        sh:description "JSON array of the source record's original license." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path gtr:originalConditionsOfAccessJson ;
-        sh:name "original conditions of access json" ;
-        sh:description "JSON array of the source record's original access conditions." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path gtr:clusterIdJson ;
-        sh:name "cluster id json" ;
-        sh:description "JSON array of cluster ids." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path gtr:discardedKeywordsJson ;
-        sh:name "discarded keywords json" ;
-        sh:description "JSON array of keywords dropped during processing." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path gtr:discardedAuthorsJson ;
-        sh:name "discarded authors json" ;
-        sh:description "JSON array of authors dropped during processing." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path gtr:extraJson ;
-        sh:name "extra json" ;
-        sh:description "JSON catch-all of any field not promoted to its own column." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path gtr:sshDisciplineCategory ;
-        sh:name "SSH discipline category" ;
-        sh:description "Categorizes a GoTriple document within the SSH MORESS discipline taxonomy." ;
-        sh:class gtr:SshDisciplineGroupEnumeration
-    ] ;
-    sh:property [
-        sh:path gtr:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in GoTriple Social Sciences & Humanities Discovery Graph." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
+        sh:path goTriple:knows_about ;
+        sh:name "knows_about" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node goTriple:SubjectAuthorityShape
     ] .
 
-gtr:SubjectShape
+goTriple:ProjectShape
     a sh:NodeShape ;
-    sh:targetClass gtr:Subject ;
+    sh:targetClass goTriple:Project ;
     sh:closed false ;
-    rdfs:label "Subject Shape"@en ;
-    rdfs:comment "Open SHACL shape validating Subject nodes in GoTriple Social Sciences & Humanities Discovery Graph."@en ;
+    rdfs:label "GoTRIPLE Project Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GET /projects/{id} payloads and nested document.funding objects."@en ;
+    sh:property [ sh:path goTriple:id ; sh:name "id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:acronym ; sh:name "acronym" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:start_date ; sh:name "start_date" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:end_date ; sh:name "end_date" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:funder ; sh:name "funder" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:grant_number ; sh:name "grant_number" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:url ; sh:name "url" ; sh:datatype xsd:string ] ;
     sh:property [
-        sh:path gtr:subjectUri ;
-        sh:name "subject authority URI" ;
-        sh:description "The SSH-LCSH authority URI of a subject (semantics.gr)." ;
-        sh:datatype xsd:anyURI
+        sh:path goTriple:topic ;
+        sh:name "topic" ;
+        sh:or (
+            [ sh:datatype xsd:string ]
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node goTriple:DisciplineShape ]
+        )
     ] ;
     sh:property [
-        sh:path gtr:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in GoTriple Social Sciences & Humanities Discovery Graph." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
+        sh:path goTriple:discipline ;
+        sh:name "discipline" ;
+        sh:or (
+            [ sh:datatype xsd:string ]
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node goTriple:DisciplineShape ]
+        )
     ] .
+
+goTriple:HeadlineShape
+    a sh:NodeShape ;
+    sh:targetClass goTriple:Headline ;
+    sh:closed false ;
+    rdfs:label "GoTRIPLE Headline Shape"@en ;
+    rdfs:comment "Open SHACL shape validating multilingual CommonTranslatedLabel entries in document.headline[]."@en ;
+    sh:property [ sh:path goTriple:text ; sh:name "text" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:lang ; sh:name "lang" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:is_original ; sh:name "is_original" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:source ; sh:name "source" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+goTriple:AbstractTextShape
+    a sh:NodeShape ;
+    sh:targetClass goTriple:AbstractText ;
+    sh:closed false ;
+    rdfs:label "GoTRIPLE AbstractText Shape"@en ;
+    rdfs:comment "Open SHACL shape validating multilingual CommonTranslatedLabel entries in document.abstract[]."@en ;
+    sh:property [ sh:path goTriple:text ; sh:name "text" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:lang ; sh:name "lang" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:is_original ; sh:name "is_original" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:source ; sh:name "source" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+goTriple:KeywordShape
+    a sh:NodeShape ;
+    sh:targetClass goTriple:Keyword ;
+    sh:closed false ;
+    rdfs:label "GoTRIPLE Keyword Shape"@en ;
+    rdfs:comment "Open SHACL shape validating multilingual CommonTranslatedLabel entries in document.keywords[] and authority labels."@en ;
+    sh:property [ sh:path goTriple:text ; sh:name "text" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:lang ; sh:name "lang" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:is_original ; sh:name "is_original" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:source ; sh:name "source" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+goTriple:DisciplineShape
+    a sh:NodeShape ;
+    sh:targetClass goTriple:Discipline ;
+    sh:closed false ;
+    rdfs:label "GoTRIPLE Discipline Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GoTRIPLE MORESS SSH discipline / scored topic items."@en ;
+    sh:property [
+        sh:path goTriple:id ;
+        sh:name "id" ;
+        sh:datatype xsd:string ;
+        sh:in (
+            "anthro-bio" "anthro-se" "archeo" "archi" "art" "class" "demo" "droit"
+            "eco" "edu" "envir" "genre" "geo" "hisphilso" "hist" "info" "lang"
+            "litt" "manag" "museo" "musiq" "phil" "psy" "relig" "scipo" "socio" "stat"
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path goTriple:confidence ;
+        sh:name "confidence" ;
+        sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:double ] ) ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 1 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path goTriple:label ; sh:name "label" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+goTriple:SubjectAuthorityShape
+    a sh:NodeShape ;
+    sh:targetClass goTriple:SubjectAuthority ;
+    sh:closed false ;
+    rdfs:label "GoTRIPLE SubjectAuthority Shape"@en ;
+    rdfs:comment "Open SHACL shape validating SSH-LCSH SubjectAuthority objects in knows_about[]."@en ;
+    sh:property [ sh:path goTriple:uri ; sh:name "uri" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path goTriple:labels ;
+        sh:name "labels" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node goTriple:KeywordShape
+    ] .
+
+goTriple:PidEntryShape
+    a sh:NodeShape ;
+    sh:targetClass goTriple:PidEntry ;
+    sh:closed false ;
+    rdfs:label "GoTRIPLE PidEntry Shape"@en ;
+    rdfs:comment "Open SHACL shape validating structured PID descriptors in pids[] and identifier[]."@en ;
+    sh:property [ sh:path goTriple:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:scheme ; sh:name "scheme" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path goTriple:value ; sh:name "value" ; sh:datatype xsd:string ; sh:maxCount 1 ] .

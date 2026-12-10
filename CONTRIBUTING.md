@@ -78,11 +78,11 @@ as this repo's `owl:Ontology` header.
 
 ### Platform ontologies (`src/platforms/<name>/`)
 
-Each upstream source or scholarly snapshot cataloged in Open Pulse Sources has its own standalone directory `src/platforms/<name>/` using the `<https://openpulse.science/ontology/platforms/<name>#>` namespace and aligned to `pulse:` and standard vocabularies via `rdfs:subClassOf`, `rdfs:subPropertyOf`, and `skos:exactMatch`:
+Each upstream source or scholarly snapshot cataloged in Open Pulse Sources has its own standalone directory `src/platforms/<name>/` using the `<https://openpulse.science/ontology/platforms/<name>#>` namespace and a camelCase platform prefix (`gitHub:`, `huggingFace:`, `dataCite:`, `openAlex:`, etc.). Properties keep **verbatim upstream API / schema keys** (`gitHub:stargazers_count`, `huggingFace:pipeline_tag`, `orcid:orcid-identifier`), classes use PascalCase, and terms align to `pulse:` and standard vocabularies via `rdfs:subClassOf`, `rdfs:subPropertyOf`, `skos:exactMatch`, `skos:closeMatch`, and `skos:editorialNote` trap guards (see [docs/platform-ontologies-and-mapping.md](docs/platform-ontologies-and-mapping.md) for the full design and JSON-LD `@vocab` / mapping-validation contract):
 
-- `src/platforms/<name>/<name>-definitions.ttl` — includes the platform's `owl:Ontology` header (carrying the shared `owl:versionInfo`), classes, and properties.
-- `src/platforms/<name>/<name>-enumerations.ttl` — platform-specific `schema:Enumeration` classes and `skos:ConceptScheme` vocabularies.
-- `src/platforms/<name>/<name>-shapes.ttl` — standalone open SHACL shapes (`sh:closed false`, no `sh:minCount` on raw upstream fields) so individual platform datasets and `.rete` snapshots can be validated and documented (`shacl-play`) independently without `sh:targetClass` collisions against closed canonical shapes.
+- `src/platforms/<name>/<name>-definitions.ttl` — includes the platform's `owl:Ontology` header (carrying the shared `owl:versionInfo`), PascalCase classes, and verbatim-wire-named properties (never internal indexing columns like `Chunk` or `ingested_at`).
+- `src/platforms/<name>/<name>-enumerations.ttl` — platform-specific `schema:Enumeration` classes whose individuals carry `skos:notation` wire values and `skos:exactMatch` alignments to `pulse:*Enumeration`.
+- `src/platforms/<name>/<name>-shapes.ttl` — standalone open SHACL shapes (`sh:closed false`, `sh:node` for nested JSON objects, no `sh:minCount` on raw upstream fields) so raw upstream JSON payloads and `.rete` snapshots can be validated and documented (`shacl-play`) independently without `sh:targetClass` collisions against closed canonical shapes.
 - `src/platforms/<name>/<name>-combined.ttl` — **generated** standalone bundle combining the three split files above (never edit by hand).
 
 ### Regenerating

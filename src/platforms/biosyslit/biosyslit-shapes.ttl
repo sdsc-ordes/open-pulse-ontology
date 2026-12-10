@@ -1,544 +1,258 @@
-@prefix bsl: <https://openpulse.science/ontology/platforms/biosyslit#> .
+@prefix biosyslit: <https://openpulse.science/ontology/platforms/biosyslit#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 
 # ---------------------------------------------------------
-# PLATFORM SHACL SHAPES — BioSysLit (Biodiversity Literature Repository)
+# PLATFORM SHACL SHAPES — BioSysLit (BLR / Plazi / Zenodo biosyslit)
 # ---------------------------------------------------------
+# Standalone open shapes (sh:closed false, zero sh:minCount) validating
+# verbatim BLR/Plazi biodiversity entities and Zenodo biosyslit exporter rows.
 
-bsl:CommunityShape
+biosyslit:PublicationShape
     a sh:NodeShape ;
-    sh:targetClass bsl:Community ;
+    sh:targetClass biosyslit:Publication ;
     sh:closed false ;
-    rdfs:label "Zenodo community Shape"@en ;
-    rdfs:comment "Open SHACL shape validating Zenodo community nodes in BioSysLit (Biodiversity Literature Repository)."@en ;
-    sh:property [
-        sh:path bsl:communitySlug ;
-        sh:name "community slug" ;
-        sh:description "Short identifier of the community (e.g. 'biosyslit')." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path bsl:communityTitle ;
-        sh:name "community title" ;
-        sh:description "Community title property in BioSysLit (Biodiversity Literature Repository)." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path bsl:hasRecord ;
-        sh:name "has record" ;
-        sh:description "Has record property in BioSysLit (Biodiversity Literature Repository)." ;
-        sh:class bsl:Record
-    ] ;
-    sh:property [
-        sh:path bsl:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in BioSysLit (Biodiversity Literature Repository)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] .
+    rdfs:label "BioSysLit Publication Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Biodiversity Literature Repository publication records and Zenodo biosyslit rows."@en ;
+    sh:property [ sh:path biosyslit:doi ; sh:name "doi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:record_id ; sh:name "record_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:parent_id ; sh:name "parent_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:parent_doi ; sh:name "parent_doi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:plaziDocId ; sh:name "plaziDocId" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:created ; sh:name "created" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:updated ; sh:name "updated" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:publication_date ; sh:name "publication_date" ; sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:publisher ; sh:name "publisher" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:resource_type_id ; sh:name "resource_type_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:resource_type_title ; sh:name "resource_type_title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:is_published ; sh:name "is_published" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:access_status ; sh:name "access_status" ; sh:datatype xsd:string ; sh:in ( "open" "embargoed" "restricted" "closed" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:communities ; sh:name "communities" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path biosyslit:views ; sh:name "views" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:unique_views ; sh:name "unique_views" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:downloads ; sh:name "downloads" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:unique_downloads ; sh:name "unique_downloads" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:file_count ; sh:name "file_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:total_bytes ; sh:name "total_bytes" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:iiif_manifest ; sh:name "iiif_manifest" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:journal_title ; sh:name "journal_title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:journal_year ; sh:name "journal_year" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:journal_volume ; sh:name "journal_volume" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:journal_issue ; sh:name "journal_issue" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:journal_pages ; sh:name "journal_pages" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:creators ; sh:name "creators" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node biosyslit:CreatorShape ] ;
+    sh:property [ sh:path biosyslit:files ; sh:name "files" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node biosyslit:FileEntryShape ] ;
+    sh:property [ sh:path biosyslit:treatments ; sh:name "treatments" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node biosyslit:TaxonomicTreatmentShape ] ;
+    sh:property [ sh:path biosyslit:figures ; sh:name "figures" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node biosyslit:FigureShape ] ;
+    sh:property [ sh:path biosyslit:creators_json ; sh:name "creators_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:subjects_json ; sh:name "subjects_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:identifiers_json ; sh:name "identifiers_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:related_identifiers_json ; sh:name "related_identifiers_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:rights_json ; sh:name "rights_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:additional_descriptions_json ; sh:name "additional_descriptions_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:references_json ; sh:name "references_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:custom_fields_json ; sh:name "custom_fields_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:files_json ; sh:name "files_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:pids_json ; sh:name "pids_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:extra_json ; sh:name "extra_json" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
 
-bsl:FileShape
+biosyslit:TaxonomicTreatmentShape
     a sh:NodeShape ;
-    sh:targetClass bsl:File ;
+    sh:targetClass biosyslit:TaxonomicTreatment ;
     sh:closed false ;
-    rdfs:label "File Shape"@en ;
-    rdfs:comment "Open SHACL shape validating File nodes in BioSysLit (Biodiversity Literature Repository)."@en ;
+    rdfs:label "BioSysLit TaxonomicTreatment Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Plazi / SIBiLS / Zenodo biosyslit taxonomic treatment records."@en ;
+    sh:node biosyslit:PublicationShape ;
+    sh:property [ sh:path biosyslit:treatmentBankId ; sh:name "treatmentBankId" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:gbifTaxonKey ; sh:name "gbifTaxonKey" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:boldId ; sh:name "boldId" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:lsid ; sh:name "lsid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:kingdom ; sh:name "kingdom" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path biosyslit:phylum ; sh:name "phylum" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path biosyslit:class ; sh:name "class" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path biosyslit:order ; sh:name "order" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path biosyslit:family ; sh:name "family" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path biosyslit:genus ; sh:name "genus" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path biosyslit:subgenus ; sh:name "subgenus" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path biosyslit:species ; sh:name "species" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path biosyslit:subspecies ; sh:name "subspecies" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path biosyslit:scientificName ; sh:name "scientificName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:rank ; sh:name "rank" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:status ; sh:name "status" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:authority ; sh:name "authority" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:vernacularName ; sh:name "vernacularName" ; sh:datatype xsd:string ] ;
     sh:property [
-        sh:path bsl:byteSize ;
-        sh:name "byte size" ;
-        sh:description "Byte size property in BioSysLit (Biodiversity Literature Repository)." ;
-        sh:datatype xsd:integer
+        sh:path biosyslit:holotype ;
+        sh:name "holotype" ;
+        sh:or ( [ sh:datatype xsd:boolean ] [ sh:datatype xsd:string ] )
     ] ;
-    sh:property [
-        sh:path bsl:checksum ;
-        sh:name "checksum" ;
-        sh:description "File checksum, e.g. 'md5:…'." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path bsl:fileName ;
-        sh:name "file name" ;
-        sh:description "File name property in BioSysLit (Biodiversity Literature Repository)." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path bsl:mediaType ;
-        sh:name "media type" ;
-        sh:description "Media type property in BioSysLit (Biodiversity Literature Repository)." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path bsl:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in BioSysLit (Biodiversity Literature Repository)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] .
+    sh:property [ sh:path biosyslit:typeLocality ; sh:name "typeLocality" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path biosyslit:parentPublication ; sh:name "parentPublication" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node biosyslit:PublicationShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:taxonConcept ; sh:name "taxonConcept" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node biosyslit:TaxonConceptShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:taxonName ; sh:name "taxonName" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node biosyslit:TaxonNameShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:materialCitations ; sh:name "materialCitations" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node biosyslit:MaterialCitationShape ] ;
+    sh:property [ sh:path biosyslit:treatmentCitations ; sh:name "treatmentCitations" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node biosyslit:TreatmentCitationShape ] .
 
-bsl:RecordShape
+biosyslit:TaxonConceptShape
     a sh:NodeShape ;
-    sh:targetClass bsl:Record ;
+    sh:targetClass biosyslit:TaxonConcept ;
     sh:closed false ;
-    rdfs:label "Zenodo record Shape"@en ;
-    rdfs:comment "Open SHACL shape validating Zenodo record nodes in BioSysLit (Biodiversity Literature Repository)."@en ;
-    sh:property [
-        sh:path bsl:accessStatus ;
-        sh:name "access status" ;
-        sh:description "Access status: open, embargoed, restricted or closed." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path bsl:conceptDoi ;
-        sh:name "concept DOI" ;
-        sh:description "The concept (all-versions) DOI shared by every version of the deposit. NOT a scholar:doi subproperty — that key is the version DOI (dcite:doi); a version dcite:isVersionOf the concept." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path bsl:conceptRecordId ;
-        sh:name "concept record id" ;
-        sh:description "The parent (concept) record id shared across versions." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path bsl:downloads ;
-        sh:name "downloads" ;
-        sh:description "Total downloads across all versions." ;
-        sh:datatype xsd:integer ;
-        sh:minInclusive 0 ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path bsl:hasFile ;
-        sh:name "has file" ;
-        sh:description "A file attached to the record." ;
-        sh:class bsl:File
-    ] ;
-    sh:property [
-        sh:path bsl:iiifManifest ;
-        sh:name "IIIF manifest" ;
-        sh:description "URL of the IIIF Presentation manifest for the record's images." ;
-        sh:datatype xsd:anyURI ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path bsl:inCommunity ;
-        sh:name "in community" ;
-        sh:description "The record belongs to a Zenodo community." ;
-        sh:class bsl:Community
-    ] ;
-    sh:property [
-        sh:path bsl:publicationDate ;
-        sh:name "publication date" ;
-        sh:description "Full publication date (Zenodo gives a date, not only the DataCite gYear)." ;
-        sh:datatype xsd:date ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path bsl:recordId ;
-        sh:name "record id" ;
-        sh:description "Zenodo record id (recid). Landing page: https://zenodo.org/records/{recordId}." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path bsl:uniqueDownloads ;
-        sh:name "unique downloads" ;
-        sh:description "Unique downloads property in BioSysLit (Biodiversity Literature Repository)." ;
-        sh:datatype xsd:integer ;
-        sh:minInclusive 0 ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path bsl:uniqueViews ;
-        sh:name "unique views" ;
-        sh:description "Unique views property in BioSysLit (Biodiversity Literature Repository)." ;
-        sh:datatype xsd:integer ;
-        sh:minInclusive 0 ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path bsl:views ;
-        sh:name "views" ;
-        sh:description "Total views across all versions." ;
-        sh:datatype xsd:integer ;
-        sh:minInclusive 0 ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path bsl:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in BioSysLit (Biodiversity Literature Repository)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] .
+    rdfs:label "BioSysLit TaxonConcept Shape"@en ;
+    rdfs:comment "Open SHACL shape validating circumscribed TaxonConcept nodes linked to GBIF/BOLD."@en ;
+    sh:property [ sh:path biosyslit:scientificName ; sh:name "scientificName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:rank ; sh:name "rank" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:status ; sh:name "status" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:authority ; sh:name "authority" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:gbifTaxonKey ; sh:name "gbifTaxonKey" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:boldId ; sh:name "boldId" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:taxonName ; sh:name "taxonName" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node biosyslit:TaxonNameShape ; sh:maxCount 1 ] .
 
-bsl:ResourceTypeShape
+biosyslit:TaxonNameShape
     a sh:NodeShape ;
-    sh:targetClass bsl:ResourceType ;
+    sh:targetClass biosyslit:TaxonName ;
     sh:closed false ;
-    rdfs:label "Zenodo resource type Shape"@en ;
-    rdfs:comment "Open SHACL shape validating Zenodo resource type nodes in BioSysLit (Biodiversity Literature Repository)."@en ;
-    sh:property [
-        sh:path bsl:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in BioSysLit (Biodiversity Literature Repository)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] .
+    rdfs:label "BioSysLit TaxonName Shape"@en ;
+    rdfs:comment "Open SHACL shape validating structured Linnaean TaxonName objects."@en ;
+    sh:property [ sh:path biosyslit:kingdom ; sh:name "kingdom" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:phylum ; sh:name "phylum" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:class ; sh:name "class" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:order ; sh:name "order" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:family ; sh:name "family" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:genus ; sh:name "genus" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:subgenus ; sh:name "subgenus" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:species ; sh:name "species" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:subspecies ; sh:name "subspecies" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:scientificName ; sh:name "scientificName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:rank ; sh:name "rank" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:status ; sh:name "status" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:authority ; sh:name "authority" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:lsid ; sh:name "lsid" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
 
-bsl:TaxonomicTreatmentShape
+biosyslit:MaterialCitationShape
     a sh:NodeShape ;
-    sh:targetClass bsl:TaxonomicTreatment ;
+    sh:targetClass biosyslit:MaterialCitation ;
     sh:closed false ;
-    rdfs:label "Taxonomic treatment Shape"@en ;
-    rdfs:comment "Open SHACL shape validating Taxonomic treatment nodes in BioSysLit (Biodiversity Literature Repository)."@en ;
+    rdfs:label "BioSysLit MaterialCitation Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Darwin Core specimen MaterialCitation occurrences inside treatments."@en ;
+    sh:property [ sh:path biosyslit:gbifOccurrenceId ; sh:name "gbifOccurrenceId" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:typeStatus ; sh:name "typeStatus" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
     sh:property [
-        sh:path bsl:journalTitle ;
-        sh:name "journal title" ;
-        sh:description "Title of the journal the treatment was published in (biosyslit 'journal:journal' custom field)." ;
-        sh:datatype xsd:string
+        sh:path biosyslit:holotype ;
+        sh:name "holotype" ;
+        sh:or ( [ sh:datatype xsd:boolean ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path biosyslit:typeLocality ; sh:name "typeLocality" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:country ; sh:name "country" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:stateProvince ; sh:name "stateProvince" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path biosyslit:decimalLatitude ;
+        sh:name "decimalLatitude" ;
+        sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:double ] ) ;
+        sh:minInclusive -90 ;
+        sh:maxInclusive 90 ;
+        sh:maxCount 1
     ] ;
     sh:property [
-        sh:path bsl:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in BioSysLit (Biodiversity Literature Repository)." ;
-        sh:datatype xsd:string ;
+        sh:path biosyslit:decimalLongitude ;
+        sh:name "decimalLongitude" ;
+        sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:double ] ) ;
+        sh:minInclusive -180 ;
+        sh:maxInclusive 180 ;
         sh:maxCount 1
-    ] .
+    ] ;
+    sh:property [ sh:path biosyslit:elevation ; sh:name "elevation" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:eventDate ; sh:name "eventDate" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:recordedBy ; sh:name "recordedBy" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:institutionCode ; sh:name "institutionCode" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:collectionCode ; sh:name "collectionCode" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:catalogNumber ; sh:name "catalogNumber" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:basisOfRecord ; sh:name "basisOfRecord" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:sex ; sh:name "sex" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:individualCount ; sh:name "individualCount" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:specimen ; sh:name "specimen" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node biosyslit:SpecimenShape ; sh:maxCount 1 ] .
 
-bsl:BiodiversityRecordShape
+biosyslit:FigureShape
     a sh:NodeShape ;
-    sh:targetClass bsl:BiodiversityRecord ;
+    sh:targetClass biosyslit:Figure ;
     sh:closed false ;
-    rdfs:label "Biodiversity Record Shape"@en ;
-    rdfs:comment "Open SHACL shape validating Biodiversity Record nodes in BioSysLit (Biodiversity Literature Repository)."@en ;
-    sh:property [
-        sh:path bsl:accessStatus ;
-        sh:name "access status" ;
-        sh:description "Access status: open, embargoed, restricted or closed." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path bsl:downloads ;
-        sh:name "downloads" ;
-        sh:description "Total downloads across all versions." ;
-        sh:datatype xsd:integer ;
-        sh:minInclusive 0 ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path bsl:iiifManifest ;
-        sh:name "IIIF manifest" ;
-        sh:description "URL of the IIIF Presentation manifest for the record's images." ;
-        sh:datatype xsd:anyURI ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path bsl:publicationDate ;
-        sh:name "publication date" ;
-        sh:description "Full publication date (Zenodo gives a date, not only the DataCite gYear)." ;
-        sh:datatype xsd:date ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path bsl:recordId ;
-        sh:name "record id" ;
-        sh:description "Zenodo record id (recid). Landing page: https://zenodo.org/records/{recordId}." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path bsl:uniqueDownloads ;
-        sh:name "unique downloads" ;
-        sh:description "Unique downloads property in BioSysLit (Biodiversity Literature Repository)." ;
-        sh:datatype xsd:integer ;
-        sh:minInclusive 0 ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path bsl:uniqueViews ;
-        sh:name "unique views" ;
-        sh:description "Unique views property in BioSysLit (Biodiversity Literature Repository)." ;
-        sh:datatype xsd:integer ;
-        sh:minInclusive 0 ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path bsl:views ;
-        sh:name "views" ;
-        sh:description "Total views across all versions." ;
-        sh:datatype xsd:integer ;
-        sh:minInclusive 0 ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path bsl:doi ;
-        sh:name "doi" ;
-        sh:description "DOI of the record. Primary cross-dataset join key (DataCite / OpenCitations / OpenAIRE / ORCID / DBLP); lowercase on join." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path bsl:parentId ;
-        sh:name "parent id" ;
-        sh:description "Zenodo concept (parent) record id shared across versions." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path bsl:parentDoi ;
-        sh:name "parent doi" ;
-        sh:description "Concept DOI shared across all versions of the deposit." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path bsl:created ;
-        sh:name "created" ;
-        sh:description "Record creation timestamp (ISO 8601)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path bsl:updated ;
-        sh:name "updated" ;
-        sh:description "Last-updated date (DataCite date[@dateType=Updated])." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path bsl:publisher ;
-        sh:name "publisher" ;
-        sh:description "Publisher name (Zenodo, or the original publisher for imported DOIs)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path bsl:resourceTypeId ;
-        sh:name "resource type id" ;
-        sh:description "Zenodo resource type id (e.g. publication-taxonomictreatment, publication-article)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path bsl:resourceTypeTitle ;
-        sh:name "resource type title" ;
-        sh:description "English label of the Zenodo resource type." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path bsl:title ;
-        sh:name "title" ;
-        sh:description "First title (convenience; full list in titles_json)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path bsl:isPublished ;
-        sh:name "is published" ;
-        sh:description "Whether the record is published." ;
-        sh:datatype xsd:boolean ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path bsl:communities ;
-        sh:name "communities" ;
-        sh:description "JSON array of Zenodo community slugs the record belongs to (always includes biosyslit)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path bsl:fileCount ;
-        sh:name "file count" ;
-        sh:description "Number of files attached to the record." ;
-        sh:datatype xsd:integer ;
-        sh:minInclusive 0 ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path bsl:totalBytes ;
-        sh:name "total bytes" ;
-        sh:description "Total size of the record's files in bytes." ;
-        sh:datatype xsd:integer ;
-        sh:minInclusive 0 ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path bsl:description ;
-        sh:name "description" ;
-        sh:description "Primary description/abstract (HTML as supplied)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path bsl:creatorsJson ;
-        sh:name "creators json" ;
-        sh:description "JSON array of creators: name, givenName, familyName, nameIdentifiers (ORCID), affiliation." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path bsl:subjectsJson ;
-        sh:name "subjects json" ;
-        sh:description "JSON array of subjects/keywords." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path bsl:identifiersJson ;
-        sh:name "identifiers json" ;
-        sh:description "JSON array of the record's own alternate identifiers (e.g. Plazi treatment URL)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path bsl:relatedIdentifiersJson ;
-        sh:name "related identifiers json" ;
-        sh:description "JSON array of related identifiers: relationType, relatedIdentifier, relatedIdentifierType. The citation/version network." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path bsl:rightsJson ;
-        sh:name "rights json" ;
-        sh:description "JSON array of rights/licenses (Zenodo REST shape)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path bsl:additionalDescriptionsJson ;
-        sh:name "additional descriptions json" ;
-        sh:description "JSON array of additional descriptions with types." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path bsl:referencesJson ;
-        sh:name "references json" ;
-        sh:description "JSON array of cited references." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path bsl:customFieldsJson ;
-        sh:name "custom fields json" ;
-        sh:description "JSON object of custom fields — Darwin Core taxonomy (dwc:kingdom/phylum/class/order/family/genus, dwc:taxonRank, dwc:scientificNameAuthorship) and journal:journal." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path bsl:filesJson ;
-        sh:name "files json" ;
-        sh:description "JSON object of file entries (key, checksum, size, mimetype)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path bsl:pidsJson ;
-        sh:name "pids json" ;
-        sh:description "JSON object of persistent identifiers (doi provider/client, oai id)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path bsl:extraJson ;
-        sh:name "extra json" ;
-        sh:description "JSON catch-all of fields not promoted to a column (e.g. datacentreSymbol)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path bsl:biodiversityRecordType ;
-        sh:name "biodiversity record type" ;
-        sh:description "Categorizes the biodiversity deposit in BioSysLit." ;
-        sh:class bsl:BiodiversityRecordTypeEnumeration
-    ] ;
-    sh:property [
-        sh:path bsl:taxonomicRank ;
-        sh:name "taxonomic rank" ;
-        sh:description "Primary Darwin Core rank described by a taxonomic treatment." ;
-        sh:class bsl:TaxonomicRankEnumeration
-    ] ;
-    sh:property [
-        sh:path bsl:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in BioSysLit (Biodiversity Literature Repository)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] .
+    rdfs:label "BioSysLit Figure Shape"@en ;
+    rdfs:comment "Open SHACL shape validating BLR Figure deposits with IIIF manifests and captions."@en ;
+    sh:node biosyslit:PublicationShape ;
+    sh:property [ sh:path biosyslit:caption ; sh:name "caption" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:parentPublication ; sh:name "parentPublication" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node biosyslit:PublicationShape ; sh:maxCount 1 ] .
 
-bsl:DeletedRecordShape
+biosyslit:SpecimenShape
     a sh:NodeShape ;
-    sh:targetClass bsl:DeletedRecord ;
+    sh:targetClass biosyslit:Specimen ;
     sh:closed false ;
-    rdfs:label "Deleted Record Shape"@en ;
-    rdfs:comment "Open SHACL shape validating Deleted Record nodes in BioSysLit (Biodiversity Literature Repository)."@en ;
+    rdfs:label "BioSysLit Specimen Shape"@en ;
+    rdfs:comment "Open SHACL shape validating vouchered museum/herbarium Specimen records."@en ;
+    sh:property [ sh:path biosyslit:catalogNumber ; sh:name "catalogNumber" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:collectionCode ; sh:name "collectionCode" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:institutionCode ; sh:name "institutionCode" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:basisOfRecord ; sh:name "basisOfRecord" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:typeStatus ; sh:name "typeStatus" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
     sh:property [
-        sh:path bsl:recordId ;
-        sh:name "record id" ;
-        sh:description "Zenodo record id (recid). Landing page: https://zenodo.org/records/{recordId}." ;
-        sh:datatype xsd:string ;
+        sh:path biosyslit:holotype ;
+        sh:name "holotype" ;
+        sh:or ( [ sh:datatype xsd:boolean ] [ sh:datatype xsd:string ] ) ;
         sh:maxCount 1
     ] ;
-    sh:property [
-        sh:path bsl:doi ;
-        sh:name "doi" ;
-        sh:description "DOI of the record. Primary cross-dataset join key (DataCite / OpenCitations / OpenAIRE / ORCID / DBLP); lowercase on join." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path bsl:parentId ;
-        sh:name "parent id" ;
-        sh:description "Zenodo concept (parent) record id shared across versions." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path bsl:parentDoi ;
-        sh:name "parent doi" ;
-        sh:description "Concept DOI shared across all versions of the deposit." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path bsl:removalNote ;
-        sh:name "removal note" ;
-        sh:description "Free-text note about the removal." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path bsl:removalReason ;
-        sh:name "removal reason" ;
-        sh:description "Reason code for removal (spam, take-down, duplicate, …)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path bsl:removalDate ;
-        sh:name "removal date" ;
-        sh:description "Date the record was removed (YYYY-MM-DD)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path bsl:citationText ;
-        sh:name "citation text" ;
-        sh:description "Tombstone citation text, when preserved." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path bsl:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in BioSysLit (Biodiversity Literature Repository)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] .
+    sh:property [ sh:path biosyslit:boldId ; sh:name "boldId" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:gbifOccurrenceId ; sh:name "gbifOccurrenceId" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+biosyslit:TreatmentCitationShape
+    a sh:NodeShape ;
+    sh:targetClass biosyslit:TreatmentCitation ;
+    sh:closed false ;
+    rdfs:label "BioSysLit TreatmentCitation Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nomenclatural and bibliographic TreatmentCitation links."@en ;
+    sh:property [ sh:path biosyslit:doi ; sh:name "doi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:treatmentBankId ; sh:name "treatmentBankId" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:scientificName ; sh:name "scientificName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:authority ; sh:name "authority" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:citation_text ; sh:name "citation_text" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+biosyslit:CreatorShape
+    a sh:NodeShape ;
+    sh:targetClass biosyslit:Creator ;
+    sh:closed false ;
+    rdfs:label "BioSysLit Creator Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested creator objects."@en ;
+    sh:property [ sh:path biosyslit:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:givenName ; sh:name "givenName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:familyName ; sh:name "familyName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:orcid ; sh:name "orcid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:affiliation ; sh:name "affiliation" ; sh:datatype xsd:string ] .
+
+biosyslit:FileEntryShape
+    a sh:NodeShape ;
+    sh:targetClass biosyslit:FileEntry ;
+    sh:closed false ;
+    rdfs:label "BioSysLit FileEntry Shape"@en ;
+    rdfs:comment "Open SHACL shape validating attached file descriptors."@en ;
+    sh:property [ sh:path biosyslit:key ; sh:name "key" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:checksum ; sh:name "checksum" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:size ; sh:name "size" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:mimetype ; sh:name "mimetype" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+biosyslit:DeletedRecordShape
+    a sh:NodeShape ;
+    sh:targetClass biosyslit:DeletedRecord ;
+    sh:closed false ;
+    rdfs:label "BioSysLit DeletedRecord Shape"@en ;
+    rdfs:comment "Open SHACL shape validating biosyslit_deleted tombstone rows."@en ;
+    sh:property [ sh:path biosyslit:record_id ; sh:name "record_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:doi ; sh:name "doi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:parent_id ; sh:name "parent_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:parent_doi ; sh:name "parent_doi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:removal_note ; sh:name "removal_note" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:removal_reason ; sh:name "removal_reason" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:removal_date ; sh:name "removal_date" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path biosyslit:citation_text ; sh:name "citation_text" ; sh:datatype xsd:string ; sh:maxCount 1 ] .

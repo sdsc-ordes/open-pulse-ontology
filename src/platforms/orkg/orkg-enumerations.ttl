@@ -4,61 +4,115 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix schema: <http://schema.org/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
 
 # ---------------------------------------------------------
 # PLATFORM ENUMERATIONS — Open Research Knowledge Graph (ORKG)
 # ---------------------------------------------------------
 
-schema:Enumeration a rdfs:Class ; skos:prefLabel "Enumeration"@en ; skos:definition "A type that defines a set of discrete values."@en .
+# --- Extraction Method Enumeration ---
 
-# Enumeration Classes
-orkg:RhetoricalSectionKindEnumeration a rdfs:Class, owl:Class ;
+orkg:ExtractionMethodEnumeration a rdfs:Class, owl:Class ;
     rdfs:subClassOf schema:Enumeration ;
-    skos:prefLabel "ORKG Rhetorical Section Kind Enumeration"@en ;
-    skos:definition "Rhetorical section classes annotated on ORKG papers."@en .
+    skos:prefLabel "ORKG Extraction Method Enumeration"@en ;
+    skos:definition "Wire values of orkg:extraction_method on Resource, Predicate, Statement, Paper, and Comparison objects."@en .
 
-orkg:OrkgCurationStatusEnumeration a rdfs:Class, owl:Class ;
+orkg:extraction_UNKNOWN a orkg:ExtractionMethodEnumeration, skos:Concept ;
+    skos:prefLabel "UNKNOWN"@en ;
+    skos:notation "UNKNOWN" ;
+    skos:definition "Extraction provenance was not specified when the ORKG entity or statement was created."@en .
+
+orkg:extraction_MANUAL a orkg:ExtractionMethodEnumeration, skos:Concept ;
+    skos:prefLabel "MANUAL"@en ;
+    skos:notation "MANUAL" ;
+    skos:definition "Entity or statement was manually curated by a human contributor or observatory editor."@en .
+
+orkg:extraction_AUTOMATIC a orkg:ExtractionMethodEnumeration, skos:Concept ;
+    skos:prefLabel "AUTOMATIC"@en ;
+    skos:notation "AUTOMATIC" ;
+    skos:definition "Entity or statement was automatically extracted by an NLP/LLM pipeline or automated harvester."@en .
+
+# --- Visibility Enumeration ---
+
+orkg:VisibilityEnumeration a rdfs:Class, owl:Class ;
     rdfs:subClassOf schema:Enumeration ;
-    skos:prefLabel "ORKG Curation Status Enumeration"@en ;
-    skos:definition "Lifecycle and curation flags on ORKG papers and contributions."@en .
+    skos:prefLabel "ORKG Visibility Enumeration"@en ;
+    skos:definition "Wire values of orkg:visibility on Resource, Paper, Comparison, SmartReview, LiteratureList, Visualization, and Template objects."@en ;
+    skos:closeMatch pulse:VisibilityEnumeration .
 
-# Enumeration Instances
-orkg:BackgroundSection a orkg:RhetoricalSectionKindEnumeration ;
-    skos:prefLabel "Background"@en ;
-    skos:definition "Background context and motivation section."@en .
+orkg:visibility_DEFAULT a orkg:VisibilityEnumeration, skos:Concept ;
+    skos:prefLabel "DEFAULT"@en ;
+    skos:notation "DEFAULT" ;
+    skos:definition "Standard publicly visible ORKG resource included in search and browse listings."@en ;
+    skos:closeMatch pulse:PublicVisibility .
 
-orkg:ProblemStatementSection a orkg:RhetoricalSectionKindEnumeration ;
-    skos:prefLabel "ProblemStatement"@en ;
-    skos:definition "Formal or informal statement of the research problem."@en .
+orkg:visibility_FEATURED a orkg:VisibilityEnumeration, skos:Concept ;
+    skos:prefLabel "FEATURED"@en ;
+    skos:notation "FEATURED" ;
+    skos:definition "Publicly visible ORKG resource highlighted by editorial curation."@en ;
+    skos:closeMatch pulse:PublicVisibility .
 
-orkg:RelatedWorkSection a orkg:RhetoricalSectionKindEnumeration ;
-    skos:prefLabel "RelatedWork"@en ;
-    skos:definition "Prior literature and related work review."@en .
+orkg:visibility_UNLISTED a orkg:VisibilityEnumeration, skos:Concept ;
+    skos:prefLabel "UNLISTED"@en ;
+    skos:notation "UNLISTED" ;
+    skos:definition "Accessible by direct link/ID but hidden from default public ORKG listings."@en .
 
-orkg:ResultsSection a orkg:RhetoricalSectionKindEnumeration ;
-    skos:prefLabel "Results"@en ;
-    skos:definition "Experimental findings and results narrative."@en .
+orkg:visibility_DELETED a orkg:VisibilityEnumeration, skos:Concept ;
+    skos:prefLabel "DELETED"@en ;
+    skos:notation "DELETED" ;
+    skos:definition "Soft-deleted/tombstoned ORKG resource (e.g. PaperDeleted, ContributionDeleted)."@en ;
+    skos:closeMatch pulse:PrivateVisibility .
 
-orkg:DiscussionSection a orkg:RhetoricalSectionKindEnumeration ;
-    skos:prefLabel "Discussion"@en ;
-    skos:definition "Interpretation and implications of findings."@en .
+# --- Organization Type Enumeration ---
 
-orkg:ConclusionSection a orkg:RhetoricalSectionKindEnumeration ;
-    skos:prefLabel "Conclusion"@en ;
-    skos:definition "Summary conclusions and future work."@en .
+orkg:OrganizationTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "ORKG Organization Type Enumeration"@en ;
+    skos:definition "Wire values of orkg:type on ORKG Organization endpoints."@en ;
+    skos:closeMatch pulse:OrganizationTypeEnumeration .
 
-orkg:ActiveRecordStatus a orkg:OrkgCurationStatusEnumeration ;
-    skos:prefLabel "active"@en ;
-    skos:definition "Live, publicly visible ORKG resource."@en .
+orkg:org_type_GENERAL a orkg:OrganizationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "GENERAL"@en ;
+    skos:notation "GENERAL" ;
+    skos:definition "University, research institute, or general partner organization."@en ;
+    skos:closeMatch pulse:ResearchInstitution .
 
-orkg:FeaturedRecordStatus a orkg:OrkgCurationStatusEnumeration ;
-    skos:prefLabel "featured"@en ;
-    skos:definition "Community- or editor-featured ORKG paper."@en .
+orkg:org_type_CONFERENCE a orkg:OrganizationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "CONFERENCE"@en ;
+    skos:notation "CONFERENCE" ;
+    skos:definition "Academic conference series or conference edition partner."@en ;
+    skos:closeMatch pulse:CommunitySpace .
 
-orkg:PublishedComparisonStatus a orkg:OrkgCurationStatusEnumeration ;
-    skos:prefLabel "published_comparison"@en ;
-    skos:definition "Versioned, DOI-minted ORKG comparison."@en .
+orkg:org_type_EVENT a orkg:OrganizationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "EVENT"@en ;
+    skos:notation "EVENT" ;
+    skos:definition "Academic workshop or curation event."@en ;
+    skos:closeMatch pulse:CommunitySpace .
 
-orkg:DeletedRecordStatus a orkg:OrkgCurationStatusEnumeration ;
-    skos:prefLabel "deleted"@en ;
-    skos:definition "Tombstoned PaperDeleted or ContributionDeleted node."@en .
+orkg:org_type_JOURNAL a orkg:OrganizationTypeEnumeration, skos:Concept ;
+    skos:prefLabel "JOURNAL"@en ;
+    skos:notation "JOURNAL" ;
+    skos:definition "Scholarly journal or publisher partner."@en ;
+    skos:exactMatch pulse:Publisher .
+
+# --- Rhetorical Section Class Enumeration ---
+
+orkg:RhetoricalSectionClassEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "ORKG Rhetorical Section Class Enumeration"@en ;
+    skos:definition "Rhetorical section class identifiers from https://orkg.org/class/ annotating paper and review sections."@en .
+
+orkg:section_Background a orkg:RhetoricalSectionClassEnumeration, skos:Concept ;
+    skos:prefLabel "Background"@en ; skos:notation "Background" ; skos:definition "Background and motivation section."@en ; skos:exactMatch <https://orkg.org/class/Background> .
+orkg:section_ProblemStatement a orkg:RhetoricalSectionClassEnumeration, skos:Concept ;
+    skos:prefLabel "ProblemStatement"@en ; skos:notation "ProblemStatement" ; skos:definition "Research problem statement section."@en ; skos:exactMatch <https://orkg.org/class/ProblemStatement> .
+orkg:section_RelatedWork a orkg:RhetoricalSectionClassEnumeration, skos:Concept ;
+    skos:prefLabel "RelatedWork"@en ; skos:notation "RelatedWork" ; skos:definition "Related work literature review section."@en ; skos:exactMatch <https://orkg.org/class/RelatedWork> .
+orkg:section_Method a orkg:RhetoricalSectionClassEnumeration, skos:Concept ;
+    skos:prefLabel "Method"@en ; skos:notation "Method" ; skos:definition "Methodology description section."@en ; skos:exactMatch <https://orkg.org/class/Method> .
+orkg:section_Results a orkg:RhetoricalSectionClassEnumeration, skos:Concept ;
+    skos:prefLabel "Results"@en ; skos:notation "Results" ; skos:definition "Experimental results section."@en ; skos:exactMatch <https://orkg.org/class/Results> .
+orkg:section_Discussion a orkg:RhetoricalSectionClassEnumeration, skos:Concept ;
+    skos:prefLabel "Discussion"@en ; skos:notation "Discussion" ; skos:definition "Discussion and analysis section."@en ; skos:exactMatch <https://orkg.org/class/Discussion> .
+orkg:section_Conclusion a orkg:RhetoricalSectionClassEnumeration, skos:Concept ;
+    skos:prefLabel "Conclusion"@en ; skos:notation "Conclusion" ; skos:definition "Conclusion and future work section."@en ; skos:exactMatch <https://orkg.org/class/Conclusion> .

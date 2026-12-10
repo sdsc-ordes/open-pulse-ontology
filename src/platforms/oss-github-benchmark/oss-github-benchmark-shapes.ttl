@@ -1,4 +1,4 @@
-@prefix ossb: <https://openpulse.science/ontology/platforms/oss-github-benchmark#> .
+@prefix ossGithubBenchmark: <https://openpulse.science/ontology/platforms/oss-github-benchmark#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -7,364 +7,180 @@
 # ---------------------------------------------------------
 # PLATFORM SHACL SHAPES — Digital Sustainability OSS GitHub Benchmark
 # ---------------------------------------------------------
+# Standalone open shapes (sh:closed false, zero sh:minCount) validating raw
+# OSS GitHub Benchmark JSON payloads wrapped with:
+#   {"@context": {"@vocab": "https://openpulse.science/ontology/platforms/oss-github-benchmark#"}}
 
-ossb:RepositoryShape
+ossGithubBenchmark:InstitutionShape
     a sh:NodeShape ;
-    sh:targetClass ossb:Repository ;
+    sh:targetClass ossGithubBenchmark:Institution ;
     sh:closed false ;
-    rdfs:label "Benchmark GitHub Repository Shape"@en ;
-    rdfs:comment "Open SHACL shape validating Benchmark GitHub Repository nodes in Digital Sustainability OSS GitHub Benchmark."@en ;
+    rdfs:label "OSS GitHub Benchmark Institution Shape"@en ;
+    rdfs:comment "Open SHACL shape validating benchmarked Swiss Institution records."@en ;
+    sh:property [ sh:path ossGithubBenchmark:shortName ; sh:name "shortName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:shortname ; sh:name "shortname" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:name_de ; sh:name "name_de" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
     sh:property [
-        sh:path ossb:ownedBy ;
-        sh:name "owned by" ;
-        sh:description "GitHub organization owning the repository." ;
-        sh:class ossb:Organization ;
+        sh:path ossGithubBenchmark:sector ;
+        sh:name "sector" ;
+        sh:or (
+            [
+                sh:datatype xsd:string ;
+                sh:in ( "IT" "Communities" "Insurances" "Banking" "Media" "Others" "Gov_Companies" "Gov_Federal" "Gov_Cantons" "Gov_Cities" "ResearchAndEducation" "NGOs" "Pharma" "FoodBeverage" )
+            ]
+            [ sh:nodeKind sh:BlankNodeOrIRI ; sh:node ossGithubBenchmark:SectorShape ]
+        ) ;
         sh:maxCount 1
     ] ;
-    sh:property [
-        sh:path ossb:attributedToInstitution ;
-        sh:name "attributed to institution" ;
-        sh:description "Links a repository to a Swiss institution credited in the benchmark." ;
-        sh:class ossb:Institution
-    ] ;
-    sh:property [
-        sh:path ossb:unlistedInstitutionKey ;
-        sh:name "unlisted institution key" ;
-        sh:description "Raw upstream institution key preserved when an institution slug is absent from the master directory." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ossb:isFork ;
-        sh:name "is fork" ;
-        sh:description "Boolean flag indicating whether the repository is a fork." ;
-        sh:datatype xsd:boolean ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path ossb:repositoryStars ;
-        sh:name "repository stars" ;
-        sh:description "Number of GitHub stargazers on the repository." ;
-        sh:datatype xsd:integer ;
-        sh:minInclusive 0 ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path ossb:repositoryForks ;
-        sh:name "repository forks" ;
-        sh:description "Number of forks of the repository." ;
-        sh:datatype xsd:integer ;
-        sh:minInclusive 0 ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path ossb:numCommits ;
-        sh:name "commit count" ;
-        sh:description "Total commits observed in the benchmark crawl." ;
-        sh:datatype xsd:integer ;
-        sh:minInclusive 0 ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path ossb:numContributors ;
-        sh:name "contributor count" ;
-        sh:description "Distinct contributors observed on the repository." ;
-        sh:datatype xsd:integer ;
-        sh:minInclusive 0 ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path ossb:issuesAll ;
-        sh:name "total issues" ;
-        sh:description "Total open and closed issues on the repository." ;
-        sh:datatype xsd:integer ;
-        sh:minInclusive 0 ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path ossb:issuesClosed ;
-        sh:name "closed issues" ;
-        sh:description "Count of closed issues on the repository." ;
-        sh:datatype xsd:integer ;
-        sh:minInclusive 0 ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path ossb:pullRequestsAll ;
-        sh:name "total pull requests" ;
-        sh:description "Total pull requests on the repository." ;
-        sh:datatype xsd:integer ;
-        sh:minInclusive 0 ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path ossb:pullRequestsClosed ;
-        sh:name "closed pull requests" ;
-        sh:description "Upstream closed pull-request figure recorded by the benchmark." ;
-        sh:datatype xsd:integer ;
-        sh:minInclusive 0 ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path ossb:licenseUri ;
-        sh:name "SPDX license URI" ;
-        sh:description "SPDX license IRI of the repository." ;
-        sh:datatype xsd:anyURI ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path ossb:archived ;
-        sh:name "archived" ;
-        sh:description "Whether the repository is archived on GitHub." ;
-        sh:datatype xsd:boolean ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path ossb:hasContributor ;
-        sh:name "has contributor" ;
-        sh:description "Links a repository to a contributing Person." ;
-        sh:class ossb:Person
-    ] ;
-    sh:property [
-        sh:path ossb:name ;
-        sh:name "name" ;
-        sh:description "Display name of the repository, institution, organization, or person." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path ossb:dateCreated ;
-        sh:name "date created" ;
-        sh:description "Repository or organization creation timestamp on GitHub." ;
-        sh:datatype xsd:dateTime ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path ossb:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in Digital Sustainability OSS GitHub Benchmark." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] .
+    sh:property [ sh:path ossGithubBenchmark:avatar ; sh:name "avatar" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:numOrgs ; sh:name "numOrgs" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:num_orgs ; sh:name "num_orgs" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:numRepos ; sh:name "numRepos" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:num_repos ; sh:name "num_repos" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:totalStars ; sh:name "totalStars" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:total_num_stars ; sh:name "total_num_stars" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:totalForks ; sh:name "totalForks" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:total_num_forks ; sh:name "total_num_forks" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:totalCommits ; sh:name "totalCommits" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:total_num_commits ; sh:name "total_num_commits" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:totalContributors ; sh:name "totalContributors" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:total_num_contributors ; sh:name "total_num_contributors" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:totalIssues ; sh:name "totalIssues" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:total_issues_all ; sh:name "total_issues_all" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:totalIssuesClosed ; sh:name "totalIssuesClosed" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:total_issues_closed ; sh:name "total_issues_closed" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:totalPullRequests ; sh:name "totalPullRequests" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:totalWatchers ; sh:name "totalWatchers" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:orgs ; sh:name "orgs" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ossGithubBenchmark:OrganizationShape ] ;
+    sh:property [ sh:path ossGithubBenchmark:timestamp ; sh:name "timestamp" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] .
 
-ossb:InstitutionShape
+ossGithubBenchmark:OrganizationShape
     a sh:NodeShape ;
-    sh:targetClass ossb:Institution ;
+    sh:targetClass ossGithubBenchmark:Organization ;
     sh:closed false ;
-    rdfs:label "Swiss Benchmark Institution Shape"@en ;
-    rdfs:comment "Open SHACL shape validating Swiss Benchmark Institution nodes in Digital Sustainability OSS GitHub Benchmark."@en ;
-    sh:property [
-        sh:path ossb:shortName ;
-        sh:name "institution short name" ;
-        sh:description "Unique benchmark shortname/slug of the Swiss institution." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path ossb:inSector ;
-        sh:name "in sector" ;
-        sh:description "Assigns an institution to one of the 14 benchmark economic sectors." ;
-        sh:class ossb:Sector ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path ossb:numRepos ;
-        sh:name "repository count" ;
-        sh:description "Number of GitHub repositories attributed to the institution." ;
-        sh:datatype xsd:integer ;
-        sh:minInclusive 0 ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path ossb:numOrgs ;
-        sh:name "GitHub organization count" ;
-        sh:description "Number of GitHub organizations linked to the institution." ;
-        sh:datatype xsd:integer ;
-        sh:minInclusive 0 ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path ossb:totalIssues ;
-        sh:name "institution total issues" ;
-        sh:description "Aggregated issue count across the institution's repositories." ;
-        sh:datatype xsd:integer ;
-        sh:minInclusive 0 ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path ossb:totalIssuesClosed ;
-        sh:name "institution closed issues" ;
-        sh:description "Aggregated closed-issue count across the institution's repositories." ;
-        sh:datatype xsd:integer ;
-        sh:minInclusive 0 ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path ossb:totalStars ;
-        sh:name "institution total stars" ;
-        sh:description "Aggregated star count across the institution's repositories." ;
-        sh:datatype xsd:integer ;
-        sh:minInclusive 0 ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path ossb:name ;
-        sh:name "name" ;
-        sh:description "Display name of the repository, institution, organization, or person." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path ossb:dateCreated ;
-        sh:name "date created" ;
-        sh:description "Repository or organization creation timestamp on GitHub." ;
-        sh:datatype xsd:dateTime ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path ossb:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in Digital Sustainability OSS GitHub Benchmark." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] .
+    rdfs:label "OSS GitHub Benchmark Organization Shape"@en ;
+    rdfs:comment "Open SHACL shape validating benchmarked GitHub Organization records."@en ;
+    sh:property [ sh:path ossGithubBenchmark:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:login ; sh:name "login" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:html_url ; sh:name "html_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:blog ; sh:name "blog" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:location ; sh:name "location" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:email ; sh:name "email" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:twitter_username ; sh:name "twitter_username" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:avatar ; sh:name "avatar" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:avatar_url ; sh:name "avatar_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:created_at ; sh:name "created_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:followers ; sh:name "followers" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:public_repos ; sh:name "public_repos" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:public_gists ; sh:name "public_gists" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:numRepos ; sh:name "numRepos" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:num_repos ; sh:name "num_repos" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:institution ; sh:name "institution" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ossGithubBenchmark:sector ; sh:name "sector" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:unitOf ; sh:name "unitOf" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ossGithubBenchmark:InstitutionShape ] .
 
-ossb:OrganizationShape
+ossGithubBenchmark:RepositoryShape
     a sh:NodeShape ;
-    sh:targetClass ossb:Organization ;
+    sh:targetClass ossGithubBenchmark:Repository ;
     sh:closed false ;
-    rdfs:label "GitHub Organization Shape"@en ;
-    rdfs:comment "Open SHACL shape validating GitHub Organization nodes in Digital Sustainability OSS GitHub Benchmark."@en ;
+    rdfs:label "OSS GitHub Benchmark Repository Shape"@en ;
+    rdfs:comment "Open SHACL shape validating benchmarked GitHub Repository records."@en ;
+    sh:property [ sh:path ossGithubBenchmark:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:full_name ; sh:name "full_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:organization ; sh:name "organization" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:ownedBy ; sh:name "ownedBy" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ossGithubBenchmark:OrganizationShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:institution ; sh:name "institution" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ossGithubBenchmark:attributedToInstitution ; sh:name "attributedToInstitution" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ossGithubBenchmark:InstitutionShape ] ;
+    sh:property [ sh:path ossGithubBenchmark:unlistedInstitutionKey ; sh:name "unlistedInstitutionKey" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ossGithubBenchmark:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:html_url ; sh:name "html_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:homepage ; sh:name "homepage" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
     sh:property [
-        sh:path ossb:unitOfInstitution ;
-        sh:name "unit of institution" ;
-        sh:description "Links a GitHub organization to its parent Swiss Institution." ;
-        sh:class ossb:Institution
-    ] ;
-    sh:property [
-        sh:path ossb:email ;
-        sh:name "contact email" ;
-        sh:description "Public contact email on the GitHub organization." ;
-        sh:datatype xsd:string ;
+        sh:path ossGithubBenchmark:fork ;
+        sh:name "fork" ;
+        sh:or (
+            [ sh:datatype xsd:boolean ]
+            [ sh:datatype xsd:string ; sh:in ( "true" "false" ) ]
+        ) ;
         sh:maxCount 1
     ] ;
-    sh:property [
-        sh:path ossb:name ;
-        sh:name "name" ;
-        sh:description "Display name of the repository, institution, organization, or person." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path ossb:dateCreated ;
-        sh:name "date created" ;
-        sh:description "Repository or organization creation timestamp on GitHub." ;
-        sh:datatype xsd:dateTime ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path ossb:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in Digital Sustainability OSS GitHub Benchmark." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] .
+    sh:property [ sh:path ossGithubBenchmark:isFork ; sh:name "isFork" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:has_own_commits ; sh:name "has_own_commits" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:archived ; sh:name "archived" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:created_at ; sh:name "created_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:updated_at ; sh:name "updated_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:pushed_at ; sh:name "pushed_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:timestamp ; sh:name "timestamp" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:stars ; sh:name "stars" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:forks ; sh:name "forks" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:watchers ; sh:name "watchers" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:subscribers_count ; sh:name "subscribers_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:commits ; sh:name "commits" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:numCommits ; sh:name "numCommits" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:contributors ; sh:name "contributors" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:numContributors ; sh:name "numContributors" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:open_issues ; sh:name "open_issues" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:issues_all ; sh:name "issues_all" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:issuesAll ; sh:name "issuesAll" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:issues_closed ; sh:name "issues_closed" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:issuesClosed ; sh:name "issuesClosed" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:pull_requests_all ; sh:name "pull_requests_all" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:pullRequestsAll ; sh:name "pullRequestsAll" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:pull_requests_closed ; sh:name "pull_requests_closed" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:pullRequestsClosed ; sh:name "pullRequestsClosed" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:comments_count ; sh:name "comments_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:language ; sh:name "language" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:license ; sh:name "license" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:topics ; sh:name "topics" ; sh:datatype xsd:string ] .
 
-ossb:PersonShape
+ossGithubBenchmark:PersonShape
     a sh:NodeShape ;
-    sh:targetClass ossb:Person ;
+    sh:targetClass ossGithubBenchmark:Person ;
     sh:closed false ;
-    rdfs:label "GitHub Contributor Shape"@en ;
-    rdfs:comment "Open SHACL shape validating GitHub Contributor nodes in Digital Sustainability OSS GitHub Benchmark."@en ;
-    sh:property [
-        sh:path ossb:githubUsername ;
-        sh:name "GitHub username" ;
-        sh:description "GitHub login handle of the contributor." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path ossb:followersCount ;
-        sh:name "followers count" ;
-        sh:description "Number of GitHub followers of the contributor." ;
-        sh:datatype xsd:integer ;
-        sh:minInclusive 0 ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path ossb:publicReposCount ;
-        sh:name "public repositories count" ;
-        sh:description "Number of public repositories owned by the contributor." ;
-        sh:datatype xsd:integer ;
-        sh:minInclusive 0 ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path ossb:publicGists ;
-        sh:name "public gists count" ;
-        sh:description "Number of public gists owned by the contributor." ;
-        sh:datatype xsd:integer ;
-        sh:minInclusive 0 ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path ossb:name ;
-        sh:name "name" ;
-        sh:description "Display name of the repository, institution, organization, or person." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path ossb:dateCreated ;
-        sh:name "date created" ;
-        sh:description "Repository or organization creation timestamp on GitHub." ;
-        sh:datatype xsd:dateTime ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path ossb:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in Digital Sustainability OSS GitHub Benchmark." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] .
+    rdfs:label "OSS GitHub Benchmark Person Shape"@en ;
+    rdfs:comment "Open SHACL shape validating benchmarked GitHub contributor Person records."@en ;
+    sh:property [ sh:path ossGithubBenchmark:login ; sh:name "login" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:githubUsername ; sh:name "githubUsername" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:company ; sh:name "company" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:blog ; sh:name "blog" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:location ; sh:name "location" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:email ; sh:name "email" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:bio ; sh:name "bio" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:twitter_username ; sh:name "twitter_username" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:avatar ; sh:name "avatar" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:avatar_url ; sh:name "avatar_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:html_url ; sh:name "html_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:created_at ; sh:name "created_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:updated_at ; sh:name "updated_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:followers ; sh:name "followers" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:followers_count ; sh:name "followers_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:following ; sh:name "following" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:public_repos ; sh:name "public_repos" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:public_gists ; sh:name "public_gists" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:publicGists ; sh:name "publicGists" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:contributions ; sh:name "contributions" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:commits ; sh:name "commits" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] .
 
-ossb:SectorShape
+ossGithubBenchmark:SectorShape
     a sh:NodeShape ;
-    sh:targetClass ossb:Sector ;
+    sh:targetClass ossGithubBenchmark:Sector ;
     sh:closed false ;
-    rdfs:label "Economic Sector Shape"@en ;
-    rdfs:comment "Open SHACL shape validating Economic Sector nodes in Digital Sustainability OSS GitHub Benchmark."@en ;
+    rdfs:label "OSS GitHub Benchmark Sector Shape"@en ;
+    rdfs:comment "Open SHACL shape validating benchmark Sector taxonomy concepts."@en ;
     sh:property [
-        sh:path ossb:sectorNotation ;
-        sh:name "sector notation" ;
-        sh:description "Benchmark sector code (e.g. ResearchAndEducation, Gov_Federal, IT)." ;
+        sh:path ossGithubBenchmark:notation ;
+        sh:name "notation" ;
         sh:datatype xsd:string ;
+        sh:in ( "IT" "Communities" "Insurances" "Banking" "Media" "Others" "Gov_Companies" "Gov_Federal" "Gov_Cantons" "Gov_Cities" "ResearchAndEducation" "NGOs" "Pharma" "FoodBeverage" ) ;
         sh:maxCount 1
     ] ;
-    sh:property [
-        sh:path ossb:sectorCode ;
-        sh:name "sector code" ;
-        sh:description "Enumerated Swiss OSS Benchmark sector classification." ;
-        sh:class ossb:BenchmarkSectorEnumeration
-    ] ;
-    sh:property [
-        sh:path ossb:name ;
-        sh:name "name" ;
-        sh:description "Display name of the repository, institution, organization, or person." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path ossb:dateCreated ;
-        sh:name "date created" ;
-        sh:description "Repository or organization creation timestamp on GitHub." ;
-        sh:datatype xsd:dateTime ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path ossb:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in Digital Sustainability OSS GitHub Benchmark." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] .
+    sh:property [ sh:path ossGithubBenchmark:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:label ; sh:name "label" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ossGithubBenchmark:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] .

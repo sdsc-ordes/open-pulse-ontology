@@ -1,4 +1,4 @@
-@prefix oaire: <https://openpulse.science/ontology/platforms/openaire#> .
+@prefix openAire: <https://openpulse.science/ontology/platforms/openaire#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -6,2024 +6,1107 @@
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix schema: <http://schema.org/> .
-@prefix org: <http://www.w3.org/ns/org#> .
-@prefix foaf: <http://xmlns.com/foaf/0.1/> .
-@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix fabio: <http://purl.org/spar/fabio/> .
-@prefix cito: <http://purl.org/spar/cito/> .
-@prefix pav: <http://purl.org/pav/> .
+@prefix frapo: <http://purl.org/cerif/frapo/> .
+@prefix datacite: <http://purl.org/spar/datacite/> .
+@prefix prism: <http://prismstandard.org/namespaces/basic/2.1/> .
+@prefix reteOaire: <https://w3id.org/rete/openaire#> .
 
 # ---------------------------------------------------------
-# PLATFORM ONTOLOGY DEFINITIONS — OpenAIRE Research Graph
+# PLATFORM ONTOLOGY DEFINITIONS — OpenAIRE Graph Data Model v11.x & Graph API Wire Schema
 # ---------------------------------------------------------
 
 <https://openpulse.science/ontology/platforms/openaire#> a owl:Ontology ;
-    dct:title "Open Pulse Platform Ontology - OpenAIRE Research Graph" ;
-    dct:abstract "Platform ontology uniting the OpenAIRE Graph ontology (v11.1.1) and Parquet table schemas: publications, research datasets, research software, other research products, projects, organizations, data sources, research communities, and typed semantic relations." ;
+    dct:title "Open Pulse Platform Ontology - OpenAIRE Graph" ;
+    dct:abstract "Source-faithful ontology mirroring verbatim camelCase JSON wire payloads of the OpenAIRE Graph dump (v11.x) and OpenAIRE Graph API across ResearchProducts (Publications, Datasets, Software, OtherResearchProducts), Organizations, Projects, DataSources, Communities, Persons, Instances, BIP! citation-impact Indicators, and typed inter-entity Relationships, aligned to Rete OpenAIRE, COAR, SPAR, and Open Pulse." ;
     dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
-    rdfs:seeAlso <https://graph.openaire.eu/>, <https://w3id.org/rete/openaire#>, <https://open-pulse.epfl.ch/ontology#> ;
+    rdfs:seeAlso <https://graph.openaire.eu/docs/data-model>, <https://api.openaire.eu/>, <https://w3id.org/rete/openaire#>, <https://open-pulse.epfl.ch/ontology#> ;
     owl:versionInfo "v3.1.0-develop"^^xsd:string .
 
-# Classes
-oaire:AccessRight a rdfs:Class, owl:Class ;
-    skos:prefLabel "Access Right"@en ;
-    skos:definition "An access-right value (code/label/scheme), e.g. from the COAR access-rights vocabulary."@en ;
-    skos:exactMatch <https://w3id.org/rete/openaire#AccessRight> .
+# ---------------------------------------------------------
+# CLASSES (Source-faithful API / dump entities)
+# ---------------------------------------------------------
 
-oaire:AccessRightValue a rdfs:Class, owl:Class ;
-    skos:prefLabel "Access right"@en ;
-    skos:definition "Access right entity in OpenAIRE Research Graph."@en ;
+openAire:ResearchProduct a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Research Product"@en ;
+    skos:definition "Deduplicated OpenAIRE Graph research outcome entity (superclass of Publication, Dataset, Software, and OtherResearchProduct) returned by the OpenAIRE Graph API (/researchProducts) and JSONL dump."@en ;
+    rdfs:subClassOf schema:CreativeWork, fabio:Work ;
+    skos:exactMatch reteOaire:ResearchProduct .
+
+openAire:Publication a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Publication"@en ;
+    skos:definition "OpenAIRE ResearchProduct with type='publication' (journal articles, conference papers, preprints, books, chapters, theses, reports)."@en ;
+    rdfs:subClassOf openAire:ResearchProduct, schema:ScholarlyArticle ;
+    skos:exactMatch reteOaire:Publication .
+
+openAire:Dataset a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Research Dataset"@en ;
+    skos:definition "OpenAIRE ResearchProduct with type='dataset' representing structured research data deposits."@en ;
+    rdfs:subClassOf openAire:ResearchProduct, schema:Dataset ;
+    skos:exactMatch reteOaire:Dataset .
+
+openAire:Software a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Research Software"@en ;
+    skos:definition "OpenAIRE ResearchProduct with type='software' carrying codeRepositoryUrl, programmingLanguage, and documentationUrl."@en ;
+    rdfs:subClassOf openAire:ResearchProduct, schema:SoftwareSourceCode ;
+    skos:exactMatch reteOaire:Software .
+
+openAire:OtherResearchProduct a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Other Research Product"@en ;
+    skos:definition "OpenAIRE ResearchProduct with type='other' (workflows, protocols, patents, methods, clinical trials, physical objects)."@en ;
+    rdfs:subClassOf openAire:ResearchProduct ;
+    skos:exactMatch reteOaire:OtherResearchProduct .
+
+openAire:Organization a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Organization"@en ;
+    skos:definition "Deduplicated OpenAIRE Graph research organization, university, company, or funding agency (/organizations), cross-walked to ROR, GRID, ISNI, and PIC."@en ;
+    rdfs:subClassOf org:Organization, pulse:OrganizationProfile ;
+    skos:exactMatch reteOaire:Organization .
+
+openAire:Project a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Funded Project"@en ;
+    skos:definition "OpenAIRE Graph research project grant (/projects) funded by European, national, or international funding streams (CORDIS, Horizon Europe, H2020, SNSF, NIH, etc.)."@en ;
+    rdfs:subClassOf schema:Project, frapo:Project ;
+    skos:exactMatch reteOaire:Project .
+
+openAire:DataSource a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Data Source"@en ;
+    skos:definition "Institutional repository, thematic archive, OA journal, CRIS, or aggregator (/dataSources) from which OpenAIRE harvests or links metadata."@en ;
+    skos:exactMatch reteOaire:DataSource .
+
+openAire:Community a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Research Community / Infrastructure"@en ;
+    skos:definition "OpenAIRE Connect research community or research infrastructure gateway profile."@en ;
+    rdfs:subClassOf pulse:Community ;
+    skos:exactMatch reteOaire:Community .
+
+openAire:Person a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Person"@en ;
+    skos:definition "Disambiguated researcher entity in the OpenAIRE Graph carrying givenName, familyName, ORCID/PIDs, biography, and affiliations."@en ;
+    rdfs:subClassOf schema:Person, pulse:PlatformProfile ;
+    skos:exactMatch reteOaire:Person .
+
+openAire:Author a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Authorship Slot"@en ;
+    skos:definition "Ordered authorship entry in researchProduct.authors[] carrying fullName, name, surname, 1-based rank, and optional author pid."@en ;
+    skos:exactMatch reteOaire:Author .
+
+openAire:Instance a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Product Instance"@en ;
+    skos:definition "Source-level manifestation entry in researchProduct.instances[] recording landing-page urls[], instance type, publicationDate, refereed status, license, accessRight, hostedBy, and collectedFrom."@en ;
+    rdfs:subClassOf pulse:Deposit ;
+    skos:exactMatch reteOaire:Instance .
+
+openAire:Pid a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Persistent Identifier"@en ;
+    skos:definition "Structured {scheme, value} persistent identifier object in pids[] (or nested author.pid.id) covering doi, orcid, ror, handle, pmid, pmc, arxiv, swhid, isni, grid, and fundref."@en ;
+    rdfs:subClassOf pulse:ExternalIdentifier, datacite:Identifier ;
+    skos:exactMatch reteOaire:Pid .
+
+openAire:Subject a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Subject Classification"@en ;
+    skos:definition "Typed subject classification entry in subjects[] pairing a {scheme, value} descriptor with OpenAIRE {provenance, trust}."@en ;
     rdfs:subClassOf skos:Concept ;
-    skos:exactMatch <https://w3id.org/rete/openaire#AccessRightValue> .
+    skos:exactMatch reteOaire:Subject .
 
-oaire:Article a rdfs:Class, owl:Class ;
-    skos:prefLabel "Article"@en ;
-    skos:definition "Article entity in OpenAIRE Research Graph."@en ;
-    rdfs:subClassOf oaire:Publication ;
-    skos:exactMatch <https://w3id.org/rete/openaire#Article> .
+openAire:BestAccessRight a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Access Right Descriptor"@en ;
+    skos:definition "COAR-aligned access-right object ({code, label, scheme, openAccessRoute}) used on researchProduct.bestAccessRight and instance.accessRight."@en ;
+    skos:exactMatch reteOaire:AccessRight .
 
-oaire:Author a rdfs:Class, owl:Class ;
-    skos:prefLabel "Author"@en ;
-    skos:definition "An authorship slot on a research product (name/surname/rank + optional PID). Distinct from oaire:Person, which is a disambiguated researcher entity."@en ;
-    skos:exactMatch <https://w3id.org/rete/openaire#Author> .
+openAire:Indicators a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Product Indicators"@en ;
+    skos:definition "Nested researchProduct.indicators container grouping BIP! citationImpact scores and Counter usageCounts."@en ;
+    skos:exactMatch reteOaire:Indicator .
 
-oaire:Book a rdfs:Class, owl:Class ;
-    skos:prefLabel "Book"@en ;
-    skos:definition "Book entity in OpenAIRE Research Graph."@en ;
-    rdfs:subClassOf oaire:Publication ;
-    skos:exactMatch <https://w3id.org/rete/openaire#Book> .
+openAire:Measure a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Bibliometric / Usage Measure"@en ;
+    skos:definition "Nested metric block inside indicators.citationImpact (citationCount, influence, popularity, impulse and C1..C5 impact classes) or indicators.usageCounts (downloads, views)."@en .
 
-oaire:BookChapter a rdfs:Class, owl:Class ;
-    skos:prefLabel "Book chapter"@en ;
-    skos:definition "Book chapter entity in OpenAIRE Research Graph."@en ;
-    rdfs:subClassOf oaire:Publication ;
-    skos:exactMatch <https://w3id.org/rete/openaire#BookChapter> .
+openAire:Container a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Journal / Conference Container"@en ;
+    skos:definition "Nested publication.container or dataSource.journal descriptor carrying container name, issnPrinted, issnOnline, issnLinking, vol, iss, sp, ep, edition, conferencePlace, and conferenceDate."@en ;
+    skos:exactMatch reteOaire:Container .
 
-oaire:Community a rdfs:Class, owl:Class ;
-    skos:prefLabel "Community"@en ;
-    skos:definition "A group of people with a common research intent: a research community or a research infrastructure."@en ;
-    rdfs:subClassOf oaire:Entity ;
-    skos:exactMatch <https://w3id.org/rete/openaire#Community> .
+openAire:GeoLocation a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Dataset GeoLocation"@en ;
+    skos:definition "Geospatial coverage descriptor ({point, box, place}) on an OpenAIRE Dataset."@en ;
+    skos:exactMatch reteOaire:GeoLocation .
 
-oaire:ConferenceObject a rdfs:Class, owl:Class ;
-    skos:prefLabel "Conference object"@en ;
-    skos:definition "Conference object entity in OpenAIRE Research Graph."@en ;
-    rdfs:subClassOf oaire:Publication ;
-    skos:exactMatch <https://w3id.org/rete/openaire#ConferenceObject> .
+openAire:Funding a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Project Funding"@en ;
+    skos:definition "Funder and funding-stream descriptor in project.fundings[] ({name, shortName, jurisdiction, fundingStream})."@en ;
+    rdfs:subClassOf pulse:Funding ;
+    skos:exactMatch reteOaire:Funding .
 
-oaire:Container a rdfs:Class, owl:Class ;
-    skos:prefLabel "Container"@en ;
-    skos:definition "The journal/series container of a publication: name, ISSNs, volume, issue, pages, edition."@en ;
-    skos:exactMatch <https://w3id.org/rete/openaire#Container> .
+openAire:FundingStream a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Funding Stream"@en ;
+    skos:definition "Specific funding programme stream ({id, description}) under an OpenAIRE Funding agency (e.g. 'H2020', 'HE', 'ERC')."@en ;
+    skos:exactMatch reteOaire:FundingStream .
 
-oaire:DataSource a rdfs:Class, owl:Class ;
-    skos:prefLabel "Data Source"@en ;
-    skos:definition "A source (repository, aggregator, journal, registry, CRIS, …) from which metadata about graph objects is collected."@en ;
-    rdfs:subClassOf oaire:Entity ;
-    skos:exactMatch <https://w3id.org/rete/openaire#DataSource> .
+openAire:Granted a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Project Grant Amount"@en ;
+    skos:definition "Financial award summary in project.granted ({currency, fundedAmount, totalCost})."@en ;
+    skos:exactMatch reteOaire:Grant .
 
-oaire:Dataset a rdfs:Class, owl:Class ;
-    skos:prefLabel "Research Dataset"@en ;
-    skos:definition "A research product of type 'data' — a research dataset."@en ;
-    rdfs:subClassOf oaire:ResearchProduct, schema:Dataset ;
-    skos:exactMatch <https://w3id.org/rete/openaire#Dataset> .
+openAire:H2020Programme a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE H2020 Programme"@en ;
+    skos:definition "Horizon 2020 programme classification ({code, description}) in project.h2020Programmes[]."@en ;
+    skos:exactMatch reteOaire:H2020Programme .
 
-oaire:Entity a rdfs:Class, owl:Class ;
-    skos:prefLabel "OpenAIRE Entity"@en ;
-    skos:definition "Abstract superclass of every first-class OpenAIRE Graph node (has an OpenAIRE id)."@en ;
-    skos:exactMatch <https://w3id.org/rete/openaire#Entity> .
+openAire:ControlledField a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Controlled Vocabulary Value"@en ;
+    skos:definition "Controlled {code, label, scheme} or {scheme, value} wrapper used on language, country, countries[], and subject descriptors."@en .
 
-oaire:Funding a rdfs:Class, owl:Class ;
-    skos:prefLabel "Funding"@en ;
-    skos:definition "A funding of a project: funder name/shortName/jurisdiction plus the funding stream."@en ;
-    skos:exactMatch <https://w3id.org/rete/openaire#Funding> .
+openAire:Provenance a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Assertion Provenance"@en ;
+    skos:definition "OpenAIRE inference/harvesting provenance block ({provenance, trust}) attached to inferred subjects, countries, PIDs, and inter-entity relationships."@en .
 
-oaire:FundingStream a rdfs:Class, owl:Class ;
-    skos:prefLabel "Funding Stream"@en ;
-    skos:definition "A funding stream of a funder (id + description), e.g. H2020, ERC."@en ;
-    skos:exactMatch <https://w3id.org/rete/openaire#FundingStream> .
+openAire:KeyValue a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Entity Reference Key-Value"@en ;
+    skos:definition "Lightweight {key, value} reference pointing to a hosting DataSource, collecting DataSource, or linked Organization."@en .
 
-oaire:GeoLocation a rdfs:Class, owl:Class ;
-    skos:prefLabel "Geo Location"@en ;
-    skos:definition "A geospatial location of a dataset: point, bounding box and/or place name."@en ;
-    rdfs:subClassOf <http://www.opengis.net/ont/geosparql#Geometry> ;
-    skos:exactMatch <https://w3id.org/rete/openaire#GeoLocation> .
+openAire:Relationship a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Inter-Entity Relationship"@en ;
+    skos:definition "Directed inter-entity relationship record in the OpenAIRE Graph dump linking source and target OpenAIRE IDs with relType ({name, type}), provenance, and validated flag."@en ;
+    skos:exactMatch reteOaire:Relationship .
 
-oaire:Grant a rdfs:Class, owl:Class ;
-    skos:prefLabel "Grant"@en ;
-    skos:definition "The granted amount of a project: currency, funded amount, total cost."@en ;
-    skos:exactMatch <https://w3id.org/rete/openaire#Grant> .
+openAire:RelType a rdfs:Class, owl:Class ;
+    skos:prefLabel "OpenAIRE Relationship Type"@en ;
+    skos:definition "Nested {name, type} classifier on an OpenAIRE Relationship (e.g. name='Cites', type='citation'; name='IsSupplementTo', type='supplement')."@en .
 
-oaire:H2020Programme a rdfs:Class, owl:Class ;
-    skos:prefLabel "H2020 Programme"@en ;
-    skos:definition "A Horizon 2020 programme (code + description) a project belongs to."@en ;
-    skos:exactMatch <https://w3id.org/rete/openaire#H2020Programme> .
+# ---------------------------------------------------------
+# PROPERTIES — Verbatim Upstream Wire Field Names
+# ---------------------------------------------------------
 
-oaire:Indicator a rdfs:Class, owl:Class ;
-    skos:prefLabel "Indicator"@en ;
-    skos:definition "Bibliometric indicators for a research product: citation impact and usage counts."@en ;
-    skos:exactMatch <https://w3id.org/rete/openaire#Indicator> .
+# --- Shared OpenAIRE Entity Identity & Collection Properties ---
 
-oaire:Instance a rdfs:Class, owl:Class ;
-    skos:prefLabel "Instance"@en ;
-    skos:definition "A materialisation of a research product at a data source: URLs, access right, license, hosting/collection data source, type."@en ;
-    skos:exactMatch <https://w3id.org/rete/openaire#Instance> .
-
-oaire:OpenAccessColour a rdfs:Class, owl:Class ;
-    skos:prefLabel "Open access colour"@en ;
-    skos:definition "Open access colour entity in OpenAIRE Research Graph."@en ;
-    rdfs:subClassOf skos:Concept ;
-    skos:exactMatch <https://w3id.org/rete/openaire#OpenAccessColour> .
-
-oaire:Organization a rdfs:Class, owl:Class ;
-    skos:prefLabel "Organization"@en ;
-    skos:definition "A company or research institution: participates in projects, operates data sources, or is an affiliation of a product's creators."@en ;
-    rdfs:subClassOf oaire:Entity, org:Organization ;
-    skos:exactMatch <https://w3id.org/rete/openaire#Organization> .
-
-oaire:OtherResearchProduct a rdfs:Class, owl:Class ;
-    skos:prefLabel "Other Research Product"@en ;
-    skos:definition "A research product not classified as publication, data or software (e.g. protocol, workflow, method, bioentity)."@en ;
-    rdfs:subClassOf oaire:ResearchProduct ;
-    skos:exactMatch <https://w3id.org/rete/openaire#OtherResearchProduct> .
-
-oaire:Patent a rdfs:Class, owl:Class ;
-    skos:prefLabel "Patent"@en ;
-    skos:definition "Patent entity in OpenAIRE Research Graph."@en ;
-    rdfs:subClassOf oaire:OtherResearchProduct ;
-    skos:exactMatch <https://w3id.org/rete/openaire#Patent> .
-
-oaire:Person a rdfs:Class, owl:Class ;
-    skos:prefLabel "Person"@en ;
-    skos:definition "An individual researcher involved in the design, creation or maintenance of research products."@en ;
-    rdfs:subClassOf oaire:Entity, schema:Person ;
-    skos:exactMatch <https://w3id.org/rete/openaire#Person> .
-
-oaire:Pid a rdfs:Class, owl:Class ;
-    skos:prefLabel "Persistent Identifier"@en ;
-    skos:definition "A persistent identifier: a scheme (e.g. doi, orcid, ror, isni, grid) plus a value, optionally with provenance."@en ;
-    skos:exactMatch <https://w3id.org/rete/openaire#Pid> .
-
-oaire:PidScheme a rdfs:Class, owl:Class ;
-    skos:prefLabel "PID scheme"@en ;
-    skos:definition "A persistent-identifier scheme used in oaire:pidScheme values."@en ;
-    rdfs:subClassOf skos:Concept ;
-    skos:exactMatch <https://w3id.org/rete/openaire#PidScheme> .
-
-oaire:Preprint a rdfs:Class, owl:Class ;
-    skos:prefLabel "Preprint"@en ;
-    skos:definition "Preprint entity in OpenAIRE Research Graph."@en ;
-    rdfs:subClassOf oaire:Publication ;
-    skos:exactMatch <https://w3id.org/rete/openaire#Preprint> .
-
-oaire:Project a rdfs:Class, owl:Class ;
-    skos:prefLabel "Project"@en ;
-    skos:definition "A research project grant funded by a funding stream of a funder."@en ;
-    rdfs:subClassOf oaire:Entity, schema:Project ;
-    skos:exactMatch <https://w3id.org/rete/openaire#Project> .
-
-oaire:Publication a rdfs:Class, owl:Class ;
-    skos:prefLabel "Publication"@en ;
-    skos:definition "A research product of type 'publication' (article, book, thesis, report, …)."@en ;
-    rdfs:subClassOf oaire:ResearchProduct, schema:ScholarlyArticle ;
-    skos:exactMatch <https://w3id.org/rete/openaire#Publication> .
-
-oaire:Relationship a rdfs:Class, owl:Class ;
-    skos:prefLabel "Relationship"@en ;
-    skos:definition "A reified directed edge between two entities: source, target, relation name/category, validation flag and provenance. Use only when edge-level attributes must be preserved."@en ;
-    skos:exactMatch <https://w3id.org/rete/openaire#Relationship> .
-
-oaire:Report a rdfs:Class, owl:Class ;
-    skos:prefLabel "Report"@en ;
-    skos:definition "Report entity in OpenAIRE Research Graph."@en ;
-    rdfs:subClassOf oaire:Publication ;
-    skos:exactMatch <https://w3id.org/rete/openaire#Report> .
-
-oaire:ResearchProduct a rdfs:Class, owl:Class ;
-    skos:prefLabel "Research Product"@en ;
-    skos:definition "An outcome (product) of a research activity: a publication, research data, research software, or other research product."@en ;
-    rdfs:subClassOf oaire:Entity, schema:CreativeWork, fabio:Work ;
-    skos:exactMatch <https://w3id.org/rete/openaire#ResearchProduct> .
-
-oaire:Review a rdfs:Class, owl:Class ;
-    skos:prefLabel "Review"@en ;
-    skos:definition "Review entity in OpenAIRE Research Graph."@en ;
-    rdfs:subClassOf oaire:Publication ;
-    skos:exactMatch <https://w3id.org/rete/openaire#Review> .
-
-oaire:Software a rdfs:Class, owl:Class ;
-    skos:prefLabel "Research Software"@en ;
-    skos:definition "A research product of type 'software' — research software."@en ;
-    rdfs:subClassOf oaire:ResearchProduct, schema:SoftwareSourceCode ;
-    skos:exactMatch <https://w3id.org/rete/openaire#Software> .
-
-oaire:Subject a rdfs:Class, owl:Class ;
-    skos:prefLabel "Subject"@en ;
-    skos:definition "A subject/keyword classification (scheme + value) with provenance."@en ;
-    skos:exactMatch <https://w3id.org/rete/openaire#Subject> .
-
-oaire:Thesis a rdfs:Class, owl:Class ;
-    skos:prefLabel "Thesis"@en ;
-    skos:definition "Thesis entity in OpenAIRE Research Graph."@en ;
-    rdfs:subClassOf oaire:Publication ;
-    skos:exactMatch <https://w3id.org/rete/openaire#Thesis> .
-
-oaire:Datasource a rdfs:Class, owl:Class ;
-    skos:prefLabel "Datasource"@en ;
-    skos:definition "Relational table 'datasource' in OpenAIRE Research Graph (163288 rows)."@en .
-
-oaire:Otherresearchproduct a rdfs:Class, owl:Class ;
-    skos:prefLabel "Otherresearchproduct"@en ;
-    skos:definition "Relational table 'otherresearchproduct' in OpenAIRE Research Graph (37832720 rows)."@en .
-
-oaire:PersonAffiliation a rdfs:Class, owl:Class ;
-    skos:prefLabel "Person Affiliation"@en ;
-    skos:definition "Relational table 'person_affiliation' in OpenAIRE Research Graph (7419788 rows)."@en .
-
-oaire:PersonAuthorship a rdfs:Class, owl:Class ;
-    skos:prefLabel "Person Authorship"@en ;
-    skos:definition "Relational table 'person_authorship' in OpenAIRE Research Graph (234256888 rows)."@en .
-
-oaire:PersonCoauthorship a rdfs:Class, owl:Class ;
-    skos:prefLabel "Person Coauthorship"@en ;
-    skos:definition "Relational table 'person_coauthorship' in OpenAIRE Research Graph (376504588 rows)."@en .
-
-oaire:PersonParticipation a rdfs:Class, owl:Class ;
-    skos:prefLabel "Person Participation"@en ;
-    skos:definition "Relational table 'person_participation' in OpenAIRE Research Graph (837055 rows)."@en .
-
-oaire:Relation a rdfs:Class, owl:Class ;
-    skos:prefLabel "Relation"@en ;
-    skos:definition "Relational table 'relation' in OpenAIRE Research Graph (6325064342 rows)."@en .
-
-# Properties
-oaire:accessRightCode a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "access right code"@en ;
-    skos:definition "COAR access-right code, e.g. c_abf2 (open)."@en ;
-    rdfs:domain oaire:AccessRight ;
+openAire:id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "id"@en ;
+    skos:definition "Deduplicated OpenAIRE Graph entity identifier (e.g. 'doi_dedup___::...', 'openorgs____::...', 'corda__h2020::...') or FundingStream id."@en ;
     rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#accessRightCode> .
+    rdfs:subPropertyOf dct:identifier ;
+    skos:exactMatch pulse:platformInternalId .
 
-oaire:accessRightLabel a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "access right label"@en ;
-    skos:definition "Access right label property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:AccessRight ;
+openAire:originalIds a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "originalIds"@en ;
+    skos:definition "Upstream source-local record identifiers merged into this deduplicated OpenAIRE entity."@en ;
     rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#accessRightLabel> .
+    skos:exactMatch reteOaire:originalId .
 
-oaire:accessRightScheme a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "access right scheme"@en ;
-    skos:definition "Access right scheme property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:AccessRight ;
-    rdfs:range xsd:anyURI ;
-    skos:exactMatch <https://w3id.org/rete/openaire#accessRightScheme> .
+openAire:pids a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "pids"@en ;
+    skos:definition "Persistent identifier objects ({scheme, value}) attached to a ResearchProduct, Instance, Organization, DataSource, Project, or Person."@en ;
+    rdfs:range openAire:Pid ;
+    skos:exactMatch reteOaire:hasPid ;
+    skos:closeMatch pulse:hasExternalIdentifier .
 
-oaire:acronym a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "acronym"@en ;
-    skos:definition "Acronym property in OpenAIRE Research Graph."@en ;
+openAire:pid a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "pid"@en ;
+    skos:definition "Author-level persistent identifier object (e.g. ORCID) inside an Author slot."@en ;
+    rdfs:domain openAire:Author ;
+    rdfs:range openAire:Pid .
+
+openAire:dateOfCollection a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "dateOfCollection"@en ;
+    skos:definition "ISO-8601 date/timestamp when OpenAIRE harvested the record."@en ;
     rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#acronym> .
+    skos:exactMatch reteOaire:dateOfCollection .
 
-oaire:affiliatedWith a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "affiliated with"@en ;
-    skos:definition "Affiliated with property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Person ;
-    rdfs:range oaire:Organization ;
-    rdfs:subPropertyOf schema:affiliation, oaire:affiliationRelation ;
-    owl:inverseOf oaire:hasAffiliated ;
-    skos:exactMatch <https://w3id.org/rete/openaire#affiliatedWith> .
-
-oaire:affiliationEndDate a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "affiliation end date"@en ;
-    skos:definition "Bounds of a person↔organization affiliation period (person_authorAffiliation.period)."@en ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#affiliationEndDate> .
-
-oaire:affiliationRelation a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "affiliation relation"@en ;
-    skos:definition "Affiliation relation property in OpenAIRE Research Graph."@en ;
-    rdfs:subPropertyOf oaire:relatedByCategory ;
-    skos:exactMatch <https://w3id.org/rete/openaire#affiliationRelation> .
-
-oaire:affiliationStartDate a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "affiliation start date"@en ;
-    skos:definition "Affiliation start date property in OpenAIRE Research Graph."@en ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#affiliationStartDate> .
-
-oaire:alternativeName a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "alternative name"@en ;
-    skos:definition "Alternative name property in OpenAIRE Research Graph."@en ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf skos:altLabel ;
-    skos:exactMatch <https://w3id.org/rete/openaire#alternativeName> .
-
-oaire:authorRank a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "author rank"@en ;
-    skos:definition "Position of a person in a product's author list (person_authorship.rank)."@en ;
+openAire:lastUpdateTimestamp a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "lastUpdateTimestamp"@en ;
+    skos:definition "Epoch millisecond integer timestamp of the last OpenAIRE Graph update to the entity."@en ;
     rdfs:range xsd:integer ;
-    skos:exactMatch <https://w3id.org/rete/openaire#authorRank> .
+    skos:exactMatch reteOaire:lastUpdateTimestamp .
 
-oaire:authorshipRelation a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "authorship relation"@en ;
-    skos:definition "Authorship relation property in OpenAIRE Research Graph."@en ;
-    rdfs:subPropertyOf oaire:relatedByCategory ;
-    skos:exactMatch <https://w3id.org/rete/openaire#authorshipRelation> .
+# --- Research Product Metadata, Open Access & Subtype Properties ---
 
-oaire:bestAccessRight a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "best access right"@en ;
-    skos:definition "Best access right property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:ResearchProduct ;
-    rdfs:range oaire:AccessRight ;
-    rdfs:subPropertyOf oaire:hasAccessRight ;
-    skos:exactMatch <https://w3id.org/rete/openaire#bestAccessRight> .
-
-oaire:biography a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "biography"@en ;
-    skos:definition "Biography property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Person ;
+openAire:mainTitle a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "mainTitle"@en ;
+    skos:definition "Primary title of an OpenAIRE ResearchProduct."@en ;
+    rdfs:domain openAire:ResearchProduct ;
     rdfs:range xsd:string ;
-    rdfs:subPropertyOf pulse:biography ;
-    skos:exactMatch <https://w3id.org/rete/openaire#biography> .
+    rdfs:subPropertyOf dct:title, schema:name, schema:headline ;
+    skos:exactMatch reteOaire:mainTitle .
 
-oaire:box a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "bounding box"@en ;
-    skos:definition "Bounding box property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:GeoLocation ;
+openAire:subTitle a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "subTitle"@en ;
+    skos:definition "Subtitle of an OpenAIRE ResearchProduct."@en ;
+    rdfs:domain openAire:ResearchProduct ;
     rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#box> .
+    skos:exactMatch reteOaire:subTitle .
 
-oaire:callIdentifier a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "call identifier"@en ;
-    skos:definition "Call identifier property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Project ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#callIdentifier> .
-
-oaire:citationClass a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "citation class"@en ;
-    skos:definition "Citation class property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Indicator ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#citationClass> .
-
-oaire:citationCount a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "citation count"@en ;
-    skos:definition "Citation count property in OpenAIRE Research Graph."@en ;
-    rdfs:range xsd:decimal ;
-    skos:exactMatch <https://w3id.org/rete/openaire#citationCount> .
-
-oaire:citationRelation a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "citation relation"@en ;
-    skos:definition "Citation relation property in OpenAIRE Research Graph."@en ;
-    rdfs:subPropertyOf oaire:relatedByCategory ;
-    skos:exactMatch <https://w3id.org/rete/openaire#citationRelation> .
-
-oaire:cites a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "cites"@en ;
-    skos:definition "Cites property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:ResearchProduct ;
-    rdfs:range oaire:ResearchProduct ;
-    rdfs:subPropertyOf cito:cites, oaire:citationRelation ;
-    owl:inverseOf oaire:isCitedBy ;
-    skos:exactMatch <https://w3id.org/rete/openaire#cites> .
-
-oaire:coauthoredProducts a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "co-authored products"@en ;
-    skos:definition "Number of products two persons co-authored (person_coAuthorship)."@en ;
-    rdfs:domain oaire:PersonCoauthorship ;
-    rdfs:range xsd:integer ;
-    skos:exactMatch <https://w3id.org/rete/openaire#coauthoredProducts> .
-
-oaire:code a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "grant code"@en ;
-    skos:definition "Grant code property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Project ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#code> .
-
-oaire:codeRepositoryUrl a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "code repository URL"@en ;
-    skos:definition "Code repository url property in OpenAIRE Research Graph."@en ;
-    rdfs:range xsd:anyURI ;
-    skos:exactMatch <https://w3id.org/rete/openaire#codeRepositoryUrl> .
-
-oaire:collectedFrom a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "collected from"@en ;
-    skos:definition "Collected from property in OpenAIRE Research Graph."@en ;
-    rdfs:range oaire:DataSource ;
-    skos:exactMatch <https://w3id.org/rete/openaire#collectedFrom> .
-
-oaire:communityName a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "community name"@en ;
-    skos:definition "Community name property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Community ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf foaf:name ;
-    skos:exactMatch <https://w3id.org/rete/openaire#communityName> .
-
-oaire:communityType a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "community type"@en ;
-    skos:definition "'Research Community' or 'Research infrastructure'."@en ;
-    rdfs:domain oaire:Community ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#communityType> .
-
-oaire:compiles a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "compiles"@en ;
-    skos:definition "Compiles property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:ResearchProduct ;
-    rdfs:range oaire:ResearchProduct ;
-    rdfs:subPropertyOf cito:compiles, oaire:genericRelation ;
-    owl:inverseOf oaire:isCompiledBy ;
-    skos:exactMatch <https://w3id.org/rete/openaire#compiles> .
-
-oaire:consent a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "consent"@en ;
-    skos:definition "Consent property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Person ;
-    rdfs:range xsd:boolean ;
-    skos:exactMatch <https://w3id.org/rete/openaire#consent> .
-
-oaire:contactGroup a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "contact group"@en ;
-    skos:definition "Contact group property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:OtherResearchProduct ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#contactGroup> .
-
-oaire:contactPerson a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "contact person"@en ;
-    skos:definition "Contact person property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:OtherResearchProduct ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#contactPerson> .
-
-oaire:containerName a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "container name"@en ;
-    skos:definition "Container name property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Container ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#containerName> .
-
-oaire:contentType a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "content type"@en ;
-    skos:definition "Content type property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:DataSource ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#contentType> .
-
-oaire:continues a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "continues"@en ;
-    skos:definition "Continues property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:ResearchProduct ;
-    rdfs:range oaire:ResearchProduct ;
-    rdfs:subPropertyOf dct:relation, oaire:genericRelation ;
-    owl:inverseOf oaire:isContinuedBy ;
-    skos:exactMatch <https://w3id.org/rete/openaire#continues> .
-
-oaire:contributor a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "contributor"@en ;
-    skos:definition "Contributor property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:ResearchProduct ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf dct:contributor ;
-    skos:exactMatch <https://w3id.org/rete/openaire#contributor> .
-
-oaire:country a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "country"@en ;
-    skos:definition "ISO 3166-1 alpha-2 country code associated with the entity."@en ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#country> .
-
-oaire:coverage a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "coverage"@en ;
-    skos:definition "Coverage property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:ResearchProduct ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf dct:coverage ;
-    skos:exactMatch <https://w3id.org/rete/openaire#coverage> .
-
-oaire:currency a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "currency"@en ;
-    skos:definition "Currency property in OpenAIRE Research Graph."@en ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#currency> .
-
-oaire:dataSourceType a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "data source type"@en ;
-    skos:definition "Data source type property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:DataSource ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#dataSourceType> .
-
-oaire:dataSourceTypeScheme a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "data source type scheme"@en ;
-    skos:definition "Data source type scheme property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:DataSource ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#dataSourceTypeScheme> .
-
-oaire:dateOfCollection a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "date of collection"@en ;
-    skos:definition "Date of collection property in OpenAIRE Research Graph."@en ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#dateOfCollection> .
-
-oaire:describes a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "describes"@en ;
-    skos:definition "Describes property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:ResearchProduct ;
-    rdfs:range oaire:ResearchProduct ;
-    rdfs:subPropertyOf cito:describes, oaire:genericRelation ;
-    owl:inverseOf oaire:isDescribedBy ;
-    skos:exactMatch <https://w3id.org/rete/openaire#describes> .
-
-oaire:description a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "description"@en ;
-    skos:definition "Description property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Community ;
+openAire:descriptions a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "descriptions"@en ;
+    skos:definition "Abstracts and textual descriptions merged onto a ResearchProduct."@en ;
+    rdfs:domain openAire:ResearchProduct ;
     rdfs:range xsd:string ;
     rdfs:subPropertyOf dct:description, schema:description ;
-    skos:exactMatch <https://w3id.org/rete/openaire#description> .
+    skos:exactMatch reteOaire:description .
 
-oaire:documentationUrl a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "documentation URL"@en ;
-    skos:definition "Documentation url property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Software ;
-    rdfs:range xsd:anyURI ;
-    skos:exactMatch <https://w3id.org/rete/openaire#documentationUrl> .
-
-oaire:documents a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "documents"@en ;
-    skos:definition "Documents property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:ResearchProduct ;
-    rdfs:range oaire:ResearchProduct ;
-    rdfs:subPropertyOf cito:documents, oaire:genericRelation ;
-    owl:inverseOf oaire:isDocumentedBy ;
-    skos:exactMatch <https://w3id.org/rete/openaire#documents> .
-
-oaire:downloads a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "downloads"@en ;
-    skos:definition "Downloads property in OpenAIRE Research Graph."@en ;
-    rdfs:range xsd:integer ;
-    rdfs:subPropertyOf pulse:downloadCount ;
-    skos:exactMatch <https://w3id.org/rete/openaire#downloads> .
-
-oaire:edition a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "edition"@en ;
-    skos:definition "Edition property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Container ;
+openAire:publicationDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publicationDate"@en ;
+    skos:definition "ISO publication date ('YYYY-MM-DD' or 'YYYY') on a ResearchProduct or Instance."@en ;
     rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#edition> .
-
-oaire:embargoEndDate a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "embargo end date"@en ;
-    skos:definition "Embargo end date property in OpenAIRE Research Graph."@en ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#embargoEndDate> .
-
-oaire:endDate a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "end date"@en ;
-    skos:definition "End date property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Project ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#endDate> .
-
-oaire:endPage a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "end page"@en ;
-    skos:definition "End page property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Container ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#endPage> .
-
-oaire:englishName a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "english name"@en ;
-    skos:definition "English name property in OpenAIRE Research Graph."@en ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#englishName> .
-
-oaire:familyName a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "family name"@en ;
-    skos:definition "Family name property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Person ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf foaf:familyName, schema:familyName ;
-    skos:exactMatch <https://w3id.org/rete/openaire#familyName> .
-
-oaire:format a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "format"@en ;
-    skos:definition "Format property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:ResearchProduct ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf dct:format ;
-    skos:exactMatch <https://w3id.org/rete/openaire#format> .
-
-oaire:fullName a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "full name"@en ;
-    skos:definition "Full name property in OpenAIRE Research Graph."@en ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#fullName> .
-
-oaire:fundedAmount a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "funded amount"@en ;
-    skos:definition "Funded amount property in OpenAIRE Research Graph."@en ;
-    rdfs:range xsd:double ;
-    skos:exactMatch <https://w3id.org/rete/openaire#fundedAmount> .
-
-oaire:funderName a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "funder name"@en ;
-    skos:definition "Funder name property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Funding ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#funderName> .
-
-oaire:funderShortName a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "funder short name"@en ;
-    skos:definition "Funder short name property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Funding ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#funderShortName> .
-
-oaire:fundingStreamDescription a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "funding stream description"@en ;
-    skos:definition "Funding stream description property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:FundingStream ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#fundingStreamDescription> .
-
-oaire:fundingStreamId a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "funding stream id"@en ;
-    skos:definition "Funding stream id property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:FundingStream ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#fundingStreamId> .
-
-oaire:genericRelation a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "generic relationship"@en ;
-    skos:definition "relType.type = 'relationship': the catch-all category."@en ;
-    rdfs:subPropertyOf oaire:relatedByCategory ;
-    skos:exactMatch <https://w3id.org/rete/openaire#genericRelation> .
-
-oaire:givenName a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "given name"@en ;
-    skos:definition "Given name property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Person ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf foaf:givenName, schema:givenName ;
-    skos:exactMatch <https://w3id.org/rete/openaire#givenName> .
-
-oaire:h2020ProgrammeCode a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "H2020 programme code"@en ;
-    skos:definition "H2020 programme code property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:H2020Programme ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#h2020ProgrammeCode> .
-
-oaire:h2020ProgrammeDescription a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "H2020 programme description"@en ;
-    skos:definition "H2020 programme description property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:H2020Programme ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#h2020ProgrammeDescription> .
-
-oaire:hasAccessRight a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "has access right"@en ;
-    skos:definition "Has access right property in OpenAIRE Research Graph."@en ;
-    rdfs:range oaire:AccessRight ;
-    skos:exactMatch <https://w3id.org/rete/openaire#hasAccessRight> .
-
-oaire:hasAffiliated a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "has affiliated"@en ;
-    skos:definition "Has affiliated property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Organization ;
-    rdfs:range oaire:Person ;
-    rdfs:subPropertyOf oaire:affiliationRelation ;
-    skos:exactMatch <https://w3id.org/rete/openaire#hasAffiliated> .
-
-oaire:hasAmongTopNSimilarDocuments a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "has among top-N similar documents"@en ;
-    skos:definition "Has among top-n similar documents property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:ResearchProduct ;
-    rdfs:range oaire:ResearchProduct ;
-    rdfs:subPropertyOf oaire:similarityRelation ;
-    owl:inverseOf oaire:isAmongTopNSimilarDocuments ;
-    skos:exactMatch <https://w3id.org/rete/openaire#hasAmongTopNSimilarDocuments> .
-
-oaire:hasAuthor a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "has author"@en ;
-    skos:definition "Has author property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:ResearchProduct ;
-    rdfs:range oaire:Author ;
-    skos:exactMatch <https://w3id.org/rete/openaire#hasAuthor> .
-
-oaire:hasAuthorInstitution a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "has author institution"@en ;
-    skos:definition "Has author institution property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:ResearchProduct ;
-    rdfs:range oaire:Organization ;
-    rdfs:subPropertyOf oaire:affiliationRelation ;
-    owl:inverseOf oaire:isAuthorInstitutionOf ;
-    skos:exactMatch <https://w3id.org/rete/openaire#hasAuthorInstitution> .
-
-oaire:hasAuthorPerson a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "has author (person)"@en ;
-    skos:definition "Has author (person) property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:ResearchProduct ;
-    rdfs:range oaire:Person ;
-    rdfs:subPropertyOf oaire:authorshipRelation ;
-    skos:exactMatch <https://w3id.org/rete/openaire#hasAuthorPerson> .
-
-oaire:hasCoAuthor a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "has co-author"@en ;
-    skos:definition "Two persons co-authored a research product (symmetric)."@en ;
-    rdfs:domain oaire:Person ;
-    rdfs:range oaire:Person ;
-    rdfs:subPropertyOf foaf:knows, oaire:authorshipRelation ;
-    skos:exactMatch <https://w3id.org/rete/openaire#hasCoAuthor> .
-
-oaire:hasContainer a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "has container"@en ;
-    skos:definition "Has container property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Publication ;
-    rdfs:range oaire:Container ;
-    skos:exactMatch <https://w3id.org/rete/openaire#hasContainer> .
-
-oaire:hasFunding a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "has funding"@en ;
-    skos:definition "Has funding property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Project ;
-    rdfs:range oaire:Funding ;
-    skos:exactMatch <https://w3id.org/rete/openaire#hasFunding> .
-
-oaire:hasFundingStream a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "has funding stream"@en ;
-    skos:definition "Has funding stream property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Funding ;
-    rdfs:range oaire:FundingStream ;
-    skos:exactMatch <https://w3id.org/rete/openaire#hasFundingStream> .
-
-oaire:hasGeoLocation a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "has geo location"@en ;
-    skos:definition "Has geo location property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Dataset ;
-    rdfs:range oaire:GeoLocation ;
-    skos:exactMatch <https://w3id.org/rete/openaire#hasGeoLocation> .
-
-oaire:hasGrant a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "has grant"@en ;
-    skos:definition "Has grant property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Project ;
-    rdfs:range oaire:Grant ;
-    skos:exactMatch <https://w3id.org/rete/openaire#hasGrant> .
-
-oaire:hasH2020Programme a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "has H2020 programme"@en ;
-    skos:definition "Has h2020 programme property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Project ;
-    rdfs:range oaire:H2020Programme ;
-    skos:exactMatch <https://w3id.org/rete/openaire#hasH2020Programme> .
-
-oaire:hasIndicator a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "has indicator"@en ;
-    skos:definition "Has indicator property in OpenAIRE Research Graph."@en ;
-    rdfs:range oaire:Indicator ;
-    skos:exactMatch <https://w3id.org/rete/openaire#hasIndicator> .
-
-oaire:hasInstance a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "has instance"@en ;
-    skos:definition "Has instance property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:ResearchProduct ;
-    rdfs:range oaire:Instance ;
-    skos:exactMatch <https://w3id.org/rete/openaire#hasInstance> .
-
-oaire:hasPart a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "has part"@en ;
-    skos:definition "Has part property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:ResearchProduct ;
-    rdfs:range oaire:Entity ;
-    rdfs:subPropertyOf dct:hasPart, oaire:partRelation ;
-    owl:inverseOf oaire:isPartOf ;
-    skos:exactMatch <https://w3id.org/rete/openaire#hasPart> .
-
-oaire:hasParticipant a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "has participant"@en ;
-    skos:definition "Has participant property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Project ;
-    rdfs:range oaire:Organization ;
-    rdfs:subPropertyOf oaire:participationRelation ;
-    owl:inverseOf oaire:isParticipant ;
-    skos:exactMatch <https://w3id.org/rete/openaire#hasParticipant> .
-
-oaire:hasPersonParticipant a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "has participant (person)"@en ;
-    skos:definition "Has participant (person) property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Project ;
-    rdfs:range oaire:Person ;
-    rdfs:subPropertyOf oaire:participationRelation ;
-    skos:exactMatch <https://w3id.org/rete/openaire#hasPersonParticipant> .
-
-oaire:hasPid a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "has PID"@en ;
-    skos:definition "Has pid property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Entity ;
-    rdfs:range oaire:Pid ;
-    skos:exactMatch <https://w3id.org/rete/openaire#hasPid> .
-
-oaire:hasSubject a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "has subject"@en ;
-    skos:definition "Has subject property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:ResearchProduct ;
-    rdfs:range oaire:Subject ;
-    skos:exactMatch <https://w3id.org/rete/openaire#hasSubject> .
-
-oaire:hasVersion a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "has version"@en ;
-    skos:definition "Has version property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:ResearchProduct ;
-    rdfs:range oaire:ResearchProduct ;
-    rdfs:subPropertyOf dct:hasVersion, oaire:versionRelation ;
-    owl:inverseOf oaire:isVersionOf ;
-    skos:exactMatch <https://w3id.org/rete/openaire#hasVersion> .
-
-oaire:hostedBy a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "instance hosted by"@en ;
-    skos:definition "Instance hosted by property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Instance ;
-    rdfs:range oaire:DataSource ;
-    skos:exactMatch <https://w3id.org/rete/openaire#hostedBy> .
-
-oaire:hosts a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "hosts"@en ;
-    skos:definition "Hosts property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:DataSource ;
-    rdfs:range oaire:ResearchProduct ;
-    rdfs:subPropertyOf oaire:provisionRelation ;
-    skos:exactMatch <https://w3id.org/rete/openaire#hosts> .
-
-oaire:impulse a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "impulse"@en ;
-    skos:definition "Impulse property in OpenAIRE Research Graph."@en ;
-    rdfs:range xsd:decimal ;
-    skos:exactMatch <https://w3id.org/rete/openaire#impulse> .
-
-oaire:impulseClass a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "impulse class"@en ;
-    skos:definition "Impulse class property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Indicator ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#impulseClass> .
-
-oaire:influence a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "influence"@en ;
-    skos:definition "Influence property in OpenAIRE Research Graph."@en ;
-    rdfs:range xsd:double ;
-    skos:exactMatch <https://w3id.org/rete/openaire#influence> .
-
-oaire:influenceClass a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "influence class"@en ;
-    skos:definition "Influence class property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Indicator ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#influenceClass> .
-
-oaire:instanceType a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "instance type"@en ;
-    skos:definition "Instance type property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Instance ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#instanceType> .
-
-oaire:isAmongTopNSimilarDocuments a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "is among top-N similar documents"@en ;
-    skos:definition "Is among top-n similar documents property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:ResearchProduct ;
-    rdfs:range oaire:ResearchProduct ;
-    rdfs:subPropertyOf oaire:similarityRelation ;
-    skos:exactMatch <https://w3id.org/rete/openaire#isAmongTopNSimilarDocuments> .
-
-oaire:isAuthorInstitutionOf a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "is author institution of"@en ;
-    skos:definition "Is author institution of property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Organization ;
-    rdfs:range oaire:ResearchProduct ;
-    rdfs:subPropertyOf oaire:affiliationRelation ;
-    skos:exactMatch <https://w3id.org/rete/openaire#isAuthorInstitutionOf> .
-
-oaire:isAuthorOf a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "is author of"@en ;
-    skos:definition "Disambiguated authorship: a Person is an author of a research product (OpenAIRE 'authorship' / 'isAuthorOf')."@en ;
-    rdfs:domain oaire:Person ;
-    rdfs:range oaire:ResearchProduct ;
-    rdfs:subPropertyOf oaire:authorshipRelation ;
-    owl:inverseOf oaire:hasAuthorPerson ;
-    skos:exactMatch <https://w3id.org/rete/openaire#isAuthorOf> .
-
-oaire:isChildOf a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "is child of"@en ;
-    skos:definition "Is child of property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Organization ;
-    rdfs:range oaire:Organization ;
-    rdfs:subPropertyOf org:subOrganizationOf, oaire:genericRelation ;
-    owl:inverseOf oaire:isParentOf ;
-    skos:exactMatch <https://w3id.org/rete/openaire#isChildOf> .
-
-oaire:isCitedBy a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "is cited by"@en ;
-    skos:definition "Is cited by property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:ResearchProduct ;
-    rdfs:range oaire:ResearchProduct ;
-    rdfs:subPropertyOf cito:isCitedBy, oaire:citationRelation ;
-    skos:exactMatch <https://w3id.org/rete/openaire#isCitedBy> .
-
-oaire:isCompiledBy a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "is compiled by"@en ;
-    skos:definition "Is compiled by property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:ResearchProduct ;
-    rdfs:range oaire:ResearchProduct ;
-    rdfs:subPropertyOf cito:isCompiledBy, oaire:genericRelation ;
-    skos:exactMatch <https://w3id.org/rete/openaire#isCompiledBy> .
-
-oaire:isContinuedBy a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "is continued by"@en ;
-    skos:definition "Is continued by property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:ResearchProduct ;
-    rdfs:range oaire:ResearchProduct ;
-    rdfs:subPropertyOf dct:relation, oaire:genericRelation ;
-    skos:exactMatch <https://w3id.org/rete/openaire#isContinuedBy> .
-
-oaire:isDerivedFrom a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "is derived from"@en ;
-    skos:definition "Is derived from property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:ResearchProduct ;
-    rdfs:range oaire:ResearchProduct ;
-    rdfs:subPropertyOf prov:wasDerivedFrom, oaire:genericRelation ;
-    owl:inverseOf oaire:isSourceOf ;
-    skos:exactMatch <https://w3id.org/rete/openaire#isDerivedFrom> .
-
-oaire:isDescribedBy a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "is described by"@en ;
-    skos:definition "Is described by property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:ResearchProduct ;
-    rdfs:range oaire:ResearchProduct ;
-    rdfs:subPropertyOf cito:isDescribedBy, oaire:genericRelation ;
-    skos:exactMatch <https://w3id.org/rete/openaire#isDescribedBy> .
-
-oaire:isDocumentedBy a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "is documented by"@en ;
-    skos:definition "Is documented by property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:ResearchProduct ;
-    rdfs:range oaire:ResearchProduct ;
-    rdfs:subPropertyOf cito:isDocumentedBy, oaire:genericRelation ;
-    skos:exactMatch <https://w3id.org/rete/openaire#isDocumentedBy> .
-
-oaire:isGreen a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "is green"@en ;
-    skos:definition "Whether the product is available through a green open-access route."@en ;
-    rdfs:range xsd:boolean ;
-    skos:exactMatch <https://w3id.org/rete/openaire#isGreen> .
-
-oaire:isHostedBy a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "is hosted by"@en ;
-    skos:definition "Is hosted by property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:ResearchProduct ;
-    rdfs:range oaire:DataSource ;
-    rdfs:subPropertyOf oaire:provisionRelation ;
-    owl:inverseOf oaire:hosts ;
-    skos:exactMatch <https://w3id.org/rete/openaire#isHostedBy> .
-
-oaire:isIdenticalTo a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "is identical to"@en ;
-    skos:definition "Two products describe the same thing. Kept distinct from owl:sameAs so entity identity is not collapsed by reasoning."@en ;
-    rdfs:domain oaire:ResearchProduct ;
-    rdfs:range oaire:ResearchProduct ;
-    rdfs:subPropertyOf skos:exactMatch, oaire:genericRelation ;
-    skos:exactMatch <https://w3id.org/rete/openaire#isIdenticalTo> .
-
-oaire:isInDiamondJournal a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "is in diamond journal"@en ;
-    skos:definition "Is in diamond journal property in OpenAIRE Research Graph."@en ;
-    rdfs:range xsd:boolean ;
-    skos:exactMatch <https://w3id.org/rete/openaire#isInDiamondJournal> .
-
-oaire:isMetadataFor a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "is metadata for"@en ;
-    skos:definition "Is metadata for property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:ResearchProduct ;
-    rdfs:range oaire:ResearchProduct ;
-    rdfs:subPropertyOf oaire:genericRelation ;
-    skos:exactMatch <https://w3id.org/rete/openaire#isMetadataFor> .
-
-oaire:isMetadataOf a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "is metadata of"@en ;
-    skos:definition "Is metadata of property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:ResearchProduct ;
-    rdfs:range oaire:ResearchProduct ;
-    rdfs:subPropertyOf oaire:genericRelation ;
-    owl:inverseOf oaire:isMetadataFor ;
-    skos:exactMatch <https://w3id.org/rete/openaire#isMetadataOf> .
-
-oaire:isNewVersionOf a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "is new version of"@en ;
-    skos:definition "Is new version of property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:ResearchProduct ;
-    rdfs:range oaire:ResearchProduct ;
-    rdfs:subPropertyOf pav:previousVersion, oaire:versionRelation ;
-    owl:inverseOf oaire:isPreviousVersionOf ;
-    skos:exactMatch <https://w3id.org/rete/openaire#isNewVersionOf> .
-
-oaire:isObsoletedBy a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "is obsoleted by"@en ;
-    skos:definition "Is obsoleted by property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:ResearchProduct ;
-    rdfs:range oaire:ResearchProduct ;
-    rdfs:subPropertyOf dct:isReplacedBy, oaire:versionRelation ;
-    skos:exactMatch <https://w3id.org/rete/openaire#isObsoletedBy> .
-
-oaire:isOriginalFormOf a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "is original form of"@en ;
-    skos:definition "Is original form of property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:ResearchProduct ;
-    rdfs:range oaire:ResearchProduct ;
-    rdfs:subPropertyOf oaire:versionRelation ;
-    skos:exactMatch <https://w3id.org/rete/openaire#isOriginalFormOf> .
-
-oaire:isParentOf a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "is parent of"@en ;
-    skos:definition "Is parent of property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Organization ;
-    rdfs:range oaire:Organization ;
-    rdfs:subPropertyOf org:hasSubOrganization, oaire:genericRelation ;
-    skos:exactMatch <https://w3id.org/rete/openaire#isParentOf> .
-
-oaire:isPartOf a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "is part of"@en ;
-    skos:definition "Is part of property in OpenAIRE Research Graph."@en ;
-    rdfs:range oaire:ResearchProduct ;
-    rdfs:subPropertyOf dct:isPartOf, oaire:partRelation ;
-    skos:exactMatch <https://w3id.org/rete/openaire#isPartOf> .
-
-oaire:isParticipant a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "is participant"@en ;
-    skos:definition "Is participant property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Organization ;
-    rdfs:range oaire:Project ;
-    rdfs:subPropertyOf oaire:participationRelation ;
-    skos:exactMatch <https://w3id.org/rete/openaire#isParticipant> .
-
-oaire:isPreviousVersionOf a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "is previous version of"@en ;
-    skos:definition "Is previous version of property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:ResearchProduct ;
-    rdfs:range oaire:ResearchProduct ;
-    rdfs:subPropertyOf pav:hasVersion, oaire:versionRelation ;
-    skos:exactMatch <https://w3id.org/rete/openaire#isPreviousVersionOf> .
-
-oaire:isProducedBy a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "is produced by"@en ;
-    skos:definition "Is produced by property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:ResearchProduct ;
-    rdfs:range oaire:Project ;
-    rdfs:subPropertyOf oaire:outcomeRelation ;
-    skos:exactMatch <https://w3id.org/rete/openaire#isProducedBy> .
-
-oaire:isProvidedBy a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "is provided by"@en ;
-    skos:definition "A research product is provided by a data source, or a data source is provided (operated) by an organization."@en ;
-    rdfs:domain oaire:Entity ;
-    rdfs:range oaire:Entity ;
-    rdfs:subPropertyOf oaire:provisionRelation ;
-    owl:inverseOf oaire:provides ;
-    skos:exactMatch <https://w3id.org/rete/openaire#isProvidedBy> .
-
-oaire:isReferencedBy a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "is referenced by"@en ;
-    skos:definition "Is referenced by property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:ResearchProduct ;
-    rdfs:range oaire:ResearchProduct ;
-    rdfs:subPropertyOf dct:isReferencedBy, oaire:genericRelation ;
-    skos:exactMatch <https://w3id.org/rete/openaire#isReferencedBy> .
-
-oaire:isRelatedTo a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "is related to"@en ;
-    skos:definition "Generic, symmetric relatedness between two entities (product↔product, project↔community, org↔community, datasource↔community, product↔community)."@en ;
-    rdfs:subPropertyOf cito:citesAsRelated, oaire:genericRelation ;
-    skos:exactMatch <https://w3id.org/rete/openaire#isRelatedTo> .
-
-oaire:isRequiredBy a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "is required by"@en ;
-    skos:definition "Is required by property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:ResearchProduct ;
-    rdfs:range oaire:ResearchProduct ;
-    rdfs:subPropertyOf oaire:genericRelation ;
-    skos:exactMatch <https://w3id.org/rete/openaire#isRequiredBy> .
-
-oaire:isReviewedBy a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "is reviewed by"@en ;
-    skos:definition "Is reviewed by property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:ResearchProduct ;
-    rdfs:range oaire:ResearchProduct ;
-    rdfs:subPropertyOf cito:isReviewedBy, oaire:reviewRelation ;
-    skos:exactMatch <https://w3id.org/rete/openaire#isReviewedBy> .
-
-oaire:isSourceOf a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "is source of"@en ;
-    skos:definition "Is source of property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:ResearchProduct ;
-    rdfs:range oaire:ResearchProduct ;
-    rdfs:subPropertyOf oaire:genericRelation ;
-    skos:exactMatch <https://w3id.org/rete/openaire#isSourceOf> .
-
-oaire:isSupplementTo a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "is supplement to"@en ;
-    skos:definition "Is supplement to property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:ResearchProduct ;
-    rdfs:range oaire:ResearchProduct ;
-    rdfs:subPropertyOf dct:relation, oaire:supplementRelation ;
-    owl:inverseOf oaire:isSupplementedBy ;
-    skos:exactMatch <https://w3id.org/rete/openaire#isSupplementTo> .
-
-oaire:isSupplementedBy a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "is supplemented by"@en ;
-    skos:definition "Is supplemented by property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:ResearchProduct ;
-    rdfs:range oaire:ResearchProduct ;
-    rdfs:subPropertyOf dct:relation, oaire:supplementRelation ;
-    skos:exactMatch <https://w3id.org/rete/openaire#isSupplementedBy> .
-
-oaire:isVariantFormOf a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "is variant form of"@en ;
-    skos:definition "Is variant form of property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:ResearchProduct ;
-    rdfs:range oaire:ResearchProduct ;
-    rdfs:subPropertyOf oaire:versionRelation ;
-    owl:inverseOf oaire:isOriginalFormOf ;
-    skos:exactMatch <https://w3id.org/rete/openaire#isVariantFormOf> .
-
-oaire:isVersionOf a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "is version of"@en ;
-    skos:definition "Is version of property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:ResearchProduct ;
-    rdfs:range oaire:ResearchProduct ;
-    rdfs:subPropertyOf dct:isVersionOf, oaire:versionRelation ;
-    skos:exactMatch <https://w3id.org/rete/openaire#isVersionOf> .
-
-oaire:issnLinking a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "ISSN (linking)"@en ;
-    skos:definition "Issn (linking) property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Container ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#issnLinking> .
-
-oaire:issnOnline a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "ISSN (online)"@en ;
-    skos:definition "Issn (online) property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Container ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#issnOnline> .
-
-oaire:issnPrinted a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "ISSN (printed)"@en ;
-    skos:definition "Issn (printed) property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Container ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#issnPrinted> .
-
-oaire:issue a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "issue"@en ;
-    skos:definition "Issue property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Container ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#issue> .
-
-oaire:journal a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "journal"@en ;
-    skos:definition "The journal container described by a journal-type data source."@en ;
-    rdfs:domain oaire:DataSource ;
-    rdfs:range oaire:Container ;
-    skos:exactMatch <https://w3id.org/rete/openaire#journal> .
-
-oaire:jurisdiction a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "jurisdiction"@en ;
-    skos:definition "Jurisdiction property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Funding ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#jurisdiction> .
-
-oaire:keyword a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "keyword"@en ;
-    skos:definition "Keyword property in OpenAIRE Research Graph."@en ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#keyword> .
-
-oaire:language a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "language"@en ;
-    skos:definition "ISO 639-2 language code of the research product."@en ;
-    rdfs:domain oaire:ResearchProduct ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf dct:language ;
-    skos:exactMatch <https://w3id.org/rete/openaire#language> .
-
-oaire:lastUpdateTimestamp a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "last update timestamp"@en ;
-    skos:definition "Last update timestamp property in OpenAIRE Research Graph."@en ;
-    rdfs:range xsd:long ;
-    skos:exactMatch <https://w3id.org/rete/openaire#lastUpdateTimestamp> .
-
-oaire:legalName a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "legal name"@en ;
-    skos:definition "Legal name property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Organization ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf foaf:name ;
-    skos:exactMatch <https://w3id.org/rete/openaire#legalName> .
-
-oaire:legalShortName a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "legal short name"@en ;
-    skos:definition "Legal short name property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Organization ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#legalShortName> .
-
-oaire:license a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "license"@en ;
-    skos:definition "License property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Instance ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf dct:license ;
-    skos:exactMatch <https://w3id.org/rete/openaire#license> .
-
-oaire:logoUrl a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "logo URL"@en ;
-    skos:definition "Logo url property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:DataSource ;
-    rdfs:range xsd:anyURI ;
-    skos:exactMatch <https://w3id.org/rete/openaire#logoUrl> .
-
-oaire:mainTitle a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "main title"@en ;
-    skos:definition "Main title property in OpenAIRE Research Graph."@en ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf dct:title, schema:name ;
-    skos:exactMatch <https://w3id.org/rete/openaire#mainTitle> .
-
-oaire:name a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "name (given)"@en ;
-    skos:definition "Name (given) property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Community ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf foaf:givenName, schema:name ;
-    skos:exactMatch <https://w3id.org/rete/openaire#name> .
-
-oaire:obsoletes a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "obsoletes"@en ;
-    skos:definition "Obsoletes property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:ResearchProduct ;
-    rdfs:range oaire:ResearchProduct ;
-    rdfs:subPropertyOf dct:replaces, oaire:versionRelation ;
-    owl:inverseOf oaire:isObsoletedBy ;
-    skos:exactMatch <https://w3id.org/rete/openaire#obsoletes> .
-
-oaire:officialName a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "official name"@en ;
-    skos:definition "Official name property in OpenAIRE Research Graph."@en ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#officialName> .
-
-oaire:openAccessColor a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "open access color"@en ;
-    skos:definition "Open-access colour: gold, hybrid or bronze."@en ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#openAccessColor> .
-
-oaire:openAccessMandateForDataset a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "OA mandate for datasets"@en ;
-    skos:definition "Oa mandate for datasets property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Project ;
-    rdfs:range xsd:boolean ;
-    skos:exactMatch <https://w3id.org/rete/openaire#openAccessMandateForDataset> .
-
-oaire:openAccessMandateForPublications a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "OA mandate for publications"@en ;
-    skos:definition "Oa mandate for publications property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Project ;
-    rdfs:range xsd:boolean ;
-    skos:exactMatch <https://w3id.org/rete/openaire#openAccessMandateForPublications> .
-
-oaire:openAccessRoute a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "open access route"@en ;
-    skos:definition "Open-access route of an instance's access right: gold, green, hybrid or bronze."@en ;
-    rdfs:domain oaire:AccessRight ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#openAccessRoute> .
-
-oaire:openaireCompatibility a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "OpenAIRE compatibility"@en ;
-    skos:definition "Openaire compatibility property in OpenAIRE Research Graph."@en ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#openaireCompatibility> .
-
-oaire:originalId a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "original id"@en ;
-    skos:definition "An original identifier of the entity as collected from a source."@en ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#originalId> .
-
-oaire:outcomeRelation a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "outcome relation"@en ;
-    skos:definition "Outcome relation property in OpenAIRE Research Graph."@en ;
-    rdfs:subPropertyOf oaire:relatedByCategory ;
-    skos:exactMatch <https://w3id.org/rete/openaire#outcomeRelation> .
-
-oaire:partRelation a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "part relation"@en ;
-    skos:definition "Part relation property in OpenAIRE Research Graph."@en ;
-    rdfs:subPropertyOf oaire:relatedByCategory ;
-    skos:exactMatch <https://w3id.org/rete/openaire#partRelation> .
-
-oaire:participatesIn a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "participates in"@en ;
-    skos:definition "Participates in property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Person ;
-    rdfs:range oaire:Project ;
-    rdfs:subPropertyOf oaire:participationRelation ;
-    owl:inverseOf oaire:hasPersonParticipant ;
-    skos:exactMatch <https://w3id.org/rete/openaire#participatesIn> .
-
-oaire:participationRelation a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "participation relation"@en ;
-    skos:definition "Participation relation property in OpenAIRE Research Graph."@en ;
-    rdfs:subPropertyOf oaire:relatedByCategory ;
-    skos:exactMatch <https://w3id.org/rete/openaire#participationRelation> .
-
-oaire:pidScheme a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "PID scheme"@en ;
-    skos:definition "Pid scheme property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Pid ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#pidScheme> .
-
-oaire:pidSystem a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "PID system"@en ;
-    skos:definition "Pid system property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:DataSource ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#pidSystem> .
-
-oaire:pidValue a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "PID value"@en ;
-    skos:definition "Pid value property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Pid ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#pidValue> .
-
-oaire:place a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "place"@en ;
-    skos:definition "Place property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:GeoLocation ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#place> .
-
-oaire:point a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "point"@en ;
-    skos:definition "Point property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:GeoLocation ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#point> .
-
-oaire:popularity a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "popularity"@en ;
-    skos:definition "Popularity property in OpenAIRE Research Graph."@en ;
-    rdfs:range xsd:double ;
-    skos:exactMatch <https://w3id.org/rete/openaire#popularity> .
-
-oaire:popularityClass a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "popularity class"@en ;
-    skos:definition "Popularity class property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Indicator ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#popularityClass> .
-
-oaire:produces a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "produces"@en ;
-    skos:definition "Produces property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Project ;
-    rdfs:range oaire:ResearchProduct ;
-    rdfs:subPropertyOf oaire:outcomeRelation ;
-    owl:inverseOf oaire:isProducedBy ;
-    skos:exactMatch <https://w3id.org/rete/openaire#produces> .
-
-oaire:programmingLanguage a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "programming language"@en ;
-    skos:definition "Programming language property in OpenAIRE Research Graph."@en ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#programmingLanguage> .
-
-oaire:provenance a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "provenance"@en ;
-    skos:definition "How the assertion was produced: harvested, inferred or linked."@en ;
-    rdfs:domain oaire:Relation ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#provenance> .
-
-oaire:provides a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "provides"@en ;
-    skos:definition "A data source provides research products, or an organization provides (operates) a data source."@en ;
-    rdfs:domain oaire:Entity ;
-    rdfs:range oaire:Entity ;
-    rdfs:subPropertyOf oaire:provisionRelation ;
-    skos:exactMatch <https://w3id.org/rete/openaire#provides> .
-
-oaire:provisionRelation a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "provision relation"@en ;
-    skos:definition "Provision relation property in OpenAIRE Research Graph."@en ;
-    rdfs:subPropertyOf oaire:relatedByCategory ;
-    skos:exactMatch <https://w3id.org/rete/openaire#provisionRelation> .
-
-oaire:publicationDate a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "publication date"@en ;
-    skos:definition "Publication date property in OpenAIRE Research Graph."@en ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf dct:issued, schema:datePublished ;
-    skos:exactMatch <https://w3id.org/rete/openaire#publicationDate> .
-
-oaire:publiclyFunded a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "publicly funded"@en ;
-    skos:definition "Publicly funded property in OpenAIRE Research Graph."@en ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#publiclyFunded> .
-
-oaire:publisher a rdf:Property, owl:DatatypeProperty ;
+    rdfs:subPropertyOf dct:issued ;
+    skos:exactMatch reteOaire:publicationDate ;
+    skos:closeMatch schema:datePublished .
+
+openAire:publisher a rdf:Property, owl:DatatypeProperty ;
     skos:prefLabel "publisher"@en ;
-    skos:definition "Publisher property in OpenAIRE Research Graph."@en ;
+    skos:definition "Publisher name on a ResearchProduct."@en ;
+    rdfs:domain openAire:ResearchProduct ;
     rdfs:range xsd:string ;
-    rdfs:subPropertyOf dct:publisher ;
-    skos:exactMatch <https://w3id.org/rete/openaire#publisher> .
+    rdfs:subPropertyOf dct:publisher, schema:publisher ;
+    skos:exactMatch reteOaire:publisher .
 
-oaire:rank a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "author rank"@en ;
-    skos:definition "Author rank property in OpenAIRE Research Graph."@en ;
-    rdfs:range xsd:integer ;
-    skos:exactMatch <https://w3id.org/rete/openaire#rank> .
-
-oaire:refereed a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "refereed"@en ;
-    skos:definition "Refereed property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Instance ;
+openAire:embargoEndDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "embargoEndDate"@en ;
+    skos:definition "ISO date ('YYYY-MM-DD') when an embargoed ResearchProduct becomes openly accessible."@en ;
+    rdfs:domain openAire:ResearchProduct ;
     rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#refereed> .
+    skos:exactMatch reteOaire:embargoEndDate .
 
-oaire:references a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "references"@en ;
-    skos:definition "References property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:ResearchProduct ;
-    rdfs:range oaire:ResearchProduct ;
-    rdfs:subPropertyOf dct:references, oaire:genericRelation ;
-    owl:inverseOf oaire:isReferencedBy ;
-    skos:exactMatch <https://w3id.org/rete/openaire#references> .
-
-oaire:relCategory a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "relation category"@en ;
-    skos:definition "relType.type, e.g. citation, provision, affiliation, version."@en ;
-    rdfs:domain oaire:Relationship ;
+openAire:type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "type"@en ;
+    skos:definition "Product category ('publication', 'dataset', 'software', 'other') on ResearchProduct, COAR/OpenAIRE resource subtype on Instance, community category on Community, or relationship category on RelType."@en ;
     rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#relCategory> .
+    skos:closeMatch pulse:publicationType, pulse:repositoryType .
 
-oaire:relName a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "relation name"@en ;
-    skos:definition "relType.name, e.g. Cites, IsSupplementedBy, hasAuthorInstitution."@en ;
+openAire:language a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "language"@en ;
+    skos:definition "Controlled {code, label} natural-language object (ISO 639-2/3) of a ResearchProduct."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range openAire:ControlledField ;
+    skos:closeMatch reteOaire:language, pulse:language .
+
+openAire:country a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "country"@en ;
+    skos:definition "Controlled {code, label} country object on an Organization."@en ;
+    rdfs:domain openAire:Organization ;
+    rdfs:range openAire:ControlledField ;
+    skos:closeMatch reteOaire:country, pulse:country .
+
+openAire:countries a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "countries"@en ;
+    skos:definition "Inferred or affiliated {code, label, provenance} country descriptors on a ResearchProduct."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range openAire:ControlledField ;
+    skos:closeMatch reteOaire:country, pulse:country .
+
+openAire:subjects a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "subjects"@en ;
+    skos:definition "Subject classification entries ({subject: {scheme, value}, provenance}) on a ResearchProduct, DataSource, Project, or Community."@en ;
+    rdfs:range openAire:Subject ;
+    skos:exactMatch reteOaire:hasSubject .
+
+openAire:subject a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "subject"@en ;
+    skos:definition "Inner {scheme, value}ControlledField inside an OpenAIRE Subject wrapper."@en ;
+    rdfs:domain openAire:Subject ;
+    rdfs:range openAire:ControlledField .
+
+openAire:authors a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "authors"@en ;
+    skos:definition "Ordered Author slots ({fullName, name, surname, rank, pid}) on a ResearchProduct."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range openAire:Author ;
+    skos:exactMatch reteOaire:hasAuthor ;
+    skos:closeMatch schema:author .
+
+openAire:fullName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "fullName"@en ;
+    skos:definition "Full display name of an Author on a ResearchProduct."@en ;
+    rdfs:domain openAire:Author ;
     rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#relName> .
+    skos:exactMatch reteOaire:fullName .
 
-oaire:relSource a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "relation source"@en ;
-    skos:definition "Relation source property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Relationship ;
-    rdfs:range oaire:Entity ;
-    skos:exactMatch <https://w3id.org/rete/openaire#relSource> .
-
-oaire:relTarget a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "relation target"@en ;
-    skos:definition "Relation target property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Relationship ;
-    rdfs:range oaire:Entity ;
-    skos:exactMatch <https://w3id.org/rete/openaire#relTarget> .
-
-oaire:relatedByCategory a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "related by (category root)"@en ;
-    skos:definition "Root of the relType.type category hierarchy."@en ;
-    skos:exactMatch <https://w3id.org/rete/openaire#relatedByCategory> .
-
-oaire:relatesToCommunity a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "relates to community"@en ;
-    skos:definition "A research product, project, organization or data source is linked to a research community/infrastructure."@en ;
-    rdfs:range oaire:Community ;
-    rdfs:subPropertyOf oaire:isRelatedTo ;
-    skos:exactMatch <https://w3id.org/rete/openaire#relatesToCommunity> .
-
-oaire:requires a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "requires"@en ;
-    skos:definition "Requires property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:ResearchProduct ;
-    rdfs:range oaire:ResearchProduct ;
-    rdfs:subPropertyOf oaire:genericRelation ;
-    owl:inverseOf oaire:isRequiredBy ;
-    skos:exactMatch <https://w3id.org/rete/openaire#requires> .
-
-oaire:reviewRelation a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "review relation"@en ;
-    skos:definition "Review relation property in OpenAIRE Research Graph."@en ;
-    rdfs:subPropertyOf oaire:relatedByCategory ;
-    skos:exactMatch <https://w3id.org/rete/openaire#reviewRelation> .
-
-oaire:reviews a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "reviews"@en ;
-    skos:definition "Reviews property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:ResearchProduct ;
-    rdfs:range oaire:ResearchProduct ;
-    rdfs:subPropertyOf cito:reviews, oaire:reviewRelation ;
-    owl:inverseOf oaire:isReviewedBy ;
-    skos:exactMatch <https://w3id.org/rete/openaire#reviews> .
-
-oaire:roleInProject a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "role in project"@en ;
-    skos:definition "A person's role in a project, e.g. project_member (person_projectParticipation)."@en ;
+openAire:name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "name"@en ;
+    skos:definition "Given name on Author, container name on Container, community name on Community, funder name on Funding, or relation name on RelType."@en ;
     rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#roleInProject> .
+    rdfs:subPropertyOf schema:name ;
+    skos:closeMatch reteOaire:name, reteOaire:containerName, reteOaire:communityName, reteOaire:funderName, reteOaire:relName .
 
-oaire:similarityRelation a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "similarity relation"@en ;
-    skos:definition "Similarity relation property in OpenAIRE Research Graph."@en ;
-    rdfs:subPropertyOf oaire:relatedByCategory ;
-    skos:exactMatch <https://w3id.org/rete/openaire#similarityRelation> .
-
-oaire:size a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "size"@en ;
-    skos:definition "Size property in OpenAIRE Research Graph."@en ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#size> .
-
-oaire:source a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "source"@en ;
-    skos:definition "Source property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:ResearchProduct ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf dct:source ;
-    skos:exactMatch <https://w3id.org/rete/openaire#source> .
-
-oaire:startDate a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "start date"@en ;
-    skos:definition "Start date property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Project ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#startDate> .
-
-oaire:startPage a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "start page"@en ;
-    skos:definition "Start page property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Container ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#startPage> .
-
-oaire:subTitle a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "sub title"@en ;
-    skos:definition "Sub title property in OpenAIRE Research Graph."@en ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#subTitle> .
-
-oaire:subjectScheme a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "subject scheme"@en ;
-    skos:definition "Subject scheme property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Subject ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#subjectScheme> .
-
-oaire:subjectValue a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "subject value"@en ;
-    skos:definition "Subject value property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Subject ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#subjectValue> .
-
-oaire:summary a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "summary"@en ;
-    skos:definition "Summary property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Project ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf dct:abstract, schema:description, dct:description ;
-    skos:exactMatch <https://w3id.org/rete/openaire#summary> .
-
-oaire:supplementRelation a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "supplement relation"@en ;
-    skos:definition "Supplement relation property in OpenAIRE Research Graph."@en ;
-    rdfs:subPropertyOf oaire:relatedByCategory ;
-    skos:exactMatch <https://w3id.org/rete/openaire#supplementRelation> .
-
-oaire:surname a rdf:Property, owl:DatatypeProperty ;
+openAire:surname a rdf:Property, owl:DatatypeProperty ;
     skos:prefLabel "surname"@en ;
-    skos:definition "Surname property in OpenAIRE Research Graph."@en ;
+    skos:definition "Family/surname string on an Author slot."@en ;
+    rdfs:domain openAire:Author ;
     rdfs:range xsd:string ;
     rdfs:subPropertyOf foaf:familyName ;
-    skos:exactMatch <https://w3id.org/rete/openaire#surname> .
+    skos:exactMatch reteOaire:surname .
 
-oaire:title a rdf:Property, owl:DatatypeProperty ;
+openAire:rank a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "rank"@en ;
+    skos:definition "1-based author ordering rank on an Author slot."@en ;
+    rdfs:domain openAire:Author ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteOaire:rank .
+
+openAire:contributors a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "contributors"@en ;
+    skos:definition "Secondary contributor name strings on a ResearchProduct."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:contributor ;
+    skos:closeMatch pulse:contributor .
+
+openAire:bestAccessRight a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "bestAccessRight"@en ;
+    skos:definition "Most permissive COAR access-right object ({code, label, scheme}) across all Instances of a ResearchProduct."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range openAire:BestAccessRight ;
+    skos:exactMatch reteOaire:bestAccessRight ;
+    skos:closeMatch pulse:accessRight .
+
+openAire:accessRight a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "accessRight"@en ;
+    skos:definition "Instance-level access-right object ({code, label, scheme, openAccessRoute})."@en ;
+    rdfs:domain openAire:Instance ;
+    rdfs:range openAire:BestAccessRight ;
+    skos:exactMatch reteOaire:hasAccessRight .
+
+openAire:code a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "code"@en ;
+    skos:definition "Grant agreement code on Project, COAR access-right code (e.g. 'c_abf2') on BestAccessRight, ISO code on ControlledField, or programme code on H2020Programme."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch reteOaire:code, reteOaire:accessRightCode, reteOaire:h2020ProgrammeCode .
+
+openAire:label a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "label"@en ;
+    skos:definition "Human-readable label on BestAccessRight (e.g. 'OPEN', 'CLOSED', 'EMBARGO', 'RESTRICTED') or ControlledField."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:accessRightLabel .
+
+openAire:scheme a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "scheme"@en ;
+    skos:definition "Identifier or classification scheme token on Pid ('doi', 'orcid', 'ror', ...), Subject, BestAccessRight, or ControlledField."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch reteOaire:pidScheme, reteOaire:subjectScheme, reteOaire:accessRightScheme, pulse:identifierScheme .
+
+openAire:value a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "value"@en ;
+    skos:definition "Identifier literal on Pid, subject term on ControlledField/Subject, or target entity name on KeyValue."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch reteOaire:pidValue, reteOaire:subjectValue, schema:identifier .
+
+openAire:openAccessRoute a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "openAccessRoute"@en ;
+    skos:definition "Instance open-access route ('gold', 'green', 'hybrid', 'bronze') on BestAccessRight."@en ;
+    rdfs:domain openAire:BestAccessRight ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:openAccessRoute .
+
+openAire:isGreen a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "isGreen"@en ;
+    skos:definition "Whether the ResearchProduct is available through a green OA repository."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch reteOaire:isGreen .
+
+openAire:isInDiamondJournal a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "isInDiamondJournal"@en ;
+    skos:definition "Whether the ResearchProduct is published in a zero-APC diamond open-access journal."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch reteOaire:isInDiamondJournal .
+
+openAire:openAccessColor a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "openAccessColor"@en ;
+    skos:definition "Publisher open-access colour ('gold', 'hybrid', 'bronze') of the ResearchProduct."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:openAccessColor .
+
+openAire:publiclyFunded a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publiclyFunded"@en ;
+    skos:definition "Whether the ResearchProduct is linked to public research funding (boolean or 'true'/'false' string across dump versions)."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch reteOaire:publiclyFunded .
+
+# --- Indicators, Instances, Container & Software/Dataset Specific Properties ---
+
+openAire:indicators a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "indicators"@en ;
+    skos:definition "Nested Indicators object combining BIP! citationImpact and Counter usageCounts."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range openAire:Indicators ;
+    skos:exactMatch reteOaire:hasIndicator .
+
+openAire:citationImpact a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "citationImpact"@en ;
+    skos:definition "BIP! Finder citation impact scores (citationCount, influence, popularity, impulse and C1-C5 percentile classes)."@en ;
+    rdfs:domain openAire:Indicators ;
+    rdfs:range openAire:Measure .
+
+openAire:usageCounts a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "usageCounts"@en ;
+    skos:definition "Aggregated OpenAIRE usage counts ({downloads, views})."@en ;
+    rdfs:domain openAire:Indicators ;
+    rdfs:range openAire:Measure .
+
+openAire:citationCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "citationCount"@en ;
+    skos:definition "Citation count reported inside citationImpact."@en ;
+    rdfs:domain openAire:Measure ;
+    rdfs:range xsd:double ;
+    skos:exactMatch reteOaire:citationCount .
+
+openAire:citationClass a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "citationClass"@en ;
+    skos:definition "Five-tier citation impact bin ('C1' top 0.01% through 'C5') inside citationImpact."@en ;
+    rdfs:domain openAire:Measure ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:citationClass .
+
+openAire:influence a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "influence"@en ;
+    skos:definition "PageRank-based long-term citation influence score inside citationImpact."@en ;
+    rdfs:domain openAire:Measure ;
+    rdfs:range xsd:double ;
+    skos:exactMatch reteOaire:influence .
+
+openAire:influenceClass a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "influenceClass"@en ;
+    skos:definition "Five-tier influence bin ('C1'..'C5') inside citationImpact."@en ;
+    rdfs:domain openAire:Measure ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:influenceClass .
+
+openAire:popularity a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "popularity"@en ;
+    skos:definition "Attentional recent-citation popularity score (RAM) inside citationImpact."@en ;
+    rdfs:domain openAire:Measure ;
+    rdfs:range xsd:double ;
+    skos:exactMatch reteOaire:popularity .
+
+openAire:popularityClass a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "popularityClass"@en ;
+    skos:definition "Five-tier popularity bin ('C1'..'C5') inside citationImpact."@en ;
+    rdfs:domain openAire:Measure ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:popularityClass .
+
+openAire:impulse a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "impulse"@en ;
+    skos:definition "Three-year early citation velocity impulse score inside citationImpact."@en ;
+    rdfs:domain openAire:Measure ;
+    rdfs:range xsd:double ;
+    skos:exactMatch reteOaire:impulse .
+
+openAire:impulseClass a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "impulseClass"@en ;
+    skos:definition "Five-tier impulse bin ('C1'..'C5') inside citationImpact."@en ;
+    rdfs:domain openAire:Measure ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:impulseClass .
+
+openAire:downloads a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "downloads"@en ;
+    skos:definition "Total Counter downloads reported inside usageCounts."@en ;
+    rdfs:domain openAire:Measure ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteOaire:downloads, pulse:downloadCount .
+
+openAire:views a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "views"@en ;
+    skos:definition "Total landing-page views reported inside usageCounts."@en ;
+    rdfs:domain openAire:Measure ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteOaire:views .
+
+openAire:instances a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "instances"@en ;
+    skos:definition "Source-specific hosting manifestations of the ResearchProduct."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range openAire:Instance ;
+    skos:exactMatch reteOaire:hasInstance ;
+    skos:closeMatch pulse:hasDeposit .
+
+openAire:urls a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "urls"@en ;
+    skos:definition "Landing-page or full-text access URLs on an Instance."@en ;
+    rdfs:domain openAire:Instance ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url ;
+    skos:exactMatch reteOaire:url .
+
+openAire:url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "url"@en ;
+    skos:definition "Single access URL on an Instance."@en ;
+    rdfs:domain openAire:Instance ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url ;
+    skos:exactMatch reteOaire:url .
+
+openAire:license a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "license"@en ;
+    skos:definition "License URL or SPDX identifier recorded on an Instance."@en ;
+    rdfs:domain openAire:Instance ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:license ;
+    skos:exactMatch reteOaire:license ;
+    skos:closeMatch schema:license .
+
+openAire:refereed a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "refereed"@en ;
+    skos:definition "Peer-review status string ('peerReviewed', 'nonPeerReviewed', 'UNKNOWN') on an Instance."@en ;
+    rdfs:domain openAire:Instance ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:refereed .
+
+openAire:hostedBy a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hostedBy"@en ;
+    skos:definition "KeyValue reference ({key, value}) to the DataSource hosting an Instance."@en ;
+    rdfs:domain openAire:Instance ;
+    rdfs:range openAire:KeyValue ;
+    skos:closeMatch reteOaire:hostedBy .
+
+openAire:collectedFrom a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "collectedFrom"@en ;
+    skos:definition "KeyValue reference ({key, value}) to the DataSource from which OpenAIRE collected an Instance."@en ;
+    rdfs:domain openAire:Instance ;
+    rdfs:range openAire:KeyValue ;
+    skos:closeMatch reteOaire:collectedFrom .
+
+openAire:alternateIdentifiers a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "alternateIdentifiers"@en ;
+    skos:definition "Non-PID alternate identifiers ({scheme, value}) on an Instance."@en ;
+    rdfs:domain openAire:Instance ;
+    rdfs:range openAire:Pid .
+
+openAire:container a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "container"@en ;
+    skos:definition "Journal, book, or conference proceedings Container of a Publication."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range openAire:Container ;
+    skos:exactMatch reteOaire:hasContainer .
+
+openAire:issnPrinted a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "issnPrinted"@en ;
+    skos:definition "Print ISSN of a Container."@en ;
+    rdfs:domain openAire:Container ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf prism:issn ;
+    skos:exactMatch reteOaire:issnPrinted .
+
+openAire:issnOnline a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "issnOnline"@en ;
+    skos:definition "Online/electronic ISSN of a Container."@en ;
+    rdfs:domain openAire:Container ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf prism:issn ;
+    skos:exactMatch reteOaire:issnOnline .
+
+openAire:issnLinking a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "issnLinking"@en ;
+    skos:definition "Linking ISSN (ISSN-L) of a Container."@en ;
+    rdfs:domain openAire:Container ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf prism:issn ;
+    skos:exactMatch reteOaire:issnLinking .
+
+openAire:vol a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "vol"@en ;
+    skos:definition "Volume string on an OpenAIRE Container."@en ;
+    rdfs:domain openAire:Container ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:volume, prism:volume .
+
+openAire:iss a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "iss"@en ;
+    skos:definition "Issue string on an OpenAIRE Container."@en ;
+    rdfs:domain openAire:Container ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:issue, prism:issueIdentifier .
+
+openAire:sp a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "sp"@en ;
+    skos:definition "Start page string on an OpenAIRE Container."@en ;
+    rdfs:domain openAire:Container ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:startPage, prism:startingPage .
+
+openAire:ep a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ep"@en ;
+    skos:definition "End page string on an OpenAIRE Container."@en ;
+    rdfs:domain openAire:Container ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:endPage, prism:endingPage .
+
+openAire:edition a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "edition"@en ;
+    skos:definition "Edition designation on an OpenAIRE Container."@en ;
+    rdfs:domain openAire:Container ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:edition .
+
+openAire:conferencePlace a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "conferencePlace"@en ;
+    skos:definition "City/venue place of a conference Container."@en ;
+    rdfs:domain openAire:Container ;
+    rdfs:range xsd:string .
+
+openAire:conferenceDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "conferenceDate"@en ;
+    skos:definition "Date or date range string of a conference Container."@en ;
+    rdfs:domain openAire:Container ;
+    rdfs:range xsd:string .
+
+openAire:projects a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "projects"@en ;
+    skos:definition "Linked Project summaries or IDs producing a ResearchProduct (OpenAIRE Graph API)."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range openAire:Project ;
+    skos:closeMatch reteOaire:isProducedBy .
+
+openAire:organizations a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "organizations"@en ;
+    skos:definition "Linked Organization summaries or IDs affiliated with a ResearchProduct, Project, or DataSource."@en ;
+    rdfs:range openAire:Organization ;
+    skos:closeMatch reteOaire:hasAuthorInstitution, schema:sourceOrganization .
+
+openAire:datasources a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "datasources"@en ;
+    skos:definition "Linked DataSource summaries providing a ResearchProduct."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range openAire:DataSource ;
+    skos:closeMatch reteOaire:isProvidedBy .
+
+openAire:relOrganizationId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "relOrganizationId"@en ;
+    skos:definition "Linked OpenAIRE Organization ID operating a DataSource or participating in a Project."@en ;
+    rdfs:range xsd:string .
+
+openAire:size a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "size"@en ;
+    skos:definition "Dataset size descriptor string."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:size .
+
+openAire:version a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "version"@en ;
+    skos:definition "Dataset or software version label."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:version, pulse:version .
+
+openAire:formats a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "formats"@en ;
+    skos:definition "Media types or file formats of a ResearchProduct."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:format .
+
+openAire:coverages a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "coverages"@en ;
+    skos:definition "Temporal or spatial coverage strings on a ResearchProduct."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:coverage .
+
+openAire:sources a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "sources"@en ;
+    skos:definition "dc:source bibliographic provenance strings on a ResearchProduct."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:source .
+
+openAire:geolocation a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "geolocation"@en ;
+    skos:definition "GeoLocation entries ({point, box, place}) on a Dataset."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range openAire:GeoLocation ;
+    skos:exactMatch reteOaire:hasGeoLocation .
+
+openAire:point a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "point"@en ;
+    skos:definition "Longitude/latitude point coordinate string on GeoLocation."@en ;
+    rdfs:domain openAire:GeoLocation ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:point .
+
+openAire:box a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "box"@en ;
+    skos:definition "Bounding-box coordinate string on GeoLocation."@en ;
+    rdfs:domain openAire:GeoLocation ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:box .
+
+openAire:place a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "place"@en ;
+    skos:definition "Place name string on GeoLocation."@en ;
+    rdfs:domain openAire:GeoLocation ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:place .
+
+openAire:codeRepositoryUrl a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "codeRepositoryUrl"@en ;
+    skos:definition "Source-code repository URL (e.g. GitHub/GitLab repository) of an OpenAIRE Software product."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:codeRepository ;
+    skos:exactMatch reteOaire:codeRepositoryUrl .
+
+openAire:programmingLanguage a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "programmingLanguage"@en ;
+    skos:definition "Programming language of an OpenAIRE Software product."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:programmingLanguage ;
+    skos:exactMatch reteOaire:programmingLanguage .
+
+openAire:documentationUrl a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "documentationUrl"@en ;
+    skos:definition "Documentation webpage URL(s) of an OpenAIRE Software product."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:documentationUrl .
+
+openAire:tool a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "tool"@en ;
+    skos:definition "Execution or authoring tool recorded on an OtherResearchProduct."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:tool .
+
+openAire:contactPerson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "contactPerson"@en ;
+    skos:definition "Contact person strings on an OtherResearchProduct."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:contactPerson .
+
+openAire:contactGroup a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "contactGroup"@en ;
+    skos:definition "Contact group strings on an OtherResearchProduct."@en ;
+    rdfs:domain openAire:ResearchProduct ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:contactGroup .
+
+# --- Organization, Project, DataSource, Community, Person & Relationship Properties ---
+
+openAire:legalName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "legalName"@en ;
+    skos:definition "Official registered legal name of an OpenAIRE Organization."@en ;
+    rdfs:domain openAire:Organization ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name ;
+    skos:exactMatch reteOaire:legalName .
+
+openAire:legalShortName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "legalShortName"@en ;
+    skos:definition "Short name or acronym of an OpenAIRE Organization."@en ;
+    rdfs:domain openAire:Organization ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:legalShortName .
+
+openAire:alternativeNames a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "alternativeNames"@en ;
+    skos:definition "Alternate names or translations of an Organization or Person."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf skos:altLabel ;
+    skos:exactMatch reteOaire:alternativeName .
+
+openAire:websiteUrl a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "websiteUrl"@en ;
+    skos:definition "Official homepage URL of an Organization, Project, or DataSource."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url ;
+    skos:exactMatch reteOaire:websiteUrl .
+
+openAire:acronym a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "acronym"@en ;
+    skos:definition "Short project acronym on Project or community acronym on Community."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:acronym .
+
+openAire:title a rdf:Property, owl:DatatypeProperty ;
     skos:prefLabel "title"@en ;
-    skos:definition "Title property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Project ;
+    skos:definition "Full grant project title on an OpenAIRE Project."@en ;
+    rdfs:domain openAire:Project ;
     rdfs:range xsd:string ;
     rdfs:subPropertyOf dct:title, schema:name ;
-    skos:exactMatch <https://w3id.org/rete/openaire#title> .
+    skos:exactMatch reteOaire:title .
 
-oaire:tool a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "tool"@en ;
-    skos:definition "Tool property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:OtherResearchProduct ;
+openAire:callIdentifier a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "callIdentifier"@en ;
+    skos:definition "Funder call-for-proposals identifier on a Project."@en ;
+    rdfs:domain openAire:Project ;
     rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#tool> .
+    skos:exactMatch reteOaire:callIdentifier .
 
-oaire:totalCost a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "total cost"@en ;
-    skos:definition "Total cost property in OpenAIRE Research Graph."@en ;
-    rdfs:range xsd:double ;
-    skos:exactMatch <https://w3id.org/rete/openaire#totalCost> .
-
-oaire:trust a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "trust"@en ;
-    skos:definition "Trust property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Relation ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#trust> .
-
-oaire:url a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "URL"@en ;
-    skos:definition "Url property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Instance ;
-    rdfs:range xsd:anyURI ;
-    skos:exactMatch <https://w3id.org/rete/openaire#url> .
-
-oaire:validated a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "validated"@en ;
-    skos:definition "Validated property in OpenAIRE Research Graph."@en ;
-    rdfs:range xsd:boolean ;
-    skos:exactMatch <https://w3id.org/rete/openaire#validated> .
-
-oaire:version a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "version"@en ;
-    skos:definition "Version property in OpenAIRE Research Graph."@en ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#version> .
-
-oaire:versionRelation a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "version relation"@en ;
-    skos:definition "Version relation property in OpenAIRE Research Graph."@en ;
-    rdfs:subPropertyOf oaire:relatedByCategory ;
-    skos:exactMatch <https://w3id.org/rete/openaire#versionRelation> .
-
-oaire:versioning a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "versioning"@en ;
-    skos:definition "Versioning property in OpenAIRE Research Graph."@en ;
-    rdfs:range xsd:boolean ;
-    skos:exactMatch <https://w3id.org/rete/openaire#versioning> .
-
-oaire:views a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "views"@en ;
-    skos:definition "Views property in OpenAIRE Research Graph."@en ;
-    rdfs:range xsd:integer ;
-    skos:exactMatch <https://w3id.org/rete/openaire#views> .
-
-oaire:volume a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "volume"@en ;
-    skos:definition "Volume property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Container ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/openaire#volume> .
-
-oaire:websiteUrl a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "website URL"@en ;
-    skos:definition "Website url property in OpenAIRE Research Graph."@en ;
-    rdfs:range xsd:anyURI ;
-    rdfs:subPropertyOf foaf:homepage, schema:url ;
-    skos:exactMatch <https://w3id.org/rete/openaire#websiteUrl> .
-
-oaire:zenodoCommunity a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "Zenodo community"@en ;
-    skos:definition "Zenodo community property in OpenAIRE Research Graph."@en ;
-    rdfs:domain oaire:Community ;
-    rdfs:range xsd:anyURI ;
-    skos:exactMatch <https://w3id.org/rete/openaire#zenodoCommunity> .
-
-oaire:id a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "id"@en ;
-    skos:definition "Column 'id' (string) from the communities table."@en ;
-    rdfs:range xsd:string .
-
-oaire:type a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "type"@en ;
-    skos:definition "Column 'type' (string) from the communities table."@en ;
-    rdfs:range xsd:string .
-
-oaire:subjectsJson a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "subjects json"@en ;
-    skos:definition "Column 'subjects_json' (string) from the communities table."@en ;
-    rdfs:range xsd:string .
-
-oaire:extraJson a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "extra json"@en ;
-    skos:definition "Column 'extra_json' (string) from the communities table."@en ;
-    rdfs:range xsd:string .
-
-oaire:pidDoi a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "pid doi"@en ;
-    skos:definition "Column 'pid_doi' (string) from the dataset table."@en ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf pulse:doi .
-
-oaire:publicationYear a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "publication year"@en ;
-    skos:definition "Column 'publication_year' (int32) from the dataset table."@en ;
-    rdfs:range xsd:integer .
-
-oaire:languageCode a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "language code"@en ;
-    skos:definition "Column 'language_code' (string) from the dataset table."@en ;
-    rdfs:range xsd:string .
-
-oaire:bestAccessRightCode a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "best access right code"@en ;
-    skos:definition "Column 'best_access_right_code' (string) from the dataset table."@en ;
-    rdfs:range xsd:string .
-
-oaire:bestAccessRightLabel a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "best access right label"@en ;
-    skos:definition "Column 'best_access_right_label' (string) from the dataset table."@en ;
-    rdfs:range xsd:string .
-
-oaire:authorsJson a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "authors json"@en ;
-    skos:definition "Column 'authors_json' (string) from the dataset table."@en ;
-    rdfs:range xsd:string .
-
-oaire:pidsJson a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "pids json"@en ;
-    skos:definition "Column 'pids_json' (string) from the dataset table."@en ;
-    rdfs:range xsd:string .
-
-oaire:originalIdsJson a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "original ids json"@en ;
-    skos:definition "Column 'original_ids_json' (string) from the dataset table."@en ;
-    rdfs:range xsd:string .
-
-oaire:descriptionsJson a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "descriptions json"@en ;
-    skos:definition "Column 'descriptions_json' (string) from the dataset table."@en ;
-    rdfs:range xsd:string .
-
-oaire:instancesJson a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "instances json"@en ;
-    skos:definition "Column 'instances_json' (string) from the dataset table."@en ;
-    rdfs:range xsd:string .
-
-oaire:countriesJson a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "countries json"@en ;
-    skos:definition "Column 'countries_json' (string) from the dataset table."@en ;
-    rdfs:range xsd:string .
-
-oaire:contributorsJson a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "contributors json"@en ;
-    skos:definition "Column 'contributors_json' (string) from the dataset table."@en ;
-    rdfs:range xsd:string .
-
-oaire:coveragesJson a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "coverages json"@en ;
-    skos:definition "Column 'coverages_json' (string) from the dataset table."@en ;
-    rdfs:range xsd:string .
-
-oaire:formatsJson a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "formats json"@en ;
-    skos:definition "Column 'formats_json' (string) from the dataset table."@en ;
-    rdfs:range xsd:string .
-
-oaire:sourcesJson a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "sources json"@en ;
-    skos:definition "Column 'sources_json' (string) from the dataset table."@en ;
-    rdfs:range xsd:string .
-
-oaire:containerJson a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "container json"@en ;
-    skos:definition "Column 'container_json' (string) from the dataset table."@en ;
-    rdfs:range xsd:string .
-
-oaire:geolocationsJson a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "geolocations json"@en ;
-    skos:definition "Column 'geolocations_json' (string) from the dataset table."@en ;
-    rdfs:range xsd:string .
-
-oaire:documentationUrlsJson a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "documentation urls json"@en ;
-    skos:definition "Column 'documentation_urls_json' (string) from the dataset table."@en ;
-    rdfs:range xsd:string .
-
-oaire:contactPeopleJson a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "contact people json"@en ;
-    skos:definition "Column 'contact_people_json' (string) from the dataset table."@en ;
-    rdfs:range xsd:string .
-
-oaire:contactGroupsJson a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "contact groups json"@en ;
-    skos:definition "Column 'contact_groups_json' (string) from the dataset table."@en ;
-    rdfs:range xsd:string .
-
-oaire:toolsJson a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "tools json"@en ;
-    skos:definition "Column 'tools_json' (string) from the dataset table."@en ;
-    rdfs:range xsd:string .
-
-oaire:indicatorsJson a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "indicators json"@en ;
-    skos:definition "Column 'indicators_json' (string) from the dataset table."@en ;
-    rdfs:range xsd:string .
-
-oaire:datasourceTypeValue a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "datasource type value"@en ;
-    skos:definition "Column 'datasource_type_value' (string) from the datasource table."@en ;
-    rdfs:domain oaire:Datasource ;
-    rdfs:range xsd:string .
-
-oaire:datasourceTypeScheme a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "datasource type scheme"@en ;
-    skos:definition "Column 'datasource_type_scheme' (string) from the datasource table."@en ;
-    rdfs:domain oaire:Datasource ;
-    rdfs:range xsd:string .
-
-oaire:contentTypesJson a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "content types json"@en ;
-    skos:definition "Column 'content_types_json' (string) from the datasource table."@en ;
-    rdfs:domain oaire:Datasource ;
-    rdfs:range xsd:string .
-
-oaire:languagesJson a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "languages json"@en ;
-    skos:definition "Column 'languages_json' (string) from the datasource table."@en ;
-    rdfs:domain oaire:Datasource ;
-    rdfs:range xsd:string .
-
-oaire:journalJson a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "journal json"@en ;
-    skos:definition "Column 'journal_json' (string) from the datasource table."@en ;
-    rdfs:domain oaire:Datasource ;
-    rdfs:range xsd:string .
-
-oaire:policiesJson a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "policies json"@en ;
-    skos:definition "Column 'policies_json' (string) from the datasource table."@en ;
-    rdfs:domain oaire:Datasource ;
-    rdfs:range xsd:string .
-
-oaire:countryCode a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "country code"@en ;
-    skos:definition "Column 'country_code' (string) from the organization table."@en ;
-    rdfs:domain oaire:Organization ;
-    rdfs:range xsd:string .
-
-oaire:countryLabel a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "country label"@en ;
-    skos:definition "Column 'country_label' (string) from the organization table."@en ;
-    rdfs:domain oaire:Organization ;
-    rdfs:range xsd:string .
-
-oaire:alternativeNamesJson a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "alternative names json"@en ;
-    skos:definition "Column 'alternative_names_json' (string) from the organization table."@en ;
-    rdfs:range xsd:string .
-
-oaire:pidOrcid a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "pid orcid"@en ;
-    skos:definition "Column 'pid_orcid' (string) from the person table."@en ;
-    rdfs:domain oaire:Person ;
-    rdfs:range xsd:string .
-
-oaire:subjectJson a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "subject json"@en ;
-    skos:definition "Column 'subject_json' (string) from the person table."@en ;
-    rdfs:domain oaire:Person ;
-    rdfs:range xsd:string .
-
-oaire:personId a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "person id"@en ;
-    skos:definition "Column 'person_id' (string) from the person_affiliation table."@en ;
-    rdfs:range xsd:string .
-
-oaire:organizationId a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "organization id"@en ;
-    skos:definition "Column 'organization_id' (string) from the person_affiliation table."@en ;
-    rdfs:domain oaire:PersonAffiliation ;
-    rdfs:range xsd:string .
-
-oaire:periodJson a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "period json"@en ;
-    skos:definition "Column 'period_json' (string) from the person_affiliation table."@en ;
-    rdfs:domain oaire:PersonAffiliation ;
-    rdfs:range xsd:string .
-
-oaire:productId a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "product id"@en ;
-    skos:definition "Column 'product_id' (string) from the person_authorship table."@en ;
-    rdfs:domain oaire:PersonAuthorship ;
-    rdfs:range xsd:string .
-
-oaire:author1Id a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "author1 id"@en ;
-    skos:definition "Column 'author1_id' (string) from the person_coauthorship table."@en ;
-    rdfs:domain oaire:PersonCoauthorship ;
-    rdfs:range xsd:string .
-
-oaire:author2Id a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "author2 id"@en ;
-    skos:definition "Column 'author2_id' (string) from the person_coauthorship table."@en ;
-    rdfs:domain oaire:PersonCoauthorship ;
-    rdfs:range xsd:string .
-
-oaire:projectId a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "project id"@en ;
-    skos:definition "Column 'project_id' (string) from the person_participation table."@en ;
-    rdfs:domain oaire:PersonParticipation ;
-    rdfs:range xsd:string .
-
-oaire:role a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "role"@en ;
-    skos:definition "Column 'role' (string) from the person_participation table."@en ;
-    rdfs:domain oaire:PersonParticipation ;
-    rdfs:range xsd:string .
-
-oaire:oaMandateDatasets a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "oa mandate datasets"@en ;
-    skos:definition "Column 'oa_mandate_datasets' (bool) from the project table."@en ;
-    rdfs:domain oaire:Project ;
-    rdfs:range xsd:boolean .
-
-oaire:oaMandatePublications a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "oa mandate publications"@en ;
-    skos:definition "Column 'oa_mandate_publications' (bool) from the project table."@en ;
-    rdfs:domain oaire:Project ;
-    rdfs:range xsd:boolean .
-
-oaire:keywords a rdf:Property, owl:DatatypeProperty ;
+openAire:keywords a rdf:Property, owl:DatatypeProperty ;
     skos:prefLabel "keywords"@en ;
-    skos:definition "Column 'keywords' (string) from the project table."@en ;
-    rdfs:domain oaire:Project ;
-    rdfs:range xsd:string .
-
-oaire:fundingsJson a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "fundings json"@en ;
-    skos:definition "Column 'fundings_json' (string) from the project table."@en ;
-    rdfs:domain oaire:Project ;
-    rdfs:range xsd:string .
-
-oaire:h2020programmesJson a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "h2020programmes json"@en ;
-    skos:definition "Column 'h2020programmes_json' (string) from the project table."@en ;
-    rdfs:domain oaire:Project ;
-    rdfs:range xsd:string .
-
-oaire:sourceId a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "source id"@en ;
-    skos:definition "Column 'source_id' (string) from the relation table."@en ;
-    rdfs:domain oaire:Relation ;
-    rdfs:range xsd:string .
-
-oaire:sourceType a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "source type"@en ;
-    skos:definition "Column 'source_type' (string) from the relation table."@en ;
-    rdfs:domain oaire:Relation ;
-    rdfs:range xsd:string .
-
-oaire:targetId a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "target id"@en ;
-    skos:definition "Column 'target_id' (string) from the relation table."@en ;
-    rdfs:domain oaire:Relation ;
-    rdfs:range xsd:string .
-
-oaire:targetType a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "target type"@en ;
-    skos:definition "Column 'target_type' (string) from the relation table."@en ;
-    rdfs:domain oaire:Relation ;
-    rdfs:range xsd:string .
-
-oaire:relType a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "rel type"@en ;
-    skos:definition "Column 'rel_type' (string) from the relation table."@en ;
-    rdfs:domain oaire:Relation ;
-    rdfs:range xsd:string .
-
-oaire:bestAccessRightKind a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "best access right kind"@en ;
-    skos:definition "Enumerated best open-access status across all instances of a research product."@en ;
-    rdfs:domain oaire:ResearchProduct ;
-    rdfs:range oaire:OpenaireAccessRightEnumeration .
-
-oaire:platformRecordId a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "platform record identifier"@en ;
-    skos:definition "Platform-scoped identifier or canonical URI key of a record in OpenAIRE Research Graph."@en ;
+    skos:definition "Project subject keywords string or array."@en ;
+    rdfs:domain openAire:Project ;
     rdfs:range xsd:string ;
-    rdfs:subPropertyOf schema:identifier .
+    skos:exactMatch reteOaire:keyword ;
+    skos:closeMatch pulse:keyword .
+
+openAire:summary a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "summary"@en ;
+    skos:definition "Executive abstract/summary of a Project."@en ;
+    rdfs:domain openAire:Project ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:abstract, schema:description ;
+    skos:exactMatch reteOaire:summary .
+
+openAire:startDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "startDate"@en ;
+    skos:definition "ISO start date ('YYYY-MM-DD') of a Project."@en ;
+    rdfs:domain openAire:Project ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:startDate ;
+    skos:closeMatch time:hasBeginning .
+
+openAire:endDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "endDate"@en ;
+    skos:definition "ISO end date ('YYYY-MM-DD') of a Project."@en ;
+    rdfs:domain openAire:Project ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:endDate ;
+    skos:closeMatch time:hasEnd .
+
+openAire:openAccessMandateForPublications a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "openAccessMandateForPublications"@en ;
+    skos:definition "Whether the Project grant carries an open-access mandate for publications."@en ;
+    rdfs:domain openAire:Project ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch reteOaire:openAccessMandateForPublications .
+
+openAire:openAccessMandateForDataset a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "openAccessMandateForDataset"@en ;
+    skos:definition "Whether the Project grant carries an open-data mandate for datasets."@en ;
+    rdfs:domain openAire:Project ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch reteOaire:openAccessMandateForDataset .
+
+openAire:fundings a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "fundings"@en ;
+    skos:definition "Funding agency and fundingStream descriptors on a Project."@en ;
+    rdfs:domain openAire:Project ;
+    rdfs:range openAire:Funding ;
+    skos:exactMatch reteOaire:hasFunding .
+
+openAire:fundingStream a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "fundingStream"@en ;
+    skos:definition "FundingStream object ({id, description}) on a Funding entry."@en ;
+    rdfs:domain openAire:Funding ;
+    rdfs:range openAire:FundingStream ;
+    skos:exactMatch reteOaire:hasFundingStream .
+
+openAire:shortName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "shortName"@en ;
+    skos:definition "Short funder acronym (e.g. 'EC', 'SNSF', 'NSF') on Funding."@en ;
+    rdfs:domain openAire:Funding ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:funderShortName .
+
+openAire:jurisdiction a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "jurisdiction"@en ;
+    skos:definition "Funder jurisdiction code (e.g. 'EU', 'CH', 'US') on Funding."@en ;
+    rdfs:domain openAire:Funding ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:jurisdiction .
+
+openAire:description a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "description"@en ;
+    skos:definition "Description text on Community, FundingStream, or H2020Programme."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description .
+
+openAire:granted a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "granted"@en ;
+    skos:definition "Financial grant summary ({currency, fundedAmount, totalCost}) on a Project."@en ;
+    rdfs:domain openAire:Project ;
+    rdfs:range openAire:Granted ;
+    skos:exactMatch reteOaire:hasGrant .
+
+openAire:currency a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "currency"@en ;
+    skos:definition "ISO 4217 currency code (e.g. 'EUR', 'CHF') on Granted."@en ;
+    rdfs:domain openAire:Granted ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:currency .
+
+openAire:fundedAmount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "fundedAmount"@en ;
+    skos:definition "Awarded grant funding amount on Granted."@en ;
+    rdfs:domain openAire:Granted ;
+    rdfs:range xsd:double ;
+    skos:exactMatch reteOaire:fundedAmount .
+
+openAire:totalCost a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "totalCost"@en ;
+    skos:definition "Total project budget cost on Granted."@en ;
+    rdfs:domain openAire:Granted ;
+    rdfs:range xsd:double ;
+    skos:exactMatch reteOaire:totalCost .
+
+openAire:h2020Programmes a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "h2020Programmes"@en ;
+    skos:definition "Horizon 2020 programme classifications on a Project."@en ;
+    rdfs:domain openAire:Project ;
+    rdfs:range openAire:H2020Programme ;
+    skos:exactMatch reteOaire:hasH2020Programme .
+
+openAire:officialName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "officialName"@en ;
+    skos:definition "Official registered name of a DataSource."@en ;
+    rdfs:domain openAire:DataSource ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name ;
+    skos:exactMatch reteOaire:officialName .
+
+openAire:englishName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "englishName"@en ;
+    skos:definition "English display name of a DataSource."@en ;
+    rdfs:domain openAire:DataSource ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:englishName .
+
+openAire:openaireCompatibility a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "openaireCompatibility"@en ;
+    skos:definition "OpenAIRE Guidelines compliance level of a DataSource (e.g. 'OpenAIRE 4.0', 'driver')."@en ;
+    rdfs:domain openAire:DataSource ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:openaireCompatibility .
+
+openAire:dataSourceTypeName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "dataSourceTypeName"@en ;
+    skos:definition "Controlled DataSource category label (e.g. 'Institutional Repository', 'Data Archive', 'Journal')."@en ;
+    rdfs:domain openAire:DataSource ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:dataSourceType .
+
+openAire:logoUrl a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "logoUrl"@en ;
+    skos:definition "Logo URL of a DataSource."@en ;
+    rdfs:domain openAire:DataSource ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:image ;
+    skos:exactMatch reteOaire:logoUrl .
+
+openAire:contentTypes a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "contentTypes"@en ;
+    skos:definition "Content types hosted by a DataSource."@en ;
+    rdfs:domain openAire:DataSource ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:contentType .
+
+openAire:versioning a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "versioning"@en ;
+    skos:definition "Whether a DataSource supports record versioning."@en ;
+    rdfs:domain openAire:DataSource ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch reteOaire:versioning .
+
+openAire:odLanguages a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "odLanguages"@en ;
+    skos:definition "Languages of content hosted by a DataSource."@en ;
+    rdfs:domain openAire:DataSource ;
+    rdfs:range xsd:string .
+
+openAire:pidSystems a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "pidSystems"@en ;
+    skos:definition "Persistent identifier schemes minted or supported by a DataSource."@en ;
+    rdfs:domain openAire:DataSource ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:pidSystem .
+
+openAire:journal a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "journal"@en ;
+    skos:definition "Embedded Container descriptor on a journal-type DataSource."@en ;
+    rdfs:domain openAire:DataSource ;
+    rdfs:range openAire:Container ;
+    skos:exactMatch reteOaire:journal .
+
+openAire:zenodoCommunity a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "zenodoCommunity"@en ;
+    skos:definition "Linked Zenodo community slug or URL on an OpenAIRE Community."@en ;
+    rdfs:domain openAire:Community ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:zenodoCommunity .
+
+openAire:givenName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "givenName"@en ;
+    skos:definition "Given name of a disambiguated OpenAIRE Person."@en ;
+    rdfs:domain openAire:Person ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf foaf:givenName ;
+    skos:exactMatch reteOaire:givenName .
+
+openAire:familyName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "familyName"@en ;
+    skos:definition "Family name of a disambiguated OpenAIRE Person."@en ;
+    rdfs:domain openAire:Person ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf foaf:familyName ;
+    skos:exactMatch reteOaire:familyName .
+
+openAire:biography a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "biography"@en ;
+    skos:definition "Researcher biography on an OpenAIRE Person."@en ;
+    rdfs:domain openAire:Person ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:biography, pulse:biography .
+
+openAire:consent a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "consent"@en ;
+    skos:definition "Profile visibility consent flag on an OpenAIRE Person."@en ;
+    rdfs:domain openAire:Person ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch reteOaire:consent .
+
+openAire:provenance a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "provenance"@en ;
+    skos:definition "Provenance object ({provenance, trust}) or provenance method string ('harvested', 'inferred', 'sysimport:crosswalk')."@en ;
+    rdfs:range openAire:Provenance ;
+    skos:closeMatch reteOaire:provenance .
+
+openAire:trust a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "trust"@en ;
+    skos:definition "OpenAIRE confidence weight string ('0.0'..'1.0') inside Provenance."@en ;
+    rdfs:domain openAire:Provenance ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteOaire:trust .
+
+openAire:key a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "key"@en ;
+    skos:definition "Target OpenAIRE entity ID inside a KeyValue reference."@en ;
+    rdfs:domain openAire:KeyValue ;
+    rdfs:range xsd:string .
+
+openAire:source a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "source"@en ;
+    skos:definition "Source OpenAIRE entity ID on a Relationship edge."@en ;
+    rdfs:domain openAire:Relationship ;
+    rdfs:range xsd:string ;
+    skos:closeMatch reteOaire:relSource .
+
+openAire:target a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "target"@en ;
+    skos:definition "Target OpenAIRE entity ID on a Relationship edge."@en ;
+    rdfs:domain openAire:Relationship ;
+    rdfs:range xsd:string ;
+    skos:closeMatch reteOaire:relTarget .
+
+openAire:relType a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "relType"@en ;
+    skos:definition "Nested RelType ({name, type}) on a Relationship edge."@en ;
+    rdfs:domain openAire:Relationship ;
+    rdfs:range openAire:RelType .
+
+openAire:validated a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "validated"@en ;
+    skos:definition "Whether a Relationship edge has been validated."@en ;
+    rdfs:domain openAire:Relationship ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch reteOaire:validated .

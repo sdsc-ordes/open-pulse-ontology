@@ -1,4 +1,4 @@
-@prefix ethz: <https://openpulse.science/ontology/platforms/ethz-research-collection#> .
+@prefix ethzResearchCollection: <https://openpulse.science/ontology/platforms/ethz-research-collection#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -8,755 +8,783 @@
 @prefix schema: <http://schema.org/> .
 @prefix org: <http://www.w3.org/ns/org#> .
 @prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
-@prefix scholar: <https://w3id.org/rete/scholar#> .
-@prefix fabio: <http://purl.org/spar/fabio/> .
 
 # ---------------------------------------------------------
-# PLATFORM ONTOLOGY DEFINITIONS — ETH Zurich Research Collection
+# PLATFORM ONTOLOGY DEFINITIONS — ETH Zurich Research Collection (DSpace 7.6 & OAI-PMH)
 # ---------------------------------------------------------
 
 <https://openpulse.science/ontology/platforms/ethz-research-collection#> a owl:Ontology ;
-    dct:title "Open Pulse Platform Ontology - ETH Zurich Research Collection" ;
-    dct:abstract "Platform ontology for the ETH Zurich Research Collection (DSpace 7.6): institutional publications, theses, research datasets, persons, ETH organizational units, journals, funding grants, bitstream file manifests, DSpace authority relations, and extracted artifact links." ;
+    dct:title "Open Pulse Platform Ontology - ETH Research Collection" ;
+    dct:abstract "Source-faithful platform ontology modeling ETH Zurich's Research Collection (DSpace 7.6 REST & OAI-PMH xoai) verbatim schema tables and wire keys: scholarly publications and research data, authors (with ORCID), the ETH Leitzahl organizational unit tree, journals, funding grants, bitstream file manifests, and DSpace entity relationships, aligned with rete/ethz# and Open Pulse." ;
     dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
     rdfs:seeAlso <https://www.research-collection.ethz.ch/>, <https://w3id.org/rete/ethz#>, <https://open-pulse.epfl.ch/ontology#> ;
     owl:versionInfo "v3.1.0-develop"^^xsd:string .
 
-# Classes
-ethz:BookChapter a rdfs:Class, owl:Class ;
-    skos:prefLabel "Book Chapter"@en ;
-    skos:definition "Book Chapter entity in ETH Zurich Research Collection."@en ;
-    rdfs:subClassOf ethz:Publication ;
-    skos:exactMatch <https://w3id.org/rete/ethz#BookChapter> .
+# ---------------------------------------------------------
+# CLASSES
+# ---------------------------------------------------------
 
-ethz:ConferencePaper a rdfs:Class, owl:Class ;
-    skos:prefLabel "Conference Paper"@en ;
-    skos:definition "Conference Paper entity in ETH Zurich Research Collection."@en ;
-    rdfs:subClassOf ethz:Publication ;
-    skos:exactMatch <https://w3id.org/rete/ethz#ConferencePaper> .
-
-ethz:Dataset a rdfs:Class, owl:Class ;
-    skos:prefLabel "Dataset"@en ;
-    skos:definition "Dataset entity in ETH Zurich Research Collection."@en ;
-    rdfs:subClassOf ethz:ResearchData ;
-    skos:exactMatch <https://w3id.org/rete/ethz#Dataset> .
-
-ethz:DoctoralThesis a rdfs:Class, owl:Class ;
-    skos:prefLabel "Doctoral Thesis"@en ;
-    skos:definition "Doctoral Thesis entity in ETH Zurich Research Collection."@en ;
-    rdfs:subClassOf ethz:Publication ;
-    skos:exactMatch <https://w3id.org/rete/ethz#DoctoralThesis> .
-
-ethz:Entity a rdfs:Class, owl:Class ;
-    skos:prefLabel "DSpace related entity"@en ;
-    skos:definition "An opaque target of a DSpace relationship, identified only by its entity UUID (xoai does not expose the target's handle/DOI). A future REST pass could resolve these to ethz:Item IRIs."@en ;
-    skos:exactMatch <https://w3id.org/rete/ethz#Entity> .
-
-ethz:File a rdfs:Class, owl:Class ;
-    skos:prefLabel "File (bitstream)"@en ;
-    skos:definition "An ORIGINAL-bundle bitstream (the deposited file). Metadata only — name, MIME, size, MD5 checksum, download URL; the bytes are NOT part of this dataset."@en ;
-    rdfs:subClassOf fabio:DigitalManifestation ;
-    skos:exactMatch <https://w3id.org/rete/ethz#File> .
-
-ethz:Grant a rdfs:Class, owl:Class ;
-    skos:prefLabel "Grant"@en ;
-    skos:definition "Grant entity in ETH Zurich Research Collection."@en ;
-    rdfs:subClassOf scholar:Grant, pulse:Funding ;
-    skos:exactMatch <https://w3id.org/rete/ethz#Grant> .
-
-ethz:Item a rdfs:Class, owl:Class ;
-    skos:prefLabel "Repository item"@en ;
-    skos:definition "Any item in the ETH Research Collection."@en ;
-    rdfs:subClassOf scholar:Work ;
+ethzResearchCollection:Item a rdfs:Class, owl:Class ;
+    skos:prefLabel "ETH Research Collection Item"@en ;
+    skos:definition "Any deposited item in ETH Zurich's Research Collection (DSpace 7.6 REST & OAI-PMH xoai)."@en ;
+    rdfs:subClassOf schema:CreativeWork, pulse:Deposit ;
     skos:exactMatch <https://w3id.org/rete/ethz#Item> .
 
-ethz:Journal a rdfs:Class, owl:Class ;
-    skos:prefLabel "Journal / serial"@en ;
-    skos:definition "Journal / serial entity in ETH Zurich Research Collection."@en ;
-    rdfs:subClassOf fabio:Journal ;
-    skos:exactMatch <https://w3id.org/rete/ethz#Journal> .
-
-ethz:JournalArticle a rdfs:Class, owl:Class ;
-    skos:prefLabel "Journal Article"@en ;
-    skos:definition "Journal Article entity in ETH Zurich Research Collection."@en ;
-    rdfs:subClassOf ethz:Publication ;
-    skos:exactMatch <https://w3id.org/rete/ethz#JournalArticle> .
-
-ethz:MasterThesis a rdfs:Class, owl:Class ;
-    skos:prefLabel "Master Thesis"@en ;
-    skos:definition "Master Thesis entity in ETH Zurich Research Collection."@en ;
-    rdfs:subClassOf ethz:Publication ;
-    skos:exactMatch <https://w3id.org/rete/ethz#MasterThesis> .
-
-ethz:Monograph a rdfs:Class, owl:Class ;
-    skos:prefLabel "Monograph"@en ;
-    skos:definition "Monograph entity in ETH Zurich Research Collection."@en ;
-    rdfs:subClassOf ethz:Publication ;
-    skos:exactMatch <https://w3id.org/rete/ethz#Monograph> .
-
-ethz:OrgUnit a rdfs:Class, owl:Class ;
-    skos:prefLabel "ETH organisational unit"@en ;
-    skos:definition "A node of the ETH Leitzahl affiliation tree (department, institute, chair/group)."@en ;
-    rdfs:subClassOf scholar:Organization, org:Organization, org:OrganizationalUnit ;
-    skos:exactMatch <https://w3id.org/rete/ethz#OrgUnit> .
-
-ethz:OtherPublication a rdfs:Class, owl:Class ;
-    skos:prefLabel "Other Publication"@en ;
-    skos:definition "Other Publication entity in ETH Zurich Research Collection."@en ;
-    rdfs:subClassOf ethz:Publication ;
-    skos:exactMatch <https://w3id.org/rete/ethz#OtherPublication> .
-
-ethz:Person a rdfs:Class, owl:Class ;
-    skos:prefLabel "Person"@en ;
-    skos:definition "An author, editor or supervisor of an ETH Research Collection item."@en ;
-    rdfs:subClassOf scholar:Person, schema:Person ;
-    skos:exactMatch <https://w3id.org/rete/ethz#Person> .
-
-ethz:Presentation a rdfs:Class, owl:Class ;
-    skos:prefLabel "Presentation"@en ;
-    skos:definition "Presentation entity in ETH Zurich Research Collection."@en ;
-    rdfs:subClassOf ethz:Publication ;
-    skos:exactMatch <https://w3id.org/rete/ethz#Presentation> .
-
-ethz:Publication a rdfs:Class, owl:Class ;
-    skos:prefLabel "Publication"@en ;
-    skos:definition "Publication entity in ETH Zurich Research Collection."@en ;
-    rdfs:subClassOf ethz:Item ;
+ethzResearchCollection:Publication a rdfs:Class, owl:Class ;
+    skos:prefLabel "ETH Research Collection Publication"@en ;
+    skos:definition "Scholarly publication item in ETH Research Collection (journal article, conference paper, thesis, book chapter, report, working paper, monograph)."@en ;
+    rdfs:subClassOf ethzResearchCollection:Item, schema:ScholarlyArticle ;
     skos:exactMatch <https://w3id.org/rete/ethz#Publication> .
 
-ethz:Report a rdfs:Class, owl:Class ;
-    skos:prefLabel "Report"@en ;
-    skos:definition "Report entity in ETH Zurich Research Collection."@en ;
-    rdfs:subClassOf ethz:Publication ;
-    skos:exactMatch <https://w3id.org/rete/ethz#Report> .
-
-ethz:ResearchData a rdfs:Class, owl:Class ;
-    skos:prefLabel "Research data"@en ;
-    skos:definition "A research-data item (dspace.entity.type = ResearchData)."@en ;
-    rdfs:subClassOf ethz:Item ;
+ethzResearchCollection:ResearchData a rdfs:Class, owl:Class ;
+    skos:prefLabel "ETH Research Collection Research Data"@en ;
+    skos:definition "Research data or software deposit item in ETH Research Collection (dspace.entity.type = ResearchData)."@en ;
+    rdfs:subClassOf ethzResearchCollection:Item, schema:Dataset ;
     skos:exactMatch <https://w3id.org/rete/ethz#ResearchData> .
 
-ethz:ReviewArticle a rdfs:Class, owl:Class ;
-    skos:prefLabel "Review Article"@en ;
-    skos:definition "Review Article entity in ETH Zurich Research Collection."@en ;
-    rdfs:subClassOf ethz:Publication ;
-    skos:exactMatch <https://w3id.org/rete/ethz#ReviewArticle> .
+ethzResearchCollection:JournalArticle a rdfs:Class, owl:Class ;
+    skos:prefLabel "ETH Journal Article"@en ;
+    skos:definition "Peer-reviewed journal article in ETH Research Collection."@en ;
+    rdfs:subClassOf ethzResearchCollection:Publication ;
+    skos:exactMatch <https://w3id.org/rete/ethz#JournalArticle> .
 
-ethz:WorkingPaper a rdfs:Class, owl:Class ;
-    skos:prefLabel "Working Paper"@en ;
-    skos:definition "Working Paper entity in ETH Zurich Research Collection."@en ;
-    rdfs:subClassOf ethz:Publication ;
+ethzResearchCollection:ConferencePaper a rdfs:Class, owl:Class ;
+    skos:prefLabel "ETH Conference Paper"@en ;
+    skos:definition "Conference proceedings paper in ETH Research Collection."@en ;
+    rdfs:subClassOf ethzResearchCollection:Publication ;
+    skos:exactMatch <https://w3id.org/rete/ethz#ConferencePaper> .
+
+ethzResearchCollection:DoctoralThesis a rdfs:Class, owl:Class ;
+    skos:prefLabel "ETH Doctoral Thesis"@en ;
+    skos:definition "ETH Zurich doctoral dissertation."@en ;
+    rdfs:subClassOf ethzResearchCollection:Publication ;
+    skos:exactMatch <https://w3id.org/rete/ethz#DoctoralThesis> .
+
+ethzResearchCollection:MasterThesis a rdfs:Class, owl:Class ;
+    skos:prefLabel "ETH Master Thesis"@en ;
+    skos:definition "ETH Zurich master's thesis."@en ;
+    rdfs:subClassOf ethzResearchCollection:Publication ;
+    skos:exactMatch <https://w3id.org/rete/ethz#MasterThesis> .
+
+ethzResearchCollection:BookChapter a rdfs:Class, owl:Class ;
+    skos:prefLabel "ETH Book Chapter"@en ;
+    skos:definition "Edited volume book chapter in ETH Research Collection."@en ;
+    rdfs:subClassOf ethzResearchCollection:Publication ;
+    skos:exactMatch <https://w3id.org/rete/ethz#BookChapter> .
+
+ethzResearchCollection:Report a rdfs:Class, owl:Class ;
+    skos:prefLabel "ETH Technical Report"@en ;
+    skos:definition "Technical or research report in ETH Research Collection."@en ;
+    rdfs:subClassOf ethzResearchCollection:Publication ;
+    skos:exactMatch <https://w3id.org/rete/ethz#Report> .
+
+ethzResearchCollection:WorkingPaper a rdfs:Class, owl:Class ;
+    skos:prefLabel "ETH Working Paper"@en ;
+    skos:definition "Preprint or working paper in ETH Research Collection."@en ;
+    rdfs:subClassOf ethzResearchCollection:Publication ;
     skos:exactMatch <https://w3id.org/rete/ethz#WorkingPaper> .
 
-ethz:BitstreamFile a rdfs:Class, owl:Class ;
-    skos:prefLabel "Bitstream File"@en ;
-    skos:definition "The ORIGINAL-bundle file manifest — one row per deposited bitstream: name, MIME, size (bytes), MD5 checksum, download URL, bundle. Metadata only; no bytes. (158,339 rows)"@en .
+ethzResearchCollection:ReviewArticle a rdfs:Class, owl:Class ;
+    skos:prefLabel "ETH Review Article"@en ;
+    skos:definition "Scholarly review article in ETH Research Collection."@en ;
+    rdfs:subClassOf ethzResearchCollection:Publication ;
+    skos:exactMatch <https://w3id.org/rete/ethz#ReviewArticle> .
 
-ethz:RelationTriple a rdfs:Class, owl:Class ;
-    skos:prefLabel "Relation Triple"@en ;
-    skos:definition "The entire graph as a flat, lossless (subject, predicate, object) table with decoded value/datatype/lang columns. (11,611,344 rows)"@en .
+ethzResearchCollection:Presentation a rdfs:Class, owl:Class ;
+    skos:prefLabel "ETH Presentation"@en ;
+    skos:definition "Conference talk or slide presentation in ETH Research Collection."@en ;
+    rdfs:subClassOf ethzResearchCollection:Publication ;
+    skos:exactMatch <https://w3id.org/rete/ethz#Presentation> .
 
-ethz:Article a rdfs:Class, owl:Class ;
-    skos:prefLabel "Article"@en ;
-    skos:definition "Publications & research data (one row per item), with title, type, issue date, DOI, handle, availability, language, publisher, licence, abstract, and list columns for authors (IRIs) and subjects. (293,248 rows)"@en ;
-    rdfs:subClassOf schema:ScholarlyArticle, pulse:Deposit .
+ethzResearchCollection:Monograph a rdfs:Class, owl:Class ;
+    skos:prefLabel "ETH Monograph"@en ;
+    skos:definition "Authored book or monograph in ETH Research Collection."@en ;
+    rdfs:subClassOf ethzResearchCollection:Publication ;
+    skos:exactMatch <https://w3id.org/rete/ethz#Monograph> .
 
-ethz:ArticlePerson a rdfs:Class, owl:Class ;
-    skos:prefLabel "Article Person"@en ;
-    skos:definition "Entity class corresponding to the 'article_persons' relational store table in ETH Zurich Research Collection."@en .
+ethzResearchCollection:Dataset a rdfs:Class, owl:Class ;
+    skos:prefLabel "ETH Dataset"@en ;
+    skos:definition "Deposited dataset under ETH ResearchData."@en ;
+    rdfs:subClassOf ethzResearchCollection:ResearchData ;
+    skos:exactMatch <https://w3id.org/rete/ethz#Dataset> .
 
-ethz:ArticleOrg a rdfs:Class, owl:Class ;
-    skos:prefLabel "Article Org"@en ;
-    skos:definition "Entity class corresponding to the 'article_orgs' relational store table in ETH Zurich Research Collection."@en .
+ethzResearchCollection:OtherPublication a rdfs:Class, owl:Class ;
+    skos:prefLabel "ETH Other Publication"@en ;
+    skos:definition "Publication of another dc.type in ETH Research Collection."@en ;
+    rdfs:subClassOf ethzResearchCollection:Publication ;
+    skos:exactMatch <https://w3id.org/rete/ethz#OtherPublication> .
 
-ethz:ArticleLink a rdfs:Class, owl:Class ;
-    skos:prefLabel "Article Link"@en ;
-    skos:definition "Entity class corresponding to the 'article_links' relational store table in ETH Zurich Research Collection."@en .
+ethzResearchCollection:Person a rdfs:Class, owl:Class ;
+    skos:prefLabel "ETH Research Collection Person"@en ;
+    skos:definition "Author, editor, or thesis supervisor profile in ETH Research Collection."@en ;
+    rdfs:subClassOf schema:Person, pulse:PlatformProfile ;
+    skos:exactMatch <https://w3id.org/rete/ethz#Person> .
 
-# Properties
-ethz:subOrganizationOf a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "sub organization of"@en ;
-    skos:definition "Sub organization of property in ETH Zurich Research Collection."@en .
+ethzResearchCollection:OrgUnit a rdfs:Class, owl:Class ;
+    skos:prefLabel "ETH Organisational Unit (Leitzahl)"@en ;
+    skos:definition "Node in the ETH Zurich Leitzahl organizational unit hierarchy (department, institute, chair/group)."@en ;
+    rdfs:subClassOf org:Organization, org:OrganizationalUnit, pulse:OrganizationProfile ;
+    skos:exactMatch <https://w3id.org/rete/ethz#OrgUnit> .
 
-ethz:affiliation a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "ETH affiliation unit"@en ;
-    skos:definition "Eth affiliation unit property in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:Item ;
-    rdfs:range ethz:OrgUnit ;
-    skos:exactMatch <https://w3id.org/rete/ethz#affiliation> .
+ethzResearchCollection:Journal a rdfs:Class, owl:Class ;
+    skos:prefLabel "ETH Research Collection Journal"@en ;
+    skos:definition "Journal or serial container in ETH Research Collection, identified by ISSN where available."@en ;
+    rdfs:subClassOf schema:Periodical ;
+    skos:exactMatch <https://w3id.org/rete/ethz#Journal> .
 
-ethz:arxiv a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "arXiv id"@en ;
-    skos:definition "Arxiv id property in ETH Zurich Research Collection."@en ;
+ethzResearchCollection:Grant a rdfs:Class, owl:Class ;
+    skos:prefLabel "ETH Research Collection Grant"@en ;
+    skos:definition "Research grant or funding award acknowledged on an ETH Research Collection item."@en ;
+    rdfs:subClassOf pulse:Funding ;
+    skos:exactMatch <https://w3id.org/rete/ethz#Grant> .
+
+ethzResearchCollection:File a rdfs:Class, owl:Class ;
+    skos:prefLabel "ETH Research Collection File (Bitstream)"@en ;
+    skos:definition "Deposited bitstream manifest entry in the ORIGINAL DSpace bundle (filename, MIME type, size in bytes, MD5 checksum, download URL)."@en ;
+    rdfs:subClassOf schema:MediaObject ;
+    skos:exactMatch <https://w3id.org/rete/ethz#File> .
+
+ethzResearchCollection:Entity a rdfs:Class, owl:Class ;
+    skos:prefLabel "ETH DSpace Related Entity"@en ;
+    skos:definition "Target DSpace entity node referenced in the ETH Research Collection entity-relationship graph by UUID."@en ;
+    skos:exactMatch <https://w3id.org/rete/ethz#Entity> .
+
+ethzResearchCollection:MetadataValue a rdfs:Class, owl:Class ;
+    skos:prefLabel "ETH DSpace Metadata Value Entry"@en ;
+    skos:definition "Element of an ETH Research Collection DSpace 7.6 metadata.<field>[] array carrying value, language, authority, confidence, and place."@en .
+
+# ---------------------------------------------------------
+# PROPERTIES — Verbatim Upstream Wire & Schema Field Names
+# ---------------------------------------------------------
+
+ethzResearchCollection:uuid a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "uuid"@en ;
+    skos:definition "DSpace 7.6 UUIDv4 identifier of the ETH Research Collection item, person, org unit, or bitstream."@en ;
     rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/ethz#arxiv> .
+    rdfs:subPropertyOf dct:identifier ;
+    skos:closeMatch pulse:platformInternalId .
 
-ethz:availability a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "availability"@en ;
-    skos:definition "Open access / Metadata only / Closed access / Embargoed / ETHZ users."@en ;
-    rdfs:domain ethz:Article ;
+ethzResearchCollection:id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "id"@en ;
+    skos:definition "DSpace 7.6 REST item identifier string."@en ;
     rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/ethz#availability> .
+    rdfs:subPropertyOf dct:identifier .
 
-ethz:bundle a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "DSpace bundle"@en ;
-    skos:definition "Dspace bundle property in ETH Zurich Research Collection."@en ;
+ethzResearchCollection:work a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "work"@en ;
+    skos:definition "Canonical work IRI in ethz-research-collection/schema.json ($defs.works.work: https://doi.org/{doi} or https://hdl.handle.net/{handle})."@en ;
     rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/ethz#bundle> .
+    rdfs:subPropertyOf dct:identifier .
 
-ethz:checksum a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "checksum"@en ;
-    skos:definition "Checksum property in ETH Zurich Research Collection."@en ;
+ethzResearchCollection:entity a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "entity"@en ;
+    skos:definition "Canonical entity IRI in ethz-research-collection/schema.json ($defs.persons, units, journals, grants, files)."@en ;
     rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/ethz#checksum> .
+    rdfs:subPropertyOf dct:identifier .
 
-ethz:checksumAlgorithm a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "checksum algorithm"@en ;
-    skos:definition "Checksum algorithm property in ETH Zurich Research Collection."@en ;
+ethzResearchCollection:handle a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "handle"@en ;
+    skos:definition "Persistent Handle.Net identifier (e.g. '20.500.11850/123456') in ETH Research Collection."@en ;
     rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/ethz#checksumAlgorithm> .
-
-ethz:cites a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "cites"@en ;
-    skos:definition "Cites property in ETH Zurich Research Collection."@en ;
-    rdfs:subPropertyOf ethz:relatedEntity ;
-    skos:exactMatch <https://w3id.org/rete/ethz#cites> .
-
-ethz:creator a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "creator / author"@en ;
-    skos:definition "Creator / author property in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:Item ;
-    rdfs:range ethz:Person ;
-    rdfs:subPropertyOf dct:creator ;
-    skos:exactMatch <https://w3id.org/rete/ethz#creator> .
-
-ethz:ddc a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "Dewey Decimal code"@en ;
-    skos:definition "Dewey decimal code property in ETH Zurich Research Collection."@en ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/ethz#ddc> .
-
-ethz:doi a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "DOI"@en ;
-    skos:definition "Doi property in ETH Zurich Research Collection."@en ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf scholar:doi, pulse:doi ;
-    skos:exactMatch <https://w3id.org/rete/ethz#doi> .
-
-ethz:downloadURL a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "download URL"@en ;
-    skos:definition "Download url property in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:File ;
-    rdfs:range xsd:anyURI ;
-    skos:exactMatch <https://w3id.org/rete/ethz#downloadURL> .
-
-ethz:editor a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "editor"@en ;
-    skos:definition "Editor property in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:Item ;
-    rdfs:range ethz:Person ;
-    rdfs:subPropertyOf dct:contributor ;
-    skos:exactMatch <https://w3id.org/rete/ethz#editor> .
-
-ethz:funder a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "funder"@en ;
-    skos:definition "Funder property in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:Grant ;
-    rdfs:range scholar:Funder ;
-    skos:exactMatch <https://w3id.org/rete/ethz#funder> .
-
-ethz:funding a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "funded by grant"@en ;
-    skos:definition "Funded by grant property in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:Item ;
-    rdfs:range ethz:Grant ;
-    skos:exactMatch <https://w3id.org/rete/ethz#funding> .
-
-ethz:handle a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "Handle"@en ;
-    skos:definition "Handle property in ETH Zurich Research Collection."@en ;
-    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
     skos:exactMatch <https://w3id.org/rete/ethz#handle> .
 
-ethz:hasFile a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "has file"@en ;
-    skos:definition "Has file property in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:Item ;
-    rdfs:range ethz:File ;
-    skos:exactMatch <https://w3id.org/rete/ethz#hasFile> .
-
-ethz:hasPart a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "has part"@en ;
-    skos:definition "Has part property in ETH Zurich Research Collection."@en ;
-    rdfs:subPropertyOf ethz:relatedEntity ;
-    skos:exactMatch <https://w3id.org/rete/ethz#hasPart> .
-
-ethz:isCitedBy a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "is cited by"@en ;
-    skos:definition "Is cited by property in ETH Zurich Research Collection."@en ;
-    rdfs:subPropertyOf ethz:relatedEntity ;
-    skos:exactMatch <https://w3id.org/rete/ethz#isCitedBy> .
-
-ethz:isNewVersionOf a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "is new version of"@en ;
-    skos:definition "Is new version of property in ETH Zurich Research Collection."@en ;
-    rdfs:subPropertyOf ethz:relatedEntity ;
-    skos:exactMatch <https://w3id.org/rete/ethz#isNewVersionOf> .
-
-ethz:isPartOf a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "is part of (entity)"@en ;
-    skos:definition "Is part of (entity) property in ETH Zurich Research Collection."@en ;
-    rdfs:subPropertyOf ethz:relatedEntity ;
-    skos:exactMatch <https://w3id.org/rete/ethz#isPartOf> .
-
-ethz:isPreviousVersionOf a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "is previous version of"@en ;
-    skos:definition "Is previous version of property in ETH Zurich Research Collection."@en ;
-    rdfs:subPropertyOf ethz:relatedEntity ;
-    skos:exactMatch <https://w3id.org/rete/ethz#isPreviousVersionOf> .
-
-ethz:isReferencedBy a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "is referenced by"@en ;
-    skos:definition "Is referenced by property in ETH Zurich Research Collection."@en ;
-    rdfs:subPropertyOf ethz:relatedEntity ;
-    skos:exactMatch <https://w3id.org/rete/ethz#isReferencedBy> .
-
-ethz:isSupplementTo a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "is supplement to"@en ;
-    skos:definition "Is supplement to property in ETH Zurich Research Collection."@en ;
-    rdfs:subPropertyOf ethz:relatedEntity ;
-    skos:exactMatch <https://w3id.org/rete/ethz#isSupplementTo> .
-
-ethz:isSupplementedBy a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "is supplemented by"@en ;
-    skos:definition "Is supplemented by property in ETH Zurich Research Collection."@en ;
-    rdfs:subPropertyOf ethz:relatedEntity ;
-    skos:exactMatch <https://w3id.org/rete/ethz#isSupplementedBy> .
-
-ethz:isbn a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "ISBN"@en ;
-    skos:definition "Isbn property in ETH Zurich Research Collection."@en ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf scholar:isbn ;
-    skos:exactMatch <https://w3id.org/rete/ethz#isbn> .
-
-ethz:issn a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "ISSN"@en ;
-    skos:definition "Issn property in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:Journal ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/ethz#issn> .
-
-ethz:jel a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "JEL code"@en ;
-    skos:definition "Jel code property in ETH Zurich Research Collection."@en ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/ethz#jel> .
-
-ethz:journal a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "published in journal/serial"@en ;
-    skos:definition "Published in journal/serial property in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:Item ;
-    rdfs:range ethz:Journal ;
-    rdfs:subPropertyOf dct:isPartOf ;
-    skos:exactMatch <https://w3id.org/rete/ethz#journal> .
-
-ethz:leitzahlCode a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "Leitzahl code"@en ;
-    skos:definition "Leitzahl code property in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:OrgUnit ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/ethz#leitzahlCode> .
-
-ethz:nebis a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "NEBIS id"@en ;
-    skos:definition "Nebis id property in ETH Zurich Research Collection."@en ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/ethz#nebis> .
-
-ethz:orcid a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "ORCID iD"@en ;
-    skos:definition "Orcid id property in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:Person ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf scholar:orcid, pulse:orcidIdentifier ;
-    skos:exactMatch <https://w3id.org/rete/ethz#orcid> .
-
-ethz:pmid a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "PMID"@en ;
-    skos:definition "Pmid property in ETH Zurich Research Collection."@en ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf scholar:pmid ;
-    skos:exactMatch <https://w3id.org/rete/ethz#pmid> .
-
-ethz:publicationType a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "publication type"@en ;
-    skos:definition "Publication type property in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:Article ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/ethz#publicationType> .
-
-ethz:references a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "references"@en ;
-    skos:definition "References property in ETH Zurich Research Collection."@en ;
-    rdfs:subPropertyOf ethz:relatedEntity ;
-    skos:exactMatch <https://w3id.org/rete/ethz#references> .
-
-ethz:relatedEntity a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "related DSpace entity"@en ;
-    skos:definition "Super-property of the specific DSpace relationships (version chains, citations, parts, supplements, research-data links)."@en ;
-    rdfs:domain ethz:Item ;
-    rdfs:range ethz:Entity ;
-    skos:exactMatch <https://w3id.org/rete/ethz#relatedEntity> .
-
-ethz:scopus a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "Scopus id"@en ;
-    skos:definition "Scopus id property in ETH Zurich Research Collection."@en ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/ethz#scopus> .
-
-ethz:sizeBytes a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "file size (bytes)"@en ;
-    skos:definition "File size (bytes) property in ETH Zurich Research Collection."@en ;
-    rdfs:range xsd:integer ;
-    skos:exactMatch <https://w3id.org/rete/ethz#sizeBytes> .
-
-ethz:supervisor a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "supervisor"@en ;
-    skos:definition "Supervisor property in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:Item ;
-    rdfs:range ethz:Person ;
-    rdfs:subPropertyOf dct:contributor ;
-    skos:exactMatch <https://w3id.org/rete/ethz#supervisor> .
-
-ethz:wos a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "Web of Science id"@en ;
-    skos:definition "Web of science id property in ETH Zurich Research Collection."@en ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/ethz#wos> .
-
-ethz:entity a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "entity"@en ;
-    skos:definition "Column 'entity' on BitstreamFile in ETH Zurich Research Collection."@en ;
-    rdfs:range xsd:string .
-
-ethz:name a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "name"@en ;
-    skos:definition "Column 'name' on BitstreamFile in ETH Zurich Research Collection."@en ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf schema:name .
-
-ethz:mime a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "mime"@en ;
-    skos:definition "Column 'mime' on BitstreamFile in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:BitstreamFile ;
-    rdfs:range xsd:string .
-
-ethz:downloadUrl a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "download url"@en ;
-    skos:definition "Column 'download_url' on BitstreamFile in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:BitstreamFile ;
-    rdfs:range xsd:string .
-
-ethz:identifier a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "identifier"@en ;
-    skos:definition "Column 'identifier' on Grant in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:Grant ;
-    rdfs:range xsd:string .
-
-ethz:program a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "program"@en ;
-    skos:definition "Column 'program' on Grant in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:Grant ;
-    rdfs:range xsd:string .
-
-ethz:title a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "title"@en ;
-    skos:definition "Column 'title' on Journal in ETH Zurich Research Collection."@en ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf dct:title, schema:name .
-
-ethz:subject a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "subject"@en ;
-    skos:definition "Column 'subject' on RelationTriple in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:RelationTriple ;
-    rdfs:range xsd:string .
-
-ethz:predicate a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "predicate"@en ;
-    skos:definition "Column 'predicate' on RelationTriple in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:RelationTriple ;
-    rdfs:range xsd:string .
-
-ethz:object a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "object"@en ;
-    skos:definition "Column 'object' on RelationTriple in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:RelationTriple ;
-    rdfs:range xsd:string .
-
-ethz:otype a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "otype"@en ;
-    skos:definition "Column 'otype' on RelationTriple in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:RelationTriple ;
-    rdfs:range xsd:string .
-
-ethz:value a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "value"@en ;
-    skos:definition "Column 'value' on RelationTriple in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:RelationTriple ;
-    rdfs:range xsd:string .
-
-ethz:datatype a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "datatype"@en ;
-    skos:definition "Column 'datatype' on RelationTriple in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:RelationTriple ;
-    rdfs:range xsd:string .
-
-ethz:lang a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "lang"@en ;
-    skos:definition "Column 'lang' on RelationTriple in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:RelationTriple ;
-    rdfs:range xsd:string .
-
-ethz:work a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "work"@en ;
-    skos:definition "Column 'work' on Article in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:Article ;
-    rdfs:range xsd:string .
-
-ethz:type a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "type"@en ;
-    skos:definition "Column 'type' on Article in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:Article ;
-    rdfs:range xsd:string .
-
-ethz:issued a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "issued"@en ;
-    skos:definition "Column 'issued' on Article in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:Article ;
-    rdfs:range xsd:string .
-
-ethz:language a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "language"@en ;
-    skos:definition "Column 'language' on Article in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:Article ;
-    rdfs:range xsd:string .
-
-ethz:publisher a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "publisher"@en ;
-    skos:definition "Column 'publisher' on Article in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:Article ;
-    rdfs:range xsd:string .
-
-ethz:license a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "license"@en ;
-    skos:definition "Column 'license' on Article in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:Article ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf schema:license .
-
-ethz:abstract a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "abstract"@en ;
-    skos:definition "Column 'abstract' on Article in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:Article ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf schema:description, dct:description .
-
-ethz:authors a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "authors"@en ;
-    skos:definition "Column 'authors' on Article in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:Article ;
-    rdfs:range xsd:string .
-
-ethz:subjects a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "subjects"@en ;
-    skos:definition "Column 'subjects' on Article in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:Article ;
-    rdfs:range xsd:string .
-
-ethz:articleUuid a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "article uuid"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'articles.article_uuid' (TEXT) in ETH Zurich Research Collection."@en ;
-    rdfs:range xsd:string .
-
-ethz:publicationYear a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "publication year"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'articles.publication_year' (INTEGER) in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:Article ;
-    rdfs:range xsd:integer .
-
-ethz:journalValue a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "journal"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'articles.journal' (TEXT) in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:Article ;
-    rdfs:range xsd:string .
-
-ethz:researchCollectionUrl a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "research collection url"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'articles.research_collection_url' (TEXT) in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:Article ;
-    rdfs:range xsd:string .
-
-ethz:raw a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "raw"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'articles.raw' (JSON) in ETH Zurich Research Collection."@en ;
-    rdfs:range xsd:string .
-
-ethz:ingestedAt a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "ingested at"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'articles.ingested_at' (TIMESTAMP) in ETH Zurich Research Collection."@en ;
-    rdfs:range xsd:dateTime .
-
-ethz:personUuid a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "person uuid"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'persons.person_uuid' (TEXT) in ETH Zurich Research Collection."@en ;
-    rdfs:range xsd:string .
-
-ethz:displayName a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "display name"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'persons.display_name' (TEXT) in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:Person ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf schema:name .
-
-ethz:givenName a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "given name"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'persons.given_name' (TEXT) in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:Person ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf schema:givenName .
-
-ethz:familyName a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "family name"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'persons.family_name' (TEXT) in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:Person ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf schema:familyName .
-
-ethz:sciperId a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "sciper id"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'persons.sciper_id' (TEXT) in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:Person ;
-    rdfs:range xsd:string .
-
-ethz:primaryAffiliation a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "primary affiliation"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'persons.primary_affiliation' (TEXT) in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:Person ;
-    rdfs:range xsd:string .
-
-ethz:primaryAffiliationUuid a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "primary affiliation uuid"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'persons.primary_affiliation_uuid' (TEXT) in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:Person ;
-    rdfs:range xsd:string .
-
-ethz:orgUuid a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "org uuid"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'organizations.org_uuid' (TEXT) in ETH Zurich Research Collection."@en ;
-    rdfs:range xsd:string .
-
-ethz:acronym a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "acronym"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'organizations.acronym' (TEXT) in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:OrgUnit ;
-    rdfs:range xsd:string .
-
-ethz:parentOrgUuid a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "parent org uuid"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'organizations.parent_org_uuid' (TEXT) in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:OrgUnit ;
-    rdfs:range xsd:string .
-
-ethz:sciperUnitId a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "sciper unit id"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'organizations.sciper_unit_id' (TEXT) in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:OrgUnit ;
-    rdfs:range xsd:string .
-
-ethz:rorId a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "ror id"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'organizations.ror_id' (TEXT) in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:OrgUnit ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf pulse:ror .
-
-ethz:position a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "position"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'article_persons.position' (INTEGER) in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:ArticlePerson ;
-    rdfs:range xsd:integer .
-
-ethz:field a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "field"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'article_orgs.field' (TEXT) in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:ArticleOrg ;
-    rdfs:range xsd:string .
-
-ethz:hostLabel a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "host label"@en ;
-    skos:definition "'github' | 'arxiv' | 'orcid' | ... (DuckDB column 'article_links.host_label', type TEXT)."@en ;
-    rdfs:domain ethz:ArticleLink ;
-    rdfs:range xsd:string .
-
-ethz:url a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "url"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'article_links.url' (TEXT) in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:ArticleLink ;
+ethzResearchCollection:handle_uri a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "handle_uri"@en ;
+    skos:definition "Full Handle URI from dc.identifier.uri (https://hdl.handle.net/20.500.11850/...)."@en ;
     rdfs:range xsd:string ;
     rdfs:subPropertyOf schema:url .
 
-ethz:source a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "source"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'article_links.source' (TEXT) in ETH Zurich Research Collection."@en ;
-    rdfs:domain ethz:ArticleLink ;
+ethzResearchCollection:research_collection_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "research_collection_url"@en ;
+    skos:definition "Canonical ETH Research Collection entity landing page URL (https://www.research-collection.ethz.ch/entities/{kind}/{uuid})."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url .
+
+ethzResearchCollection:doi a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "doi"@en ;
+    skos:definition "Digital Object Identifier (bare lowercased DOI string, e.g. '10.3929/ethz-b-...')."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/ethz#doi>, pulse:doi .
+
+ethzResearchCollection:title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "title"@en ;
+    skos:definition "Title of the ETH Research Collection work or journal (dc.title / ethz.journal.title)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name, schema:headline .
+
+ethzResearchCollection:name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "name"@en ;
+    skos:definition "Display name of a Person, OrgUnit, Grant, File bitstream, or DSpace Item."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name .
+
+ethzResearchCollection:abstract a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "abstract"@en ;
+    skos:definition "Abstract or summary of the work from dc.description.abstract."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description .
+
+ethzResearchCollection:description a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "description"@en ;
+    skos:definition "Description of an ETH OrgUnit or item from dc.description."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description .
+
+ethzResearchCollection:authors a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "authors"@en ;
+    skos:definition "Ordered author names (dc.contributor.author, typically 'Last, First') or author IRIs in schema.json works.authors."@en ;
+    rdfs:range xsd:string ;
+    skos:editorialNote "TRAP: In ETH Research Collection DSpace 7.6 JSON, dc.contributor.author[*].authority holds virtual slot markers ('virtual::N') rather than person UUIDs; real person UUIDs live in relation.isAuthorOfPublication[*].value."@en .
+
+ethzResearchCollection:orcid a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "orcid"@en ;
+    skos:definition "Author ORCID iD (0000-0000-0000-000X) on Person or Item author metadata."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/ethz#orcid>, pulse:orcidIdentifier .
+
+ethzResearchCollection:ethz_leitzahl a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ethz_leitzahl"@en ;
+    skos:definition "5-digit ETH Zurich Leitzahl organizational unit code identifying the affiliated department, institute, or chair."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/ethz#leitzahlCode> ;
+    skos:closeMatch pulse:organizationHandle .
+
+ethzResearchCollection:leitzahl_code a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "leitzahl_code"@en ;
+    skos:definition "Verbatim ethz-research-collection/schema.json ($defs.units.leitzahl_code) ETH Leitzahl organizational code."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/ethz#leitzahlCode> ;
+    skos:closeMatch pulse:organizationHandle .
+
+ethzResearchCollection:leitzahlCode a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "leitzahlCode"@en ;
+    skos:definition "ETH Leitzahl organizational unit code from rete/ethz#leitzahlCode."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/ethz#leitzahlCode> .
+
+ethzResearchCollection:org_unit a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "org_unit"@en ;
+    skos:definition "Affiliated ETH Zurich organizational unit name or Leitzahl descriptor."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:department .
+
+ethzResearchCollection:lab a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "lab"@en ;
+    skos:definition "Affiliated laboratory or department name from cris.virtual.department."@en ;
     rdfs:range xsd:string .
 
-ethz:authoredArticle a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "authored article"@en ;
-    skos:definition "Article referenced by an ordered author link."@en ;
-    rdfs:domain ethz:ArticlePerson ;
-    rdfs:range ethz:Article .
+ethzResearchCollection:publication_year a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publication_year"@en ;
+    skos:definition "Four-digit publication year of the deposited work."@en ;
+    rdfs:range xsd:integer .
 
-ethz:authorPerson a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "author person"@en ;
-    skos:definition "Person referenced by an ordered author link."@en ;
-    rdfs:domain ethz:ArticlePerson ;
-    rdfs:range ethz:Person .
+ethzResearchCollection:year a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "year"@en ;
+    skos:definition "Four-digit publication year parsed from dc.date.issued."@en ;
+    rdfs:range xsd:integer .
 
-ethz:affiliatedArticle a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "affiliated article"@en ;
-    skos:definition "Article linked to an ETH organizational unit."@en ;
-    rdfs:domain ethz:ArticleOrg ;
-    rdfs:range ethz:Article .
-
-ethz:affiliatedOrgUnit a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "affiliated org unit"@en ;
-    skos:definition "ETH organizational unit linked to an article."@en ;
-    rdfs:domain ethz:ArticleOrg ;
-    rdfs:range ethz:OrgUnit .
-
-ethz:linkingArticle a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "linking article"@en ;
-    skos:definition "Article from whose text or metadata an external artifact URL was extracted."@en ;
-    rdfs:domain ethz:ArticleLink ;
-    rdfs:range ethz:Article .
-
-ethz:parentUnit a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "parent unit"@en ;
-    skos:definition "Parent organizational unit in the ETH hierarchy."@en ;
-    rdfs:domain ethz:OrgUnit ;
-    rdfs:range ethz:OrgUnit ;
-    rdfs:subPropertyOf org:unitOf .
-
-ethz:extractionSourceKind a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "extraction source kind"@en ;
-    skos:definition "How the external artifact URL was extracted from the ETH record."@en ;
-    rdfs:domain ethz:ArticleLink ;
-    rdfs:range ethz:LinkExtractionSourceEnumeration .
-
-ethz:platformRecordId a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "platform record identifier"@en ;
-    skos:definition "Platform-scoped identifier or canonical URI key of a record in ETH Zurich Research Collection."@en ;
+ethzResearchCollection:date_issued a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "date_issued"@en ;
+    skos:definition "Publication issue date from dc.date.issued (YYYY-MM-DD, YYYY-MM, or YYYY)."@en ;
     rdfs:range xsd:string ;
-    rdfs:subPropertyOf schema:identifier .
+    rdfs:subPropertyOf schema:datePublished .
+
+ethzResearchCollection:issued a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "issued"@en ;
+    skos:definition "Verbatim ethz-research-collection/schema.json ($defs.works.issued) publication date."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:datePublished .
+
+ethzResearchCollection:publication_date a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publication_date"@en ;
+    skos:definition "Publication issue date extracted from dc.date.issued."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:datePublished .
+
+ethzResearchCollection:resource_type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "resource_type"@en ;
+    skos:definition "Resource or publication type label from dc.type (e.g. 'Journal Article', 'Dataset', 'Doctoral Thesis')."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/ethz#publicationType> ;
+    skos:closeMatch pulse:publicationType .
+
+ethzResearchCollection:type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "type"@en ;
+    skos:definition "Verbatim ethz-research-collection/schema.json ($defs.works.type) or DSpace HAL resource type."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:publicationType .
+
+ethzResearchCollection:publication_type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publication_type"@en ;
+    skos:definition "Publication type from dc.type in ETH Research Collection."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/ethz#publicationType> ;
+    skos:closeMatch pulse:publicationType .
+
+ethzResearchCollection:publicationType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publicationType"@en ;
+    skos:definition "Publication type literal from rete/ethz#publicationType."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/ethz#publicationType> ;
+    skos:closeMatch pulse:publicationType .
+
+ethzResearchCollection:rights a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "rights"@en ;
+    skos:definition "Access rights / availability statement on the item (e.g. 'Open access', 'Embargoed', 'ETHZ users', 'Metadata only', 'Closed access')."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/ethz#availability> ;
+    skos:closeMatch pulse:accessRight .
+
+ethzResearchCollection:availability a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "availability"@en ;
+    skos:definition "Verbatim ethz-research-collection/schema.json ($defs.works.availability) access status."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/ethz#availability> ;
+    skos:closeMatch pulse:accessRight .
+
+ethzResearchCollection:license_uri a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "license_uri"@en ;
+    skos:definition "SPDX or Creative Commons license URI governing the deposited work or dataset."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:license .
+
+ethzResearchCollection:license a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "license"@en ;
+    skos:definition "Verbatim ethz-research-collection/schema.json ($defs.works.license) license string or URI."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:license .
+
+ethzResearchCollection:language a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "language"@en ;
+    skos:definition "ISO 639 language code of the work (dc.language.iso) or MetadataValue language tag."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:language .
+
+ethzResearchCollection:publisher a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publisher"@en ;
+    skos:definition "Publisher name from dc.publisher."@en ;
+    rdfs:range xsd:string .
+
+ethzResearchCollection:subjects a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "subjects"@en ;
+    skos:definition "Subject classifications and keywords from dc.subject."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:keyword .
+
+ethzResearchCollection:keywords a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "keywords"@en ;
+    skos:definition "Author keywords from dc.subject."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:keyword .
+
+ethzResearchCollection:ddc a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ddc"@en ;
+    skos:definition "Dewey Decimal Classification code on an ETH Research Collection work."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/ethz#ddc> .
+
+ethzResearchCollection:jel a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "jel"@en ;
+    skos:definition "Journal of Economic Literature (JEL) classification code."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/ethz#jel> .
+
+ethzResearchCollection:journal a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "journal"@en ;
+    skos:definition "Journal title (ethz.journal.title / dc.relation.journal) or linked Journal entity."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch <https://w3id.org/rete/ethz#journal> .
+
+ethzResearchCollection:journal_abbreviated a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "journal_abbreviated"@en ;
+    skos:definition "Abbreviated journal title from ethz.journal.abbreviated."@en ;
+    rdfs:range xsd:string .
+
+ethzResearchCollection:journal_volume a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "journal_volume"@en ;
+    skos:definition "Journal volume number from ethz.journal.volume."@en ;
+    rdfs:range xsd:string .
+
+ethzResearchCollection:journal_issue a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "journal_issue"@en ;
+    skos:definition "Journal issue number from ethz.journal.issue."@en ;
+    rdfs:range xsd:string .
+
+ethzResearchCollection:pages_start a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "pages_start"@en ;
+    skos:definition "Starting page number from ethz.pages.start."@en ;
+    rdfs:range xsd:string .
+
+ethzResearchCollection:issn a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "issn"@en ;
+    skos:definition "Journal ISSN from dc.identifier.issn."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/ethz#issn> .
+
+ethzResearchCollection:isbn a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "isbn"@en ;
+    skos:definition "Book or proceedings ISBN from dc.identifier.isbn."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/ethz#isbn> .
+
+ethzResearchCollection:arxiv a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "arxiv"@en ;
+    skos:definition "arXiv preprint identifier linked to the ETH deposit."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/ethz#arxiv> .
+
+ethzResearchCollection:pmid a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "pmid"@en ;
+    skos:definition "PubMed identifier (PMID) linked to the ETH deposit."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/ethz#pmid> .
+
+ethzResearchCollection:wos a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "wos"@en ;
+    skos:definition "Web of Science accession number (ethz.identifier.wos)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/ethz#wos> .
+
+ethzResearchCollection:wos_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "wos_id"@en ;
+    skos:definition "Web of Science identifier extracted from ethz.identifier.wos."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/ethz#wos> .
+
+ethzResearchCollection:scopus a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "scopus"@en ;
+    skos:definition "Scopus EID / identifier (ethz.identifier.scopus)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/ethz#scopus> .
+
+ethzResearchCollection:scopus_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "scopus_id"@en ;
+    skos:definition "Scopus identifier from ethz.identifier.scopus (on works) or person.identifier.scopus-author-id (on persons)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/ethz#scopus> .
+
+ethzResearchCollection:nebis a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "nebis"@en ;
+    skos:definition "NEBIS Swiss library network catalog identifier."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/ethz#nebis> .
+
+ethzResearchCollection:funding_grant_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "funding_grant_id"@en ;
+    skos:definition "Grant or award identifier funding the deposited work (e.g. SNSF or Horizon Europe grant number)."@en ;
+    rdfs:range xsd:string .
+
+ethzResearchCollection:identifier a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "identifier"@en ;
+    skos:definition "Verbatim grant identifier in ethz-research-collection/schema.json ($defs.grants.identifier)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier .
+
+ethzResearchCollection:program a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "program"@en ;
+    skos:definition "Funding programme name in ethz-research-collection/schema.json ($defs.grants.program)."@en ;
+    rdfs:range xsd:string .
+
+ethzResearchCollection:funder a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "funder"@en ;
+    skos:definition "Funding organization name or linked Funder resource."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch <https://w3id.org/rete/ethz#funder>, schema:funder .
+
+ethzResearchCollection:files a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "files"@en ;
+    skos:definition "Attached File bitstream manifest entries for an Item."@en ;
+    rdfs:range ethzResearchCollection:File ;
+    skos:closeMatch <https://w3id.org/rete/ethz#hasFile> .
+
+ethzResearchCollection:hasFile a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasFile"@en ;
+    skos:definition "Links an ETH Item to a deposited File bitstream."@en ;
+    rdfs:domain ethzResearchCollection:Item ;
+    rdfs:range ethzResearchCollection:File ;
+    skos:exactMatch <https://w3id.org/rete/ethz#hasFile> .
+
+ethzResearchCollection:checksum a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "checksum"@en ;
+    skos:definition "Hex digest checksum (typically MD5) of a deposited File bitstream."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/ethz#checksum> .
+
+ethzResearchCollection:checksum_algorithm a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "checksum_algorithm"@en ;
+    skos:definition "Verbatim ethz-research-collection/schema.json ($defs.files.checksum_algorithm) hash algorithm name."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/ethz#checksumAlgorithm> .
+
+ethzResearchCollection:checksumAlgorithm a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "checksumAlgorithm"@en ;
+    skos:definition "Hash algorithm name (e.g. 'MD5') from rete/ethz#checksumAlgorithm."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/ethz#checksumAlgorithm> .
+
+ethzResearchCollection:mime_type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "mime_type"@en ;
+    skos:definition "IANA MIME media type of a deposited File bitstream (e.g. 'application/pdf', 'application/zip')."@en ;
+    rdfs:range xsd:string .
+
+ethzResearchCollection:mime a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "mime"@en ;
+    skos:definition "Verbatim ethz-research-collection/schema.json ($defs.files.mime) MIME media type."@en ;
+    rdfs:range xsd:string .
+
+ethzResearchCollection:size_bytes a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "size_bytes"@en ;
+    skos:definition "Size of a deposited File bitstream in bytes (string in Parquet schema.json, integer in REST/RDF)."@en ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch <https://w3id.org/rete/ethz#sizeBytes> .
+
+ethzResearchCollection:sizeBytes a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "sizeBytes"@en ;
+    skos:definition "File size in bytes from rete/ethz#sizeBytes."@en ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch <https://w3id.org/rete/ethz#sizeBytes> .
+
+ethzResearchCollection:download_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "download_url"@en ;
+    skos:definition "Direct download URL of a deposited File bitstream in ethz-research-collection/schema.json."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url ;
+    skos:exactMatch <https://w3id.org/rete/ethz#downloadURL> .
+
+ethzResearchCollection:downloadURL a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "downloadURL"@en ;
+    skos:definition "Direct bitstream download URL from rete/ethz#downloadURL."@en ;
+    rdfs:range xsd:anyURI ;
+    skos:exactMatch <https://w3id.org/rete/ethz#downloadURL> .
+
+ethzResearchCollection:bundle a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "bundle"@en ;
+    skos:definition "DSpace bundle name containing the File bitstream (e.g. 'ORIGINAL', 'TEXT', 'LICENSE')."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/ethz#bundle> .
+
+ethzResearchCollection:given_name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "given_name"@en ;
+    skos:definition "Person given name from person.givenName or eperson.firstname."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:givenName .
+
+ethzResearchCollection:family_name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "family_name"@en ;
+    skos:definition "Person family name from person.familyName or eperson.lastname."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:familyName .
+
+ethzResearchCollection:primary_affiliation a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "primary_affiliation"@en ;
+    skos:definition "Primary affiliation or ETH chair string from person.affiliation.name or person.department."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:department .
+
+ethzResearchCollection:position a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "position"@en ;
+    skos:definition "Academic role or eduPerson affiliation from oairecerif.person.position or person.edu.affiliation."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf org:role .
+
+ethzResearchCollection:biography a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "biography"@en ;
+    skos:definition "Researcher biography from person.biography or dc.description."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:biography .
+
+ethzResearchCollection:research_interests a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "research_interests"@en ;
+    skos:definition "Research interest keywords from person.researchInterests."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:keyword .
+
+ethzResearchCollection:profile_url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "profile_url"@en ;
+    skos:definition "ETH Research Collection person profile URL (https://www.research-collection.ethz.ch/entities/person/{uuid})."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url .
+
+ethzResearchCollection:acronym a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "acronym"@en ;
+    skos:definition "Organizational unit acronym from organization.identifier.acronym."@en ;
+    rdfs:range xsd:string .
+
+ethzResearchCollection:aliases a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "aliases"@en ;
+    skos:definition "Alternative unit names from organization.alternateName."@en ;
+    rdfs:range xsd:string .
+
+ethzResearchCollection:ror_id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ror_id"@en ;
+    skos:definition "Research Organization Registry (ROR) identifier (ETH Zurich is https://ror.org/05a28rw58)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:ror .
+
+ethzResearchCollection:unit_manager_name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "unit_manager_name"@en ;
+    skos:definition "Organizational unit head/manager name from cris.virtual.unitManager."@en ;
+    rdfs:range xsd:string .
+
+ethzResearchCollection:metadata a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "metadata"@en ;
+    skos:definition "DSpace 7.6 dotted metadata field map on REST item payloads."@en .
+
+ethzResearchCollection:inArchive a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "inArchive"@en ;
+    skos:definition "Whether the DSpace 7.6 item is archived."@en ;
+    rdfs:range xsd:boolean .
+
+ethzResearchCollection:discoverable a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "discoverable"@en ;
+    skos:definition "Whether the DSpace 7.6 item is publicly discoverable."@en ;
+    rdfs:range xsd:boolean .
+
+ethzResearchCollection:withdrawn a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "withdrawn"@en ;
+    skos:definition "Whether the DSpace 7.6 item has been withdrawn."@en ;
+    rdfs:range xsd:boolean .
+
+ethzResearchCollection:lastModified a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "lastModified"@en ;
+    skos:definition "ISO-8601 timestamp when the DSpace 7.6 item was last modified."@en ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf schema:dateModified .
+
+ethzResearchCollection:entityType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "entityType"@en ;
+    skos:definition "DSpace-CRIS entityType discriminator ('Publication', 'ResearchData', 'Person', 'OrgUnit', 'Journal')."@en ;
+    rdfs:range xsd:string .
+
+ethzResearchCollection:value a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "value"@en ;
+    skos:definition "Literal string value inside a DSpace MetadataValue entry."@en ;
+    rdfs:range xsd:string .
+
+ethzResearchCollection:authority a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "authority"@en ;
+    skos:definition "Authority key or target UUID inside a DSpace MetadataValue entry."@en ;
+    rdfs:range xsd:string .
+
+ethzResearchCollection:confidence a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "confidence"@en ;
+    skos:definition "Authority confidence integer inside a DSpace MetadataValue entry."@en ;
+    rdfs:range xsd:integer .
+
+ethzResearchCollection:place a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "place"@en ;
+    skos:definition "Zero-based ordering index inside a DSpace MetadataValue entry."@en ;
+    rdfs:range xsd:integer .
+
+ethzResearchCollection:relations a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "relations"@en ;
+    skos:definition "Related entity references or relation URIs attached to an ETH Research Collection item."@en ;
+    rdfs:range ethzResearchCollection:Entity ;
+    skos:closeMatch <https://w3id.org/rete/ethz#relatedEntity> .
+
+ethzResearchCollection:creator a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "creator"@en ;
+    skos:definition "Author Person linked to an ETH Item."@en ;
+    rdfs:domain ethzResearchCollection:Item ;
+    rdfs:range ethzResearchCollection:Person ;
+    rdfs:subPropertyOf schema:author ;
+    skos:exactMatch <https://w3id.org/rete/ethz#creator> .
+
+ethzResearchCollection:editor a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "editor"@en ;
+    skos:definition "Editor Person linked to an ETH Item."@en ;
+    rdfs:domain ethzResearchCollection:Item ;
+    rdfs:range ethzResearchCollection:Person ;
+    rdfs:subPropertyOf pulse:contributor ;
+    skos:exactMatch <https://w3id.org/rete/ethz#editor> .
+
+ethzResearchCollection:supervisor a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "supervisor"@en ;
+    skos:definition "Thesis supervisor Person linked to an ETH Item."@en ;
+    rdfs:domain ethzResearchCollection:Item ;
+    rdfs:range ethzResearchCollection:Person ;
+    rdfs:subPropertyOf pulse:contributor ;
+    skos:exactMatch <https://w3id.org/rete/ethz#supervisor> .
+
+ethzResearchCollection:affiliation a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "affiliation"@en ;
+    skos:definition "Affiliated ETH OrgUnit linked to an ETH Item."@en ;
+    rdfs:domain ethzResearchCollection:Item ;
+    rdfs:range ethzResearchCollection:OrgUnit ;
+    rdfs:subPropertyOf schema:sourceOrganization ;
+    skos:exactMatch <https://w3id.org/rete/ethz#affiliation> .
+
+ethzResearchCollection:funding a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "funding"@en ;
+    skos:definition "Grant funding an ETH Item."@en ;
+    rdfs:domain ethzResearchCollection:Item ;
+    rdfs:range ethzResearchCollection:Grant ;
+    skos:exactMatch <https://w3id.org/rete/ethz#funding> .
+
+ethzResearchCollection:relatedEntity a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "relatedEntity"@en ;
+    skos:definition "Generic DSpace entity-relationship link from an Item to a target Entity UUID."@en ;
+    rdfs:domain ethzResearchCollection:Item ;
+    rdfs:range ethzResearchCollection:Entity ;
+    skos:exactMatch <https://w3id.org/rete/ethz#relatedEntity> .
+
+ethzResearchCollection:isNewVersionOf a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "isNewVersionOf"@en ;
+    skos:definition "Indicates that this Item is a newer version of the target Entity."@en ;
+    rdfs:subPropertyOf ethzResearchCollection:relatedEntity ;
+    skos:exactMatch <https://w3id.org/rete/ethz#isNewVersionOf> .
+
+ethzResearchCollection:isPreviousVersionOf a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "isPreviousVersionOf"@en ;
+    skos:definition "Indicates that this Item is an older version of the target Entity."@en ;
+    rdfs:subPropertyOf ethzResearchCollection:relatedEntity ;
+    skos:exactMatch <https://w3id.org/rete/ethz#isPreviousVersionOf> .
+
+ethzResearchCollection:cites a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "cites"@en ;
+    skos:definition "Indicates that this Item cites the target Entity."@en ;
+    rdfs:subPropertyOf ethzResearchCollection:relatedEntity, pulse:references ;
+    skos:exactMatch <https://w3id.org/rete/ethz#cites> .
+
+ethzResearchCollection:isCitedBy a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "isCitedBy"@en ;
+    skos:definition "Indicates that this Item is cited by the target Entity."@en ;
+    rdfs:subPropertyOf ethzResearchCollection:relatedEntity ;
+    skos:exactMatch <https://w3id.org/rete/ethz#isCitedBy> .
+
+ethzResearchCollection:references a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "references"@en ;
+    skos:definition "Indicates that this Item references the target Entity."@en ;
+    rdfs:subPropertyOf ethzResearchCollection:relatedEntity, pulse:references ;
+    skos:exactMatch <https://w3id.org/rete/ethz#references> .
+
+ethzResearchCollection:isReferencedBy a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "isReferencedBy"@en ;
+    skos:definition "Indicates that this Item is referenced by the target Entity."@en ;
+    rdfs:subPropertyOf ethzResearchCollection:relatedEntity ;
+    skos:exactMatch <https://w3id.org/rete/ethz#isReferencedBy> .
+
+ethzResearchCollection:hasPart a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasPart"@en ;
+    skos:definition "Indicates that this Item includes the target Entity as a part."@en ;
+    rdfs:subPropertyOf ethzResearchCollection:relatedEntity ;
+    skos:exactMatch <https://w3id.org/rete/ethz#hasPart> .
+
+ethzResearchCollection:isPartOf a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "isPartOf"@en ;
+    skos:definition "Indicates that this Item is part of the target Entity."@en ;
+    rdfs:subPropertyOf ethzResearchCollection:relatedEntity ;
+    skos:exactMatch <https://w3id.org/rete/ethz#isPartOf> .
+
+ethzResearchCollection:isSupplementTo a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "isSupplementTo"@en ;
+    skos:definition "Indicates that this Item (e.g. ResearchData) supplements the target publication Entity."@en ;
+    rdfs:subPropertyOf ethzResearchCollection:relatedEntity ;
+    skos:exactMatch <https://w3id.org/rete/ethz#isSupplementTo> .
+
+ethzResearchCollection:isSupplementedBy a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "isSupplementedBy"@en ;
+    skos:definition "Indicates that this Item is supplemented by the target dataset/code Entity."@en ;
+    rdfs:subPropertyOf ethzResearchCollection:relatedEntity ;
+    skos:exactMatch <https://w3id.org/rete/ethz#isSupplementedBy> .

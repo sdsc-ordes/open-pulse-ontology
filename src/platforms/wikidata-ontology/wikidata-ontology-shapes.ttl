@@ -1,266 +1,178 @@
-@prefix wdo: <https://openpulse.science/ontology/platforms/wikidata-ontology#> .
+@prefix wikidataOntology: <https://openpulse.science/ontology/platforms/wikidata-ontology#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 
 # ---------------------------------------------------------
-# PLATFORM SHACL SHAPES — Wikidata Class Ontology Graph
+# PLATFORM SHACL SHAPES — Wikidata Class Ontology & Taxonomy
 # ---------------------------------------------------------
+# Standalone open shapes (sh:closed false, zero sh:minCount) validating the 4
+# verbatim Parquet/JSON Schema row objects (Classes, P279, Triplets, ClassCounts)
+# and the RDF taxonomy nodes (WikidataClass, WikidataProperty).
 
-wdo:WikidataClassShape
+wikidataOntology:ClassesShape
     a sh:NodeShape ;
-    sh:targetClass wdo:WikidataClass ;
+    sh:targetClass wikidataOntology:Classes ;
     sh:closed false ;
-    rdfs:label "Wikidata Class Shape"@en ;
-    rdfs:comment "Open SHACL shape validating Wikidata Class nodes in Wikidata Class Ontology Graph."@en ;
+    rdfs:label "Wikidata Ontology Classes Row Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim rows of classes.schema.json ({cls})."@en ;
     sh:property [
-        sh:path wdo:cls ;
+        sh:path wikidataOntology:cls ;
         sh:name "cls" ;
-        sh:description "Column 'cls' on WikidataClass in Wikidata Class Ontology Graph." ;
+        sh:or (
+            [ sh:datatype xsd:string ; sh:pattern "^https?://www\\.wikidata\\.org/entity/Q[1-9][0-9]*$" ]
+            [ sh:datatype xsd:anyURI ]
+        ) ;
+        sh:maxCount 1
+    ] .
+
+wikidataOntology:P279Shape
+    a sh:NodeShape ;
+    sh:targetClass wikidataOntology:P279 ;
+    sh:closed false ;
+    rdfs:label "Wikidata Ontology P279 Subclass Edge Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim rows of p279.schema.json ({subject, object})."@en ;
+    sh:property [
+        sh:path wikidataOntology:subject ;
+        sh:name "subject" ;
+        sh:or (
+            [ sh:datatype xsd:string ; sh:pattern "^https?://www\\.wikidata\\.org/entity/Q[1-9][0-9]*$" ]
+            [ sh:datatype xsd:anyURI ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path wikidataOntology:object ;
+        sh:name "object" ;
+        sh:or (
+            [ sh:datatype xsd:string ; sh:pattern "^https?://www\\.wikidata\\.org/entity/Q[1-9][0-9]*$" ]
+            [ sh:datatype xsd:anyURI ]
+        ) ;
+        sh:maxCount 1
+    ] .
+
+wikidataOntology:TripletsShape
+    a sh:NodeShape ;
+    sh:targetClass wikidataOntology:Triplets ;
+    sh:closed false ;
+    rdfs:label "Wikidata Ontology Triplets Row Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim rows of triplets.schema.json ({subject, predicate, object, language})."@en ;
+    sh:property [
+        sh:path wikidataOntology:subject ;
+        sh:name "subject" ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype xsd:anyURI ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path wikidataOntology:predicate ;
+        sh:name "predicate" ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype xsd:anyURI ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path wikidataOntology:object ;
+        sh:name "object" ;
         sh:datatype xsd:string ;
         sh:maxCount 1
     ] ;
     sh:property [
-        sh:path wdo:qid ;
-        sh:name "Wikidata QID" ;
-        sh:description "Canonical Q-identifier of the Wikidata class (e.g. Q2539)." ;
+        sh:path wikidataOntology:language ;
+        sh:name "language" ;
         sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+wikidataOntology:ClassCountsShape
+    a sh:NodeShape ;
+    sh:targetClass wikidataOntology:ClassCounts ;
+    sh:closed false ;
+    rdfs:label "Wikidata Ontology ClassCounts Row Shape"@en ;
+    rdfs:comment "Open SHACL shape validating verbatim rows of class_counts.schema.json ({cls, n})."@en ;
+    sh:property [
+        sh:path wikidataOntology:cls ;
+        sh:name "cls" ;
+        sh:or (
+            [ sh:datatype xsd:string ; sh:pattern "^https?://www\\.wikidata\\.org/entity/Q[1-9][0-9]*$" ]
+            [ sh:datatype xsd:anyURI ]
+        ) ;
         sh:maxCount 1
     ] ;
     sh:property [
-        sh:path wdo:subClassOf ;
-        sh:name "subclass of (P279)" ;
-        sh:description "Direct superclass in the Wikidata P279 class hierarchy." ;
-        sh:class wdo:WikidataClass
+        sh:path wikidataOntology:n ;
+        sh:name "n" ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 1 ;
+        sh:maxCount 1
+    ] .
+
+wikidataOntology:WikidataClassShape
+    a sh:NodeShape ;
+    sh:targetClass wikidataOntology:WikidataClass ;
+    sh:closed false ;
+    rdfs:label "Wikidata Taxonomy Class Shape"@en ;
+    rdfs:comment "Open SHACL shape validating WikidataClass nodes from <https://w3id.org/rete/wikidata-taxonomy>."@en ;
+    sh:property [
+        sh:path wikidataOntology:qid ;
+        sh:name "qid" ;
+        sh:datatype xsd:string ;
+        sh:pattern "^Q[1-9][0-9]*$" ;
+        sh:maxCount 1
     ] ;
     sh:property [
-        sh:path wdo:directInstanceCount ;
-        sh:name "direct instance count" ;
-        sh:description "Number of direct wdt:P31 instances of this class in the Wikidata truthy dump." ;
+        sh:path wikidataOntology:label ;
+        sh:name "label" ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] )
+    ] ;
+    sh:property [
+        sh:path wikidataOntology:description ;
+        sh:name "description" ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] )
+    ] ;
+    sh:property [
+        sh:path wikidataOntology:altLabel ;
+        sh:name "altLabel" ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] )
+    ] ;
+    sh:property [
+        sh:path wikidataOntology:instanceCount ;
+        sh:name "instanceCount" ;
         sh:datatype xsd:integer ;
         sh:minInclusive 0 ;
         sh:maxCount 1
     ] ;
     sh:property [
-        sh:path wdo:wikidataEntityKind ;
-        sh:name "Wikidata entity kind" ;
-        sh:description "Identifies the Wikidata entity namespace kind." ;
-        sh:class wdo:WikidataEntityKindEnumeration
-    ] ;
-    sh:property [
-        sh:path wdo:prefLabel ;
-        sh:name "preferred label" ;
-        sh:description "Multilingual human-readable label of the Wikidata class or property." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path wdo:description ;
-        sh:name "description" ;
-        sh:description "Multilingual short disambiguating description from Wikidata." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path wdo:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in Wikidata Class Ontology Graph." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
+        sh:path wikidataOntology:subClassOf ;
+        sh:name "subClassOf" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node wikidataOntology:WikidataClassShape
     ] .
 
-wdo:SubclassEdgeShape
+wikidataOntology:WikidataPropertyShape
     a sh:NodeShape ;
-    sh:targetClass wdo:SubclassEdge ;
+    sh:targetClass wikidataOntology:WikidataProperty ;
     sh:closed false ;
-    rdfs:label "Subclass Edge Shape"@en ;
-    rdfs:comment "Open SHACL shape validating Subclass Edge nodes in Wikidata Class Ontology Graph."@en ;
+    rdfs:label "Wikidata Taxonomy Property Shape"@en ;
+    rdfs:comment "Open SHACL shape validating WikidataProperty nodes (wd:P* / wdt:P*)."@en ;
     sh:property [
-        sh:path wdo:subject ;
-        sh:name "subject" ;
-        sh:description "Column 'subject' on SubclassEdge in Wikidata Class Ontology Graph." ;
+        sh:path wikidataOntology:pid ;
+        sh:name "pid" ;
         sh:datatype xsd:string ;
+        sh:pattern "^P[1-9][0-9]*$" ;
         sh:maxCount 1
     ] ;
     sh:property [
-        sh:path wdo:object ;
-        sh:name "object" ;
-        sh:description "Column 'object' on SubclassEdge in Wikidata Class Ontology Graph." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
+        sh:path wikidataOntology:label ;
+        sh:name "label" ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] )
     ] ;
     sh:property [
-        sh:path wdo:subclassNode ;
-        sh:name "subclass node" ;
-        sh:description "Child Wikidata class on a wdt:P279 subclass edge." ;
-        sh:class wdo:WikidataClass
-    ] ;
-    sh:property [
-        sh:path wdo:superclassNode ;
-        sh:name "superclass node" ;
-        sh:description "Parent Wikidata class on a wdt:P279 subclass edge." ;
-        sh:class wdo:WikidataClass
-    ] ;
-    sh:property [
-        sh:path wdo:prefLabel ;
-        sh:name "preferred label" ;
-        sh:description "Multilingual human-readable label of the Wikidata class or property." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path wdo:description ;
+        sh:path wikidataOntology:description ;
         sh:name "description" ;
-        sh:description "Multilingual short disambiguating description from Wikidata." ;
-        sh:datatype xsd:string
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] )
     ] ;
     sh:property [
-        sh:path wdo:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in Wikidata Class Ontology Graph." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] .
-
-wdo:EntityStatementShape
-    a sh:NodeShape ;
-    sh:targetClass wdo:EntityStatement ;
-    sh:closed false ;
-    rdfs:label "Entity Statement Shape"@en ;
-    rdfs:comment "Open SHACL shape validating Entity Statement nodes in Wikidata Class Ontology Graph."@en ;
-    sh:property [
-        sh:path wdo:subject ;
-        sh:name "subject" ;
-        sh:description "Column 'subject' on SubclassEdge in Wikidata Class Ontology Graph." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path wdo:object ;
-        sh:name "object" ;
-        sh:description "Column 'object' on SubclassEdge in Wikidata Class Ontology Graph." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path wdo:predicate ;
-        sh:name "predicate" ;
-        sh:description "Column 'predicate' on EntityStatement in Wikidata Class Ontology Graph." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path wdo:language ;
-        sh:name "language" ;
-        sh:description "BCP-47 tag for monolingual text" ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path wdo:statementSubject ;
-        sh:name "statement subject" ;
-        sh:description "Wikidata class described by the statement triple." ;
-        sh:class wdo:WikidataClass
-    ] ;
-    sh:property [
-        sh:path wdo:statementProperty ;
-        sh:name "statement property" ;
-        sh:description "Wikidata property predicate of the statement triple." ;
-        sh:class wdo:WikidataProperty
-    ] ;
-    sh:property [
-        sh:path wdo:prefLabel ;
-        sh:name "preferred label" ;
-        sh:description "Multilingual human-readable label of the Wikidata class or property." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path wdo:description ;
-        sh:name "description" ;
-        sh:description "Multilingual short disambiguating description from Wikidata." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path wdo:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in Wikidata Class Ontology Graph." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] .
-
-wdo:ClassInstanceCountShape
-    a sh:NodeShape ;
-    sh:targetClass wdo:ClassInstanceCount ;
-    sh:closed false ;
-    rdfs:label "Class Instance Count Shape"@en ;
-    rdfs:comment "Open SHACL shape validating Class Instance Count nodes in Wikidata Class Ontology Graph."@en ;
-    sh:property [
-        sh:path wdo:cls ;
-        sh:name "cls" ;
-        sh:description "Column 'cls' on WikidataClass in Wikidata Class Ontology Graph." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path wdo:n ;
-        sh:name "n" ;
-        sh:description "Column 'n' on ClassInstanceCount in Wikidata Class Ontology Graph." ;
-        sh:datatype xsd:integer ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path wdo:countedClass ;
-        sh:name "counted class" ;
-        sh:description "Wikidata class whose direct instance count is recorded." ;
-        sh:class wdo:WikidataClass
-    ] ;
-    sh:property [
-        sh:path wdo:prefLabel ;
-        sh:name "preferred label" ;
-        sh:description "Multilingual human-readable label of the Wikidata class or property." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path wdo:description ;
-        sh:name "description" ;
-        sh:description "Multilingual short disambiguating description from Wikidata." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path wdo:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in Wikidata Class Ontology Graph." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] .
-
-wdo:WikidataPropertyShape
-    a sh:NodeShape ;
-    sh:targetClass wdo:WikidataProperty ;
-    sh:closed false ;
-    rdfs:label "Wikidata Property Shape"@en ;
-    rdfs:comment "Open SHACL shape validating Wikidata Property nodes in Wikidata Class Ontology Graph."@en ;
-    sh:property [
-        sh:path wdo:propertyId ;
-        sh:name "Wikidata PID" ;
-        sh:description "Canonical P-identifier of the Wikidata property (e.g. P279)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path wdo:prefLabel ;
-        sh:name "preferred label" ;
-        sh:description "Multilingual human-readable label of the Wikidata class or property." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path wdo:description ;
-        sh:name "description" ;
-        sh:description "Multilingual short disambiguating description from Wikidata." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path wdo:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in Wikidata Class Ontology Graph." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
+        sh:path wikidataOntology:altLabel ;
+        sh:name "altLabel" ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] )
     ] .

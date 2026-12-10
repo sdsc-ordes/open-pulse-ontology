@@ -1,4 +1,5 @@
-@prefix swb: <https://openpulse.science/ontology/platforms/swissubase#> .
+@prefix swissUbase: <https://openpulse.science/ontology/platforms/swissubase#> .
+@prefix reteSu: <https://w3id.org/rete/swissubase#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -7,1119 +8,869 @@
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix schema: <http://schema.org/> .
 @prefix org: <http://www.w3.org/ns/org#> .
-@prefix foaf: <http://xmlns.com/foaf/0.1/> .
-@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix time: <http://www.w3.org/2006/time#> .
 @prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
-@prefix scholar: <https://w3id.org/rete/scholar#> .
-@prefix dcat: <http://www.w3.org/ns/dcat#> .
 
 # ---------------------------------------------------------
-# PLATFORM ONTOLOGY DEFINITIONS — SWISSUbase Research Data Catalogue
+# PLATFORM ONTOLOGY DEFINITIONS — SWISSUbase Public Catalogue API
 # ---------------------------------------------------------
 
 <https://openpulse.science/ontology/platforms/swissubase#> a owl:Ontology ;
-    dct:title "Open Pulse Platform Ontology - SWISSUbase Research Data Catalogue" ;
-    dct:abstract "Platform ontology uniting the Rete SWISSUbase DDI/multilingual ontology, Parquet JSON schemas, and Open Pulse's SWISSUbase DuckDB store: social-sciences, linguistics, and humanities research studies, versioned citable datasets, dataset files, domain metadata blocks, researchers, partner institutions, and vector chunks." ;
+    dct:title "Open Pulse Platform Ontology - SWISSUbase Catalogue API" ;
+    dct:abstract "Source-faithful ontology mirroring verbatim camelCase JSON wire payloads of the SWISSUbase public research-data catalogue API (/api/public/catalogue/...) for social sciences, linguistics, and humanities research studies, citable datasets and dataset versions, data files, DDI domain metadata blocks, authors/investigators, affiliated institutions, funding agencies, data service units (FORS, DaSCH, UNINE, UZH/LaRS), and multilingual controlled vocabulary facets, aligned with Rete SWISSUbase and Open Pulse." ;
     dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
-    rdfs:seeAlso <https://www.swissubase.ch/>, <https://w3id.org/rete/swissubase#>, <https://open-pulse.epfl.ch/ontology#> ;
+    rdfs:seeAlso <https://www.swissubase.ch/en/>, <https://www.re3data.org/repository/r3d100013746>, <https://w3id.org/rete/swissubase#>, <https://open-pulse.epfl.ch/ontology#> ;
     owl:versionInfo "v3.1.0-develop"^^xsd:string .
 
-# Classes
-swb:Concept a rdfs:Class, owl:Class ;
-    skos:prefLabel "SWISSUbase concept"@en ;
-    skos:definition "A term from a SWISSUbase controlled vocabulary (facet)."@en ;
-    rdfs:subClassOf skos:Concept ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#Concept> .
+# ---------------------------------------------------------
+# CLASSES (PascalCase per SWISSUbase API object; zero DB tables)
+# ---------------------------------------------------------
 
-swb:Country a rdfs:Class, owl:Class ;
-    skos:prefLabel "Country / geographic area"@en ;
-    skos:definition "Country / geographic area entity in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:subClassOf swb:Concept ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#Country> .
+swissUbase:Study a rdfs:Class, owl:Class ;
+    skos:prefLabel "SWISSUbase Study"@en ;
+    skos:definition "Research study resource (UI label 'Project') returned by SWISSUbase catalogue search-studies, overview-block, and main endpoints."@en ;
+    rdfs:subClassOf schema:Project ;
+    skos:exactMatch reteSu:Study .
 
-swb:DataServiceUnit a rdfs:Class, owl:Class ;
-    skos:prefLabel "Data Service Unit"@en ;
-    skos:definition "A SWISSUbase Data Service Unit that curates and distributes data: FORS, DaSCH, UNINE data service, or LaRS (Language Repository of Switzerland, UZH)."@en ;
-    rdfs:subClassOf scholar:Organization ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#DataServiceUnit> .
+swissUbase:Dataset a rdfs:Class, owl:Class ;
+    skos:prefLabel "SWISSUbase Citable Dataset"@en ;
+    skos:definition "Version-independent citable dataset produced by a SWISSUbase Study, identified by its DataCite concept DOI (prefix 10.48573)."@en ;
+    rdfs:subClassOf schema:Dataset, pulse:Deposit ;
+    skos:exactMatch reteSu:Dataset .
 
-swb:Dataset a rdfs:Class, owl:Class ;
-    skos:prefLabel "Dataset"@en ;
-    skos:definition "A citable SWISSUbase dataset, version-independent, identified by its canonical DataCite concept DOI (prefix 10.48573) and minted at https://doi.org/{doi}. DataCite-based (dcite:Resource) and a scholarly work (scholar:Work); catalogued as a dcat:Dataset. Its concrete versions are su:DatasetVersion, each dcterms:isVersionOf this."@en ;
-    rdfs:subClassOf dcat:Dataset, <https://w3id.org/rete/datacite#Resource>, scholar:Work, schema:Dataset, pulse:Deposit ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#Dataset> .
+swissUbase:DatasetVersion a rdfs:Class, owl:Class ;
+    skos:prefLabel "SWISSUbase Dataset Version"@en ;
+    skos:definition "Concrete published version of a SWISSUbase Dataset carrying its own version number, publication/embargo dates, usage license, DDI domain metadata, and data files."@en ;
+    rdfs:subClassOf schema:Dataset, pulse:Deposit ;
+    skos:exactMatch reteSu:DatasetVersion .
 
-swb:DatasetVersion a rdfs:Class, owl:Class ;
-    skos:prefLabel "Dataset version"@en ;
-    skos:definition "One published version of a su:Dataset (its own version number, publication/embargo dates, files, DDI metadata and usage licence). `dcterms:isVersionOf` the citable dataset. The legacy FORS DOI (prefix 10.23662, version-specific) hangs here."@en ;
-    rdfs:subClassOf dcat:Dataset, prov:Entity ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#DatasetVersion> .
+swissUbase:DataFile a rdfs:Class, owl:Class ;
+    skos:prefLabel "SWISSUbase Data File"@en ;
+    skos:definition "File entry attached inside a SWISSUbase DatasetVersion file structure."@en ;
+    rdfs:subClassOf schema:MediaObject ;
+    skos:exactMatch reteSu:File .
 
-swb:Discipline a rdfs:Class, owl:Class ;
-    skos:prefLabel "Research discipline"@en ;
-    skos:definition "Research discipline entity in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:subClassOf swb:Concept ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#Discipline> .
+swissUbase:DomainMetadata a rdfs:Class, owl:Class ;
+    skos:prefLabel "SWISSUbase Domain Metadata Block"@en ;
+    skos:definition "DDI-style domain-specific metadata block attached to a DatasetVersion (collection method, data type, consent, collector codes)."@en ;
+    skos:exactMatch reteSu:DomainMetadata .
 
-swb:DomainMetadata a rdfs:Class, owl:Class ;
-    skos:prefLabel "Domain metadata block"@en ;
-    skos:definition "A DDI-style domain-specific metadata block on a dataset version (data collection, variables/values, curation). Carries coded values (data type, time method, data collector, consent) whose code→label vocabulary is member-gated, so codes are kept as integers."@en ;
-    rdfs:subClassOf prov:Entity ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#DomainMetadata> .
+swissUbase:Author a rdfs:Class, owl:Class ;
+    skos:prefLabel "SWISSUbase Author / Researcher"@en ;
+    skos:definition "Researcher entry (principal investigator, author, or former collaborator) returned in study overview-block persons[] / authors[]."@en ;
+    rdfs:subClassOf schema:Person, pulse:PlatformProfile .
 
-swb:File a rdfs:Class, owl:Class ;
-    skos:prefLabel "File"@en ;
-    skos:definition "A file inside a dataset version (name/path only in the public metadata; the bytes are governed by the version's usage licence and usually require a download contract)."@en ;
-    rdfs:subClassOf dcat:Distribution, schema:MediaObject ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#File> .
-
-swb:FundingSource a rdfs:Class, owl:Class ;
-    skos:prefLabel "Funding source"@en ;
-    skos:definition "Funding source entity in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:subClassOf swb:Concept ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#FundingSource> .
-
-swb:LicenseType a rdfs:Class, owl:Class ;
-    skos:prefLabel "Licence type"@en ;
-    skos:definition "Licence type entity in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:subClassOf swb:Concept ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#LicenseType> .
-
-swb:MetadataSchema a rdfs:Class, owl:Class ;
-    skos:prefLabel "Metadata schema"@en ;
-    skos:definition "Metadata schema entity in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:subClassOf swb:Concept ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#MetadataSchema> .
-
-swb:Study a rdfs:Class, owl:Class ;
-    skos:prefLabel "Study"@en ;
-    skos:definition "A SWISSUbase research study: the study/activity described in the catalogue, identified by a reference number and a study version, that grouped and produced one or more datasets. Mapped to scholar:Project so it unifies with CORDIS and OpenAIRE projects."@en ;
-    rdfs:subClassOf scholar:Project, schema:Project, schema:CreativeWork ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#Study> .
-
-swb:DomainMetadataBlock a rdfs:Class, owl:Class ;
-    skos:prefLabel "Domain Metadata Block"@en ;
-    skos:definition "1,715 rows."@en .
-
-swb:DatasetFile a rdfs:Class, owl:Class ;
-    skos:prefLabel "Dataset File"@en ;
-    skos:definition "1,079,488 rows."@en .
-
-swb:EmbargoedDataset a rdfs:Class, owl:Class ;
-    skos:prefLabel "Embargoed Dataset"@en ;
-    skos:definition "2,217 rows."@en .
-
-swb:VocabularyHierarchy a rdfs:Class, owl:Class ;
-    skos:prefLabel "Vocabulary Hierarchy"@en ;
-    skos:definition "15,817 rows."@en .
-
-swb:MetadataSchemaBlock a rdfs:Class, owl:Class ;
-    skos:prefLabel "Metadata Schema Block"@en ;
-    skos:definition "13 rows."@en .
-
-swb:MetadataSchemaType a rdfs:Class, owl:Class ;
-    skos:prefLabel "Metadata Schema Type"@en ;
-    skos:definition "11 rows."@en .
-
-swb:StudyDatasetLink a rdfs:Class, owl:Class ;
-    skos:prefLabel "Study Dataset Link"@en ;
-    skos:definition "1,364 rows."@en .
-
-swb:ControlledTerm a rdfs:Class, owl:Class ;
-    skos:prefLabel "Controlled Term"@en ;
-    skos:definition "1,836 rows."@en .
-
-swb:Person a rdfs:Class, owl:Class ;
-    skos:prefLabel "Person"@en ;
-    skos:definition "Entity class corresponding to the 'persons' relational store table in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:subClassOf schema:Person .
-
-swb:Institution a rdfs:Class, owl:Class ;
-    skos:prefLabel "Institution"@en ;
-    skos:definition "Entity class corresponding to the 'institutions' relational store table in SWISSUbase Research Data Catalogue."@en ;
+swissUbase:Institution a rdfs:Class, owl:Class ;
+    skos:prefLabel "SWISSUbase Affiliated Institution"@en ;
+    skos:definition "Partner university or research organization entry returned in study overview-block institutions[]."@en ;
     rdfs:subClassOf org:Organization .
 
-swb:StudyPersonRole a rdfs:Class, owl:Class ;
-    skos:prefLabel "Study Person Role"@en ;
-    skos:definition "Entity class corresponding to the 'study_persons' relational store table in SWISSUbase Research Data Catalogue."@en .
+swissUbase:Address a rdfs:Class, owl:Class ;
+    skos:prefLabel "SWISSUbase Institution Address"@en ;
+    skos:definition "Nested postal address object returned under institution.mainAddress."@en ;
+    rdfs:subClassOf schema:PostalAddress .
 
-swb:StudyInstitution a rdfs:Class, owl:Class ;
-    skos:prefLabel "Study Institution"@en ;
-    skos:definition "Entity class corresponding to the 'study_institutions' relational store table in SWISSUbase Research Data Catalogue."@en .
+swissUbase:FundingAgency a rdfs:Class, owl:Class ;
+    skos:prefLabel "SWISSUbase Funding Agency Reference"@en ;
+    skos:definition "Funding agency and grant reference attached to a SWISSUbase Study in fundingAgencies[]."@en ;
+    rdfs:subClassOf org:Organization ;
+    skos:closeMatch reteSu:FundingSource .
 
-swb:Chunk a rdfs:Class, owl:Class ;
-    skos:prefLabel "Chunk"@en ;
-    skos:definition "Entity class corresponding to the 'chunks' relational store table in SWISSUbase Research Data Catalogue."@en .
+swissUbase:DataServiceUnit a rdfs:Class, owl:Class ;
+    skos:prefLabel "SWISSUbase Data Service Unit"@en ;
+    skos:definition "National or institutional Data Service Unit curating a SWISSUbase study (FORS, DaSCH, UNINE, or UZH/LaRS)."@en ;
+    rdfs:subClassOf org:Organization ;
+    skos:exactMatch reteSu:DataServiceUnit .
 
-# Properties
-swb:accessLevel a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "access level"@en ;
-    skos:definition "Usage-licence access level of the version: 'restricted' or 'open'."@en ;
-    rdfs:domain swb:DatasetVersion ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf dct:accessRights ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#accessLevel> .
+swissUbase:VersionNumber a rdfs:Class, owl:Class ;
+    skos:prefLabel "SWISSUbase Version Number"@en ;
+    skos:definition "Structured major/minor version object returned under study overview-block versionNumber."@en .
 
-swb:canonicalDoi a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "DOI"@en ;
-    skos:definition "The SWISSUbase canonical DataCite concept DOI (prefix 10.48573), bare & lowercased. The dataset's instance IRI is https://doi.org/{value}."@en ;
-    rdfs:domain swb:Dataset ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf scholar:doi ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#canonicalDoi> .
+swissUbase:VocabularyConcept a rdfs:Class, owl:Class ;
+    skos:prefLabel "SWISSUbase Vocabulary Concept"@en ;
+    skos:definition "Multilingual controlled-vocabulary facet term returned by the SWISSUbase catalogue facets API (disciplines, geographic coverage, funding sources, license types, metadata schemas)."@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:exactMatch reteSu:Concept .
 
-swb:configBlockId a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "config block id"@en ;
-    skos:definition "Config block id property in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:range xsd:integer ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#configBlockId> .
+# ---------------------------------------------------------
+# PROPERTIES — Verbatim SWISSUbase CamelCase JSON Wire Keys
+# ---------------------------------------------------------
 
-swb:consentOfRespondents a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "consent of respondents"@en ;
-    skos:definition "Consent of respondents property in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:range xsd:boolean ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#consentOfRespondents> .
+# --- Study & Hierarchy Identifiers ---
 
-swb:country a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "country / geographic coverage"@en ;
-    skos:definition "Geographic coverage of a study. Not populated in the public metadata-only snapshot."@en ;
-    rdfs:domain swb:Study ;
-    rdfs:range swb:Country ;
-    rdfs:subPropertyOf dct:spatial ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#country> .
-
-swb:dataAvailability a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "data availability statement"@en ;
-    skos:definition "Data availability statement property in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf dct:accessRights ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#dataAvailability> .
-
-swb:dataCollectorCode a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "data collector code"@en ;
-    skos:definition "Data collector code property in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:DomainMetadata ;
-    rdfs:range xsd:integer ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#dataCollectorCode> .
-
-swb:dataServiceUnit a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "data service unit"@en ;
-    skos:definition "The DSU responsible for a study. Not populated in the public metadata-only snapshot."@en ;
-    rdfs:domain swb:Study ;
-    rdfs:range swb:DataServiceUnit ;
-    rdfs:subPropertyOf dct:publisher ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#dataServiceUnit> .
-
-swb:dataTypeCode a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "data type code"@en ;
-    skos:definition "Data type code property in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:DomainMetadata ;
-    rdfs:range xsd:integer ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#dataTypeCode> .
-
-swb:dataUrl a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "external data URL"@en ;
-    skos:definition "External data url property in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:range xsd:anyURI ;
-    rdfs:subPropertyOf foaf:page ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#dataUrl> .
-
-swb:dataVisualization a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "data visualization URL"@en ;
-    skos:definition "Data visualization url property in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:range xsd:anyURI ;
-    rdfs:subPropertyOf foaf:page ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#dataVisualization> .
-
-swb:datasetOf a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "dataset of"@en ;
-    skos:definition "Dataset of property in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Dataset ;
-    rdfs:range swb:Study ;
-    rdfs:subPropertyOf dct:isPartOf ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#datasetOf> .
-
-swb:datasetReferenceNumber a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "dataset reference number"@en ;
-    skos:definition "Dataset reference number property in SWISSUbase Research Data Catalogue."@en ;
+swissUbase:studyVersionId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "studyVersionId"@en ;
+    skos:definition "Numeric study-version identifier used in SWISSUbase catalogue URLs (/catalogue/studies/{studyVersionId})."@en ;
+    rdfs:domain swissUbase:Study ;
     rdfs:range xsd:integer ;
     rdfs:subPropertyOf dct:identifier ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#datasetReferenceNumber> .
+    skos:exactMatch reteSu:studyVersionId ;
+    skos:closeMatch pulse:platformInternalId .
 
-swb:datasetVersionId a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "dataset version id"@en ;
-    skos:definition "Dataset version id property in SWISSUbase Research Data Catalogue."@en ;
+swissUbase:studyId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "studyId"@en ;
+    skos:definition "Internal numeric study entity identifier on SWISSUbase catalogue payloads."@en ;
+    rdfs:domain swissUbase:Study ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf dct:identifier .
+
+swissUbase:referenceNumber a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "referenceNumber"@en ;
+    skos:definition "Stable public catalogue study reference number ('Ref.') displayed in the SWISSUbase UI."@en ;
+    rdfs:domain swissUbase:Study ;
     rdfs:range xsd:integer ;
     rdfs:subPropertyOf dct:identifier ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#datasetVersionId> .
+    skos:exactMatch reteSu:referenceNumber .
 
-swb:datasetVersionUUID a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "dataset version UUID"@en ;
-    skos:definition "Dataset version uuid property in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf dct:identifier ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#datasetVersionUUID> .
-
-swb:datasetsCount a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "datasets count"@en ;
-    skos:definition "Datasets count property in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Study ;
-    rdfs:range xsd:integer ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#datasetsCount> .
-
-swb:depositPolicyCode a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "deposit policy"@en ;
-    skos:definition "Deposit policy code, e.g. 'data-metadata' or 'metadata'."@en ;
-    rdfs:domain swb:DatasetVersion ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#depositPolicyCode> .
-
-swb:discipline a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "discipline"@en ;
-    skos:definition "Research discipline of a study. Not populated in the public metadata-only snapshot."@en ;
-    rdfs:domain swb:Study ;
-    rdfs:range swb:Discipline ;
-    rdfs:subPropertyOf dct:subject ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#discipline> .
-
-swb:documentationRemarks a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "documentation remarks"@en ;
-    skos:definition "Documentation remarks property in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf dct:description ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#documentationRemarks> .
-
-swb:embargoEndDate a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "embargo end date"@en ;
-    skos:definition "Date the version becomes / became available after embargo."@en ;
-    rdfs:range xsd:date ;
-    rdfs:subPropertyOf dct:available ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#embargoEndDate> .
-
-swb:errata a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "errata"@en ;
-    skos:definition "Errata property in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf dct:description ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#errata> .
-
-swb:fileName a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "file name"@en ;
-    skos:definition "File name property in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:File ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf schema:name ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#fileName> .
-
-swb:filePath a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "file path"@en ;
-    skos:definition "File path property in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:File ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#filePath> .
-
-swb:financedBy a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "financed by"@en ;
-    skos:definition "Funding source of a study. Not populated in the public metadata-only snapshot."@en ;
-    rdfs:domain swb:Study ;
-    rdfs:range swb:FundingSource ;
-    rdfs:subPropertyOf dct:subject ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#financedBy> .
-
-swb:forsDoi a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "FORS DOI"@en ;
-    skos:definition "The legacy, version-specific FORS DataCite DOI (prefix 10.23662, e.g. FORS-DS-101-1), bare & lowercased."@en ;
-    rdfs:domain swb:DatasetVersion ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf scholar:doi ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#forsDoi> .
-
-swb:hasDataset a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "has dataset"@en ;
-    skos:definition "Links a study to a (citable) dataset it produced, from the catalogue hierarchy."@en ;
-    rdfs:domain swb:Study ;
-    rdfs:range swb:Dataset ;
-    rdfs:subPropertyOf dct:hasPart ;
-    owl:inverseOf swb:datasetOf ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#hasDataset> .
-
-swb:hasDomainMetadata a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "has domain metadata"@en ;
-    skos:definition "Has domain metadata property in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:DatasetVersion ;
-    rdfs:range swb:DomainMetadata ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#hasDomainMetadata> .
-
-swb:hasFile a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "has file"@en ;
-    skos:definition "A file contained in the dataset version."@en ;
-    rdfs:domain swb:DatasetVersion ;
-    rdfs:range swb:File ;
-    rdfs:subPropertyOf dcat:distribution ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#hasFile> .
-
-swb:hasVersion a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "has version"@en ;
-    skos:definition "Links a citable dataset to one of its published versions."@en ;
-    rdfs:domain swb:Dataset ;
-    rdfs:range swb:DatasetVersion ;
-    rdfs:subPropertyOf dct:hasVersion ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#hasVersion> .
-
-swb:isLatestInOwnStatus a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "is latest in own status"@en ;
-    skos:definition "Is latest in own status property in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:range xsd:boolean ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#isLatestInOwnStatus> .
-
-swb:isLatestOverall a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "is latest overall"@en ;
-    skos:definition "Is latest overall property in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:range xsd:boolean ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#isLatestOverall> .
-
-swb:languageCode a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "metadata language"@en ;
-    skos:definition "Primary language of the version's descriptive metadata (ISO 639-1)."@en ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf dct:language ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#languageCode> .
-
-swb:latestPublishedDoi a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "latest published DOI"@en ;
-    skos:definition "Latest published doi property in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf scholar:doi ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#latestPublishedDoi> .
-
-swb:licenseIconCode a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "licence type"@en ;
-    skos:definition "Licence type code: 'restricted', a Creative Commons variant (by, by-sa, by-nc, by-nc-sa, by-nc-nd, by-nd), 'public' or 'public-domain'. For CC versions dcterms:license also carries the canonical CC licence URI."@en ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf dct:accessRights ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#licenseIconCode> .
-
-swb:licenseType a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "licence type"@en ;
-    skos:definition "Coarse licence type of a study's data (open / restricted / mixed)."@en ;
-    rdfs:domain swb:Study ;
-    rdfs:range swb:LicenseType ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#licenseType> .
-
-swb:md5 a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "MD5 checksum"@en ;
-    skos:definition "Md5 checksum property in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#md5> .
-
-swb:mediaCode a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "media code"@en ;
-    skos:definition "Coded medium of the data (references the member-gated media vocabulary)."@en ;
-    rdfs:domain swb:DomainMetadata ;
-    rdfs:range xsd:integer ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#mediaCode> .
-
-swb:metadataSchema a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "metadata schema"@en ;
-    skos:definition "The SWISSUbase metadata schema the dataset was described with (social-sciences, linguistics, humanities, other)."@en ;
-    rdfs:domain swb:Dataset ;
-    rdfs:range swb:MetadataSchema ;
-    rdfs:subPropertyOf dct:conformsTo ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#metadataSchema> .
-
-swb:otherDataCollectorText a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "other data collector (free text)"@en ;
-    skos:definition "Other data collector (free text) property in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:DomainMetadata ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#otherDataCollectorText> .
-
-swb:permissionCode a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "permission"@en ;
-    skos:definition "Download permission: 'none' (open download) or 'with-agreement-author' (a bilateral download contract is required)."@en ;
-    rdfs:domain swb:DatasetVersion ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#permissionCode> .
-
-swb:publicationDate a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "publication date"@en ;
-    skos:definition "Publication date property in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:range xsd:date ;
-    rdfs:subPropertyOf dct:issued ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#publicationDate> .
-
-swb:referenceNumber a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "reference number"@en ;
-    skos:definition "Stable study reference number (the 'Ref.' shown in the catalogue)."@en ;
-    rdfs:domain swb:Study ;
+swissUbase:studyRef a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "studyRef"@en ;
+    skos:definition "Study reference number linking a Study, DatasetVersion, or DataFile in the catalogue hierarchy."@en ;
     rdfs:range xsd:integer ;
     rdfs:subPropertyOf dct:identifier ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#referenceNumber> .
+    skos:exactMatch reteSu:referenceNumber .
 
-swb:resourceTypeCode a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "resource type code"@en ;
-    skos:definition "Resource type code property in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:DomainMetadata ;
-    rdfs:range xsd:integer ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#resourceTypeCode> .
-
-swb:statusCode a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "status"@en ;
-    skos:definition "Publication status of the version (e.g. 'published')."@en ;
+swissUbase:studyVersionNumber a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "studyVersionNumber"@en ;
+    skos:definition "Version number of the SWISSUbase Study."@en ;
     rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#statusCode> .
+    skos:closeMatch pulse:version .
 
-swb:studyVersionId a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "study version id"@en ;
-    skos:definition "Study version id property in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Study ;
-    rdfs:range xsd:integer ;
-    rdfs:subPropertyOf dct:identifier ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#studyVersionId> .
-
-swb:timeMethodCode a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "time method code"@en ;
-    skos:definition "Time method code property in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:DomainMetadata ;
-    rdfs:range xsd:integer ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#timeMethodCode> .
-
-swb:versionLabel a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "version"@en ;
-    skos:definition "Human version label, e.g. '1.0'."@en ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf schema:version ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#versionLabel> .
-
-swb:versionNotes a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "version notes"@en ;
-    skos:definition "Version notes property in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf dct:description ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#versionNotes> .
-
-swb:withdrawalDate a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "withdrawal date"@en ;
-    skos:definition "Withdrawal date property in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:range xsd:date ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#withdrawalDate> .
-
-swb:withdrawalReasonCode a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "withdrawal reason"@en ;
-    skos:definition "Withdrawal reason property in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/swissubase#withdrawalReasonCode> .
-
-swb:schemaVersion a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "schema version"@en ;
-    skos:definition "Column 'schemaVersion' on DomainMetadataBlock in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:DomainMetadataBlock ;
-    rdfs:range xsd:string .
-
-swb:dataType a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "data type"@en ;
-    skos:definition "Column 'dataType' on DomainMetadataBlock in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:DomainMetadataBlock ;
+swissUbase:studyVer a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "studyVer"@en ;
+    skos:definition "Numeric study version identifier in the SWISSUbase study-dataset-file hierarchy."@en ;
     rdfs:range xsd:integer .
 
-swb:timeMethod a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "time method"@en ;
-    skos:definition "Column 'timeMethod' on DomainMetadataBlock in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:DomainMetadataBlock ;
-    rdfs:range xsd:integer .
+# --- Study Descriptive & Lifecycle Properties ---
 
-swb:dataCollector a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "data collector"@en ;
-    skos:definition "Column 'dataCollector' on DomainMetadataBlock in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:DomainMetadataBlock ;
-    rdfs:range xsd:integer .
+swissUbase:title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "title"@en ;
+    skos:definition "Study or dataset title string (or localized language map {'en': ..., 'de': ..., 'fr': ...} in raw API responses)."@en ;
+    rdfs:subPropertyOf schema:name .
 
-swb:otherDataCollectorFreeText a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "other data collector free text"@en ;
-    skos:definition "Column 'otherDataCollectorFreeText' on DomainMetadataBlock in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:DomainMetadataBlock ;
-    rdfs:range xsd:string .
+swissUbase:mainTitle a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "mainTitle"@en ;
+    skos:definition "Primary resolved display title on a Study or DatasetVersion."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name, schema:headline .
 
-swb:resourceType a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "resource type"@en ;
-    skos:definition "Column 'resourceType' on DomainMetadataBlock in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:DomainMetadataBlock ;
-    rdfs:range xsd:integer .
-
-swb:mediaJson a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "media json"@en ;
-    skos:definition "Column 'media_json' on DomainMetadataBlock in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:DomainMetadataBlock ;
-    rdfs:range xsd:string .
-
-swb:keywordsJson a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "keywords json"@en ;
-    skos:definition "Column 'keywords_json' on DomainMetadataBlock in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:DomainMetadataBlock ;
-    rdfs:range xsd:string .
-
-swb:participantsJson a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "participants json"@en ;
-    skos:definition "Column 'participants_json' on DomainMetadataBlock in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:DomainMetadataBlock ;
-    rdfs:range xsd:string .
-
-swb:jsonBlockJson a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "json block json"@en ;
-    skos:definition "Column 'jsonBlock_json' on DomainMetadataBlock in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:DomainMetadataBlock ;
-    rdfs:range xsd:string .
-
-swb:partsJson a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "parts json"@en ;
-    skos:definition "Column 'parts_json' on DomainMetadataBlock in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:DomainMetadataBlock ;
-    rdfs:range xsd:string .
-
-swb:path a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "path"@en ;
-    skos:definition "Column 'path' on DatasetFile in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:DatasetFile ;
-    rdfs:range xsd:string .
-
-swb:name a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "name"@en ;
-    skos:definition "Column 'name' on DatasetFile in SWISSUbase Research Data Catalogue."@en ;
+swissUbase:studyTitle a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "studyTitle"@en ;
+    skos:definition "Primary study title string on SWISSUbase catalogue export/search records."@en ;
+    rdfs:domain swissUbase:Study ;
     rdfs:range xsd:string ;
     rdfs:subPropertyOf schema:name .
 
-swb:id a rdf:Property, owl:DatatypeProperty ;
+swissUbase:studyVersionMainTitle a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "studyVersionMainTitle"@en ;
+    skos:definition "Main title field emitted on search-studies catalogue list items."@en ;
+    rdfs:domain swissUbase:Study ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name .
+
+swissUbase:studyVersionTitle a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "studyVersionTitle"@en ;
+    skos:definition "Localized study version title block emitted on search-studies catalogue list items."@en ;
+    rdfs:domain swissUbase:Study .
+
+swissUbase:abstract a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "abstract"@en ;
+    skos:definition "Study abstract text (or localized language map) on SWISSUbase main and search-studies endpoints."@en ;
+    rdfs:subPropertyOf schema:description .
+
+swissUbase:studyAbstract a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "studyAbstract"@en ;
+    skos:definition "Resolved plain-text study abstract on SWISSUbase catalogue study records."@en ;
+    rdfs:domain swissUbase:Study ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description .
+
+swissUbase:metadataLanguageCode a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "metadataLanguageCode"@en ;
+    skos:definition "ISO 639-1 language code ('en', 'de', 'fr', 'it') of the study's primary metadata on the main endpoint."@en ;
+    rdfs:domain swissUbase:Study ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:language .
+
+swissUbase:startDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "startDate"@en ;
+    skos:definition "ISO start date (YYYY-MM-DD) of the research study on overview-block."@en ;
+    rdfs:domain swissUbase:Study ;
+    rdfs:subPropertyOf time:hasBeginning .
+
+swissUbase:endDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "endDate"@en ;
+    skos:definition "ISO end date (YYYY-MM-DD) of the research study on overview-block and search-studies."@en ;
+    rdfs:domain swissUbase:Study ;
+    rdfs:subPropertyOf time:hasEnd .
+
+swissUbase:progressString a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "progressString"@en ;
+    skos:definition "Human-readable project execution status on overview-block (e.g. 'Finished', 'In progress')."@en ;
+    rdfs:domain swissUbase:Study ;
+    rdfs:range xsd:string .
+
+swissUbase:datasetsCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "datasetsCount"@en ;
+    skos:definition "Number of published datasets linked to the Study in catalogue search results."@en ;
+    rdfs:domain swissUbase:Study ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteSu:datasetsCount .
+
+swissUbase:licenseTypes a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "licenseTypes"@en ;
+    skos:definition "Aggregated license tier code on a Study ('open', 'restricted', or 'mixed')."@en ;
+    rdfs:domain swissUbase:Study ;
+    rdfs:range xsd:string ;
+    skos:closeMatch reteSu:licenseType .
+
+swissUbase:licenseTypesText a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "licenseTypesText"@en ;
+    skos:definition "Human-readable label for licenseTypes on a Study."@en ;
+    rdfs:domain swissUbase:Study ;
+    rdfs:range xsd:string .
+
+swissUbase:dataAccessInformation a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "dataAccessInformation"@en ;
+    skos:definition "Data access conditions text or structured block returned on study overview-block."@en ;
+    rdfs:domain swissUbase:Study .
+
+swissUbase:availability a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "availability"@en ;
+    skos:definition "Availability status or statement of a Study or DatasetVersion (e.g. 'open', 'restricted', 'embargoed')."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:accessRight, reteSu:dataAvailability .
+
+swissUbase:dataServiceUnit a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "dataServiceUnit"@en ;
+    skos:definition "Responsible SWISSUbase Data Service Unit code or name ('FORS', 'DaSCH', 'UNINE', 'LaRS') on a Study."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch reteSu:dataServiceUnit .
+
+swissUbase:disciplines a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "disciplines"@en ;
+    skos:definition "Hierarchical discipline labels array (top-level domain to leaf SNSF discipline) on Study overview-block."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:discipline, reteSu:discipline .
+
+swissUbase:keywords a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "keywords"@en ;
+    skos:definition "Subject keywords array attached to a Study, DatasetVersion, or DomainMetadata block."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:keyword .
+
+swissUbase:versionNumber a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "versionNumber"@en ;
+    skos:definition "Nested VersionNumber object (majorVersion, minorVersion) on Study overview-block."@en ;
+    rdfs:domain swissUbase:Study ;
+    rdfs:range swissUbase:VersionNumber .
+
+swissUbase:majorVersion a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "majorVersion"@en ;
+    skos:definition "Major integer version component inside VersionNumber."@en ;
+    rdfs:domain swissUbase:VersionNumber ;
+    rdfs:range xsd:integer .
+
+swissUbase:minorVersion a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "minorVersion"@en ;
+    skos:definition "Minor integer version component inside VersionNumber."@en ;
+    rdfs:domain swissUbase:VersionNumber ;
+    rdfs:range xsd:integer .
+
+swissUbase:persons a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "persons"@en ;
+    skos:definition "Involved researchers (Author objects) listed in Study overview-block persons[]."@en ;
+    rdfs:domain swissUbase:Study ;
+    rdfs:range swissUbase:Author ;
+    rdfs:subPropertyOf schema:member .
+
+swissUbase:authors a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "authors"@en ;
+    skos:definition "Creators / principal investigators (Author objects) attached to a Study or DatasetVersion."@en ;
+    rdfs:range swissUbase:Author ;
+    rdfs:subPropertyOf schema:author .
+
+swissUbase:institutions a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "institutions"@en ;
+    skos:definition "Affiliated partner Institution objects listed in Study overview-block institutions[]."@en ;
+    rdfs:range swissUbase:Institution ;
+    rdfs:subPropertyOf schema:sourceOrganization .
+
+swissUbase:fundingAgencies a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "fundingAgencies"@en ;
+    skos:definition "FundingAgency grant awards financing the Study."@en ;
+    rdfs:domain swissUbase:Study ;
+    rdfs:range swissUbase:FundingAgency ;
+    rdfs:subPropertyOf schema:funder ;
+    skos:closeMatch reteSu:financedBy .
+
+swissUbase:datasets a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "datasets"@en ;
+    skos:definition "Child Dataset / DatasetVersion objects produced by the Study."@en ;
+    rdfs:domain swissUbase:Study ;
+    rdfs:range swissUbase:DatasetVersion ;
+    skos:exactMatch reteSu:hasDataset ;
+    rdfs:subPropertyOf pulse:projectOutput .
+
+# --- Dataset & DatasetVersion Properties ---
+
+swissUbase:id a rdf:Property, owl:DatatypeProperty ;
     skos:prefLabel "id"@en ;
-    skos:definition "Column 'id' on Dataset in SWISSUbase Research Data Catalogue."@en ;
+    skos:definition "Numeric dataset version record identifier on SWISSUbase dataset payloads."@en ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:closeMatch pulse:platformInternalId .
+
+swissUbase:datasetVersionId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "datasetVersionId"@en ;
+    skos:definition "Immutable numeric identifier of a specific DatasetVersion."@en ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:exactMatch reteSu:datasetVersionId ;
+    skos:closeMatch pulse:platformInternalId .
+
+swissUbase:datasetReferenceNumber a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "datasetReferenceNumber"@en ;
+    skos:definition "Stable public reference number of the Dataset across versions."@en ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:exactMatch reteSu:datasetReferenceNumber .
+
+swissUbase:datasetRef a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "datasetRef"@en ;
+    skos:definition "Short alias of datasetReferenceNumber in SWISSUbase hierarchy payloads."@en ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:exactMatch reteSu:datasetReferenceNumber .
+
+swissUbase:datasetVersionNumber a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "datasetVersionNumber"@en ;
+    skos:definition "Formatted semantic version label (e.g. '1.0', '2.1') of a DatasetVersion."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:version, reteSu:versionLabel .
+
+swissUbase:datasetVer a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "datasetVer"@en ;
+    skos:definition "Numeric dataset version identifier in SWISSUbase hierarchy payloads."@en ;
     rdfs:range xsd:integer .
 
-swb:mainTitle a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "main title"@en ;
-    skos:definition "Column 'mainTitle' on Dataset in SWISSUbase Research Data Catalogue."@en ;
+swissUbase:datasetVersionUUID a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "datasetVersionUUID"@en ;
+    skos:definition "UUID string identifying a published DatasetVersion."@en ;
     rdfs:range xsd:string ;
-    rdfs:subPropertyOf dct:title, schema:name .
+    rdfs:subPropertyOf dct:identifier ;
+    skos:exactMatch reteSu:datasetVersionUUID .
 
-swb:titleJson a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "title json"@en ;
-    skos:definition "Column 'title_json' on Dataset in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:range xsd:string .
-
-swb:doi a rdf:Property, owl:DatatypeProperty ;
+swissUbase:doi a rdf:Property, owl:DatatypeProperty ;
     skos:prefLabel "doi"@en ;
-    skos:definition "Column 'doi' on Dataset in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Dataset ;
+    skos:definition "Version-specific or primary DataCite DOI (e.g. '10.48573/...' or legacy FORS '10.23662/...') on Dataset or DatasetVersion."@en ;
     rdfs:range xsd:string ;
-    rdfs:subPropertyOf pulse:doi .
+    skos:exactMatch pulse:doi .
 
-swb:doiBare a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "doi bare"@en ;
-    skos:definition "Column 'doiBare' on Dataset in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Dataset ;
-    rdfs:range xsd:string .
+swissUbase:doiBare a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "doiBare"@en ;
+    skos:definition "Normalized bare lowercase DOI string without resolver prefix."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:doi .
 
-swb:canonicalDoiBare a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "canonical doi bare"@en ;
-    skos:definition "Column 'canonicalDoiBare' on Dataset in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Dataset ;
-    rdfs:range xsd:string .
+swissUbase:canonicalDoi a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "canonicalDoi"@en ;
+    skos:definition "Version-independent SWISSUbase DataCite concept DOI (prefix 10.48573) shared across versions of a Dataset."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:conceptDoi, reteSu:canonicalDoi ;
+    skos:editorialNote "TRAP: SWISSUbase canonicalDoi (10.48573/*) is a version-independent concept DOI — map to pulse:conceptDoi when version-specific forsDoi is also present."@en .
 
-swb:description a rdf:Property, owl:DatatypeProperty ;
+swissUbase:canonicalDoiBare a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "canonicalDoiBare"@en ;
+    skos:definition "Normalized bare lowercase concept DOI string."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:conceptDoi, reteSu:canonicalDoi .
+
+swissUbase:forsDoi a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "forsDoi"@en ;
+    skos:definition "Legacy version-specific FORS DataCite DOI (prefix 10.23662, e.g. '10.23662/fors-ds-101-1')."@en ;
+    rdfs:domain swissUbase:DatasetVersion ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSu:forsDoi ;
+    skos:closeMatch pulse:doi .
+
+swissUbase:latestPublishedDoi a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "latestPublishedDoi"@en ;
+    skos:definition "DOI of the most recent published version of the Dataset."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSu:latestPublishedDoi .
+
+swissUbase:languageCode a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "languageCode"@en ;
+    skos:definition "ISO 639-1 language code of the DatasetVersion descriptive metadata."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSu:languageCode ;
+    skos:closeMatch pulse:language .
+
+swissUbase:resourceLanguage a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "resourceLanguage"@en ;
+    skos:definition "Natural language(s) of the underlying dataset content (ISO 639 code or label)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch pulse:language .
+
+swissUbase:description a rdf:Property, owl:DatatypeProperty ;
     skos:prefLabel "description"@en ;
-    skos:definition "Column 'description' on Dataset in SWISSUbase Research Data Catalogue."@en ;
+    skos:definition "Descriptive abstract or summary of a Dataset or DatasetVersion."@en ;
     rdfs:range xsd:string ;
-    rdfs:subPropertyOf schema:description, dct:description .
+    rdfs:subPropertyOf schema:description .
 
-swb:versionMajor a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "version major"@en ;
-    skos:definition "Column 'versionMajor' on Dataset in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Dataset ;
-    rdfs:range xsd:integer .
-
-swb:versionMinor a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "version minor"@en ;
-    skos:definition "Column 'versionMinor' on Dataset in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Dataset ;
-    rdfs:range xsd:integer .
-
-swb:versionLegacyPatch a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "version legacy patch"@en ;
-    skos:definition "Column 'versionLegacyPatch' on Dataset in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Dataset ;
-    rdfs:range xsd:integer .
-
-swb:schemaCode a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "schema code"@en ;
-    skos:definition "Column 'schemaCode' on Dataset in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:range xsd:string .
-
-swb:datasetDepositPolicyCode a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "dataset deposit policy code"@en ;
-    skos:definition "Column 'datasetDepositPolicyCode' on Dataset in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Dataset ;
-    rdfs:range xsd:string .
-
-swb:depositPolicyId a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "deposit policy id"@en ;
-    skos:definition "Column 'depositPolicyId' on Dataset in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Dataset ;
-    rdfs:range xsd:integer .
-
-swb:bibliographicalCitation a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "bibliographical citation"@en ;
-    skos:definition "Column 'bibliographicalCitation' on Dataset in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Dataset ;
-    rdfs:range xsd:string .
-
-swb:licenseAccessLevelCode a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "license access level code"@en ;
-    skos:definition "Column 'licenseAccessLevelCode' on Dataset in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Dataset ;
-    rdfs:range xsd:string .
-
-swb:licensePermissionCode a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "license permission code"@en ;
-    skos:definition "Column 'licensePermissionCode' on Dataset in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Dataset ;
-    rdfs:range xsd:string .
-
-swb:licenseUsagePurposesJson a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "license usage purposes json"@en ;
-    skos:definition "Column 'licenseUsagePurposes_json' on Dataset in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Dataset ;
-    rdfs:range xsd:string .
-
-swb:licenseLink a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "license link"@en ;
-    skos:definition "Column 'licenseLink' on Dataset in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Dataset ;
-    rdfs:range xsd:string .
-
-swb:licenseTitleJson a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "license title json"@en ;
-    skos:definition "Column 'licenseTitle_json' on Dataset in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Dataset ;
-    rdfs:range xsd:string .
-
-swb:licenseJson a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "license json"@en ;
-    skos:definition "Column 'license_json' on Dataset in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Dataset ;
-    rdfs:range xsd:string .
-
-swb:flatFileStructureJson a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "flat file structure json"@en ;
-    skos:definition "Column 'flatFileStructure_json' on Dataset in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Dataset ;
-    rdfs:range xsd:string .
-
-swb:treeFileStructureJson a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "tree file structure json"@en ;
-    skos:definition "Column 'treeFileStructure_json' on Dataset in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Dataset ;
-    rdfs:range xsd:string .
-
-swb:domainSpecificMetadataJson a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "domain specific metadata json"@en ;
-    skos:definition "Column 'domainSpecificMetadata_json' on Dataset in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Dataset ;
-    rdfs:range xsd:string .
-
-swb:rawJson a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "raw json"@en ;
-    skos:definition "Column 'raw_json' on Dataset in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:range xsd:string .
-
-swb:studyRef a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "study ref"@en ;
-    skos:definition "Column 'studyRef' on VocabularyHierarchy in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:range xsd:integer .
-
-swb:studyVer a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "study ver"@en ;
-    skos:definition "Column 'studyVer' on VocabularyHierarchy in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:range xsd:integer .
-
-swb:datasetRef a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "dataset ref"@en ;
-    skos:definition "Column 'datasetRef' on VocabularyHierarchy in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:range xsd:integer .
-
-swb:datasetVer a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "dataset ver"@en ;
-    skos:definition "Column 'datasetVer' on VocabularyHierarchy in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:range xsd:integer .
-
-swb:fileRef a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "file ref"@en ;
-    skos:definition "Column 'fileRef' on VocabularyHierarchy in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:VocabularyHierarchy ;
-    rdfs:range xsd:integer .
-
-swb:fileVer a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "file ver"@en ;
-    skos:definition "Column 'fileVer' on VocabularyHierarchy in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:VocabularyHierarchy ;
-    rdfs:range xsd:integer .
-
-swb:code a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "code"@en ;
-    skos:definition "Column 'code' on MetadataSchemaBlock in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:range xsd:string .
-
-swb:sort a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "sort"@en ;
-    skos:definition "Column 'sort' on MetadataSchemaBlock in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:range xsd:integer .
-
-swb:contextVisibilityJson a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "context visibility json"@en ;
-    skos:definition "Column 'contextVisibility_json' on MetadataSchemaBlock in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:MetadataSchemaBlock ;
-    rdfs:range xsd:string .
-
-swb:deprecatedCode a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "deprecated code"@en ;
-    skos:definition "Column 'deprecatedCode' on MetadataSchemaType in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:MetadataSchemaType ;
-    rdfs:range xsd:string .
-
-swb:typeCode a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "type code"@en ;
-    skos:definition "Column 'typeCode' on MetadataSchemaType in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:MetadataSchemaType ;
-    rdfs:range xsd:string .
-
-swb:abstractJson a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "abstract json"@en ;
-    skos:definition "Column 'abstract_json' on Study in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Study ;
-    rdfs:range xsd:string .
-
-swb:endDate a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "end date"@en ;
-    skos:definition "Column 'endDate' on Study in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Study ;
-    rdfs:range xsd:date .
-
-swb:licenseTypes a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "license types"@en ;
-    skos:definition "Column 'licenseTypes' on Study in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Study ;
-    rdfs:range xsd:string .
-
-swb:licenseTypesText a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "license types text"@en ;
-    skos:definition "Column 'licenseTypesText' on Study in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Study ;
-    rdfs:range xsd:string .
-
-swb:datasetsJson a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "datasets json"@en ;
-    skos:definition "Column 'datasets_json' on Study in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Study ;
-    rdfs:range xsd:string .
-
-swb:facetName a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "facet name"@en ;
-    skos:definition "Column 'facetName' on ControlledTerm in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:ControlledTerm ;
-    rdfs:range xsd:string .
-
-swb:lang a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "lang"@en ;
-    skos:definition "Column 'lang' on ControlledTerm in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:ControlledTerm ;
-    rdfs:range xsd:string .
-
-swb:filterId a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "filter id"@en ;
-    skos:definition "Column 'filterId' on ControlledTerm in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:ControlledTerm ;
-    rdfs:range xsd:string .
-
-swb:parentFilterId a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "parent filter id"@en ;
-    skos:definition "Column 'parentFilterId' on ControlledTerm in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:ControlledTerm ;
-    rdfs:range xsd:string .
-
-swb:level a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "level"@en ;
-    skos:definition "Column 'level' on ControlledTerm in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:ControlledTerm ;
-    rdfs:range xsd:integer .
-
-swb:translation a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "translation"@en ;
-    skos:definition "Column 'translation' on ControlledTerm in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:ControlledTerm ;
-    rdfs:range xsd:string .
-
-swb:docCount a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "doc count"@en ;
-    skos:definition "Column 'docCount' on ControlledTerm in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:ControlledTerm ;
-    rdfs:range xsd:integer .
-
-swb:studyId a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "study id"@en ;
-    skos:definition "numeric ref, stored as TEXT (DuckDB column 'studies.study_id', type TEXT)."@en ;
-    rdfs:range xsd:string .
-
-swb:ref a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "ref"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'studies.ref' (TEXT) in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Study ;
-    rdfs:range xsd:string .
-
-swb:title a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "title"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'studies.title' (TEXT) in SWISSUbase Research Data Catalogue."@en ;
+swissUbase:documentationRemarks a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "documentationRemarks"@en ;
+    skos:definition "Additional technical documentation notes on a DatasetVersion."@en ;
     rdfs:range xsd:string ;
-    rdfs:subPropertyOf dct:title, schema:name .
+    skos:exactMatch reteSu:documentationRemarks .
 
-swb:descriptionLanguage a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "description language"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'studies.description_language' (TEXT) in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Study ;
-    rdfs:range xsd:string .
-
-swb:startDate a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "start date"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'studies.start_date' (DATE) in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Study ;
-    rdfs:range xsd:date .
-
-swb:progress a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "progress"@en ;
-    skos:definition "e.g. \"Finished\", \"In progress\" (DuckDB column 'studies.progress', type TEXT)."@en ;
-    rdfs:domain swb:Study ;
-    rdfs:range xsd:string .
-
-swb:mainDiscipline a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "main discipline"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'studies.main_discipline' (TEXT) in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Study ;
-    rdfs:range xsd:string .
-
-swb:subDiscipline a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "sub discipline"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'studies.sub_discipline' (TEXT) in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Study ;
-    rdfs:range xsd:string .
-
-swb:version a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "version"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'studies.version' (TEXT) in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Study ;
-    rdfs:range xsd:string .
-
-swb:datasetCount a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "dataset count"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'studies.dataset_count' (INTEGER) in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Study ;
+swissUbase:versionMajor a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "versionMajor"@en ;
+    skos:definition "Major integer version number of a DatasetVersion."@en ;
     rdfs:range xsd:integer .
 
-swb:affiliationMatch a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "affiliation match"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'studies.affiliation_match' (BOOLEAN) in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Study ;
-    rdfs:range xsd:boolean .
+swissUbase:versionMinor a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "versionMinor"@en ;
+    skos:definition "Minor integer version number of a DatasetVersion."@en ;
+    rdfs:range xsd:integer .
 
-swb:sourceUrl a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "source url"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'studies.source_url' (TEXT) in SWISSUbase Research Data Catalogue."@en ;
+swissUbase:versionLegacyPatch a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "versionLegacyPatch"@en ;
+    skos:definition "Legacy FORS patch version integer on migrated DatasetVersion records."@en ;
+    rdfs:range xsd:integer .
+
+swissUbase:versionLabel a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "versionLabel"@en ;
+    skos:definition "Human-readable version label string (e.g. '1.0', '2.0.1') on a DatasetVersion."@en ;
     rdfs:range xsd:string ;
-    rdfs:subPropertyOf schema:url .
+    skos:exactMatch pulse:version, reteSu:versionLabel .
 
-swb:rawOverview a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "raw overview"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'studies.raw_overview' (JSON) in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Study ;
-    rdfs:range xsd:string .
+swissUbase:versionNotes a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "versionNotes"@en ;
+    skos:definition "Release changelog / version notes describing updates in this DatasetVersion."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSu:versionNotes .
 
-swb:rawDynamicBlocks a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "raw dynamic blocks"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'studies.raw_dynamic_blocks' (JSON) in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Study ;
-    rdfs:range xsd:string .
+swissUbase:publicationDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publicationDate"@en ;
+    skos:definition "ISO publication date (YYYY-MM-DD) of the DatasetVersion."@en ;
+    rdfs:subPropertyOf schema:datePublished ;
+    skos:exactMatch reteSu:publicationDate .
 
-swb:ingestedAt a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "ingested at"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'studies.ingested_at' (TIMESTAMP) in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:range xsd:dateTime .
+swissUbase:embargoEndDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "embargoEndDate"@en ;
+    skos:definition "ISO date (YYYY-MM-DD) when the DatasetVersion embargo expires."@en ;
+    skos:exactMatch reteSu:embargoEndDate .
 
-swb:datasetId a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "dataset id"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'datasets.dataset_id' (TEXT) in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Dataset ;
-    rdfs:range xsd:string .
+swissUbase:withdrawalDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "withdrawalDate"@en ;
+    skos:definition "ISO date (YYYY-MM-DD) on which a withdrawn DatasetVersion was removed from distribution."@en ;
+    skos:exactMatch reteSu:withdrawalDate .
 
-swb:accessRight a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "access right"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'datasets.access_right' (TEXT) in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Dataset ;
-    rdfs:range xsd:string .
+swissUbase:withdrawalReasonCode a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "withdrawalReasonCode"@en ;
+    skos:definition "Reason code for withdrawal of a DatasetVersion."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSu:withdrawalReasonCode .
 
-swb:licenseId a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "license id"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'datasets.license_id' (TEXT) in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Dataset ;
+swissUbase:md5 a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "md5"@en ;
+    skos:definition "MD5 checksum digest of the DatasetVersion archive package."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSu:md5 .
+
+swissUbase:schemaCode a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "schemaCode"@en ;
+    skos:definition "Domain metadata schema code ('social-sciences', 'linguistics', 'humanities', 'other')."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch reteSu:metadataSchema .
+
+swissUbase:statusCode a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "statusCode"@en ;
+    skos:definition "Publication status code on Study main or DatasetVersion (e.g. 'published')."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSu:statusCode .
+
+swissUbase:isLatestOverall a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "isLatestOverall"@en ;
+    skos:definition "Whether this DatasetVersion is the latest version across all lifecycle statuses."@en ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch reteSu:isLatestOverall .
+
+swissUbase:isLatestInOwnStatus a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "isLatestInOwnStatus"@en ;
+    skos:definition "Whether this DatasetVersion is the latest version within its own statusCode."@en ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch reteSu:isLatestInOwnStatus .
+
+swissUbase:datasetDepositPolicyCode a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "datasetDepositPolicyCode"@en ;
+    skos:definition "Deposit policy code ('data-metadata' or 'metadata') on a DatasetVersion."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSu:depositPolicyCode .
+
+swissUbase:depositPolicyId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "depositPolicyId"@en ;
+    skos:definition "Internal numeric identifier of the deposit policy."@en ;
+    rdfs:range xsd:integer .
+
+swissUbase:dataUrl a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "dataUrl"@en ;
+    skos:definition "External URL where dataset files are hosted when SWISSUbase stores metadata only."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url ;
+    skos:exactMatch reteSu:dataUrl .
+
+swissUbase:dataAvailability a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "dataAvailability"@en ;
+    skos:definition "Free-text data availability statement on a DatasetVersion."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSu:dataAvailability .
+
+swissUbase:dataVisualization a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "dataVisualization"@en ;
+    skos:definition "External interactive data visualization URL for a DatasetVersion."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSu:dataVisualization .
+
+swissUbase:errata a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "errata"@en ;
+    skos:definition "Documented errata notes on a published DatasetVersion."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSu:errata .
+
+swissUbase:bibliographicalCitation a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "bibliographicalCitation"@en ;
+    skos:definition "Recommended formatted bibliographic citation string for the DatasetVersion (including author names, year, title, version, publisher, and DOI)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:bibliographicCitation .
+
+swissUbase:usageLicense a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "usageLicense"@en ;
+    skos:definition "Usage license label or identifier governing reuse of the DatasetVersion."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch schema:license .
+
+swissUbase:licenseIconCode a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "licenseIconCode"@en ;
+    skos:definition "License icon code ('by', 'by-sa', 'by-nc', 'by-nc-sa', 'by-nc-nd', 'by-nd', 'public', 'public-domain', or 'restricted')."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSu:licenseIconCode ;
+    skos:closeMatch schema:license .
+
+swissUbase:licenseAccessLevelCode a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "licenseAccessLevelCode"@en ;
+    skos:definition "Access level code of the DatasetVersion usage license ('open' or 'restricted')."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSu:accessLevel ;
+    skos:closeMatch pulse:accessRight .
+
+swissUbase:licensePermissionCode a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "licensePermissionCode"@en ;
+    skos:definition "Download contract requirement code ('none' for direct open download, 'with-agreement-author' for bilateral contract)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSu:permissionCode .
+
+swissUbase:licenseLink a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "licenseLink"@en ;
+    skos:definition "Canonical Creative Commons or SWISSUbase license URL."@en ;
     rdfs:range xsd:string ;
     rdfs:subPropertyOf schema:license .
 
-swb:fileCount a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "file count"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'datasets.file_count' (INTEGER) in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Dataset ;
+swissUbase:files a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "files"@en ;
+    skos:definition "Attached DataFile entries contained in a DatasetVersion."@en ;
+    rdfs:domain swissUbase:DatasetVersion ;
+    rdfs:range swissUbase:DataFile ;
+    skos:exactMatch reteSu:hasFile .
+
+swissUbase:domainSpecificMetadata a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "domainSpecificMetadata"@en ;
+    skos:definition "Nested DomainMetadata DDI blocks on a DatasetVersion."@en ;
+    rdfs:domain swissUbase:DatasetVersion ;
+    rdfs:range swissUbase:DomainMetadata ;
+    skos:exactMatch reteSu:hasDomainMetadata .
+
+# --- DataFile & DomainMetadata Properties ---
+
+swissUbase:path a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "path"@en ;
+    skos:definition "Relative archive directory path of a DataFile inside a DatasetVersion."@en ;
+    rdfs:domain swissUbase:DataFile ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSu:filePath .
+
+swissUbase:name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "name"@en ;
+    skos:definition "Filename of a DataFile, institution short name on Institution, or agency name on FundingAgency."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name ;
+    skos:closeMatch reteSu:fileName .
+
+swissUbase:fileRef a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "fileRef"@en ;
+    skos:definition "Numeric file reference identifier in the SWISSUbase hierarchy."@en ;
+    rdfs:domain swissUbase:DataFile ;
     rdfs:range xsd:integer .
 
-swb:raw a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "raw"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'datasets.raw' (JSON) in SWISSUbase Research Data Catalogue."@en ;
+swissUbase:fileVer a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "fileVer"@en ;
+    skos:definition "Numeric file version identifier in the SWISSUbase hierarchy."@en ;
+    rdfs:domain swissUbase:DataFile ;
+    rdfs:range xsd:integer .
+
+swissUbase:size a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "size"@en ;
+    skos:definition "File size in bytes on DataFile when exposed."@en ;
+    rdfs:domain swissUbase:DataFile ;
+    rdfs:range xsd:integer .
+
+swissUbase:mimeType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "mimeType"@en ;
+    skos:definition "IANA media type string of a DataFile when exposed."@en ;
+    rdfs:domain swissUbase:DataFile ;
     rdfs:range xsd:string .
 
-swb:personKey a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "person key"@en ;
-    skos:definition "ORCID URL when known, else \"name:slugified\" (DuckDB column 'persons.person_key', type TEXT)."@en ;
+swissUbase:configBlockId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "configBlockId"@en ;
+    skos:definition "Numeric configuration block identifier of a DomainMetadata entry."@en ;
+    rdfs:domain swissUbase:DomainMetadata ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteSu:configBlockId .
+
+swissUbase:schemaVersion a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "schemaVersion"@en ;
+    skos:definition "Domain metadata schema version string (e.g. '1.0')."@en ;
+    rdfs:domain swissUbase:DomainMetadata ;
     rdfs:range xsd:string .
 
-swb:displayName a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "display name"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'persons.display_name' (TEXT) in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Person ;
+swissUbase:dataType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "dataType"@en ;
+    skos:definition "Coded DDI data type integer on DomainMetadata."@en ;
+    rdfs:domain swissUbase:DomainMetadata ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteSu:dataTypeCode .
+
+swissUbase:timeMethod a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "timeMethod"@en ;
+    skos:definition "Coded DDI temporal collection method integer on DomainMetadata."@en ;
+    rdfs:domain swissUbase:DomainMetadata ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteSu:timeMethodCode .
+
+swissUbase:dataCollector a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "dataCollector"@en ;
+    skos:definition "Coded DDI data collector category integer on DomainMetadata."@en ;
+    rdfs:domain swissUbase:DomainMetadata ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteSu:dataCollectorCode .
+
+swissUbase:consentOfRespondents a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "consentOfRespondents"@en ;
+    skos:definition "Whether informed consent of human respondents was obtained."@en ;
+    rdfs:domain swissUbase:DomainMetadata ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch reteSu:consentOfRespondents .
+
+swissUbase:otherDataCollectorFreeText a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "otherDataCollectorFreeText"@en ;
+    skos:definition "Free-text specification of an 'other' data collector on DomainMetadata."@en ;
+    rdfs:domain swissUbase:DomainMetadata ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteSu:otherDataCollectorText .
+
+swissUbase:resourceType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "resourceType"@en ;
+    skos:definition "Coded resource type integer on DomainMetadata."@en ;
+    rdfs:domain swissUbase:DomainMetadata ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteSu:resourceTypeCode .
+
+# --- Author, Institution, Address & FundingAgency Properties ---
+
+swissUbase:personId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "personId"@en ;
+    skos:definition "Numeric SWISSUbase person identifier on Author entries in overview-block persons[]."@en ;
+    rdfs:domain swissUbase:Author ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:closeMatch pulse:platformInternalId .
+
+swissUbase:refNumber a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "refNumber"@en ;
+    skos:definition "Public reference number assigned to an Author or Institution in SWISSUbase."@en ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf dct:identifier .
+
+swissUbase:firstName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "firstName"@en ;
+    skos:definition "Given name of an Author in overview-block persons[]."@en ;
+    rdfs:domain swissUbase:Author ;
+    rdfs:range xsd:string .
+
+swissUbase:lastName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "lastName"@en ;
+    skos:definition "Family name of an Author in overview-block persons[]."@en ;
+    rdfs:domain swissUbase:Author ;
+    rdfs:range xsd:string .
+
+swissUbase:displayName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "displayName"@en ;
+    skos:definition "Formatted full display name of an Author."@en ;
+    rdfs:domain swissUbase:Author ;
     rdfs:range xsd:string ;
     rdfs:subPropertyOf schema:name .
 
-swb:orcid a rdf:Property, owl:DatatypeProperty ;
+swissUbase:orcid a rdf:Property, owl:DatatypeProperty ;
     skos:prefLabel "orcid"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'persons.orcid' (TEXT) in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Person ;
+    skos:definition "ORCID iD of an Author when present."@en ;
+    rdfs:domain swissUbase:Author ;
     rdfs:range xsd:string ;
-    rdfs:subPropertyOf pulse:orcidIdentifier .
+    skos:exactMatch pulse:orcidIdentifier .
 
-swb:affiliation a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "affiliation"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'persons.affiliation' (TEXT) in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Person ;
-    rdfs:range xsd:string .
+swissUbase:isPI a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "isPI"@en ;
+    skos:definition "Boolean flag indicating whether the Author is a Principal Investigator on the Study."@en ;
+    rdfs:domain swissUbase:Author ;
+    rdfs:range xsd:boolean .
 
-swb:institutionKey a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "institution key"@en ;
-    skos:definition "ROR URL when known, else \"name:slugified\" (DuckDB column 'institutions.institution_key', type TEXT)."@en ;
-    rdfs:range xsd:string .
+swissUbase:active a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "active"@en ;
+    skos:definition "Boolean flag indicating current active participation (false = former collaborator) on Study overview-block."@en ;
+    rdfs:domain swissUbase:Author ;
+    rdfs:range xsd:boolean .
 
-swb:address a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "address"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'institutions.address' (TEXT) in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Institution ;
-    rdfs:range xsd:string .
+swissUbase:sort a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "sort"@en ;
+    skos:definition "Zero- or one-based display sort order integer on Author or schema blocks."@en ;
+    rdfs:range xsd:integer .
 
-swb:rorId a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "ror id"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'institutions.ror_id' (TEXT) in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Institution ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf pulse:ror .
-
-swb:role a rdf:Property, owl:DatatypeProperty ;
+swissUbase:role a rdf:Property, owl:DatatypeProperty ;
     skos:prefLabel "role"@en ;
-    skos:definition "e.g. \"Principal investigator\", \"Former collaborator\" (DuckDB column 'study_persons.role', type TEXT)."@en ;
-    rdfs:domain swb:StudyPersonRole ;
-    rdfs:range xsd:string .
-
-swb:position a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "position"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'study_persons.position' (INTEGER) in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:StudyPersonRole ;
-    rdfs:range xsd:integer .
-
-swb:chunkId a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "chunk id"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'chunks.chunk_id' (TEXT) in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Chunk ;
-    rdfs:range xsd:string .
-
-swb:entityType a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "entity type"@en ;
-    skos:definition "studies | datasets | persons | institutions (DuckDB column 'chunks.entity_type', type TEXT)."@en ;
-    rdfs:domain swb:Chunk ;
-    rdfs:range xsd:string .
-
-swb:entityId a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "entity id"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'chunks.entity_id' (TEXT) in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Chunk ;
-    rdfs:range xsd:string .
-
-swb:chunkIndex a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "chunk index"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'chunks.chunk_index' (INTEGER) in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Chunk ;
-    rdfs:range xsd:integer .
-
-swb:text a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "text"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'chunks.text' (TEXT) in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Chunk ;
-    rdfs:range xsd:string .
-
-swb:tokenCount a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "token count"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'chunks.token_count' (INTEGER) in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Chunk ;
-    rdfs:range xsd:integer .
-
-swb:vectorId a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "vector id"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'chunks.vector_id' (TEXT) in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Chunk ;
-    rdfs:range xsd:string .
-
-swb:embeddedAt a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "embedded at"@en ;
-    skos:definition "Attribute mapped from DuckDB column 'chunks.embedded_at' (TIMESTAMP) in SWISSUbase Research Data Catalogue."@en ;
-    rdfs:domain swb:Chunk ;
-    rdfs:range xsd:dateTime .
-
-swb:parentStudy a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "parent study"@en ;
-    skos:definition "SWISSUbase study under which this dataset version is catalogued."@en ;
-    rdfs:domain swb:Dataset ;
-    rdfs:range swb:Study .
-
-swb:participatingStudy a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "participating study"@en ;
-    skos:definition "Study in a study-person role association."@en ;
-    rdfs:domain swb:StudyPersonRole ;
-    rdfs:range swb:Study .
-
-swb:participatingPerson a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "participating person"@en ;
-    skos:definition "Researcher contributing to the SWISSUbase study."@en ;
-    rdfs:domain swb:StudyPersonRole ;
-    rdfs:range swb:Person .
-
-swb:affiliatedStudy a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "affiliated study"@en ;
-    skos:definition "Study in a study-institution affiliation."@en ;
-    rdfs:domain swb:StudyInstitution ;
-    rdfs:range swb:Study .
-
-swb:affiliatedInstitution a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "affiliated institution"@en ;
-    skos:definition "Institution affiliated with the SWISSUbase study."@en ;
-    rdfs:domain swb:StudyInstitution ;
-    rdfs:range swb:Institution .
-
-swb:domainSchemaProfile a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "domain schema profile"@en ;
-    skos:definition "Disciplinary metadata schema governing the study."@en ;
-    rdfs:domain swb:Study ;
-    rdfs:range swb:DomainSchemaCodeEnumeration .
-
-swb:platformRecordId a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "platform record identifier"@en ;
-    skos:definition "Platform-scoped identifier or canonical URI key of a record in SWISSUbase Research Data Catalogue."@en ;
+    skos:definition "Explicit contributor role label on an Author entry."@en ;
+    rdfs:domain swissUbase:Author ;
     rdfs:range xsd:string ;
-    rdfs:subPropertyOf schema:identifier .
+    skos:closeMatch org:role .
+
+swissUbase:affiliation a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "affiliation"@en ;
+    skos:definition "Free-text affiliation string on an Author entry."@en ;
+    rdfs:domain swissUbase:Author ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:company .
+
+swissUbase:institutionId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "institutionId"@en ;
+    skos:definition "Numeric SWISSUbase institution identifier."@en ;
+    rdfs:domain swissUbase:Institution ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf dct:identifier .
+
+swissUbase:fullName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "fullName"@en ;
+    skos:definition "Full official name string (or array of localized name strings) on an Institution."@en ;
+    rdfs:domain swissUbase:Institution ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name .
+
+swissUbase:mainAddress a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "mainAddress"@en ;
+    skos:definition "Nested primary postal Address object on an Institution."@en ;
+    rdfs:domain swissUbase:Institution ;
+    rdfs:range swissUbase:Address .
+
+swissUbase:address1 a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "address1"@en ;
+    skos:definition "Primary street address line on Address."@en ;
+    rdfs:domain swissUbase:Address ;
+    rdfs:range xsd:string .
+
+swissUbase:address2 a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "address2"@en ;
+    skos:definition "Secondary street/building address line on Address."@en ;
+    rdfs:domain swissUbase:Address ;
+    rdfs:range xsd:string .
+
+swissUbase:postalNumber a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "postalNumber"@en ;
+    skos:definition "Postal/ZIP code string on Address."@en ;
+    rdfs:domain swissUbase:Address ;
+    rdfs:range xsd:string .
+
+swissUbase:city a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "city"@en ;
+    skos:definition "City/locality name on Address."@en ;
+    rdfs:domain swissUbase:Address ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:location .
+
+swissUbase:country a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "country"@en ;
+    skos:definition "Country name or ISO code on Address or Study geographic coverage."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:country, reteSu:country .
+
+swissUbase:grantNumber a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "grantNumber"@en ;
+    skos:definition "Grant award identifier (e.g. SNSF GrantNumber) on a FundingAgency reference."@en ;
+    rdfs:domain swissUbase:FundingAgency ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier .
+
+swissUbase:grantTitle a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "grantTitle"@en ;
+    skos:definition "Funded grant title on a FundingAgency reference."@en ;
+    rdfs:domain swissUbase:FundingAgency ;
+    rdfs:range xsd:string .
+
+swissUbase:agencyId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "agencyId"@en ;
+    skos:definition "Identifier or controlled code of a FundingAgency."@en ;
+    rdfs:domain swissUbase:FundingAgency ;
+    rdfs:range xsd:string .
+
+# --- VocabularyConcept Facet Properties ---
+
+swissUbase:facetName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "facetName"@en ;
+    skos:definition "Catalogue facet dimension name ('discipline', 'country', 'financedBy', 'nccr', 'nrp', 'licenseType', 'schema', 'dsu', 'metadataLanguage')."@en ;
+    rdfs:domain swissUbase:VocabularyConcept ;
+    rdfs:range xsd:string .
+
+swissUbase:lang a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "lang"@en ;
+    skos:definition "ISO 639-1 translation language code ('en', 'de', 'fr', 'it') of a VocabularyConcept entry."@en ;
+    rdfs:domain swissUbase:VocabularyConcept ;
+    rdfs:range xsd:string .
+
+swissUbase:filterId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "filterId"@en ;
+    skos:definition "Facet filter identifier key within facetName on a VocabularyConcept."@en ;
+    rdfs:domain swissUbase:VocabularyConcept ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier .
+
+swissUbase:parentFilterId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "parentFilterId"@en ;
+    skos:definition "Parent facet filter identifier for hierarchical vocabularies (e.g. SNSF discipline tree)."@en ;
+    rdfs:domain swissUbase:VocabularyConcept ;
+    rdfs:range xsd:string .
+
+swissUbase:level a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "level"@en ;
+    skos:definition "Hierarchy depth level (0-based or 1-based integer) of a VocabularyConcept."@en ;
+    rdfs:domain swissUbase:VocabularyConcept ;
+    rdfs:range xsd:integer .
+
+swissUbase:translation a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "translation"@en ;
+    skos:definition "Localized human-readable label of the VocabularyConcept in lang."@en ;
+    rdfs:domain swissUbase:VocabularyConcept ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name .
+
+swissUbase:docCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "docCount"@en ;
+    skos:definition "Catalogue document count matching the VocabularyConcept facet value."@en ;
+    rdfs:domain swissUbase:VocabularyConcept ;
+    rdfs:range xsd:integer .

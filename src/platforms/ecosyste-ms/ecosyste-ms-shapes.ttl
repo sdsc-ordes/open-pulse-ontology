@@ -1,2815 +1,369 @@
-@prefix ecos: <https://openpulse.science/ontology/platforms/ecosyste-ms#> .
+@prefix ecosysteMs: <https://openpulse.science/ontology/platforms/ecosyste-ms#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 
 # ---------------------------------------------------------
-# PLATFORM SHACL SHAPES — Ecosyste.ms Open Source & Scientific Software Graph
+# PLATFORM SHACL SHAPES — Ecosyste.ms REST APIs
 # ---------------------------------------------------------
+# Standalone open shapes (sh:closed false, zero sh:minCount) validating raw
+# Ecosyste.ms JSON payloads wrapped with:
+#   {"@context": {"@vocab": "https://openpulse.science/ontology/platforms/ecosyste-ms#"}}
 
-ecos:AdvisoryShape
+ecosysteMs:PackageShape
     a sh:NodeShape ;
-    sh:targetClass ecos:Advisory ;
+    sh:targetClass ecosysteMs:Package ;
     sh:closed false ;
-    rdfs:label "Security advisory Shape"@en ;
-    rdfs:comment "Open SHACL shape validating Security advisory nodes in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:label "Ecosyste.ms Package Shape"@en ;
+    rdfs:comment "Open SHACL shape validating packages.ecosyste.ms package payloads."@en ;
+    sh:property [ sh:path ecosysteMs:id ; sh:name "id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:ecosystem ; sh:name "ecosystem" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:namespace ; sh:name "namespace" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:homepage ; sh:name "homepage" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:licenses ; sh:name "licenses" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:normalized_licenses ; sh:name "normalized_licenses" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ecosysteMs:repository_url ; sh:name "repository_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:keywords_array ; sh:name "keywords_array" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ecosysteMs:versions_count ; sh:name "versions_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:latest_release_number ; sh:name "latest_release_number" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
     sh:property [
-        sh:path ecos:affectsPackage ;
-        sh:name "affects package" ;
-        sh:description "Affects package property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:class ecos:Package
+        sh:path ecosysteMs:first_release_published_at ;
+        sh:name "first_release_published_at" ;
+        sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
     ] ;
     sh:property [
-        sh:path ecos:blastRadius ;
-        sh:name "blast radius" ;
-        sh:description "ecosyste.ms measure of how far the advisory propagates through the dependency graph." ;
-        sh:datatype xsd:decimal
+        sh:path ecosysteMs:latest_release_published_at ;
+        sh:name "latest_release_published_at" ;
+        sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ;
+        sh:maxCount 1
     ] ;
+    sh:property [ sh:path ecosysteMs:downloads ; sh:name "downloads" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:downloads_period ; sh:name "downloads_period" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:dependent_packages_count ; sh:name "dependent_packages_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:dependent_repos_count ; sh:name "dependent_repos_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:docker_dependents_count ; sh:name "docker_dependents_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:docker_downloads_count ; sh:name "docker_downloads_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:mentions_count ; sh:name "mentions_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:rankings ; sh:name "rankings" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ecosysteMs:PackageRankingsShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:purl ; sh:name "purl" ; sh:datatype xsd:string ; sh:pattern "^pkg:" ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:registry_url ; sh:name "registry_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:documentation_url ; sh:name "documentation_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:install_command ; sh:name "install_command" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:version_numbers_url ; sh:name "version_numbers_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:dependent_repositories_url ; sh:name "dependent_repositories_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:docker_usage_url ; sh:name "docker_usage_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:usage_url ; sh:name "usage_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:html_url ; sh:name "html_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:metadata ; sh:name "metadata" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:repo_metadata ; sh:name "repo_metadata" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:maintainers ; sh:name "maintainers" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ecosysteMs:MaintainerShape ] ;
+    sh:property [ sh:path ecosysteMs:advisories ; sh:name "advisories" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ecosysteMs:AdvisoryShape ] ;
+    sh:property [ sh:path ecosysteMs:versions ; sh:name "versions" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ecosysteMs:PackageVersionShape ] ;
+    sh:property [ sh:path ecosysteMs:created_at ; sh:name "created_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:updated_at ; sh:name "updated_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:last_synced_at ; sh:name "last_synced_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] .
+
+ecosysteMs:PackageVersionShape
+    a sh:NodeShape ;
+    sh:targetClass ecosysteMs:PackageVersion ;
+    sh:closed false ;
+    rdfs:label "Ecosyste.ms PackageVersion Shape"@en ;
+    rdfs:comment "Open SHACL shape validating package version objects."@en ;
+    sh:property [ sh:path ecosysteMs:id ; sh:name "id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:number ; sh:name "number" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:purl ; sh:name "purl" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:spdx_expression ; sh:name "spdx_expression" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:original_license ; sh:name "original_license" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:download_url ; sh:name "download_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:integrity ; sh:name "integrity" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:dependencies_url ; sh:name "dependencies_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:html_url ; sh:name "html_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:published_at ; sh:name "published_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] .
+
+ecosysteMs:PackageRankingsShape
+    a sh:NodeShape ;
+    sh:targetClass ecosysteMs:PackageRankings ;
+    sh:closed false ;
+    rdfs:label "Ecosyste.ms PackageRankings Shape"@en ;
+    rdfs:comment "Open SHACL shape validating nested package.rankings percentile scores."@en ;
+    sh:property [ sh:path ecosysteMs:downloads ; sh:name "downloads" ; sh:or ( [ sh:datatype xsd:double ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:dependent_packages_count ; sh:name "dependent_packages_count" ; sh:or ( [ sh:datatype xsd:double ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:dependent_repos_count ; sh:name "dependent_repos_count" ; sh:or ( [ sh:datatype xsd:double ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:stargazers_count ; sh:name "stargazers_count" ; sh:or ( [ sh:datatype xsd:double ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:forks_count ; sh:name "forks_count" ; sh:or ( [ sh:datatype xsd:double ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:average ; sh:name "average" ; sh:or ( [ sh:datatype xsd:double ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ; sh:maxCount 1 ] .
+
+ecosysteMs:MaintainerShape
+    a sh:NodeShape ;
+    sh:targetClass ecosysteMs:Maintainer ;
+    sh:closed false ;
+    rdfs:label "Ecosyste.ms Maintainer Shape"@en ;
+    rdfs:comment "Open SHACL shape validating package.maintainers[] items."@en ;
+    sh:property [ sh:path ecosysteMs:uuid ; sh:name "uuid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:login ; sh:name "login" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:email ; sh:name "email" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:role ; sh:name "role" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:packages_count ; sh:name "packages_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:html_url ; sh:name "html_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:created_at ; sh:name "created_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:updated_at ; sh:name "updated_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] .
+
+ecosysteMs:RepositoryShape
+    a sh:NodeShape ;
+    sh:targetClass ecosysteMs:Repository ;
+    sh:closed false ;
+    rdfs:label "Ecosyste.ms Repository Shape"@en ;
+    rdfs:comment "Open SHACL shape validating repos.ecosyste.ms repository payloads."@en ;
+    sh:property [ sh:path ecosysteMs:id ; sh:name "id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:uuid ; sh:name "uuid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:host ; sh:name "host" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:full_name ; sh:name "full_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:owner ; sh:name "owner" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:owner_details ; sh:name "owner_details" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ecosysteMs:OwnerShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:homepage ; sh:name "homepage" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:fork ; sh:name "fork" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:archived ; sh:name "archived" ; sh:datatype xsd:boolean ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:size ; sh:name "size" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:stargazers_count ; sh:name "stargazers_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:forks_count ; sh:name "forks_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:open_issues_count ; sh:name "open_issues_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:subscribers_count ; sh:name "subscribers_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:default_branch ; sh:name "default_branch" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:language ; sh:name "language" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:license ; sh:name "license" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:topics ; sh:name "topics" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ecosysteMs:purl ; sh:name "purl" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:score ; sh:name "score" ; sh:or ( [ sh:datatype xsd:double ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:html_url ; sh:name "html_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:created_at ; sh:name "created_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:updated_at ; sh:name "updated_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:pushed_at ; sh:name "pushed_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:last_synced_at ; sh:name "last_synced_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] .
+
+ecosysteMs:OwnerShape
+    a sh:NodeShape ;
+    sh:targetClass ecosysteMs:Owner ;
+    sh:closed false ;
+    rdfs:label "Ecosyste.ms Owner Shape"@en ;
+    rdfs:comment "Open SHACL shape validating repos.ecosyste.ms owner account payloads."@en ;
+    sh:property [ sh:path ecosysteMs:login ; sh:name "login" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:kind ; sh:name "kind" ; sh:datatype xsd:string ; sh:in ( "user" "organization" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:company ; sh:name "company" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:location ; sh:name "location" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:email ; sh:name "email" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:bio ; sh:name "bio" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:avatar_url ; sh:name "avatar_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:followers ; sh:name "followers" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:following ; sh:name "following" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:public_repos ; sh:name "public_repos" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:html_url ; sh:name "html_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+ecosysteMs:ProjectShape
+    a sh:NodeShape ;
+    sh:targetClass ecosysteMs:Project ;
+    sh:closed false ;
+    rdfs:label "Ecosyste.ms Project Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ost.ecosyste.ms and science.ecosyste.ms project payloads."@en ;
+    sh:property [ sh:path ecosysteMs:id ; sh:name "id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:homepage ; sh:name "homepage" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:repository_url ; sh:name "repository_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:ecosystem ; sh:name "ecosystem" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:purl ; sh:name "purl" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:language ; sh:name "language" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:license ; sh:name "license" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:normalized_licenses ; sh:name "normalized_licenses" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ecosysteMs:topics ; sh:name "topics" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ecosysteMs:category ; sh:name "category" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:sub_category ; sh:name "sub_category" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:score ; sh:name "score" ; sh:or ( [ sh:datatype xsd:double ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ; sh:maxCount 1 ] ;
     sh:property [
-        sh:path ecos:cvssScore ;
-        sh:name "CVSS score" ;
-        sh:description "Cvss score property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:decimal
+        sh:path ecosysteMs:science_score ;
+        sh:name "science_score" ;
+        sh:or ( [ sh:datatype xsd:double ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+        sh:maxCount 1
     ] ;
+    sh:property [ sh:path ecosysteMs:indicators ; sh:name "indicators" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ecosysteMs:citation_file ; sh:name "citation_file" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:fields ; sh:name "fields" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ecosysteMs:mentions_count ; sh:name "mentions_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:downloads ; sh:name "downloads" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:stargazers_count ; sh:name "stargazers_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:forks_count ; sh:name "forks_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:dependent_packages_count ; sh:name "dependent_packages_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:dependent_repos_count ; sh:name "dependent_repos_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:collective ; sh:name "collective" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ecosysteMs:CollectiveShape ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:html_url ; sh:name "html_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:created_at ; sh:name "created_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:updated_at ; sh:name "updated_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:last_synced_at ; sh:name "last_synced_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] .
+
+ecosysteMs:PaperShape
+    a sh:NodeShape ;
+    sh:targetClass ecosysteMs:Paper ;
+    sh:closed false ;
+    rdfs:label "Ecosyste.ms Paper Shape"@en ;
+    rdfs:comment "Open SHACL shape validating papers.ecosyste.ms publication payloads."@en ;
+    sh:property [ sh:path ecosysteMs:id ; sh:name "id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:doi ; sh:name "doi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:openalex_id ; sh:name "openalex_id" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:publication_year ; sh:name "publication_year" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:journal ; sh:name "journal" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:publisher ; sh:name "publisher" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:topics ; sh:name "topics" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ecosysteMs:mentions_count ; sh:name "mentions_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:packages ; sh:name "packages" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ecosysteMs:PackageShape ] ;
+    sh:property [ sh:path ecosysteMs:repositories ; sh:name "repositories" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ecosysteMs:RepositoryShape ] ;
+    sh:property [ sh:path ecosysteMs:published_at ; sh:name "published_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:html_url ; sh:name "html_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+ecosysteMs:AdvisoryShape
+    a sh:NodeShape ;
+    sh:targetClass ecosysteMs:Advisory ;
+    sh:closed false ;
+    rdfs:label "Ecosyste.ms Advisory Shape"@en ;
+    rdfs:comment "Open SHACL shape validating advisories.ecosyste.ms vulnerability payloads."@en ;
+    sh:property [ sh:path ecosysteMs:uuid ; sh:name "uuid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:origin ; sh:name "origin" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:source_kind ; sh:name "source_kind" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
     sh:property [
-        sh:path ecos:cvssVector ;
-        sh:name "CVSS vector" ;
-        sh:description "Cvss vector property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:epssPercentage ;
-        sh:name "EPSS probability" ;
-        sh:description "Epss probability property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:decimal
-    ] ;
-    sh:property [
-        sh:path ecos:severity ;
+        sh:path ecosysteMs:severity ;
         sh:name "severity" ;
-        sh:description "Severity property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:apiUrl ;
-        sh:name "ecosyste.ms API URL" ;
-        sh:description "Ecosyste.ms api url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:createdAt ;
-        sh:name "created at" ;
-        sh:description "Created at property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:dependentPackages ;
-        sh:name "dependent packages" ;
-        sh:description "Dependent packages property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:dependentRepositories ;
-        sh:name "dependent repositories" ;
-        sh:description "Dependent repositories property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:description ;
-        sh:name "description" ;
-        sh:description "Description property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:ecosystem ;
-        sh:name "registry ecosystem" ;
-        sh:description "Package registry name: pypi, cran, bioconductor, npm, …" ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:hasTopic ;
-        sh:name "has topic" ;
-        sh:description "Has topic property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:class ecos:Topic
-    ] ;
-    sh:property [
-        sh:path ecos:homepage ;
-        sh:name "homepage" ;
-        sh:description "Homepage property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:htmlUrl ;
-        sh:name "ecosyste.ms HTML URL" ;
-        sh:description "Ecosyste.ms html url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:keyword ;
-        sh:name "keyword" ;
-        sh:description "Keyword property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:lastSyncedAt ;
-        sh:name "last synced at" ;
-        sh:description "When ecosyste.ms last refreshed this record — provenance of the snapshot, not of the entity." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:mentionedBy ;
-        sh:name "mentioned by" ;
-        sh:description "Mentioned by property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:mentionsCount ;
-        sh:name "mentions count" ;
-        sh:description "Mentions count property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:monthlyDownloads ;
-        sh:name "monthly downloads" ;
-        sh:description "Monthly downloads property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:name ;
-        sh:name "name" ;
-        sh:description "Name property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:openAlexId ;
-        sh:name "OpenAlex id" ;
-        sh:description "Openalex id property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:owns ;
-        sh:name "owns" ;
-        sh:description "Owns property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:programmingLanguage ;
-        sh:name "programming language" ;
-        sh:description "Programming language property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:purl ;
-        sh:name "package URL (purl)" ;
-        sh:description "Package url (purl) property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:sourceUrl ;
-        sh:name "source URL" ;
-        sh:description "Source url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:updatedAt ;
-        sh:name "updated at" ;
-        sh:description "Updated at property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in Ecosyste.ms Open Source & Scientific Software Graph." ;
         sh:datatype xsd:string ;
+        sh:in ( "LOW" "MODERATE" "MEDIUM" "HIGH" "CRITICAL" "UNKNOWN" ) ;
         sh:maxCount 1
-    ] .
+    ] ;
+    sh:property [
+        sh:path ecosysteMs:cvss_score ;
+        sh:name "cvss_score" ;
+        sh:or ( [ sh:datatype xsd:double ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path ecosysteMs:cvss_vector ; sh:name "cvss_vector" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path ecosysteMs:epss_percentage ;
+        sh:name "epss_percentage" ;
+        sh:or ( [ sh:datatype xsd:double ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ecosysteMs:epss_percentile ;
+        sh:name "epss_percentile" ;
+        sh:or ( [ sh:datatype xsd:double ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ecosysteMs:blast_radius ;
+        sh:name "blast_radius" ;
+        sh:or ( [ sh:datatype xsd:double ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path ecosysteMs:identifiers ; sh:name "identifiers" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ecosysteMs:references ; sh:name "references" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ecosysteMs:packages ; sh:name "packages" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ecosysteMs:AdvisoryPackageShape ] ;
+    sh:property [ sh:path ecosysteMs:published_at ; sh:name "published_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:withdrawn_at ; sh:name "withdrawn_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:created_at ; sh:name "created_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:updated_at ; sh:name "updated_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:html_url ; sh:name "html_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
 
-ecos:AgentShape
+ecosysteMs:AdvisoryPackageShape
     a sh:NodeShape ;
-    sh:targetClass ecos:Agent ;
+    sh:targetClass ecosysteMs:AdvisoryPackage ;
     sh:closed false ;
-    rdfs:label "Ecosystem agent Shape"@en ;
-    rdfs:comment "Open SHACL shape validating Ecosystem agent nodes in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
-    sh:property [
-        sh:path ecos:agentKind ;
-        sh:name "agent kind" ;
-        sh:description "Verbatim upstream discriminator, typically \"user\" or \"organization\"." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:company ;
-        sh:name "company" ;
-        sh:description "Company property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:followers ;
-        sh:name "followers" ;
-        sh:description "Followers property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:location ;
-        sh:name "location" ;
-        sh:description "Location property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:login ;
-        sh:name "login" ;
-        sh:description "Login property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:ecosystemAgentKind ;
-        sh:name "ecosystem agent kind" ;
-        sh:description "Enumerated discriminator for whether an ecosystem agent is a user or organization." ;
-        sh:class ecos:EcosystemAgentKindEnumeration
-    ] ;
-    sh:property [
-        sh:path ecos:apiUrl ;
-        sh:name "ecosyste.ms API URL" ;
-        sh:description "Ecosyste.ms api url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:createdAt ;
-        sh:name "created at" ;
-        sh:description "Created at property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:dependentPackages ;
-        sh:name "dependent packages" ;
-        sh:description "Dependent packages property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:dependentRepositories ;
-        sh:name "dependent repositories" ;
-        sh:description "Dependent repositories property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:description ;
-        sh:name "description" ;
-        sh:description "Description property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:ecosystem ;
-        sh:name "registry ecosystem" ;
-        sh:description "Package registry name: pypi, cran, bioconductor, npm, …" ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:hasTopic ;
-        sh:name "has topic" ;
-        sh:description "Has topic property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:class ecos:Topic
-    ] ;
-    sh:property [
-        sh:path ecos:homepage ;
-        sh:name "homepage" ;
-        sh:description "Homepage property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:htmlUrl ;
-        sh:name "ecosyste.ms HTML URL" ;
-        sh:description "Ecosyste.ms html url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:keyword ;
-        sh:name "keyword" ;
-        sh:description "Keyword property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:lastSyncedAt ;
-        sh:name "last synced at" ;
-        sh:description "When ecosyste.ms last refreshed this record — provenance of the snapshot, not of the entity." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:mentionedBy ;
-        sh:name "mentioned by" ;
-        sh:description "Mentioned by property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:mentionsCount ;
-        sh:name "mentions count" ;
-        sh:description "Mentions count property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:monthlyDownloads ;
-        sh:name "monthly downloads" ;
-        sh:description "Monthly downloads property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:name ;
-        sh:name "name" ;
-        sh:description "Name property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:openAlexId ;
-        sh:name "OpenAlex id" ;
-        sh:description "Openalex id property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:owns ;
-        sh:name "owns" ;
-        sh:description "Owns property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:programmingLanguage ;
-        sh:name "programming language" ;
-        sh:description "Programming language property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:purl ;
-        sh:name "package URL (purl)" ;
-        sh:description "Package url (purl) property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:sourceUrl ;
-        sh:name "source URL" ;
-        sh:description "Source url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:updatedAt ;
-        sh:name "updated at" ;
-        sh:description "Updated at property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] .
+    rdfs:label "Ecosyste.ms AdvisoryPackage Shape"@en ;
+    rdfs:comment "Open SHACL shape validating advisory.packages[] items."@en ;
+    sh:property [ sh:path ecosysteMs:ecosystem ; sh:name "ecosystem" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:package_name ; sh:name "package_name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:purl ; sh:name "purl" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:vulnerable_version_range ; sh:name "vulnerable_version_range" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:first_patched_version ; sh:name "first_patched_version" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
 
-ecos:AwesomeListShape
+ecosysteMs:CollectiveShape
     a sh:NodeShape ;
-    sh:targetClass ecos:AwesomeList ;
+    sh:targetClass ecosysteMs:Collective ;
     sh:closed false ;
-    rdfs:label "Awesome list Shape"@en ;
-    rdfs:comment "Open SHACL shape validating Awesome list nodes in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:label "Ecosyste.ms Collective Shape"@en ;
+    rdfs:comment "Open SHACL shape validating funds.ecosyste.ms Open Collective payloads."@en ;
+    sh:property [ sh:path ecosysteMs:id ; sh:name "id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:slug ; sh:name "slug" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:currency ; sh:name "currency" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
     sh:property [
-        sh:path ecos:listsProject ;
-        sh:name "lists project" ;
-        sh:description "Lists project property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:class ecos:Project
-    ] ;
-    sh:property [
-        sh:path ecos:apiUrl ;
-        sh:name "ecosyste.ms API URL" ;
-        sh:description "Ecosyste.ms api url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:createdAt ;
-        sh:name "created at" ;
-        sh:description "Created at property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:dependentPackages ;
-        sh:name "dependent packages" ;
-        sh:description "Dependent packages property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:dependentRepositories ;
-        sh:name "dependent repositories" ;
-        sh:description "Dependent repositories property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:description ;
-        sh:name "description" ;
-        sh:description "Description property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:ecosystem ;
-        sh:name "registry ecosystem" ;
-        sh:description "Package registry name: pypi, cran, bioconductor, npm, …" ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:hasTopic ;
-        sh:name "has topic" ;
-        sh:description "Has topic property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:class ecos:Topic
-    ] ;
-    sh:property [
-        sh:path ecos:homepage ;
-        sh:name "homepage" ;
-        sh:description "Homepage property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:htmlUrl ;
-        sh:name "ecosyste.ms HTML URL" ;
-        sh:description "Ecosyste.ms html url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:keyword ;
-        sh:name "keyword" ;
-        sh:description "Keyword property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:lastSyncedAt ;
-        sh:name "last synced at" ;
-        sh:description "When ecosyste.ms last refreshed this record — provenance of the snapshot, not of the entity." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:mentionedBy ;
-        sh:name "mentioned by" ;
-        sh:description "Mentioned by property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:mentionsCount ;
-        sh:name "mentions count" ;
-        sh:description "Mentions count property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:monthlyDownloads ;
-        sh:name "monthly downloads" ;
-        sh:description "Monthly downloads property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:name ;
-        sh:name "name" ;
-        sh:description "Name property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:openAlexId ;
-        sh:name "OpenAlex id" ;
-        sh:description "Openalex id property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:owns ;
-        sh:name "owns" ;
-        sh:description "Owns property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:programmingLanguage ;
-        sh:name "programming language" ;
-        sh:description "Programming language property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:purl ;
-        sh:name "package URL (purl)" ;
-        sh:description "Package url (purl) property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:sourceUrl ;
-        sh:name "source URL" ;
-        sh:description "Source url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:updatedAt ;
-        sh:name "updated at" ;
-        sh:description "Updated at property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string ;
+        sh:path ecosysteMs:total_donations ;
+        sh:name "total_donations" ;
+        sh:or ( [ sh:datatype xsd:double ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
         sh:maxCount 1
-    ] .
+    ] ;
+    sh:property [
+        sh:path ecosysteMs:current_balance ;
+        sh:name "current_balance" ;
+        sh:or ( [ sh:datatype xsd:double ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ecosysteMs:yearly_income ;
+        sh:name "yearly_income" ;
+        sh:or ( [ sh:datatype xsd:double ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+        sh:maxCount 1
+    ] ;
+    sh:property [ sh:path ecosysteMs:backers_count ; sh:name "backers_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:repository_url ; sh:name "repository_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:homepage ; sh:name "homepage" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:html_url ; sh:name "html_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:created_at ; sh:name "created_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:updated_at ; sh:name "updated_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:last_synced_at ; sh:name "last_synced_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] .
 
-ecos:CollectiveShape
+ecosysteMs:SponsorAccountShape
     a sh:NodeShape ;
-    sh:targetClass ecos:Collective ;
+    sh:targetClass ecosysteMs:SponsorAccount ;
     sh:closed false ;
-    rdfs:label "Open Collective collective Shape"@en ;
-    rdfs:comment "Open SHACL shape validating Open Collective collective nodes in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
-    sh:property [
-        sh:path ecos:currency ;
-        sh:name "currency" ;
-        sh:description "Currency property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:currentBalance ;
-        sh:name "current balance" ;
-        sh:description "Current balance property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:decimal
-    ] ;
-    sh:property [
-        sh:path ecos:fundsProject ;
-        sh:name "funds project" ;
-        sh:description "Funds project property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:class ecos:Project
-    ] ;
-    sh:property [
-        sh:path ecos:totalDonations ;
-        sh:name "total donations" ;
-        sh:description "Total donations property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:decimal
-    ] ;
-    sh:property [
-        sh:path ecos:agentKind ;
-        sh:name "agent kind" ;
-        sh:description "Verbatim upstream discriminator, typically \"user\" or \"organization\"." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:company ;
-        sh:name "company" ;
-        sh:description "Company property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:followers ;
-        sh:name "followers" ;
-        sh:description "Followers property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:location ;
-        sh:name "location" ;
-        sh:description "Location property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:login ;
-        sh:name "login" ;
-        sh:description "Login property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:ecosystemAgentKind ;
-        sh:name "ecosystem agent kind" ;
-        sh:description "Enumerated discriminator for whether an ecosystem agent is a user or organization." ;
-        sh:class ecos:EcosystemAgentKindEnumeration
-    ] ;
-    sh:property [
-        sh:path ecos:apiUrl ;
-        sh:name "ecosyste.ms API URL" ;
-        sh:description "Ecosyste.ms api url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:createdAt ;
-        sh:name "created at" ;
-        sh:description "Created at property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:dependentPackages ;
-        sh:name "dependent packages" ;
-        sh:description "Dependent packages property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:dependentRepositories ;
-        sh:name "dependent repositories" ;
-        sh:description "Dependent repositories property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:description ;
-        sh:name "description" ;
-        sh:description "Description property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:ecosystem ;
-        sh:name "registry ecosystem" ;
-        sh:description "Package registry name: pypi, cran, bioconductor, npm, …" ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:hasTopic ;
-        sh:name "has topic" ;
-        sh:description "Has topic property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:class ecos:Topic
-    ] ;
-    sh:property [
-        sh:path ecos:homepage ;
-        sh:name "homepage" ;
-        sh:description "Homepage property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:htmlUrl ;
-        sh:name "ecosyste.ms HTML URL" ;
-        sh:description "Ecosyste.ms html url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:keyword ;
-        sh:name "keyword" ;
-        sh:description "Keyword property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:lastSyncedAt ;
-        sh:name "last synced at" ;
-        sh:description "When ecosyste.ms last refreshed this record — provenance of the snapshot, not of the entity." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:mentionedBy ;
-        sh:name "mentioned by" ;
-        sh:description "Mentioned by property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:mentionsCount ;
-        sh:name "mentions count" ;
-        sh:description "Mentions count property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:monthlyDownloads ;
-        sh:name "monthly downloads" ;
-        sh:description "Monthly downloads property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:name ;
-        sh:name "name" ;
-        sh:description "Name property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:openAlexId ;
-        sh:name "OpenAlex id" ;
-        sh:description "Openalex id property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:owns ;
-        sh:name "owns" ;
-        sh:description "Owns property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:programmingLanguage ;
-        sh:name "programming language" ;
-        sh:description "Programming language property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:purl ;
-        sh:name "package URL (purl)" ;
-        sh:description "Package url (purl) property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:sourceUrl ;
-        sh:name "source URL" ;
-        sh:description "Source url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:updatedAt ;
-        sh:name "updated at" ;
-        sh:description "Updated at property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] .
+    rdfs:label "Ecosyste.ms SponsorAccount Shape"@en ;
+    rdfs:comment "Open SHACL shape validating funds.ecosyste.ms GitHub Sponsors payloads."@en ;
+    sh:property [ sh:path ecosysteMs:login ; sh:name "login" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:kind ; sh:name "kind" ; sh:datatype xsd:string ; sh:in ( "user" "organization" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:sponsors_count ; sh:name "sponsors_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:active_sponsors_count ; sh:name "active_sponsors_count" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:minimum_sponsorship_amount ; sh:name "minimum_sponsorship_amount" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:currency ; sh:name "currency" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:html_url ; sh:name "html_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:last_synced_at ; sh:name "last_synced_at" ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ] ) ; sh:maxCount 1 ] .
 
-ecos:ContributorShape
+ecosysteMs:AwesomeListShape
     a sh:NodeShape ;
-    sh:targetClass ecos:Contributor ;
+    sh:targetClass ecosysteMs:AwesomeList ;
     sh:closed false ;
-    rdfs:label "Contributor Shape"@en ;
-    rdfs:comment "Open SHACL shape validating Contributor nodes in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
-    sh:property [
-        sh:path ecos:contributedTo ;
-        sh:name "contributed to" ;
-        sh:description "Contributed to property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:class ecos:Project
-    ] ;
-    sh:property [
-        sh:path ecos:agentKind ;
-        sh:name "agent kind" ;
-        sh:description "Verbatim upstream discriminator, typically \"user\" or \"organization\"." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:company ;
-        sh:name "company" ;
-        sh:description "Company property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:followers ;
-        sh:name "followers" ;
-        sh:description "Followers property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:location ;
-        sh:name "location" ;
-        sh:description "Location property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:login ;
-        sh:name "login" ;
-        sh:description "Login property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:ecosystemAgentKind ;
-        sh:name "ecosystem agent kind" ;
-        sh:description "Enumerated discriminator for whether an ecosystem agent is a user or organization." ;
-        sh:class ecos:EcosystemAgentKindEnumeration
-    ] ;
-    sh:property [
-        sh:path ecos:apiUrl ;
-        sh:name "ecosyste.ms API URL" ;
-        sh:description "Ecosyste.ms api url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:createdAt ;
-        sh:name "created at" ;
-        sh:description "Created at property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:dependentPackages ;
-        sh:name "dependent packages" ;
-        sh:description "Dependent packages property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:dependentRepositories ;
-        sh:name "dependent repositories" ;
-        sh:description "Dependent repositories property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:description ;
-        sh:name "description" ;
-        sh:description "Description property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:ecosystem ;
-        sh:name "registry ecosystem" ;
-        sh:description "Package registry name: pypi, cran, bioconductor, npm, …" ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:hasTopic ;
-        sh:name "has topic" ;
-        sh:description "Has topic property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:class ecos:Topic
-    ] ;
-    sh:property [
-        sh:path ecos:homepage ;
-        sh:name "homepage" ;
-        sh:description "Homepage property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:htmlUrl ;
-        sh:name "ecosyste.ms HTML URL" ;
-        sh:description "Ecosyste.ms html url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:keyword ;
-        sh:name "keyword" ;
-        sh:description "Keyword property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:lastSyncedAt ;
-        sh:name "last synced at" ;
-        sh:description "When ecosyste.ms last refreshed this record — provenance of the snapshot, not of the entity." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:mentionedBy ;
-        sh:name "mentioned by" ;
-        sh:description "Mentioned by property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:mentionsCount ;
-        sh:name "mentions count" ;
-        sh:description "Mentions count property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:monthlyDownloads ;
-        sh:name "monthly downloads" ;
-        sh:description "Monthly downloads property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:name ;
-        sh:name "name" ;
-        sh:description "Name property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:openAlexId ;
-        sh:name "OpenAlex id" ;
-        sh:description "Openalex id property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:owns ;
-        sh:name "owns" ;
-        sh:description "Owns property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:programmingLanguage ;
-        sh:name "programming language" ;
-        sh:description "Programming language property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:purl ;
-        sh:name "package URL (purl)" ;
-        sh:description "Package url (purl) property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:sourceUrl ;
-        sh:name "source URL" ;
-        sh:description "Source url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:updatedAt ;
-        sh:name "updated at" ;
-        sh:description "Updated at property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] .
-
-ecos:FieldShape
-    a sh:NodeShape ;
-    sh:targetClass ecos:Field ;
-    sh:closed false ;
-    rdfs:label "Research field Shape"@en ;
-    rdfs:comment "Open SHACL shape validating Research field nodes in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
-    sh:property [
-        sh:path ecos:apiUrl ;
-        sh:name "ecosyste.ms API URL" ;
-        sh:description "Ecosyste.ms api url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:createdAt ;
-        sh:name "created at" ;
-        sh:description "Created at property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:dependentPackages ;
-        sh:name "dependent packages" ;
-        sh:description "Dependent packages property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:dependentRepositories ;
-        sh:name "dependent repositories" ;
-        sh:description "Dependent repositories property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:description ;
-        sh:name "description" ;
-        sh:description "Description property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:ecosystem ;
-        sh:name "registry ecosystem" ;
-        sh:description "Package registry name: pypi, cran, bioconductor, npm, …" ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:hasTopic ;
-        sh:name "has topic" ;
-        sh:description "Has topic property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:class ecos:Topic
-    ] ;
-    sh:property [
-        sh:path ecos:homepage ;
-        sh:name "homepage" ;
-        sh:description "Homepage property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:htmlUrl ;
-        sh:name "ecosyste.ms HTML URL" ;
-        sh:description "Ecosyste.ms html url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:keyword ;
-        sh:name "keyword" ;
-        sh:description "Keyword property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:lastSyncedAt ;
-        sh:name "last synced at" ;
-        sh:description "When ecosyste.ms last refreshed this record — provenance of the snapshot, not of the entity." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:mentionedBy ;
-        sh:name "mentioned by" ;
-        sh:description "Mentioned by property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:mentionsCount ;
-        sh:name "mentions count" ;
-        sh:description "Mentions count property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:monthlyDownloads ;
-        sh:name "monthly downloads" ;
-        sh:description "Monthly downloads property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:name ;
-        sh:name "name" ;
-        sh:description "Name property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:openAlexId ;
-        sh:name "OpenAlex id" ;
-        sh:description "Openalex id property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:owns ;
-        sh:name "owns" ;
-        sh:description "Owns property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:programmingLanguage ;
-        sh:name "programming language" ;
-        sh:description "Programming language property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:purl ;
-        sh:name "package URL (purl)" ;
-        sh:description "Package url (purl) property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:sourceUrl ;
-        sh:name "source URL" ;
-        sh:description "Source url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:updatedAt ;
-        sh:name "updated at" ;
-        sh:description "Updated at property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] .
-
-ecos:IssueShape
-    a sh:NodeShape ;
-    sh:targetClass ecos:Issue ;
-    sh:closed false ;
-    rdfs:label "Issue or pull request Shape"@en ;
-    rdfs:comment "Open SHACL shape validating Issue or pull request nodes in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
-    sh:property [
-        sh:path ecos:apiUrl ;
-        sh:name "ecosyste.ms API URL" ;
-        sh:description "Ecosyste.ms api url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:createdAt ;
-        sh:name "created at" ;
-        sh:description "Created at property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:dependentPackages ;
-        sh:name "dependent packages" ;
-        sh:description "Dependent packages property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:dependentRepositories ;
-        sh:name "dependent repositories" ;
-        sh:description "Dependent repositories property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:description ;
-        sh:name "description" ;
-        sh:description "Description property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:ecosystem ;
-        sh:name "registry ecosystem" ;
-        sh:description "Package registry name: pypi, cran, bioconductor, npm, …" ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:hasTopic ;
-        sh:name "has topic" ;
-        sh:description "Has topic property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:class ecos:Topic
-    ] ;
-    sh:property [
-        sh:path ecos:homepage ;
-        sh:name "homepage" ;
-        sh:description "Homepage property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:htmlUrl ;
-        sh:name "ecosyste.ms HTML URL" ;
-        sh:description "Ecosyste.ms html url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:keyword ;
-        sh:name "keyword" ;
-        sh:description "Keyword property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:lastSyncedAt ;
-        sh:name "last synced at" ;
-        sh:description "When ecosyste.ms last refreshed this record — provenance of the snapshot, not of the entity." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:mentionedBy ;
-        sh:name "mentioned by" ;
-        sh:description "Mentioned by property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:mentionsCount ;
-        sh:name "mentions count" ;
-        sh:description "Mentions count property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:monthlyDownloads ;
-        sh:name "monthly downloads" ;
-        sh:description "Monthly downloads property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:name ;
-        sh:name "name" ;
-        sh:description "Name property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:openAlexId ;
-        sh:name "OpenAlex id" ;
-        sh:description "Openalex id property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:owns ;
-        sh:name "owns" ;
-        sh:description "Owns property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:programmingLanguage ;
-        sh:name "programming language" ;
-        sh:description "Programming language property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:purl ;
-        sh:name "package URL (purl)" ;
-        sh:description "Package url (purl) property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:sourceUrl ;
-        sh:name "source URL" ;
-        sh:description "Source url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:updatedAt ;
-        sh:name "updated at" ;
-        sh:description "Updated at property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] .
-
-ecos:OwnerShape
-    a sh:NodeShape ;
-    sh:targetClass ecos:Owner ;
-    sh:closed false ;
-    rdfs:label "Repository owner Shape"@en ;
-    rdfs:comment "Open SHACL shape validating Repository owner nodes in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
-    sh:property [
-        sh:path ecos:agentKind ;
-        sh:name "agent kind" ;
-        sh:description "Verbatim upstream discriminator, typically \"user\" or \"organization\"." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:company ;
-        sh:name "company" ;
-        sh:description "Company property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:followers ;
-        sh:name "followers" ;
-        sh:description "Followers property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:location ;
-        sh:name "location" ;
-        sh:description "Location property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:login ;
-        sh:name "login" ;
-        sh:description "Login property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:ecosystemAgentKind ;
-        sh:name "ecosystem agent kind" ;
-        sh:description "Enumerated discriminator for whether an ecosystem agent is a user or organization." ;
-        sh:class ecos:EcosystemAgentKindEnumeration
-    ] ;
-    sh:property [
-        sh:path ecos:apiUrl ;
-        sh:name "ecosyste.ms API URL" ;
-        sh:description "Ecosyste.ms api url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:createdAt ;
-        sh:name "created at" ;
-        sh:description "Created at property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:dependentPackages ;
-        sh:name "dependent packages" ;
-        sh:description "Dependent packages property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:dependentRepositories ;
-        sh:name "dependent repositories" ;
-        sh:description "Dependent repositories property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:description ;
-        sh:name "description" ;
-        sh:description "Description property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:ecosystem ;
-        sh:name "registry ecosystem" ;
-        sh:description "Package registry name: pypi, cran, bioconductor, npm, …" ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:hasTopic ;
-        sh:name "has topic" ;
-        sh:description "Has topic property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:class ecos:Topic
-    ] ;
-    sh:property [
-        sh:path ecos:homepage ;
-        sh:name "homepage" ;
-        sh:description "Homepage property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:htmlUrl ;
-        sh:name "ecosyste.ms HTML URL" ;
-        sh:description "Ecosyste.ms html url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:keyword ;
-        sh:name "keyword" ;
-        sh:description "Keyword property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:lastSyncedAt ;
-        sh:name "last synced at" ;
-        sh:description "When ecosyste.ms last refreshed this record — provenance of the snapshot, not of the entity." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:mentionedBy ;
-        sh:name "mentioned by" ;
-        sh:description "Mentioned by property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:mentionsCount ;
-        sh:name "mentions count" ;
-        sh:description "Mentions count property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:monthlyDownloads ;
-        sh:name "monthly downloads" ;
-        sh:description "Monthly downloads property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:name ;
-        sh:name "name" ;
-        sh:description "Name property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:openAlexId ;
-        sh:name "OpenAlex id" ;
-        sh:description "Openalex id property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:owns ;
-        sh:name "owns" ;
-        sh:description "Owns property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:programmingLanguage ;
-        sh:name "programming language" ;
-        sh:description "Programming language property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:purl ;
-        sh:name "package URL (purl)" ;
-        sh:description "Package url (purl) property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:sourceUrl ;
-        sh:name "source URL" ;
-        sh:description "Source url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:updatedAt ;
-        sh:name "updated at" ;
-        sh:description "Updated at property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] .
-
-ecos:PackageShape
-    a sh:NodeShape ;
-    sh:targetClass ecos:Package ;
-    sh:closed false ;
-    rdfs:label "Package Shape"@en ;
-    rdfs:comment "Open SHACL shape validating Package nodes in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
-    sh:property [
-        sh:path ecos:apiUrl ;
-        sh:name "ecosyste.ms API URL" ;
-        sh:description "Ecosyste.ms api url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:createdAt ;
-        sh:name "created at" ;
-        sh:description "Created at property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:dependentPackages ;
-        sh:name "dependent packages" ;
-        sh:description "Dependent packages property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:dependentRepositories ;
-        sh:name "dependent repositories" ;
-        sh:description "Dependent repositories property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:description ;
-        sh:name "description" ;
-        sh:description "Description property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:ecosystem ;
-        sh:name "registry ecosystem" ;
-        sh:description "Package registry name: pypi, cran, bioconductor, npm, …" ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:hasTopic ;
-        sh:name "has topic" ;
-        sh:description "Has topic property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:class ecos:Topic
-    ] ;
-    sh:property [
-        sh:path ecos:homepage ;
-        sh:name "homepage" ;
-        sh:description "Homepage property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:htmlUrl ;
-        sh:name "ecosyste.ms HTML URL" ;
-        sh:description "Ecosyste.ms html url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:keyword ;
-        sh:name "keyword" ;
-        sh:description "Keyword property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:lastSyncedAt ;
-        sh:name "last synced at" ;
-        sh:description "When ecosyste.ms last refreshed this record — provenance of the snapshot, not of the entity." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:mentionedBy ;
-        sh:name "mentioned by" ;
-        sh:description "Mentioned by property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:mentionsCount ;
-        sh:name "mentions count" ;
-        sh:description "Mentions count property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:monthlyDownloads ;
-        sh:name "monthly downloads" ;
-        sh:description "Monthly downloads property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:name ;
-        sh:name "name" ;
-        sh:description "Name property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:openAlexId ;
-        sh:name "OpenAlex id" ;
-        sh:description "Openalex id property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:owns ;
-        sh:name "owns" ;
-        sh:description "Owns property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:programmingLanguage ;
-        sh:name "programming language" ;
-        sh:description "Programming language property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:purl ;
-        sh:name "package URL (purl)" ;
-        sh:description "Package url (purl) property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:sourceUrl ;
-        sh:name "source URL" ;
-        sh:description "Source url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:updatedAt ;
-        sh:name "updated at" ;
-        sh:description "Updated at property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] .
-
-ecos:PaperShape
-    a sh:NodeShape ;
-    sh:targetClass ecos:Paper ;
-    sh:closed false ;
-    rdfs:label "Paper Shape"@en ;
-    rdfs:comment "Open SHACL shape validating Paper nodes in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
-    sh:property [
-        sh:path ecos:doi ;
-        sh:name "DOI" ;
-        sh:description "Doi property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:mentions ;
-        sh:name "mentions software" ;
-        sh:description "A paper mentions a package. Uses dcterms:references, NOT cito:references — CiTO does not define that term. Range is eco:Package rather than eco:Project because the upstream corpus keys mentions on (ecosystem, name)." ;
-        sh:class ecos:Package
-    ] ;
-    sh:property [
-        sh:path ecos:apiUrl ;
-        sh:name "ecosyste.ms API URL" ;
-        sh:description "Ecosyste.ms api url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:createdAt ;
-        sh:name "created at" ;
-        sh:description "Created at property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:dependentPackages ;
-        sh:name "dependent packages" ;
-        sh:description "Dependent packages property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:dependentRepositories ;
-        sh:name "dependent repositories" ;
-        sh:description "Dependent repositories property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:description ;
-        sh:name "description" ;
-        sh:description "Description property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:ecosystem ;
-        sh:name "registry ecosystem" ;
-        sh:description "Package registry name: pypi, cran, bioconductor, npm, …" ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:hasTopic ;
-        sh:name "has topic" ;
-        sh:description "Has topic property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:class ecos:Topic
-    ] ;
-    sh:property [
-        sh:path ecos:homepage ;
-        sh:name "homepage" ;
-        sh:description "Homepage property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:htmlUrl ;
-        sh:name "ecosyste.ms HTML URL" ;
-        sh:description "Ecosyste.ms html url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:keyword ;
-        sh:name "keyword" ;
-        sh:description "Keyword property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:lastSyncedAt ;
-        sh:name "last synced at" ;
-        sh:description "When ecosyste.ms last refreshed this record — provenance of the snapshot, not of the entity." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:mentionedBy ;
-        sh:name "mentioned by" ;
-        sh:description "Mentioned by property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:mentionsCount ;
-        sh:name "mentions count" ;
-        sh:description "Mentions count property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:monthlyDownloads ;
-        sh:name "monthly downloads" ;
-        sh:description "Monthly downloads property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:name ;
-        sh:name "name" ;
-        sh:description "Name property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:openAlexId ;
-        sh:name "OpenAlex id" ;
-        sh:description "Openalex id property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:owns ;
-        sh:name "owns" ;
-        sh:description "Owns property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:programmingLanguage ;
-        sh:name "programming language" ;
-        sh:description "Programming language property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:purl ;
-        sh:name "package URL (purl)" ;
-        sh:description "Package url (purl) property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:sourceUrl ;
-        sh:name "source URL" ;
-        sh:description "Source url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:updatedAt ;
-        sh:name "updated at" ;
-        sh:description "Updated at property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] .
-
-ecos:ProjectShape
-    a sh:NodeShape ;
-    sh:targetClass ecos:Project ;
-    sh:closed false ;
-    rdfs:label "Software project Shape"@en ;
-    rdfs:comment "Open SHACL shape validating Software project nodes in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
-    sh:property [
-        sh:path ecos:citationFile ;
-        sh:name "citation file" ;
-        sh:description "Verbatim contents of the repository's CITATION.cff / .bib / .md, as rendered upstream." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:dependsOn ;
-        sh:name "depends on" ;
-        sh:description "Declared dependency of a project on a package. NOT transitive: OWL 2 QL forbids transitivity, and the harvested data is a single manifest level anyway." ;
-        sh:class ecos:Package
-    ] ;
-    sh:property [
-        sh:path ecos:hasIndicator ;
-        sh:name "satisfies indicator" ;
-        sh:description "Links a project to a rubric indicator it SATISFIES. An indicator that upstream does not render at all is absent rather than false — a missing link means 'not stated', not 'absent'." ;
-        sh:class ecos:ScoreIndicator
-    ] ;
-    sh:property [
-        sh:path ecos:hasIssue ;
-        sh:name "has issue" ;
-        sh:description "Has issue property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:class ecos:Issue
-    ] ;
-    sh:property [
-        sh:path ecos:hasPackage ;
-        sh:name "has package" ;
-        sh:description "Has package property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:class ecos:Package
-    ] ;
-    sh:property [
-        sh:path ecos:hasRelease ;
-        sh:name "has release" ;
-        sh:description "Has release property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:class ecos:Release
-    ] ;
-    sh:property [
-        sh:path ecos:hasRepository ;
-        sh:name "has repository" ;
-        sh:description "Has repository property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:class ecos:Repository
-    ] ;
-    sh:property [
-        sh:path ecos:inField ;
-        sh:name "in research field" ;
-        sh:description "In research field property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:class ecos:Field
-    ] ;
-    sh:property [
-        sh:path ecos:rank ;
-        sh:name "ranking score" ;
-        sh:description "The ecosyste.ms `score` field: a popularity/impact ranking, distinct from eco:scienceScore." ;
-        sh:datatype xsd:decimal
-    ] ;
-    sh:property [
-        sh:path ecos:scienceScore ;
-        sh:name "science score" ;
-        sh:description "Percentage 0-100 expressing how likely the project is science-related. Rendered only in HTML upstream; NOT the API's `score`, which is a separate popularity ranking (see eco:rank)." ;
-        sh:datatype xsd:decimal
-    ] ;
-    sh:property [
-        sh:path ecos:apiUrl ;
-        sh:name "ecosyste.ms API URL" ;
-        sh:description "Ecosyste.ms api url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:createdAt ;
-        sh:name "created at" ;
-        sh:description "Created at property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:dependentPackages ;
-        sh:name "dependent packages" ;
-        sh:description "Dependent packages property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:dependentRepositories ;
-        sh:name "dependent repositories" ;
-        sh:description "Dependent repositories property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:description ;
-        sh:name "description" ;
-        sh:description "Description property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:ecosystem ;
-        sh:name "registry ecosystem" ;
-        sh:description "Package registry name: pypi, cran, bioconductor, npm, …" ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:hasTopic ;
-        sh:name "has topic" ;
-        sh:description "Has topic property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:class ecos:Topic
-    ] ;
-    sh:property [
-        sh:path ecos:homepage ;
-        sh:name "homepage" ;
-        sh:description "Homepage property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:htmlUrl ;
-        sh:name "ecosyste.ms HTML URL" ;
-        sh:description "Ecosyste.ms html url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:keyword ;
-        sh:name "keyword" ;
-        sh:description "Keyword property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:lastSyncedAt ;
-        sh:name "last synced at" ;
-        sh:description "When ecosyste.ms last refreshed this record — provenance of the snapshot, not of the entity." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:mentionedBy ;
-        sh:name "mentioned by" ;
-        sh:description "Mentioned by property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:mentionsCount ;
-        sh:name "mentions count" ;
-        sh:description "Mentions count property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:monthlyDownloads ;
-        sh:name "monthly downloads" ;
-        sh:description "Monthly downloads property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:name ;
-        sh:name "name" ;
-        sh:description "Name property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:openAlexId ;
-        sh:name "OpenAlex id" ;
-        sh:description "Openalex id property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:owns ;
-        sh:name "owns" ;
-        sh:description "Owns property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:programmingLanguage ;
-        sh:name "programming language" ;
-        sh:description "Programming language property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:purl ;
-        sh:name "package URL (purl)" ;
-        sh:description "Package url (purl) property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:sourceUrl ;
-        sh:name "source URL" ;
-        sh:description "Source url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:updatedAt ;
-        sh:name "updated at" ;
-        sh:description "Updated at property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] .
-
-ecos:ReleaseShape
-    a sh:NodeShape ;
-    sh:targetClass ecos:Release ;
-    sh:closed false ;
-    rdfs:label "Release Shape"@en ;
-    rdfs:comment "Open SHACL shape validating Release nodes in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
-    sh:property [
-        sh:path ecos:apiUrl ;
-        sh:name "ecosyste.ms API URL" ;
-        sh:description "Ecosyste.ms api url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:createdAt ;
-        sh:name "created at" ;
-        sh:description "Created at property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:dependentPackages ;
-        sh:name "dependent packages" ;
-        sh:description "Dependent packages property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:dependentRepositories ;
-        sh:name "dependent repositories" ;
-        sh:description "Dependent repositories property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:description ;
-        sh:name "description" ;
-        sh:description "Description property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:ecosystem ;
-        sh:name "registry ecosystem" ;
-        sh:description "Package registry name: pypi, cran, bioconductor, npm, …" ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:hasTopic ;
-        sh:name "has topic" ;
-        sh:description "Has topic property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:class ecos:Topic
-    ] ;
-    sh:property [
-        sh:path ecos:homepage ;
-        sh:name "homepage" ;
-        sh:description "Homepage property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:htmlUrl ;
-        sh:name "ecosyste.ms HTML URL" ;
-        sh:description "Ecosyste.ms html url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:keyword ;
-        sh:name "keyword" ;
-        sh:description "Keyword property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:lastSyncedAt ;
-        sh:name "last synced at" ;
-        sh:description "When ecosyste.ms last refreshed this record — provenance of the snapshot, not of the entity." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:mentionedBy ;
-        sh:name "mentioned by" ;
-        sh:description "Mentioned by property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:mentionsCount ;
-        sh:name "mentions count" ;
-        sh:description "Mentions count property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:monthlyDownloads ;
-        sh:name "monthly downloads" ;
-        sh:description "Monthly downloads property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:name ;
-        sh:name "name" ;
-        sh:description "Name property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:openAlexId ;
-        sh:name "OpenAlex id" ;
-        sh:description "Openalex id property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:owns ;
-        sh:name "owns" ;
-        sh:description "Owns property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:programmingLanguage ;
-        sh:name "programming language" ;
-        sh:description "Programming language property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:purl ;
-        sh:name "package URL (purl)" ;
-        sh:description "Package url (purl) property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:sourceUrl ;
-        sh:name "source URL" ;
-        sh:description "Source url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:updatedAt ;
-        sh:name "updated at" ;
-        sh:description "Updated at property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] .
-
-ecos:RepositoryShape
-    a sh:NodeShape ;
-    sh:targetClass ecos:Repository ;
-    sh:closed false ;
-    rdfs:label "Code repository Shape"@en ;
-    rdfs:comment "Open SHACL shape validating Code repository nodes in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
-    sh:property [
-        sh:path ecos:archived ;
-        sh:name "archived" ;
-        sh:description "Archived property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:boolean
-    ] ;
-    sh:property [
-        sh:path ecos:forks ;
-        sh:name "forks" ;
-        sh:description "Forks property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:ownedBy ;
-        sh:name "owned by" ;
-        sh:description "Owned by property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:class ecos:Owner
-    ] ;
-    sh:property [
-        sh:path ecos:stars ;
-        sh:name "stargazers" ;
-        sh:description "Stargazers property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:apiUrl ;
-        sh:name "ecosyste.ms API URL" ;
-        sh:description "Ecosyste.ms api url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:createdAt ;
-        sh:name "created at" ;
-        sh:description "Created at property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:dependentPackages ;
-        sh:name "dependent packages" ;
-        sh:description "Dependent packages property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:dependentRepositories ;
-        sh:name "dependent repositories" ;
-        sh:description "Dependent repositories property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:description ;
-        sh:name "description" ;
-        sh:description "Description property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:ecosystem ;
-        sh:name "registry ecosystem" ;
-        sh:description "Package registry name: pypi, cran, bioconductor, npm, …" ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:hasTopic ;
-        sh:name "has topic" ;
-        sh:description "Has topic property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:class ecos:Topic
-    ] ;
-    sh:property [
-        sh:path ecos:homepage ;
-        sh:name "homepage" ;
-        sh:description "Homepage property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:htmlUrl ;
-        sh:name "ecosyste.ms HTML URL" ;
-        sh:description "Ecosyste.ms html url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:keyword ;
-        sh:name "keyword" ;
-        sh:description "Keyword property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:lastSyncedAt ;
-        sh:name "last synced at" ;
-        sh:description "When ecosyste.ms last refreshed this record — provenance of the snapshot, not of the entity." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:mentionedBy ;
-        sh:name "mentioned by" ;
-        sh:description "Mentioned by property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:mentionsCount ;
-        sh:name "mentions count" ;
-        sh:description "Mentions count property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:monthlyDownloads ;
-        sh:name "monthly downloads" ;
-        sh:description "Monthly downloads property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:name ;
-        sh:name "name" ;
-        sh:description "Name property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:openAlexId ;
-        sh:name "OpenAlex id" ;
-        sh:description "Openalex id property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:owns ;
-        sh:name "owns" ;
-        sh:description "Owns property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:programmingLanguage ;
-        sh:name "programming language" ;
-        sh:description "Programming language property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:purl ;
-        sh:name "package URL (purl)" ;
-        sh:description "Package url (purl) property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:sourceUrl ;
-        sh:name "source URL" ;
-        sh:description "Source url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:updatedAt ;
-        sh:name "updated at" ;
-        sh:description "Updated at property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] .
-
-ecos:ScientificProjectShape
-    a sh:NodeShape ;
-    sh:targetClass ecos:ScientificProject ;
-    sh:closed false ;
-    rdfs:label "Scientific software project Shape"@en ;
-    rdfs:comment "Open SHACL shape validating Scientific software project nodes in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
-    sh:property [
-        sh:path ecos:citationFile ;
-        sh:name "citation file" ;
-        sh:description "Verbatim contents of the repository's CITATION.cff / .bib / .md, as rendered upstream." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:dependsOn ;
-        sh:name "depends on" ;
-        sh:description "Declared dependency of a project on a package. NOT transitive: OWL 2 QL forbids transitivity, and the harvested data is a single manifest level anyway." ;
-        sh:class ecos:Package
-    ] ;
-    sh:property [
-        sh:path ecos:hasIndicator ;
-        sh:name "satisfies indicator" ;
-        sh:description "Links a project to a rubric indicator it SATISFIES. An indicator that upstream does not render at all is absent rather than false — a missing link means 'not stated', not 'absent'." ;
-        sh:class ecos:ScoreIndicator
-    ] ;
-    sh:property [
-        sh:path ecos:hasIssue ;
-        sh:name "has issue" ;
-        sh:description "Has issue property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:class ecos:Issue
-    ] ;
-    sh:property [
-        sh:path ecos:hasPackage ;
-        sh:name "has package" ;
-        sh:description "Has package property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:class ecos:Package
-    ] ;
-    sh:property [
-        sh:path ecos:hasRelease ;
-        sh:name "has release" ;
-        sh:description "Has release property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:class ecos:Release
-    ] ;
-    sh:property [
-        sh:path ecos:hasRepository ;
-        sh:name "has repository" ;
-        sh:description "Has repository property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:class ecos:Repository
-    ] ;
-    sh:property [
-        sh:path ecos:inField ;
-        sh:name "in research field" ;
-        sh:description "In research field property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:class ecos:Field
-    ] ;
-    sh:property [
-        sh:path ecos:rank ;
-        sh:name "ranking score" ;
-        sh:description "The ecosyste.ms `score` field: a popularity/impact ranking, distinct from eco:scienceScore." ;
-        sh:datatype xsd:decimal
-    ] ;
-    sh:property [
-        sh:path ecos:scienceScore ;
-        sh:name "science score" ;
-        sh:description "Percentage 0-100 expressing how likely the project is science-related. Rendered only in HTML upstream; NOT the API's `score`, which is a separate popularity ranking (see eco:rank)." ;
-        sh:datatype xsd:decimal
-    ] ;
-    sh:property [
-        sh:path ecos:apiUrl ;
-        sh:name "ecosyste.ms API URL" ;
-        sh:description "Ecosyste.ms api url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:createdAt ;
-        sh:name "created at" ;
-        sh:description "Created at property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:dependentPackages ;
-        sh:name "dependent packages" ;
-        sh:description "Dependent packages property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:dependentRepositories ;
-        sh:name "dependent repositories" ;
-        sh:description "Dependent repositories property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:description ;
-        sh:name "description" ;
-        sh:description "Description property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:ecosystem ;
-        sh:name "registry ecosystem" ;
-        sh:description "Package registry name: pypi, cran, bioconductor, npm, …" ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:hasTopic ;
-        sh:name "has topic" ;
-        sh:description "Has topic property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:class ecos:Topic
-    ] ;
-    sh:property [
-        sh:path ecos:homepage ;
-        sh:name "homepage" ;
-        sh:description "Homepage property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:htmlUrl ;
-        sh:name "ecosyste.ms HTML URL" ;
-        sh:description "Ecosyste.ms html url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:keyword ;
-        sh:name "keyword" ;
-        sh:description "Keyword property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:lastSyncedAt ;
-        sh:name "last synced at" ;
-        sh:description "When ecosyste.ms last refreshed this record — provenance of the snapshot, not of the entity." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:mentionedBy ;
-        sh:name "mentioned by" ;
-        sh:description "Mentioned by property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:mentionsCount ;
-        sh:name "mentions count" ;
-        sh:description "Mentions count property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:monthlyDownloads ;
-        sh:name "monthly downloads" ;
-        sh:description "Monthly downloads property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:name ;
-        sh:name "name" ;
-        sh:description "Name property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:openAlexId ;
-        sh:name "OpenAlex id" ;
-        sh:description "Openalex id property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:owns ;
-        sh:name "owns" ;
-        sh:description "Owns property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:programmingLanguage ;
-        sh:name "programming language" ;
-        sh:description "Programming language property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:purl ;
-        sh:name "package URL (purl)" ;
-        sh:description "Package url (purl) property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:sourceUrl ;
-        sh:name "source URL" ;
-        sh:description "Source url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:updatedAt ;
-        sh:name "updated at" ;
-        sh:description "Updated at property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] .
-
-ecos:ScoreIndicatorShape
-    a sh:NodeShape ;
-    sh:targetClass ecos:ScoreIndicator ;
-    sh:closed false ;
-    rdfs:label "Science-score indicator Shape"@en ;
-    rdfs:comment "Open SHACL shape validating Science-score indicator nodes in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
-    sh:property [
-        sh:path ecos:apiUrl ;
-        sh:name "ecosyste.ms API URL" ;
-        sh:description "Ecosyste.ms api url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:createdAt ;
-        sh:name "created at" ;
-        sh:description "Created at property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:dependentPackages ;
-        sh:name "dependent packages" ;
-        sh:description "Dependent packages property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:dependentRepositories ;
-        sh:name "dependent repositories" ;
-        sh:description "Dependent repositories property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:description ;
-        sh:name "description" ;
-        sh:description "Description property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:ecosystem ;
-        sh:name "registry ecosystem" ;
-        sh:description "Package registry name: pypi, cran, bioconductor, npm, …" ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:hasTopic ;
-        sh:name "has topic" ;
-        sh:description "Has topic property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:class ecos:Topic
-    ] ;
-    sh:property [
-        sh:path ecos:homepage ;
-        sh:name "homepage" ;
-        sh:description "Homepage property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:htmlUrl ;
-        sh:name "ecosyste.ms HTML URL" ;
-        sh:description "Ecosyste.ms html url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:keyword ;
-        sh:name "keyword" ;
-        sh:description "Keyword property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:lastSyncedAt ;
-        sh:name "last synced at" ;
-        sh:description "When ecosyste.ms last refreshed this record — provenance of the snapshot, not of the entity." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:mentionedBy ;
-        sh:name "mentioned by" ;
-        sh:description "Mentioned by property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:mentionsCount ;
-        sh:name "mentions count" ;
-        sh:description "Mentions count property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:monthlyDownloads ;
-        sh:name "monthly downloads" ;
-        sh:description "Monthly downloads property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:name ;
-        sh:name "name" ;
-        sh:description "Name property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:openAlexId ;
-        sh:name "OpenAlex id" ;
-        sh:description "Openalex id property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:owns ;
-        sh:name "owns" ;
-        sh:description "Owns property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:programmingLanguage ;
-        sh:name "programming language" ;
-        sh:description "Programming language property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:purl ;
-        sh:name "package URL (purl)" ;
-        sh:description "Package url (purl) property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:sourceUrl ;
-        sh:name "source URL" ;
-        sh:description "Source url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:updatedAt ;
-        sh:name "updated at" ;
-        sh:description "Updated at property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] .
-
-ecos:SponsorAccountShape
-    a sh:NodeShape ;
-    sh:targetClass ecos:SponsorAccount ;
-    sh:closed false ;
-    rdfs:label "Sponsorable account Shape"@en ;
-    rdfs:comment "Open SHACL shape validating Sponsorable account nodes in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
-    sh:property [
-        sh:path ecos:activeSponsorsCount ;
-        sh:name "active sponsors count" ;
-        sh:description "Active sponsors count property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:minimumSponsorshipAmount ;
-        sh:name "minimum sponsorship amount" ;
-        sh:description "Minimum sponsorship amount property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:sponsorsCount ;
-        sh:name "sponsors count" ;
-        sh:description "Sponsors count property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:agentKind ;
-        sh:name "agent kind" ;
-        sh:description "Verbatim upstream discriminator, typically \"user\" or \"organization\"." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:company ;
-        sh:name "company" ;
-        sh:description "Company property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:followers ;
-        sh:name "followers" ;
-        sh:description "Followers property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:location ;
-        sh:name "location" ;
-        sh:description "Location property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:login ;
-        sh:name "login" ;
-        sh:description "Login property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:ecosystemAgentKind ;
-        sh:name "ecosystem agent kind" ;
-        sh:description "Enumerated discriminator for whether an ecosystem agent is a user or organization." ;
-        sh:class ecos:EcosystemAgentKindEnumeration
-    ] ;
-    sh:property [
-        sh:path ecos:apiUrl ;
-        sh:name "ecosyste.ms API URL" ;
-        sh:description "Ecosyste.ms api url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:createdAt ;
-        sh:name "created at" ;
-        sh:description "Created at property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:dependentPackages ;
-        sh:name "dependent packages" ;
-        sh:description "Dependent packages property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:dependentRepositories ;
-        sh:name "dependent repositories" ;
-        sh:description "Dependent repositories property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:description ;
-        sh:name "description" ;
-        sh:description "Description property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:ecosystem ;
-        sh:name "registry ecosystem" ;
-        sh:description "Package registry name: pypi, cran, bioconductor, npm, …" ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:hasTopic ;
-        sh:name "has topic" ;
-        sh:description "Has topic property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:class ecos:Topic
-    ] ;
-    sh:property [
-        sh:path ecos:homepage ;
-        sh:name "homepage" ;
-        sh:description "Homepage property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:htmlUrl ;
-        sh:name "ecosyste.ms HTML URL" ;
-        sh:description "Ecosyste.ms html url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:keyword ;
-        sh:name "keyword" ;
-        sh:description "Keyword property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:lastSyncedAt ;
-        sh:name "last synced at" ;
-        sh:description "When ecosyste.ms last refreshed this record — provenance of the snapshot, not of the entity." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:mentionedBy ;
-        sh:name "mentioned by" ;
-        sh:description "Mentioned by property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:mentionsCount ;
-        sh:name "mentions count" ;
-        sh:description "Mentions count property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:monthlyDownloads ;
-        sh:name "monthly downloads" ;
-        sh:description "Monthly downloads property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:name ;
-        sh:name "name" ;
-        sh:description "Name property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:openAlexId ;
-        sh:name "OpenAlex id" ;
-        sh:description "Openalex id property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:owns ;
-        sh:name "owns" ;
-        sh:description "Owns property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:programmingLanguage ;
-        sh:name "programming language" ;
-        sh:description "Programming language property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:purl ;
-        sh:name "package URL (purl)" ;
-        sh:description "Package url (purl) property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:sourceUrl ;
-        sh:name "source URL" ;
-        sh:description "Source url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:updatedAt ;
-        sh:name "updated at" ;
-        sh:description "Updated at property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] .
-
-ecos:TopicShape
-    a sh:NodeShape ;
-    sh:targetClass ecos:Topic ;
-    sh:closed false ;
-    rdfs:label "Topic Shape"@en ;
-    rdfs:comment "Open SHACL shape validating Topic nodes in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
-    sh:property [
-        sh:path ecos:apiUrl ;
-        sh:name "ecosyste.ms API URL" ;
-        sh:description "Ecosyste.ms api url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:createdAt ;
-        sh:name "created at" ;
-        sh:description "Created at property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:dependentPackages ;
-        sh:name "dependent packages" ;
-        sh:description "Dependent packages property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:dependentRepositories ;
-        sh:name "dependent repositories" ;
-        sh:description "Dependent repositories property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:description ;
-        sh:name "description" ;
-        sh:description "Description property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:ecosystem ;
-        sh:name "registry ecosystem" ;
-        sh:description "Package registry name: pypi, cran, bioconductor, npm, …" ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:hasTopic ;
-        sh:name "has topic" ;
-        sh:description "Has topic property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:class ecos:Topic
-    ] ;
-    sh:property [
-        sh:path ecos:homepage ;
-        sh:name "homepage" ;
-        sh:description "Homepage property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:htmlUrl ;
-        sh:name "ecosyste.ms HTML URL" ;
-        sh:description "Ecosyste.ms html url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:keyword ;
-        sh:name "keyword" ;
-        sh:description "Keyword property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:lastSyncedAt ;
-        sh:name "last synced at" ;
-        sh:description "When ecosyste.ms last refreshed this record — provenance of the snapshot, not of the entity." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:mentionedBy ;
-        sh:name "mentioned by" ;
-        sh:description "Mentioned by property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:mentionsCount ;
-        sh:name "mentions count" ;
-        sh:description "Mentions count property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:monthlyDownloads ;
-        sh:name "monthly downloads" ;
-        sh:description "Monthly downloads property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path ecos:name ;
-        sh:name "name" ;
-        sh:description "Name property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:openAlexId ;
-        sh:name "OpenAlex id" ;
-        sh:description "Openalex id property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:owns ;
-        sh:name "owns" ;
-        sh:description "Owns property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:programmingLanguage ;
-        sh:name "programming language" ;
-        sh:description "Programming language property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:purl ;
-        sh:name "package URL (purl)" ;
-        sh:description "Package url (purl) property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path ecos:sourceUrl ;
-        sh:name "source URL" ;
-        sh:description "Source url property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path ecos:updatedAt ;
-        sh:name "updated at" ;
-        sh:description "Updated at property in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:dateTime
-    ] ;
-    sh:property [
-        sh:path ecos:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in Ecosyste.ms Open Source & Scientific Software Graph." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] .
+    rdfs:label "Ecosyste.ms AwesomeList Shape"@en ;
+    rdfs:comment "Open SHACL shape validating awesome.ecosyste.ms curated topic list payloads."@en ;
+    sh:property [ sh:path ecosysteMs:id ; sh:name "id" ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:name ; sh:name "name" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:description ; sh:name "description" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:repository_url ; sh:name "repository_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:topics ; sh:name "topics" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ecosysteMs:repositories ; sh:name "repositories" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node ecosysteMs:RepositoryShape ] ;
+    sh:property [ sh:path ecosysteMs:url ; sh:name "url" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ecosysteMs:html_url ; sh:name "html_url" ; sh:datatype xsd:string ; sh:maxCount 1 ] .

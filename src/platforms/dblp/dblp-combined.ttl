@@ -6,2109 +6,854 @@
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix schema: <http://schema.org/> .
-@prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
 @prefix fabio: <http://purl.org/spar/fabio/> .
-@prefix datacite: <http://purl.org/spar/datacite/> .
+@prefix cito: <http://purl.org/spar/cito/> .
 @prefix pro: <http://purl.org/spar/pro/> .
+@prefix datacite: <http://purl.org/spar/datacite/> .
+@prefix prism: <http://prismstandard.org/namespaces/basic/2.1/> .
+@prefix dblps: <https://dblp.org/rdf/schema#> .
+@prefix reteDblp: <https://w3id.org/rete/dblp#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 
 # ---------------------------------------------------------
-# PLATFORM ONTOLOGY DEFINITIONS — DBLP Computer Science Bibliography
+# PLATFORM ONTOLOGY DEFINITIONS — DBLP XML DTD, Official DBLP RDF Schema & Search API
 # ---------------------------------------------------------
 
 <https://openpulse.science/ontology/platforms/dblp#> a owl:Ontology ;
     dct:title "Open Pulse Platform Ontology - DBLP Computer Science Bibliography" ;
-    dct:abstract "Platform ontology for the DBLP computer-science bibliography: publications (articles, inproceedings, books, collections, theses, informal/preprint works), disambiguated creator/person profiles, venues/streams, and ordered authorship records." ;
+    dct:abstract "Source-faithful ontology mirroring verbatim DBLP XML DTD elements, official DBLP RDF schema terms (https://dblp.org/rdf/schema#), and DBLP Search API fields for computer-science publications (articles, inproceedings, proceedings, books, incollections, PhD/master's theses, data artifacts, and informal preprints), disambiguated Person records, venue Streams, and ordered CreatorSignatures." ;
     dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
-    rdfs:seeAlso <https://dblp.org/>, <https://w3id.org/rete/dblp#>, <https://open-pulse.epfl.ch/ontology#> ;
+    rdfs:seeAlso <https://dblp.org/xml/dblp.dtd>, <https://dblp.org/rdf/schema>, <https://w3id.org/rete/dblp#>, <https://open-pulse.epfl.ch/ontology#> ;
     owl:versionInfo "v3.1.0-develop"^^xsd:string .
 
-# Classes
-dblp:Article a rdfs:Class, owl:Class ;
-    skos:prefLabel "Article"@en ;
-    skos:definition "Article entity in DBLP Computer Science Bibliography."@en ;
-    rdfs:subClassOf <https://dblp.org/rdf/schema#Article>, dblp:Publication ;
-    skos:exactMatch <https://w3id.org/rete/dblp#Article> .
-
-dblp:AuthorSignature a rdfs:Class, owl:Class ;
-    skos:prefLabel "Author signature"@en ;
-    skos:definition "The reified appearance of a creator on a publication in a given position (one 'authorship' row). Aligned to dblps:AuthorSignature and the PRO role pattern; reification is what preserves author order and the per-signature ORCID."@en ;
-    rdfs:subClassOf pro:RoleInTime, <https://dblp.org/rdf/schema#AuthorSignature> ;
-    skos:exactMatch <https://w3id.org/rete/dblp#AuthorSignature> .
-
-dblp:Book a rdfs:Class, owl:Class ;
-    skos:prefLabel "Book"@en ;
-    skos:definition "Book entity in DBLP Computer Science Bibliography."@en ;
-    rdfs:subClassOf <https://dblp.org/rdf/schema#Book>, dblp:Publication ;
-    skos:exactMatch <https://w3id.org/rete/dblp#Book> .
-
-dblp:Creator a rdfs:Class, owl:Class ;
-    skos:prefLabel "Creator"@en ;
-    skos:definition "An author or editor of a publication."@en ;
-    rdfs:subClassOf foaf:Agent, <https://dblp.org/rdf/schema#Creator> ;
-    skos:exactMatch <https://w3id.org/rete/dblp#Creator> .
-
-dblp:Identifier a rdfs:Class, owl:Class ;
-    skos:prefLabel "Identifier"@en ;
-    skos:definition "Identifier entity in DBLP Computer Science Bibliography."@en ;
-    rdfs:subClassOf datacite:Identifier ;
-    skos:exactMatch <https://w3id.org/rete/dblp#Identifier> .
-
-dblp:Incollection a rdfs:Class, owl:Class ;
-    skos:prefLabel "Book chapter"@en ;
-    skos:definition "Book chapter entity in DBLP Computer Science Bibliography."@en ;
-    rdfs:subClassOf <https://dblp.org/rdf/schema#Incollection>, dblp:Publication ;
-    skos:exactMatch <https://w3id.org/rete/dblp#Incollection> .
-
-dblp:Inproceedings a rdfs:Class, owl:Class ;
-    skos:prefLabel "Conference paper"@en ;
-    skos:definition "Conference paper entity in DBLP Computer Science Bibliography."@en ;
-    rdfs:subClassOf <https://dblp.org/rdf/schema#Inproceedings>, dblp:Publication ;
-    skos:exactMatch <https://w3id.org/rete/dblp#Inproceedings> .
-
-dblp:Person a rdfs:Class, owl:Class ;
-    skos:prefLabel "Person"@en ;
-    skos:definition "Person entity in DBLP Computer Science Bibliography."@en ;
-    rdfs:subClassOf foaf:Person, <https://dblp.org/rdf/schema#Person>, dblp:Creator, schema:Person ;
-    skos:exactMatch <https://w3id.org/rete/dblp#Person> .
-
-dblp:PersonPage a rdfs:Class, owl:Class ;
-    skos:prefLabel "Person page"@en ;
-    skos:definition "A DBLP 'www' record — a person/alias home page rather than a bibliographic work."@en ;
-    rdfs:subClassOf foaf:Document ;
-    skos:exactMatch <https://w3id.org/rete/dblp#PersonPage> .
-
-dblp:Proceedings a rdfs:Class, owl:Class ;
-    skos:prefLabel "Proceedings"@en ;
-    skos:definition "Proceedings entity in DBLP Computer Science Bibliography."@en ;
-    rdfs:subClassOf dblp:Publication ;
-    skos:exactMatch <https://w3id.org/rete/dblp#Proceedings> .
+# ---------------------------------------------------------
+# CLASSES (Source-faithful API / dump entities)
+# ---------------------------------------------------------
 
 dblp:Publication a rdfs:Class, owl:Class ;
-    skos:prefLabel "Publication"@en ;
-    skos:definition "A DBLP bibliographic record (one 'record' row)."@en ;
-    rdfs:subClassOf fabio:Work, <https://dblp.org/rdf/schema#Publication>, schema:ScholarlyArticle ;
-    skos:exactMatch <https://w3id.org/rete/dblp#Publication> .
+    skos:prefLabel "DBLP Publication"@en ;
+    skos:definition "Bibliographic work record in the DBLP computer-science bibliography (XML dump elements <article>, <inproceedings>, <proceedings>, <book>, <incollection>, <phdthesis>, <mastersthesis>, <data>, and DBLP RDF dblp:Publication)."@en ;
+    rdfs:subClassOf schema:ScholarlyArticle, fabio:Work, dblps:Publication ;
+    skos:exactMatch reteDblp:Publication .
 
-dblp:Thesis a rdfs:Class, owl:Class ;
-    skos:prefLabel "Thesis"@en ;
-    skos:definition "Thesis entity in DBLP Computer Science Bibliography."@en ;
+dblp:Article a rdfs:Class, owl:Class ;
+    skos:prefLabel "DBLP Journal Article"@en ;
+    skos:definition "DBLP <article> record representing an article in a journal or an informal preprint journal such as CoRR/arXiv."@en ;
+    rdfs:subClassOf dblp:Publication, dblps:Article ;
+    skos:exactMatch reteDblp:Article, fabio:JournalArticle .
+
+dblp:Inproceedings a rdfs:Class, owl:Class ;
+    skos:prefLabel "DBLP Conference/Workshop Paper"@en ;
+    skos:definition "DBLP <inproceedings> record representing a paper published in conference or workshop proceedings."@en ;
+    rdfs:subClassOf dblp:Publication, dblps:Inproceedings ;
+    skos:exactMatch reteDblp:Inproceedings, fabio:ConferencePaper .
+
+dblp:Proceedings a rdfs:Class, owl:Class ;
+    skos:prefLabel "DBLP Conference Proceedings Volume"@en ;
+    skos:definition "DBLP <proceedings> record representing an edited conference or workshop proceedings volume."@en ;
+    rdfs:subClassOf dblp:Publication, dblps:Editorship ;
+    skos:exactMatch reteDblp:Proceedings, fabio:AcademicProceedings .
+
+dblp:Book a rdfs:Class, owl:Class ;
+    skos:prefLabel "DBLP Book"@en ;
+    skos:definition "DBLP <book> record representing an authored monograph or edited collection volume."@en ;
+    rdfs:subClassOf dblp:Publication, dblps:Book ;
+    skos:exactMatch reteDblp:Book, fabio:Book .
+
+dblp:Incollection a rdfs:Class, owl:Class ;
+    skos:prefLabel "DBLP Book Chapter"@en ;
+    skos:definition "DBLP <incollection> record representing a chapter or part contributed to an edited book/collection."@en ;
+    rdfs:subClassOf dblp:Publication, dblps:Incollection ;
+    skos:exactMatch reteDblp:Incollection, fabio:BookChapter .
+
+dblp:Phdthesis a rdfs:Class, owl:Class ;
+    skos:prefLabel "DBLP PhD Thesis"@en ;
+    skos:definition "DBLP <phdthesis> record representing a doctoral dissertation."@en ;
     rdfs:subClassOf dblp:Publication ;
-    skos:exactMatch <https://w3id.org/rete/dblp#Thesis> .
+    skos:closeMatch reteDblp:Thesis, fabio:DoctoralThesis .
 
-dblp:Authorship a rdfs:Class, owl:Class ;
-    skos:prefLabel "Authorship"@en ;
-    skos:definition "One (record, author) edge per row (33,755,620 rows)."@en .
+dblp:Mastersthesis a rdfs:Class, owl:Class ;
+    skos:prefLabel "DBLP Master's Thesis"@en ;
+    skos:definition "DBLP <mastersthesis> record representing a master's or diploma thesis."@en ;
+    rdfs:subClassOf dblp:Publication ;
+    skos:closeMatch reteDblp:Thesis, fabio:MastersThesis .
 
-# Properties
-dblp:authoredBy a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "authored by"@en ;
-    skos:definition "Direct publication→creator shortcut (any author)."@en ;
-    rdfs:domain dblp:Publication ;
-    rdfs:range dblp:Creator ;
-    rdfs:subPropertyOf dct:creator, <https://dblp.org/rdf/schema#authoredBy> ;
-    skos:exactMatch <https://w3id.org/rete/dblp#authoredBy> .
+dblp:Data a rdfs:Class, owl:Class ;
+    skos:prefLabel "DBLP Data / Artifact"@en ;
+    skos:definition "DBLP <data> record representing a research dataset, benchmark, or software artifact indexed by DBLP."@en ;
+    rdfs:subClassOf dblp:Publication, dblps:Data, schema:Dataset .
 
-dblp:bibtexType a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "bibtex type"@en ;
-    skos:definition "Bibtex type property in DBLP Computer Science Bibliography."@en ;
-    rdfs:domain dblp:Publication ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/dblp#bibtexType> .
+dblp:Informal a rdfs:Class, owl:Class ;
+    skos:prefLabel "DBLP Informal / Preprint Publication"@en ;
+    skos:definition "DBLP publication carrying publtype='informal' (e.g. CoRR/arXiv preprints, technical reports, Dagstuhl reports)."@en ;
+    rdfs:subClassOf dblp:Publication, dblps:Informal ;
+    skos:closeMatch fabio:Preprint .
 
-dblp:coAuthorOf a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "co-author of"@en ;
-    skos:definition "Two creators who share a publication. Symmetric; asserted from the authorship table (kept out of QL-illegal property chains)."@en ;
-    rdfs:domain dblp:Creator ;
-    rdfs:range dblp:Creator ;
-    rdfs:subPropertyOf foaf:knows ;
-    skos:exactMatch <https://w3id.org/rete/dblp#coAuthorOf> .
+dblp:Person a rdfs:Class, owl:Class ;
+    skos:prefLabel "DBLP Disambiguated Person / Creator"@en ;
+    skos:definition "Disambiguated researcher profile in DBLP (represented by <www key='homepages/...'> XML entries and https://dblp.org/pid/... RDF nodes), carrying homonym-disambiguated names ('0001'), affiliations, homepages, ORCID, and Wikidata links."@en ;
+    rdfs:subClassOf schema:Person, pulse:PlatformProfile, dblps:Person, dblps:Creator ;
+    skos:exactMatch reteDblp:Person .
 
-dblp:creatorName a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "creator name"@en ;
-    skos:definition "Creator name property in DBLP Computer Science Bibliography."@en ;
-    rdfs:domain dblp:Creator ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf foaf:name ;
-    skos:exactMatch <https://w3id.org/rete/dblp#creatorName> .
+dblp:Stream a rdfs:Class, owl:Class ;
+    skos:prefLabel "DBLP Venue Stream"@en ;
+    skos:definition "DBLP publication stream (https://dblp.org/streams/{journals,conf,series}/...) grouping issues of a journal, editions of a conference, or volumes of a book series."@en ;
+    rdfs:subClassOf dblps:Stream, schema:Periodical .
 
-dblp:doi a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "DOI"@en ;
-    skos:definition "DOI of the publication (from <ee>), bare form. Cross-dataset join key."@en ;
-    rdfs:domain dblp:Publication ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf <https://dblp.org/rdf/schema#doi>, pulse:doi ;
-    skos:exactMatch <https://w3id.org/rete/dblp#doi> .
+dblp:CreatorSignature a rdfs:Class, owl:Class ;
+    skos:prefLabel "DBLP Creator Signature"@en ;
+    skos:definition "Reified authorship or editorship slot linking a DBLP Publication to a Person/Creator together with 0-based ordinal position, the exact disambiguated author/editor name string printed on the record, and per-signature ORCID."@en ;
+    rdfs:subClassOf dblps:Creatorship, pro:RoleInTime ;
+    skos:exactMatch reteDblp:AuthorSignature ;
+    skos:closeMatch dblps:AuthorSignature, dblps:EditorSignature .
 
-dblp:editedBy a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "edited by"@en ;
-    skos:definition "Edited by property in DBLP Computer Science Bibliography."@en ;
-    rdfs:domain dblp:Publication ;
-    rdfs:range dblp:Creator ;
-    rdfs:subPropertyOf <https://dblp.org/rdf/schema#editedBy> ;
-    skos:exactMatch <https://w3id.org/rete/dblp#editedBy> .
+# ---------------------------------------------------------
+# PROPERTIES — Verbatim Upstream Wire Field Names
+# ---------------------------------------------------------
 
-dblp:hasIdentifier a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "has identifier"@en ;
-    skos:definition "Has identifier property in DBLP Computer Science Bibliography."@en ;
-    skos:exactMatch <https://w3id.org/rete/dblp#hasIdentifier> .
-
-dblp:hasSignature a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "has signature"@en ;
-    skos:definition "Links a publication to one of its reified author signatures."@en ;
-    rdfs:domain dblp:Publication ;
-    rdfs:range dblp:AuthorSignature ;
-    rdfs:subPropertyOf <https://dblp.org/rdf/schema#hasSignature> ;
-    owl:inverseOf dblp:signaturePublication ;
-    skos:exactMatch <https://w3id.org/rete/dblp#hasSignature> .
-
-dblp:isbn a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "ISBN"@en ;
-    skos:definition "Isbn property in DBLP Computer Science Bibliography."@en ;
-    rdfs:domain dblp:Publication ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/dblp#isbn> .
-
-dblp:number a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "number"@en ;
-    skos:definition "Number property in DBLP Computer Science Bibliography."@en ;
-    rdfs:domain dblp:Publication ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/dblp#number> .
-
-dblp:numberOfCreators a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "number of creators"@en ;
-    skos:definition "Number of creators property in DBLP Computer Science Bibliography."@en ;
-    rdfs:domain dblp:Publication ;
-    rdfs:range xsd:integer ;
-    rdfs:subPropertyOf <https://dblp.org/rdf/schema#numberOfCreators> ;
-    skos:exactMatch <https://w3id.org/rete/dblp#numberOfCreators> .
-
-dblp:orcid a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "ORCID iD"@en ;
-    skos:definition "ORCID iD of a creator/signature. Join key to the ORCID dataset."@en ;
-    rdfs:domain dblp:Authorship ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf <https://dblp.org/rdf/schema#orcid>, pulse:orcidIdentifier ;
-    skos:exactMatch <https://w3id.org/rete/dblp#orcid> .
-
-dblp:pages a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "pages"@en ;
-    skos:definition "Pages property in DBLP Computer Science Bibliography."@en ;
-    rdfs:domain dblp:Publication ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf <https://dblp.org/rdf/schema#pagination> ;
-    skos:exactMatch <https://w3id.org/rete/dblp#pages> .
-
-dblp:partOf a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "part of"@en ;
-    skos:definition "The containing record (an inproceedings' proceedings, an incollection's book) — from the DBLP crossref."@en ;
-    rdfs:domain dblp:Publication ;
-    rdfs:range dblp:Publication ;
-    rdfs:subPropertyOf dct:isPartOf ;
-    skos:exactMatch <https://w3id.org/rete/dblp#partOf> .
-
-dblp:publisher a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "publisher"@en ;
-    skos:definition "Publisher property in DBLP Computer Science Bibliography."@en ;
-    rdfs:domain dblp:Publication ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf dct:publisher ;
-    skos:exactMatch <https://w3id.org/rete/dblp#publisher> .
-
-dblp:recordKey a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "record key"@en ;
-    skos:definition "DBLP record key, e.g. journals/cacm/Codd70."@en ;
-    rdfs:domain dblp:Publication ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/dblp#recordKey> .
-
-dblp:series a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "series"@en ;
-    skos:definition "Series property in DBLP Computer Science Bibliography."@en ;
-    rdfs:domain dblp:Publication ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/dblp#series> .
-
-dblp:signatureCreator a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "signature creator"@en ;
-    skos:definition "The creator that this signature stands for."@en ;
-    rdfs:domain dblp:AuthorSignature ;
-    rdfs:range dblp:Creator ;
-    rdfs:subPropertyOf pro:isHeldBy, <https://dblp.org/rdf/schema#signatureCreator> ;
-    skos:exactMatch <https://w3id.org/rete/dblp#signatureCreator> .
-
-dblp:signatureOrdinal a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "signature ordinal"@en ;
-    skos:definition "0-based author position of the signature within its publication."@en ;
-    rdfs:domain dblp:AuthorSignature ;
-    rdfs:range xsd:integer ;
-    rdfs:subPropertyOf <https://dblp.org/rdf/schema#signatureOrdinal> ;
-    skos:exactMatch <https://w3id.org/rete/dblp#signatureOrdinal> .
-
-dblp:signaturePublication a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "signature publication"@en ;
-    skos:definition "Signature publication property in DBLP Computer Science Bibliography."@en ;
-    rdfs:domain dblp:AuthorSignature ;
-    rdfs:range dblp:Publication ;
-    rdfs:subPropertyOf pro:relatesToDocument ;
-    skos:exactMatch <https://w3id.org/rete/dblp#signaturePublication> .
-
-dblp:title a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "title"@en ;
-    skos:definition "Title property in DBLP Computer Science Bibliography."@en ;
-    rdfs:domain dblp:Publication ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf dct:title, <https://dblp.org/rdf/schema#title>, schema:name ;
-    skos:exactMatch <https://w3id.org/rete/dblp#title> .
-
-dblp:url a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "url"@en ;
-    skos:definition "Url property in DBLP Computer Science Bibliography."@en ;
-    rdfs:domain dblp:Publication ;
-    rdfs:range xsd:anyURI ;
-    rdfs:subPropertyOf schema:url ;
-    skos:exactMatch <https://w3id.org/rete/dblp#url> .
-
-dblp:venue a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "venue"@en ;
-    skos:definition "Journal or booktitle the publication appeared in."@en ;
-    rdfs:domain dblp:Publication ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf <https://dblp.org/rdf/schema#publishedIn> ;
-    skos:exactMatch <https://w3id.org/rete/dblp#venue> .
-
-dblp:volume a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "volume"@en ;
-    skos:definition "Volume property in DBLP Computer Science Bibliography."@en ;
-    rdfs:domain dblp:Publication ;
-    rdfs:range xsd:string ;
-    skos:exactMatch <https://w3id.org/rete/dblp#volume> .
-
-dblp:year a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "year"@en ;
-    skos:definition "Year property in DBLP Computer Science Bibliography."@en ;
-    rdfs:range xsd:gYear ;
-    rdfs:subPropertyOf <https://dblp.org/rdf/schema#yearOfPublication> ;
-    skos:exactMatch <https://w3id.org/rete/dblp#year> .
+# --- Record Identity, XML Attributes & Classification Properties ---
 
 dblp:key a rdf:Property, owl:DatatypeProperty ;
     skos:prefLabel "key"@en ;
-    skos:definition "DBLP record key (e.g. journals/cacm/Codd70). Stable identifier / primary key of a record; the join key from authorship."@en ;
+    skos:definition "Canonical DBLP record key path (e.g. 'journals/cacm/Codd70', 'conf/neurips/VaswaniSPUJGKP17', 'homepages/10/1234')."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:exactMatch reteDblp:recordKey, pulse:platformInternalId .
+
+dblp:pid a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "pid"@en ;
+    skos:definition "Stable DBLP person identifier path (e.g. '10/1234', 'c/EFCodd') under https://dblp.org/pid/."@en ;
+    rdfs:domain dblp:Person ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:platformUsername .
+
+dblp:mdate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "mdate"@en ;
+    skos:definition "ISO date ('YYYY-MM-DD') of the last modification to the DBLP XML record."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch schema:dateModified .
+
+dblp:cdate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "cdate"@en ;
+    skos:definition "ISO creation date ('YYYY-MM-DD') attribute on DBLP XML records when present."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch schema:dateCreated .
+
+dblp:publtype a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publtype"@en ;
+    skos:definition "DBLP XML publtype qualifier attribute ('informal', 'withdrawn', 'encyclopedia', 'edited', 'software', 'survey', 'data', 'habil', 'noshow', 'disambiguation', 'group')."@en ;
     rdfs:range xsd:string .
 
 dblp:type a rdf:Property, owl:DatatypeProperty ;
     skos:prefLabel "type"@en ;
-    skos:definition "DBLP entry type: article, inproceedings, proceedings, book, incollection, phdthesis, mastersthesis, www (person/alias page), data."@en ;
-    rdfs:range xsd:string .
+    skos:definition "DBLP entry type token ('article', 'inproceedings', 'proceedings', 'book', 'incollection', 'phdthesis', 'mastersthesis', 'www', 'data') or JSON search API hit type."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteDblp:bibtexType ;
+    skos:closeMatch pulse:publicationType .
 
-dblp:mdate a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "mdate"@en ;
-    skos:definition "Last modification date of the record (YYYY-MM-DD)."@en ;
+dblp:access a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "access"@en ;
+    skos:definition "Open-access flag ('open' or 'closed') returned on DBLP Publication search API hits."@en ;
     rdfs:domain dblp:Publication ;
-    rdfs:range xsd:string .
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:accessRight .
 
-dblp:publtype a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "publtype"@en ;
-    skos:definition "Publication subtype qualifier when present (e.g. informal, withdrawn, encyclopedia)."@en ;
-    rdfs:domain dblp:Publication ;
-    rdfs:range xsd:string .
-
-dblp:crossref a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "crossref"@en ;
-    skos:definition "Key of the containing proceedings/book (for inproceedings/incollection) — a record→record link."@en ;
-    rdfs:domain dblp:Publication ;
-    rdfs:range xsd:string .
-
-dblp:nAuthors a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "n authors"@en ;
-    skos:definition "Number of authors on the record."@en ;
-    rdfs:domain dblp:Publication ;
-    rdfs:range xsd:integer .
-
-dblp:authorsJson a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "authors json"@en ;
-    skos:definition "JSON array of authors: [{name, orcid}] (name keeps DBLP's 0001-style disambiguation suffix)."@en ;
-    rdfs:domain dblp:Publication ;
-    rdfs:range xsd:string .
-
-dblp:editorsJson a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "editors json"@en ;
-    skos:definition "JSON array of editors: [{name, orcid}]."@en ;
-    rdfs:domain dblp:Publication ;
-    rdfs:range xsd:string .
-
-dblp:eeJson a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "ee json"@en ;
-    skos:definition "JSON array of electronic-edition URLs (DOIs, publisher links)."@en ;
-    rdfs:domain dblp:Publication ;
-    rdfs:range xsd:string .
-
-dblp:pos a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "pos"@en ;
-    skos:definition "Author position (0-based order) within the record."@en ;
-    rdfs:domain dblp:Authorship ;
-    rdfs:range xsd:integer .
+# --- Verbatim DBLP XML & API Bibliographic Elements ---
 
 dblp:author a rdf:Property, owl:DatatypeProperty ;
     skos:prefLabel "author"@en ;
-    skos:definition "Author name string (with DBLP disambiguation suffix)."@en ;
-    rdfs:domain dblp:Authorship ;
+    skos:definition "DBLP <author> name string (including 4-digit homonym disambiguation suffix such as '0001' when applicable)."@en ;
+    rdfs:range xsd:string ;
+    skos:closeMatch reteDblp:authoredBy, dblps:authoredBy, schema:author .
+
+dblp:editor a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "editor"@en ;
+    skos:definition "DBLP <editor> name string (with optional 4-digit disambiguation suffix)."@en ;
+    rdfs:domain dblp:Publication ;
+    rdfs:range xsd:string ;
+    skos:closeMatch reteDblp:editedBy, dblps:editedBy, pulse:contributor .
+
+dblp:title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "title"@en ;
+    skos:definition "DBLP <title> text of the publication (or 'Home Page' on <www> person records)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:title, schema:name, schema:headline ;
+    skos:exactMatch reteDblp:title, dblps:title .
+
+dblp:booktitle a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "booktitle"@en ;
+    skos:definition "DBLP <booktitle> short/abbreviated venue label on <inproceedings> or <incollection> (e.g. 'NeurIPS', 'ICSE')."@en ;
+    rdfs:domain dblp:Publication ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dblps:publishedIn .
+
+dblp:journal a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "journal"@en ;
+    skos:definition "DBLP <journal> name on <article> records (e.g. 'Commun. ACM', 'CoRR')."@en ;
+    rdfs:domain dblp:Publication ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dblps:publishedIn .
+
+dblp:venue a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "venue"@en ;
+    skos:definition "Unified venue string (journal or booktitle) returned by DBLP JSON Search API and Rete DBLP."@en ;
+    rdfs:domain dblp:Publication ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteDblp:venue .
+
+dblp:pages a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "pages"@en ;
+    skos:definition "DBLP <pages> pagination or article-number range (e.g. '377-387', '12:1-12:28')."@en ;
+    rdfs:domain dblp:Publication ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteDblp:pages, dblps:pagination, prism:pageRange .
+
+dblp:year a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "year"@en ;
+    skos:definition "Four-digit publication <year> on a DBLP Publication."@en ;
+    rdfs:domain dblp:Publication ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteDblp:year, dblps:yearOfPublication ;
+    skos:closeMatch fabio:hasPublicationYear .
+
+dblp:month a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "month"@en ;
+    skos:definition "DBLP <month> string of publication (e.g. 'June', 'September/October')."@en ;
+    rdfs:domain dblp:Publication ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dblps:monthOfPublication .
+
+dblp:address a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "address"@en ;
+    skos:definition "DBLP <address> publisher or conference location string."@en ;
+    rdfs:domain dblp:Publication ;
     rdfs:range xsd:string .
 
-dblp:authorshipPublication a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "authorship publication"@en ;
-    skos:definition "Links an authorship row to the DBLP publication."@en ;
-    rdfs:domain dblp:Authorship ;
-    rdfs:range dblp:Publication .
-
-dblp:authorshipPerson a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "authorship person"@en ;
-    skos:definition "Links an authorship row to the DBLP creator/person."@en ;
-    rdfs:domain dblp:Authorship ;
-    rdfs:range dblp:Person .
-
-dblp:dblpRecordType a rdf:Property, owl:ObjectProperty ;
-    skos:prefLabel "DBLP record type"@en ;
-    skos:definition "Classifies the DBLP XML record element type."@en ;
+dblp:volume a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "volume"@en ;
+    skos:definition "DBLP <volume> string of the journal, book, or series."@en ;
     rdfs:domain dblp:Publication ;
-    rdfs:range dblp:DblpRecordTypeEnumeration .
-
-dblp:platformRecordId a rdf:Property, owl:DatatypeProperty ;
-    skos:prefLabel "platform record identifier"@en ;
-    skos:definition "Platform-scoped identifier or canonical URI key of a record in DBLP Computer Science Bibliography."@en ;
     rdfs:range xsd:string ;
-    rdfs:subPropertyOf schema:identifier .
+    skos:exactMatch reteDblp:volume, dblps:publishedInJournalVolume, prism:volume .
+
+dblp:number a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "number"@en ;
+    skos:definition "DBLP <number> issue or technical-report number."@en ;
+    rdfs:domain dblp:Publication ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteDblp:number, dblps:publishedInJournalVolumeIssue, prism:number .
+
+dblp:url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "url"@en ;
+    skos:definition "Relative DBLP table-of-contents path (<url>, e.g. 'db/journals/cacm/cacm13.html#Codd70') or full DBLP record URL."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url ;
+    skos:exactMatch reteDblp:url .
+
+dblp:ee a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ee"@en ;
+    skos:definition "DBLP <ee> electronic edition URL(s) pointing to publisher DOI landing pages, arXiv, or open-access PDFs."@en ;
+    rdfs:domain dblp:Publication ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dblps:electronicEdition, schema:url .
+
+dblp:doi a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "doi"@en ;
+    skos:definition "Bare DOI ('10.xxxx/...') extracted from DBLP <ee> / DBLP Search API info.doi / dblps:doi."@en ;
+    rdfs:domain dblp:Publication ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteDblp:doi, dblps:doi, pulse:doi, datacite:doi .
+
+dblp:cdrom a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "cdrom"@en ;
+    skos:definition "Legacy DBLP <cdrom> distribution path (e.g. SIGMOD Anthology CD-ROM path)."@en ;
+    rdfs:domain dblp:Publication ;
+    rdfs:range xsd:string .
+
+dblp:cite a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "cite"@en ;
+    skos:definition "DBLP <cite> outgoing citation target key (e.g. 'journals/cacm/Codd70', or '...' when unlinked)."@en ;
+    rdfs:domain dblp:Publication ;
+    rdfs:range xsd:string ;
+    skos:closeMatch pulse:references, cito:cites .
+
+dblp:publisher a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publisher"@en ;
+    skos:definition "DBLP <publisher> name (e.g. 'ACM', 'IEEE', 'Springer')."@en ;
+    rdfs:domain dblp:Publication ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:publisher, dct:publisher ;
+    skos:exactMatch reteDblp:publisher .
+
+dblp:note a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "note"@en ;
+    skos:definition "DBLP <note> element: affiliation note on <www> person records (type='affiliation'), award note, or bibliographic annotation."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dblps:note .
+
+dblp:crossref a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "crossref"@en ;
+    skos:definition "DBLP <crossref> parent record key linking an <inproceedings> to its <proceedings> or an <incollection> to its <book>."@en ;
+    rdfs:domain dblp:Publication ;
+    rdfs:range xsd:string ;
+    skos:closeMatch reteDblp:partOf, dct:isPartOf .
+
+dblp:isbn a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "isbn"@en ;
+    skos:definition "DBLP <isbn> string on <book>, <proceedings>, or <incollection>."@en ;
+    rdfs:domain dblp:Publication ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteDblp:isbn, dblps:isbn, prism:isbn .
+
+dblp:issn a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "issn"@en ;
+    skos:definition "ISSN string ('XXXX-XXXX') on a DBLP Stream or Publication."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch dblps:issn, prism:issn .
+
+dblp:series a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "series"@en ;
+    skos:definition "DBLP <series> title (e.g. 'Lecture Notes in Computer Science')."@en ;
+    rdfs:domain dblp:Publication ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteDblp:series, dblps:publishedInSeries .
+
+dblp:school a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "school"@en ;
+    skos:definition "DBLP <school> degree-granting university name on <phdthesis> and <mastersthesis>."@en ;
+    rdfs:domain dblp:Publication ;
+    rdfs:range xsd:string ;
+    skos:closeMatch schema:sourceOrganization .
+
+dblp:chapter a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "chapter"@en ;
+    skos:definition "DBLP <chapter> number inside an <incollection> or <book>."@en ;
+    rdfs:domain dblp:Publication ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dblps:publishedInBookChapter .
+
+dblp:publnr a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publnr"@en ;
+    skos:definition "DBLP <publnr> internal/series publication number."@en ;
+    rdfs:domain dblp:Publication ;
+    rdfs:range xsd:string .
+
+dblp:rel a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "rel"@en ;
+    skos:definition "DBLP <rel> typed link to related artifacts, datasets, or versions."@en ;
+    rdfs:domain dblp:Publication ;
+    rdfs:range xsd:string .
+
+dblp:stream a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "stream"@en ;
+    skos:definition "Link from a DBLP Publication to its venue Stream (dblps:publishedInStream)."@en ;
+    rdfs:domain dblp:Publication ;
+    rdfs:range dblp:Stream ;
+    skos:exactMatch dblps:publishedInStream .
+
+# --- Person Profile, Venue Stream & Reified CreatorSignature Properties ---
+
+dblp:orcid a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "orcid"@en ;
+    skos:definition "19-character ORCID iD ('0000-0000-0000-000X') or https://orcid.org/... URI recorded on a DBLP Person or CreatorSignature."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteDblp:orcid, dblps:orcid, pulse:orcidIdentifier .
+
+dblp:wikidata a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "wikidata"@en ;
+    skos:definition "Wikidata entity URI or Q-ID linked on a DBLP Person, Publication, or Stream."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch dblps:wikidata .
+
+dblp:homepage a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "homepage"@en ;
+    skos:definition "Personal or academic homepage URL(s) listed on a DBLP Person (<www> <url> elements / dblps:homepage)."@en ;
+    rdfs:domain dblp:Person ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url ;
+    skos:exactMatch dblps:homepage .
+
+dblp:affiliation a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "affiliation"@en ;
+    skos:definition "Institutional affiliation string recorded on a DBLP Person (<note type='affiliation'> / dblps:primaryAffiliation)."@en ;
+    rdfs:domain dblp:Person ;
+    rdfs:range xsd:string ;
+    skos:exactMatch dblps:primaryAffiliation, pulse:company .
+
+dblp:awardWebpage a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "awardWebpage"@en ;
+    skos:definition "Award recognition webpage URL recorded on a DBLP Person (e.g. ACM Fellow, Turing Award)."@en ;
+    rdfs:domain dblp:Person ;
+    rdfs:range xsd:string ;
+    skos:exactMatch dblps:awardWebpage .
+
+dblp:primaryCreatorName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "primaryCreatorName"@en ;
+    skos:definition "Canonical disambiguated DBLP name of a Person."@en ;
+    rdfs:domain dblp:Person ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name ;
+    skos:exactMatch dblps:primaryCreatorName .
+
+dblp:creatorName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "creatorName"@en ;
+    skos:definition "All name variants/aliases of a DBLP Person or the printed name on a CreatorSignature."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch reteDblp:creatorName, dblps:creatorName .
+
+dblp:hasSignature a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasSignature"@en ;
+    skos:definition "Reified CreatorSignature nodes preserving author/editor order on a DBLP Publication."@en ;
+    rdfs:domain dblp:Publication ;
+    rdfs:range dblp:CreatorSignature ;
+    skos:exactMatch reteDblp:hasSignature, dblps:hasSignature .
+
+dblp:signatureCreator a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "signatureCreator"@en ;
+    skos:definition "Disambiguated DBLP Person linked by a CreatorSignature."@en ;
+    rdfs:domain dblp:CreatorSignature ;
+    rdfs:range dblp:Person ;
+    skos:exactMatch reteDblp:signatureCreator, dblps:signatureCreator .
+
+dblp:signaturePublication a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "signaturePublication"@en ;
+    skos:definition "DBLP Publication linked by a CreatorSignature."@en ;
+    rdfs:domain dblp:CreatorSignature ;
+    rdfs:range dblp:Publication ;
+    skos:exactMatch reteDblp:signaturePublication, dblps:signaturePublication .
+
+dblp:signatureOrdinal a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "signatureOrdinal"@en ;
+    skos:definition "Zero-based or one-based creator position ordinal on a CreatorSignature."@en ;
+    rdfs:domain dblp:CreatorSignature ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteDblp:signatureOrdinal, dblps:signatureOrdinal .
+
+dblp:numberOfCreators a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "numberOfCreators"@en ;
+    skos:definition "Total number of authors/creators on a DBLP Publication."@en ;
+    rdfs:domain dblp:Publication ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch reteDblp:numberOfCreators, dblps:numberOfCreators .
+
+dblp:primaryTitle a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "primaryTitle"@en ;
+    skos:definition "Primary full title of a DBLP Stream."@en ;
+    rdfs:domain dblp:Stream ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name ;
+    skos:exactMatch dblps:primaryTitle .
+
+dblp:streamTitle a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "streamTitle"@en ;
+    skos:definition "Title or alternate title of a DBLP Stream."@en ;
+    rdfs:domain dblp:Stream ;
+    rdfs:range xsd:string ;
+    skos:exactMatch dblps:streamTitle .
+
+dblp:iso4 a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "iso4"@en ;
+    skos:definition "ISO-4 abbreviated title of a DBLP journal Stream."@en ;
+    rdfs:domain dblp:Stream ;
+    rdfs:range xsd:string ;
+    skos:exactMatch dblps:iso4 .
 
 # ---------------------------------------------------------
-# PLATFORM ENUMERATIONS — DBLP Computer Science Bibliography
+# PLATFORM ENUMERATIONS — DBLP XML DTD, Official DBLP RDF Schema & Search API
 # ---------------------------------------------------------
+# Each member carries skos:notation with the exact wire string emitted by the
+# upstream platform and skos:exactMatch / skos:closeMatch to Open Pulse and
+# community vocabularies where applicable.
 
-schema:Enumeration a rdfs:Class ; skos:prefLabel "Enumeration"@en ; skos:definition "A type that defines a set of discrete values."@en .
-
-# Enumeration Classes
-dblp:DblpRecordTypeEnumeration a rdfs:Class, owl:Class ;
+dblp:EntryTypeEnumeration a rdfs:Class, owl:Class ;
     rdfs:subClassOf schema:Enumeration ;
-    skos:prefLabel "DBLP Record Type Enumeration"@en ;
-    skos:definition "XML element types classifying bibliographic records in the DBLP dump."@en .
+    skos:prefLabel "DBLP Entry Type Enumeration"@en ;
+    skos:definition "Top-level XML element / record type tokens in the DBLP DTD."@en ;
+    skos:closeMatch pulse:PublicationTypeEnumeration .
 
-# Enumeration Instances
-dblp:ArticleRecord a dblp:DblpRecordTypeEnumeration ;
+dblp:entry_article a dblp:EntryTypeEnumeration, skos:Concept ;
     skos:prefLabel "article"@en ;
-    skos:definition "A journal or periodical article."@en .
+    skos:notation "article" ;
+    skos:definition "Journal article or informal repository article (<article>)."@en ;
+    skos:exactMatch pulse:JournalArticle .
 
-dblp:InproceedingsRecord a dblp:DblpRecordTypeEnumeration ;
+dblp:entry_inproceedings a dblp:EntryTypeEnumeration, skos:Concept ;
     skos:prefLabel "inproceedings"@en ;
-    skos:definition "A conference or workshop proceedings paper."@en .
+    skos:notation "inproceedings" ;
+    skos:definition "Conference or workshop proceedings paper (<inproceedings>)."@en ;
+    skos:exactMatch pulse:ConferencePaper .
 
-dblp:ProceedingsRecord a dblp:DblpRecordTypeEnumeration ;
+dblp:entry_proceedings a dblp:EntryTypeEnumeration, skos:Concept ;
     skos:prefLabel "proceedings"@en ;
-    skos:definition "An edited conference proceedings volume."@en .
+    skos:notation "proceedings" ;
+    skos:definition "Edited conference or workshop proceedings volume (<proceedings>)."@en ;
+    skos:closeMatch fabio:AcademicProceedings .
 
-dblp:BookRecord a dblp:DblpRecordTypeEnumeration ;
+dblp:entry_book a dblp:EntryTypeEnumeration, skos:Concept ;
     skos:prefLabel "book"@en ;
-    skos:definition "An authored or edited book."@en .
+    skos:notation "book" ;
+    skos:definition "Monograph or edited book (<book>)."@en ;
+    skos:closeMatch fabio:Book .
 
-dblp:IncollectionRecord a dblp:DblpRecordTypeEnumeration ;
+dblp:entry_incollection a dblp:EntryTypeEnumeration, skos:Concept ;
     skos:prefLabel "incollection"@en ;
-    skos:definition "A chapter or part in a book collection."@en .
+    skos:notation "incollection" ;
+    skos:definition "Chapter or paper in an edited collection (<incollection>)."@en ;
+    skos:exactMatch pulse:BookChapter .
 
-dblp:PhdthesisRecord a dblp:DblpRecordTypeEnumeration ;
+dblp:entry_phdthesis a dblp:EntryTypeEnumeration, skos:Concept ;
     skos:prefLabel "phdthesis"@en ;
-    skos:definition "A doctoral dissertation."@en .
+    skos:notation "phdthesis" ;
+    skos:definition "Doctoral dissertation (<phdthesis>)."@en ;
+    skos:exactMatch pulse:Dissertation .
 
-dblp:MastersthesisRecord a dblp:DblpRecordTypeEnumeration ;
+dblp:entry_mastersthesis a dblp:EntryTypeEnumeration, skos:Concept ;
     skos:prefLabel "mastersthesis"@en ;
-    skos:definition "A master's thesis."@en .
+    skos:notation "mastersthesis" ;
+    skos:definition "Master's or diploma thesis (<mastersthesis>)."@en ;
+    skos:closeMatch pulse:Dissertation .
 
-dblp:InformalRecord a dblp:DblpRecordTypeEnumeration ;
-    skos:prefLabel "informal"@en ;
-    skos:definition "An informal publication, preprint (CoRR/arXiv), or technical report."@en .
-
-dblp:DataRecord a dblp:DblpRecordTypeEnumeration ;
+dblp:entry_data a dblp:EntryTypeEnumeration, skos:Concept ;
     skos:prefLabel "data"@en ;
-    skos:definition "A research dataset or software artifact indexed by DBLP."@en .
+    skos:notation "data" ;
+    skos:definition "Research dataset or software artifact record (<data>)."@en ;
+    skos:exactMatch pulse:DatasetPublication .
+
+dblp:entry_www a dblp:EntryTypeEnumeration, skos:Concept ;
+    skos:prefLabel "www"@en ;
+    skos:notation "www" ;
+    skos:definition "Disambiguated person profile or external web resource (<www>)."@en .
+
+dblp:PublTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "DBLP publtype Attribute Enumeration"@en ;
+    skos:definition "Wire values of the DBLP XML publtype qualifier attribute."@en .
+
+dblp:publtype_informal a dblp:PublTypeEnumeration, skos:Concept ;
+    skos:prefLabel "informal"@en ;
+    skos:notation "informal" ;
+    skos:definition "Informal publication, preprint (e.g. arXiv/CoRR), or non-peer-reviewed technical report."@en ;
+    skos:exactMatch pulse:Preprint .
+
+dblp:publtype_withdrawn a dblp:PublTypeEnumeration, skos:Concept ;
+    skos:prefLabel "withdrawn"@en ;
+    skos:notation "withdrawn" ;
+    skos:definition "Retracted or withdrawn publication."@en .
+
+dblp:publtype_encyclopedia a dblp:PublTypeEnumeration, skos:Concept ;
+    skos:prefLabel "encyclopedia"@en ;
+    skos:notation "encyclopedia" ;
+    skos:definition "Encyclopedia or reference article."@en .
+
+dblp:publtype_edited a dblp:PublTypeEnumeration, skos:Concept ;
+    skos:prefLabel "edited"@en ;
+    skos:notation "edited" ;
+    skos:definition "Edited volume rather than single-work monograph."@en .
+
+dblp:publtype_software a dblp:PublTypeEnumeration, skos:Concept ;
+    skos:prefLabel "software"@en ;
+    skos:notation "software" ;
+    skos:definition "Software artifact record."@en ;
+    skos:exactMatch pulse:SoftwarePublication .
+
+dblp:publtype_survey a dblp:PublTypeEnumeration, skos:Concept ;
+    skos:prefLabel "survey"@en ;
+    skos:notation "survey" ;
+    skos:definition "Survey or review article."@en .
+
+dblp:publtype_data a dblp:PublTypeEnumeration, skos:Concept ;
+    skos:prefLabel "data"@en ;
+    skos:notation "data" ;
+    skos:definition "Dataset artifact qualifier."@en ;
+    skos:exactMatch pulse:DatasetPublication .
+
+dblp:publtype_habil a dblp:PublTypeEnumeration, skos:Concept ;
+    skos:prefLabel "habil"@en ;
+    skos:notation "habil" ;
+    skos:definition "Habilitation thesis."@en ;
+    skos:closeMatch pulse:Dissertation .
+
+dblp:publtype_noshow a dblp:PublTypeEnumeration, skos:Concept ;
+    skos:prefLabel "noshow"@en ;
+    skos:notation "noshow" ;
+    skos:definition "Accepted paper not presented at venue."@en .
+
+dblp:publtype_disambiguation a dblp:PublTypeEnumeration, skos:Concept ;
+    skos:prefLabel "disambiguation"@en ;
+    skos:notation "disambiguation" ;
+    skos:definition "Person disambiguation page on <www>."@en .
+
+dblp:publtype_group a dblp:PublTypeEnumeration, skos:Concept ;
+    skos:prefLabel "group"@en ;
+    skos:notation "group" ;
+    skos:definition "Organization or research group profile on <www>."@en .
+
+dblp:AccessEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "DBLP Access Status Enumeration"@en ;
+    skos:definition "Wire values of dblp:access on DBLP Publication API responses."@en ;
+    skos:closeMatch pulse:AccessRightEnumeration .
+
+dblp:access_open a dblp:AccessEnumeration, skos:Concept ;
+    skos:prefLabel "open"@en ;
+    skos:notation "open" ;
+    skos:definition "Electronic edition is openly readable without subscription."@en ;
+    skos:exactMatch pulse:OpenAccess .
+
+dblp:access_closed a dblp:AccessEnumeration, skos:Concept ;
+    skos:prefLabel "closed"@en ;
+    skos:notation "closed" ;
+    skos:definition "Electronic edition requires subscription or purchase."@en ;
+    skos:exactMatch pulse:ClosedAccess .
 
 # ---------------------------------------------------------
-# PLATFORM SHACL SHAPES — DBLP Computer Science Bibliography
+# PLATFORM SHACL SHAPES — DBLP XML DTD, Official DBLP RDF Schema & Search API
 # ---------------------------------------------------------
-
-dblp:ArticleShape
-    a sh:NodeShape ;
-    sh:targetClass dblp:Article ;
-    sh:closed false ;
-    rdfs:label "Article Shape"@en ;
-    rdfs:comment "Open SHACL shape validating Article nodes in DBLP Computer Science Bibliography."@en ;
-    sh:property [
-        sh:path dblp:authoredBy ;
-        sh:name "authored by" ;
-        sh:description "Direct publication→creator shortcut (any author)." ;
-        sh:class dblp:Creator
-    ] ;
-    sh:property [
-        sh:path dblp:bibtexType ;
-        sh:name "bibtex type" ;
-        sh:description "Bibtex type property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path dblp:doi ;
-        sh:name "DOI" ;
-        sh:description "DOI of the publication (from <ee>), bare form. Cross-dataset join key." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:editedBy ;
-        sh:name "edited by" ;
-        sh:description "Edited by property in DBLP Computer Science Bibliography." ;
-        sh:class dblp:Creator
-    ] ;
-    sh:property [
-        sh:path dblp:hasSignature ;
-        sh:name "has signature" ;
-        sh:description "Links a publication to one of its reified author signatures." ;
-        sh:class dblp:AuthorSignature
-    ] ;
-    sh:property [
-        sh:path dblp:isbn ;
-        sh:name "ISBN" ;
-        sh:description "Isbn property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:number ;
-        sh:name "number" ;
-        sh:description "Number property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:numberOfCreators ;
-        sh:name "number of creators" ;
-        sh:description "Number of creators property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path dblp:pages ;
-        sh:name "pages" ;
-        sh:description "Pages property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:partOf ;
-        sh:name "part of" ;
-        sh:description "The containing record (an inproceedings' proceedings, an incollection's book) — from the DBLP crossref." ;
-        sh:class dblp:Publication
-    ] ;
-    sh:property [
-        sh:path dblp:publisher ;
-        sh:name "publisher" ;
-        sh:description "Publisher property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:recordKey ;
-        sh:name "record key" ;
-        sh:description "DBLP record key, e.g. journals/cacm/Codd70." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path dblp:series ;
-        sh:name "series" ;
-        sh:description "Series property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:title ;
-        sh:name "title" ;
-        sh:description "Title property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:url ;
-        sh:name "url" ;
-        sh:description "Url property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:anyURI ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:venue ;
-        sh:name "venue" ;
-        sh:description "Journal or booktitle the publication appeared in." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:volume ;
-        sh:name "volume" ;
-        sh:description "Volume property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:year ;
-        sh:name "year" ;
-        sh:description "Year property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:gYear ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:key ;
-        sh:name "key" ;
-        sh:description "DBLP record key (e.g. journals/cacm/Codd70). Stable identifier / primary key of a record; the join key from authorship." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:type ;
-        sh:name "type" ;
-        sh:description "DBLP entry type: article, inproceedings, proceedings, book, incollection, phdthesis, mastersthesis, www (person/alias page), data." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:mdate ;
-        sh:name "mdate" ;
-        sh:description "Last modification date of the record (YYYY-MM-DD)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:publtype ;
-        sh:name "publtype" ;
-        sh:description "Publication subtype qualifier when present (e.g. informal, withdrawn, encyclopedia)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:crossref ;
-        sh:name "crossref" ;
-        sh:description "Key of the containing proceedings/book (for inproceedings/incollection) — a record→record link." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:nAuthors ;
-        sh:name "n authors" ;
-        sh:description "Number of authors on the record." ;
-        sh:datatype xsd:integer ;
-        sh:minInclusive 0 ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:authorsJson ;
-        sh:name "authors json" ;
-        sh:description "JSON array of authors: [{name, orcid}] (name keeps DBLP's 0001-style disambiguation suffix)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:editorsJson ;
-        sh:name "editors json" ;
-        sh:description "JSON array of editors: [{name, orcid}]." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:eeJson ;
-        sh:name "ee json" ;
-        sh:description "JSON array of electronic-edition URLs (DOIs, publisher links)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:dblpRecordType ;
-        sh:name "DBLP record type" ;
-        sh:description "Classifies the DBLP XML record element type." ;
-        sh:class dblp:DblpRecordTypeEnumeration
-    ] ;
-    sh:property [
-        sh:path dblp:hasIdentifier ;
-        sh:name "has identifier" ;
-        sh:description "Has identifier property in DBLP Computer Science Bibliography." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path dblp:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] .
-
-dblp:AuthorSignatureShape
-    a sh:NodeShape ;
-    sh:targetClass dblp:AuthorSignature ;
-    sh:closed false ;
-    rdfs:label "Author signature Shape"@en ;
-    rdfs:comment "Open SHACL shape validating Author signature nodes in DBLP Computer Science Bibliography."@en ;
-    sh:property [
-        sh:path dblp:signatureCreator ;
-        sh:name "signature creator" ;
-        sh:description "The creator that this signature stands for." ;
-        sh:class dblp:Creator
-    ] ;
-    sh:property [
-        sh:path dblp:signatureOrdinal ;
-        sh:name "signature ordinal" ;
-        sh:description "0-based author position of the signature within its publication." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path dblp:signaturePublication ;
-        sh:name "signature publication" ;
-        sh:description "Signature publication property in DBLP Computer Science Bibliography." ;
-        sh:class dblp:Publication
-    ] ;
-    sh:property [
-        sh:path dblp:hasIdentifier ;
-        sh:name "has identifier" ;
-        sh:description "Has identifier property in DBLP Computer Science Bibliography." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path dblp:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] .
-
-dblp:BookShape
-    a sh:NodeShape ;
-    sh:targetClass dblp:Book ;
-    sh:closed false ;
-    rdfs:label "Book Shape"@en ;
-    rdfs:comment "Open SHACL shape validating Book nodes in DBLP Computer Science Bibliography."@en ;
-    sh:property [
-        sh:path dblp:authoredBy ;
-        sh:name "authored by" ;
-        sh:description "Direct publication→creator shortcut (any author)." ;
-        sh:class dblp:Creator
-    ] ;
-    sh:property [
-        sh:path dblp:bibtexType ;
-        sh:name "bibtex type" ;
-        sh:description "Bibtex type property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path dblp:doi ;
-        sh:name "DOI" ;
-        sh:description "DOI of the publication (from <ee>), bare form. Cross-dataset join key." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:editedBy ;
-        sh:name "edited by" ;
-        sh:description "Edited by property in DBLP Computer Science Bibliography." ;
-        sh:class dblp:Creator
-    ] ;
-    sh:property [
-        sh:path dblp:hasSignature ;
-        sh:name "has signature" ;
-        sh:description "Links a publication to one of its reified author signatures." ;
-        sh:class dblp:AuthorSignature
-    ] ;
-    sh:property [
-        sh:path dblp:isbn ;
-        sh:name "ISBN" ;
-        sh:description "Isbn property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:number ;
-        sh:name "number" ;
-        sh:description "Number property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:numberOfCreators ;
-        sh:name "number of creators" ;
-        sh:description "Number of creators property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path dblp:pages ;
-        sh:name "pages" ;
-        sh:description "Pages property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:partOf ;
-        sh:name "part of" ;
-        sh:description "The containing record (an inproceedings' proceedings, an incollection's book) — from the DBLP crossref." ;
-        sh:class dblp:Publication
-    ] ;
-    sh:property [
-        sh:path dblp:publisher ;
-        sh:name "publisher" ;
-        sh:description "Publisher property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:recordKey ;
-        sh:name "record key" ;
-        sh:description "DBLP record key, e.g. journals/cacm/Codd70." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path dblp:series ;
-        sh:name "series" ;
-        sh:description "Series property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:title ;
-        sh:name "title" ;
-        sh:description "Title property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:url ;
-        sh:name "url" ;
-        sh:description "Url property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:anyURI ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:venue ;
-        sh:name "venue" ;
-        sh:description "Journal or booktitle the publication appeared in." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:volume ;
-        sh:name "volume" ;
-        sh:description "Volume property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:year ;
-        sh:name "year" ;
-        sh:description "Year property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:gYear ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:key ;
-        sh:name "key" ;
-        sh:description "DBLP record key (e.g. journals/cacm/Codd70). Stable identifier / primary key of a record; the join key from authorship." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:type ;
-        sh:name "type" ;
-        sh:description "DBLP entry type: article, inproceedings, proceedings, book, incollection, phdthesis, mastersthesis, www (person/alias page), data." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:mdate ;
-        sh:name "mdate" ;
-        sh:description "Last modification date of the record (YYYY-MM-DD)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:publtype ;
-        sh:name "publtype" ;
-        sh:description "Publication subtype qualifier when present (e.g. informal, withdrawn, encyclopedia)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:crossref ;
-        sh:name "crossref" ;
-        sh:description "Key of the containing proceedings/book (for inproceedings/incollection) — a record→record link." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:nAuthors ;
-        sh:name "n authors" ;
-        sh:description "Number of authors on the record." ;
-        sh:datatype xsd:integer ;
-        sh:minInclusive 0 ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:authorsJson ;
-        sh:name "authors json" ;
-        sh:description "JSON array of authors: [{name, orcid}] (name keeps DBLP's 0001-style disambiguation suffix)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:editorsJson ;
-        sh:name "editors json" ;
-        sh:description "JSON array of editors: [{name, orcid}]." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:eeJson ;
-        sh:name "ee json" ;
-        sh:description "JSON array of electronic-edition URLs (DOIs, publisher links)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:dblpRecordType ;
-        sh:name "DBLP record type" ;
-        sh:description "Classifies the DBLP XML record element type." ;
-        sh:class dblp:DblpRecordTypeEnumeration
-    ] ;
-    sh:property [
-        sh:path dblp:hasIdentifier ;
-        sh:name "has identifier" ;
-        sh:description "Has identifier property in DBLP Computer Science Bibliography." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path dblp:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] .
-
-dblp:CreatorShape
-    a sh:NodeShape ;
-    sh:targetClass dblp:Creator ;
-    sh:closed false ;
-    rdfs:label "Creator Shape"@en ;
-    rdfs:comment "Open SHACL shape validating Creator nodes in DBLP Computer Science Bibliography."@en ;
-    sh:property [
-        sh:path dblp:coAuthorOf ;
-        sh:name "co-author of" ;
-        sh:description "Two creators who share a publication. Symmetric; asserted from the authorship table (kept out of QL-illegal property chains)." ;
-        sh:class dblp:Creator
-    ] ;
-    sh:property [
-        sh:path dblp:creatorName ;
-        sh:name "creator name" ;
-        sh:description "Creator name property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path dblp:hasIdentifier ;
-        sh:name "has identifier" ;
-        sh:description "Has identifier property in DBLP Computer Science Bibliography." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path dblp:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] .
-
-dblp:IdentifierShape
-    a sh:NodeShape ;
-    sh:targetClass dblp:Identifier ;
-    sh:closed false ;
-    rdfs:label "Identifier Shape"@en ;
-    rdfs:comment "Open SHACL shape validating Identifier nodes in DBLP Computer Science Bibliography."@en ;
-    sh:property [
-        sh:path dblp:hasIdentifier ;
-        sh:name "has identifier" ;
-        sh:description "Has identifier property in DBLP Computer Science Bibliography." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path dblp:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] .
-
-dblp:IncollectionShape
-    a sh:NodeShape ;
-    sh:targetClass dblp:Incollection ;
-    sh:closed false ;
-    rdfs:label "Book chapter Shape"@en ;
-    rdfs:comment "Open SHACL shape validating Book chapter nodes in DBLP Computer Science Bibliography."@en ;
-    sh:property [
-        sh:path dblp:authoredBy ;
-        sh:name "authored by" ;
-        sh:description "Direct publication→creator shortcut (any author)." ;
-        sh:class dblp:Creator
-    ] ;
-    sh:property [
-        sh:path dblp:bibtexType ;
-        sh:name "bibtex type" ;
-        sh:description "Bibtex type property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path dblp:doi ;
-        sh:name "DOI" ;
-        sh:description "DOI of the publication (from <ee>), bare form. Cross-dataset join key." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:editedBy ;
-        sh:name "edited by" ;
-        sh:description "Edited by property in DBLP Computer Science Bibliography." ;
-        sh:class dblp:Creator
-    ] ;
-    sh:property [
-        sh:path dblp:hasSignature ;
-        sh:name "has signature" ;
-        sh:description "Links a publication to one of its reified author signatures." ;
-        sh:class dblp:AuthorSignature
-    ] ;
-    sh:property [
-        sh:path dblp:isbn ;
-        sh:name "ISBN" ;
-        sh:description "Isbn property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:number ;
-        sh:name "number" ;
-        sh:description "Number property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:numberOfCreators ;
-        sh:name "number of creators" ;
-        sh:description "Number of creators property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path dblp:pages ;
-        sh:name "pages" ;
-        sh:description "Pages property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:partOf ;
-        sh:name "part of" ;
-        sh:description "The containing record (an inproceedings' proceedings, an incollection's book) — from the DBLP crossref." ;
-        sh:class dblp:Publication
-    ] ;
-    sh:property [
-        sh:path dblp:publisher ;
-        sh:name "publisher" ;
-        sh:description "Publisher property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:recordKey ;
-        sh:name "record key" ;
-        sh:description "DBLP record key, e.g. journals/cacm/Codd70." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path dblp:series ;
-        sh:name "series" ;
-        sh:description "Series property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:title ;
-        sh:name "title" ;
-        sh:description "Title property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:url ;
-        sh:name "url" ;
-        sh:description "Url property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:anyURI ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:venue ;
-        sh:name "venue" ;
-        sh:description "Journal or booktitle the publication appeared in." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:volume ;
-        sh:name "volume" ;
-        sh:description "Volume property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:year ;
-        sh:name "year" ;
-        sh:description "Year property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:gYear ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:key ;
-        sh:name "key" ;
-        sh:description "DBLP record key (e.g. journals/cacm/Codd70). Stable identifier / primary key of a record; the join key from authorship." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:type ;
-        sh:name "type" ;
-        sh:description "DBLP entry type: article, inproceedings, proceedings, book, incollection, phdthesis, mastersthesis, www (person/alias page), data." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:mdate ;
-        sh:name "mdate" ;
-        sh:description "Last modification date of the record (YYYY-MM-DD)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:publtype ;
-        sh:name "publtype" ;
-        sh:description "Publication subtype qualifier when present (e.g. informal, withdrawn, encyclopedia)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:crossref ;
-        sh:name "crossref" ;
-        sh:description "Key of the containing proceedings/book (for inproceedings/incollection) — a record→record link." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:nAuthors ;
-        sh:name "n authors" ;
-        sh:description "Number of authors on the record." ;
-        sh:datatype xsd:integer ;
-        sh:minInclusive 0 ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:authorsJson ;
-        sh:name "authors json" ;
-        sh:description "JSON array of authors: [{name, orcid}] (name keeps DBLP's 0001-style disambiguation suffix)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:editorsJson ;
-        sh:name "editors json" ;
-        sh:description "JSON array of editors: [{name, orcid}]." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:eeJson ;
-        sh:name "ee json" ;
-        sh:description "JSON array of electronic-edition URLs (DOIs, publisher links)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:dblpRecordType ;
-        sh:name "DBLP record type" ;
-        sh:description "Classifies the DBLP XML record element type." ;
-        sh:class dblp:DblpRecordTypeEnumeration
-    ] ;
-    sh:property [
-        sh:path dblp:hasIdentifier ;
-        sh:name "has identifier" ;
-        sh:description "Has identifier property in DBLP Computer Science Bibliography." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path dblp:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] .
-
-dblp:InproceedingsShape
-    a sh:NodeShape ;
-    sh:targetClass dblp:Inproceedings ;
-    sh:closed false ;
-    rdfs:label "Conference paper Shape"@en ;
-    rdfs:comment "Open SHACL shape validating Conference paper nodes in DBLP Computer Science Bibliography."@en ;
-    sh:property [
-        sh:path dblp:authoredBy ;
-        sh:name "authored by" ;
-        sh:description "Direct publication→creator shortcut (any author)." ;
-        sh:class dblp:Creator
-    ] ;
-    sh:property [
-        sh:path dblp:bibtexType ;
-        sh:name "bibtex type" ;
-        sh:description "Bibtex type property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path dblp:doi ;
-        sh:name "DOI" ;
-        sh:description "DOI of the publication (from <ee>), bare form. Cross-dataset join key." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:editedBy ;
-        sh:name "edited by" ;
-        sh:description "Edited by property in DBLP Computer Science Bibliography." ;
-        sh:class dblp:Creator
-    ] ;
-    sh:property [
-        sh:path dblp:hasSignature ;
-        sh:name "has signature" ;
-        sh:description "Links a publication to one of its reified author signatures." ;
-        sh:class dblp:AuthorSignature
-    ] ;
-    sh:property [
-        sh:path dblp:isbn ;
-        sh:name "ISBN" ;
-        sh:description "Isbn property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:number ;
-        sh:name "number" ;
-        sh:description "Number property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:numberOfCreators ;
-        sh:name "number of creators" ;
-        sh:description "Number of creators property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path dblp:pages ;
-        sh:name "pages" ;
-        sh:description "Pages property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:partOf ;
-        sh:name "part of" ;
-        sh:description "The containing record (an inproceedings' proceedings, an incollection's book) — from the DBLP crossref." ;
-        sh:class dblp:Publication
-    ] ;
-    sh:property [
-        sh:path dblp:publisher ;
-        sh:name "publisher" ;
-        sh:description "Publisher property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:recordKey ;
-        sh:name "record key" ;
-        sh:description "DBLP record key, e.g. journals/cacm/Codd70." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path dblp:series ;
-        sh:name "series" ;
-        sh:description "Series property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:title ;
-        sh:name "title" ;
-        sh:description "Title property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:url ;
-        sh:name "url" ;
-        sh:description "Url property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:anyURI ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:venue ;
-        sh:name "venue" ;
-        sh:description "Journal or booktitle the publication appeared in." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:volume ;
-        sh:name "volume" ;
-        sh:description "Volume property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:year ;
-        sh:name "year" ;
-        sh:description "Year property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:gYear ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:key ;
-        sh:name "key" ;
-        sh:description "DBLP record key (e.g. journals/cacm/Codd70). Stable identifier / primary key of a record; the join key from authorship." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:type ;
-        sh:name "type" ;
-        sh:description "DBLP entry type: article, inproceedings, proceedings, book, incollection, phdthesis, mastersthesis, www (person/alias page), data." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:mdate ;
-        sh:name "mdate" ;
-        sh:description "Last modification date of the record (YYYY-MM-DD)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:publtype ;
-        sh:name "publtype" ;
-        sh:description "Publication subtype qualifier when present (e.g. informal, withdrawn, encyclopedia)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:crossref ;
-        sh:name "crossref" ;
-        sh:description "Key of the containing proceedings/book (for inproceedings/incollection) — a record→record link." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:nAuthors ;
-        sh:name "n authors" ;
-        sh:description "Number of authors on the record." ;
-        sh:datatype xsd:integer ;
-        sh:minInclusive 0 ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:authorsJson ;
-        sh:name "authors json" ;
-        sh:description "JSON array of authors: [{name, orcid}] (name keeps DBLP's 0001-style disambiguation suffix)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:editorsJson ;
-        sh:name "editors json" ;
-        sh:description "JSON array of editors: [{name, orcid}]." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:eeJson ;
-        sh:name "ee json" ;
-        sh:description "JSON array of electronic-edition URLs (DOIs, publisher links)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:dblpRecordType ;
-        sh:name "DBLP record type" ;
-        sh:description "Classifies the DBLP XML record element type." ;
-        sh:class dblp:DblpRecordTypeEnumeration
-    ] ;
-    sh:property [
-        sh:path dblp:hasIdentifier ;
-        sh:name "has identifier" ;
-        sh:description "Has identifier property in DBLP Computer Science Bibliography." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path dblp:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] .
-
-dblp:PersonShape
-    a sh:NodeShape ;
-    sh:targetClass dblp:Person ;
-    sh:closed false ;
-    rdfs:label "Person Shape"@en ;
-    rdfs:comment "Open SHACL shape validating Person nodes in DBLP Computer Science Bibliography."@en ;
-    sh:property [
-        sh:path dblp:coAuthorOf ;
-        sh:name "co-author of" ;
-        sh:description "Two creators who share a publication. Symmetric; asserted from the authorship table (kept out of QL-illegal property chains)." ;
-        sh:class dblp:Creator
-    ] ;
-    sh:property [
-        sh:path dblp:creatorName ;
-        sh:name "creator name" ;
-        sh:description "Creator name property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path dblp:hasIdentifier ;
-        sh:name "has identifier" ;
-        sh:description "Has identifier property in DBLP Computer Science Bibliography." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path dblp:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] .
-
-dblp:PersonPageShape
-    a sh:NodeShape ;
-    sh:targetClass dblp:PersonPage ;
-    sh:closed false ;
-    rdfs:label "Person page Shape"@en ;
-    rdfs:comment "Open SHACL shape validating Person page nodes in DBLP Computer Science Bibliography."@en ;
-    sh:property [
-        sh:path dblp:hasIdentifier ;
-        sh:name "has identifier" ;
-        sh:description "Has identifier property in DBLP Computer Science Bibliography." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path dblp:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] .
-
-dblp:ProceedingsShape
-    a sh:NodeShape ;
-    sh:targetClass dblp:Proceedings ;
-    sh:closed false ;
-    rdfs:label "Proceedings Shape"@en ;
-    rdfs:comment "Open SHACL shape validating Proceedings nodes in DBLP Computer Science Bibliography."@en ;
-    sh:property [
-        sh:path dblp:authoredBy ;
-        sh:name "authored by" ;
-        sh:description "Direct publication→creator shortcut (any author)." ;
-        sh:class dblp:Creator
-    ] ;
-    sh:property [
-        sh:path dblp:bibtexType ;
-        sh:name "bibtex type" ;
-        sh:description "Bibtex type property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path dblp:doi ;
-        sh:name "DOI" ;
-        sh:description "DOI of the publication (from <ee>), bare form. Cross-dataset join key." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:editedBy ;
-        sh:name "edited by" ;
-        sh:description "Edited by property in DBLP Computer Science Bibliography." ;
-        sh:class dblp:Creator
-    ] ;
-    sh:property [
-        sh:path dblp:hasSignature ;
-        sh:name "has signature" ;
-        sh:description "Links a publication to one of its reified author signatures." ;
-        sh:class dblp:AuthorSignature
-    ] ;
-    sh:property [
-        sh:path dblp:isbn ;
-        sh:name "ISBN" ;
-        sh:description "Isbn property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:number ;
-        sh:name "number" ;
-        sh:description "Number property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:numberOfCreators ;
-        sh:name "number of creators" ;
-        sh:description "Number of creators property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path dblp:pages ;
-        sh:name "pages" ;
-        sh:description "Pages property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:partOf ;
-        sh:name "part of" ;
-        sh:description "The containing record (an inproceedings' proceedings, an incollection's book) — from the DBLP crossref." ;
-        sh:class dblp:Publication
-    ] ;
-    sh:property [
-        sh:path dblp:publisher ;
-        sh:name "publisher" ;
-        sh:description "Publisher property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:recordKey ;
-        sh:name "record key" ;
-        sh:description "DBLP record key, e.g. journals/cacm/Codd70." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path dblp:series ;
-        sh:name "series" ;
-        sh:description "Series property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:title ;
-        sh:name "title" ;
-        sh:description "Title property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:url ;
-        sh:name "url" ;
-        sh:description "Url property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:anyURI ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:venue ;
-        sh:name "venue" ;
-        sh:description "Journal or booktitle the publication appeared in." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:volume ;
-        sh:name "volume" ;
-        sh:description "Volume property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:year ;
-        sh:name "year" ;
-        sh:description "Year property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:gYear ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:key ;
-        sh:name "key" ;
-        sh:description "DBLP record key (e.g. journals/cacm/Codd70). Stable identifier / primary key of a record; the join key from authorship." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:type ;
-        sh:name "type" ;
-        sh:description "DBLP entry type: article, inproceedings, proceedings, book, incollection, phdthesis, mastersthesis, www (person/alias page), data." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:mdate ;
-        sh:name "mdate" ;
-        sh:description "Last modification date of the record (YYYY-MM-DD)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:publtype ;
-        sh:name "publtype" ;
-        sh:description "Publication subtype qualifier when present (e.g. informal, withdrawn, encyclopedia)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:crossref ;
-        sh:name "crossref" ;
-        sh:description "Key of the containing proceedings/book (for inproceedings/incollection) — a record→record link." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:nAuthors ;
-        sh:name "n authors" ;
-        sh:description "Number of authors on the record." ;
-        sh:datatype xsd:integer ;
-        sh:minInclusive 0 ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:authorsJson ;
-        sh:name "authors json" ;
-        sh:description "JSON array of authors: [{name, orcid}] (name keeps DBLP's 0001-style disambiguation suffix)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:editorsJson ;
-        sh:name "editors json" ;
-        sh:description "JSON array of editors: [{name, orcid}]." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:eeJson ;
-        sh:name "ee json" ;
-        sh:description "JSON array of electronic-edition URLs (DOIs, publisher links)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:dblpRecordType ;
-        sh:name "DBLP record type" ;
-        sh:description "Classifies the DBLP XML record element type." ;
-        sh:class dblp:DblpRecordTypeEnumeration
-    ] ;
-    sh:property [
-        sh:path dblp:hasIdentifier ;
-        sh:name "has identifier" ;
-        sh:description "Has identifier property in DBLP Computer Science Bibliography." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path dblp:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] .
+# Standalone open shapes (sh:closed false, devoid of sh:minCount) so raw
+# upstream payloads wrapped with:
+#   {"@context": {"@vocab": "https://openpulse.science/ontology/platforms/dblp#"}}
+# validate directly with zero key renaming.
 
 dblp:PublicationShape
     a sh:NodeShape ;
     sh:targetClass dblp:Publication ;
     sh:closed false ;
-    rdfs:label "Publication Shape"@en ;
-    rdfs:comment "Open SHACL shape validating Publication nodes in DBLP Computer Science Bibliography."@en ;
-    sh:property [
-        sh:path dblp:authoredBy ;
-        sh:name "authored by" ;
-        sh:description "Direct publication→creator shortcut (any author)." ;
-        sh:class dblp:Creator
-    ] ;
-    sh:property [
-        sh:path dblp:bibtexType ;
-        sh:name "bibtex type" ;
-        sh:description "Bibtex type property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path dblp:doi ;
-        sh:name "DOI" ;
-        sh:description "DOI of the publication (from <ee>), bare form. Cross-dataset join key." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:editedBy ;
-        sh:name "edited by" ;
-        sh:description "Edited by property in DBLP Computer Science Bibliography." ;
-        sh:class dblp:Creator
-    ] ;
-    sh:property [
-        sh:path dblp:hasSignature ;
-        sh:name "has signature" ;
-        sh:description "Links a publication to one of its reified author signatures." ;
-        sh:class dblp:AuthorSignature
-    ] ;
-    sh:property [
-        sh:path dblp:isbn ;
-        sh:name "ISBN" ;
-        sh:description "Isbn property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:number ;
-        sh:name "number" ;
-        sh:description "Number property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:numberOfCreators ;
-        sh:name "number of creators" ;
-        sh:description "Number of creators property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path dblp:pages ;
-        sh:name "pages" ;
-        sh:description "Pages property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:partOf ;
-        sh:name "part of" ;
-        sh:description "The containing record (an inproceedings' proceedings, an incollection's book) — from the DBLP crossref." ;
-        sh:class dblp:Publication
-    ] ;
-    sh:property [
-        sh:path dblp:publisher ;
-        sh:name "publisher" ;
-        sh:description "Publisher property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:recordKey ;
-        sh:name "record key" ;
-        sh:description "DBLP record key, e.g. journals/cacm/Codd70." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path dblp:series ;
-        sh:name "series" ;
-        sh:description "Series property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:title ;
-        sh:name "title" ;
-        sh:description "Title property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:url ;
-        sh:name "url" ;
-        sh:description "Url property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:anyURI ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:venue ;
-        sh:name "venue" ;
-        sh:description "Journal or booktitle the publication appeared in." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:volume ;
-        sh:name "volume" ;
-        sh:description "Volume property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:year ;
-        sh:name "year" ;
-        sh:description "Year property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:gYear ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:key ;
-        sh:name "key" ;
-        sh:description "DBLP record key (e.g. journals/cacm/Codd70). Stable identifier / primary key of a record; the join key from authorship." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:type ;
-        sh:name "type" ;
-        sh:description "DBLP entry type: article, inproceedings, proceedings, book, incollection, phdthesis, mastersthesis, www (person/alias page), data." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
+    rdfs:label "DBLP Publication Shape"@en ;
+    rdfs:comment "Open SHACL shape validating DBLP XML/RDF/JSON bibliographic publication records."@en ;
+    sh:property [ sh:path dblp:key ; sh:name "key" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
     sh:property [
         sh:path dblp:mdate ;
         sh:name "mdate" ;
-        sh:description "Last modification date of the record (YYYY-MM-DD)." ;
-        sh:datatype xsd:string ;
+        sh:or (
+            [ sh:datatype xsd:date ]
+            [ sh:datatype xsd:gYearMonth ]
+            [ sh:datatype xsd:gYear ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}(-\\d{2}(-\\d{2})?)?" ]
+        ) ;
         sh:maxCount 1
     ] ;
     sh:property [
-        sh:path dblp:publtype ;
-        sh:name "publtype" ;
-        sh:description "Publication subtype qualifier when present (e.g. informal, withdrawn, encyclopedia)." ;
-        sh:datatype xsd:string ;
+        sh:path dblp:cdate ;
+        sh:name "cdate" ;
+        sh:or (
+            [ sh:datatype xsd:date ]
+            [ sh:datatype xsd:gYearMonth ]
+            [ sh:datatype xsd:gYear ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}(-\\d{2}(-\\d{2})?)?" ]
+        ) ;
         sh:maxCount 1
     ] ;
+    sh:property [ sh:path dblp:publtype ; sh:name "publtype" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:type ; sh:name "type" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:access ; sh:name "access" ; sh:datatype xsd:string ; sh:in ( "open" "closed" ) ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:author ; sh:name "author" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:editor ; sh:name "editor" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:title ; sh:name "title" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:booktitle ; sh:name "booktitle" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:journal ; sh:name "journal" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:venue ; sh:name "venue" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:pages ; sh:name "pages" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
     sh:property [
-        sh:path dblp:crossref ;
-        sh:name "crossref" ;
-        sh:description "Key of the containing proceedings/book (for inproceedings/incollection) — a record→record link." ;
-        sh:datatype xsd:string ;
+        sh:path dblp:year ;
+        sh:name "year" ;
+        sh:or (
+            [ sh:datatype xsd:integer ]
+            [ sh:datatype xsd:gYear ]
+            [ sh:datatype xsd:string ]
+        ) ;
         sh:maxCount 1
     ] ;
+    sh:property [ sh:path dblp:month ; sh:name "month" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:address ; sh:name "address" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:volume ; sh:name "volume" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:number ; sh:name "number" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:url ; sh:name "url" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:ee ; sh:name "ee" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:doi ; sh:name "doi" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:cdrom ; sh:name "cdrom" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:cite ; sh:name "cite" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:publisher ; sh:name "publisher" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:note ; sh:name "note" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:crossref ; sh:name "crossref" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:isbn ; sh:name "isbn" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:issn ; sh:name "issn" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:series ; sh:name "series" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:school ; sh:name "school" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:chapter ; sh:name "chapter" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:publnr ; sh:name "publnr" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:rel ; sh:name "rel" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:wikidata ; sh:name "wikidata" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:numberOfCreators ; sh:name "numberOfCreators" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
     sh:property [
-        sh:path dblp:nAuthors ;
-        sh:name "n authors" ;
-        sh:description "Number of authors on the record." ;
-        sh:datatype xsd:integer ;
-        sh:minInclusive 0 ;
+        sh:path dblp:stream ;
+        sh:name "stream" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dblp:StreamShape ;
         sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:authorsJson ;
-        sh:name "authors json" ;
-        sh:description "JSON array of authors: [{name, orcid}] (name keeps DBLP's 0001-style disambiguation suffix)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:editorsJson ;
-        sh:name "editors json" ;
-        sh:description "JSON array of editors: [{name, orcid}]." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:eeJson ;
-        sh:name "ee json" ;
-        sh:description "JSON array of electronic-edition URLs (DOIs, publisher links)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:dblpRecordType ;
-        sh:name "DBLP record type" ;
-        sh:description "Classifies the DBLP XML record element type." ;
-        sh:class dblp:DblpRecordTypeEnumeration
-    ] ;
-    sh:property [
-        sh:path dblp:hasIdentifier ;
-        sh:name "has identifier" ;
-        sh:description "Has identifier property in DBLP Computer Science Bibliography." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path dblp:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] .
-
-dblp:ThesisShape
-    a sh:NodeShape ;
-    sh:targetClass dblp:Thesis ;
-    sh:closed false ;
-    rdfs:label "Thesis Shape"@en ;
-    rdfs:comment "Open SHACL shape validating Thesis nodes in DBLP Computer Science Bibliography."@en ;
-    sh:property [
-        sh:path dblp:authoredBy ;
-        sh:name "authored by" ;
-        sh:description "Direct publication→creator shortcut (any author)." ;
-        sh:class dblp:Creator
-    ] ;
-    sh:property [
-        sh:path dblp:bibtexType ;
-        sh:name "bibtex type" ;
-        sh:description "Bibtex type property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path dblp:doi ;
-        sh:name "DOI" ;
-        sh:description "DOI of the publication (from <ee>), bare form. Cross-dataset join key." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:editedBy ;
-        sh:name "edited by" ;
-        sh:description "Edited by property in DBLP Computer Science Bibliography." ;
-        sh:class dblp:Creator
     ] ;
     sh:property [
         sh:path dblp:hasSignature ;
-        sh:name "has signature" ;
-        sh:description "Links a publication to one of its reified author signatures." ;
-        sh:class dblp:AuthorSignature
-    ] ;
-    sh:property [
-        sh:path dblp:isbn ;
-        sh:name "ISBN" ;
-        sh:description "Isbn property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:number ;
-        sh:name "number" ;
-        sh:description "Number property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:numberOfCreators ;
-        sh:name "number of creators" ;
-        sh:description "Number of creators property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:integer
-    ] ;
-    sh:property [
-        sh:path dblp:pages ;
-        sh:name "pages" ;
-        sh:description "Pages property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:partOf ;
-        sh:name "part of" ;
-        sh:description "The containing record (an inproceedings' proceedings, an incollection's book) — from the DBLP crossref." ;
-        sh:class dblp:Publication
-    ] ;
-    sh:property [
-        sh:path dblp:publisher ;
-        sh:name "publisher" ;
-        sh:description "Publisher property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:recordKey ;
-        sh:name "record key" ;
-        sh:description "DBLP record key, e.g. journals/cacm/Codd70." ;
-        sh:datatype xsd:string
-    ] ;
-    sh:property [
-        sh:path dblp:series ;
-        sh:name "series" ;
-        sh:description "Series property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:title ;
-        sh:name "title" ;
-        sh:description "Title property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:url ;
-        sh:name "url" ;
-        sh:description "Url property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:anyURI ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:venue ;
-        sh:name "venue" ;
-        sh:description "Journal or booktitle the publication appeared in." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:volume ;
-        sh:name "volume" ;
-        sh:description "Volume property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:year ;
-        sh:name "year" ;
-        sh:description "Year property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:gYear ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:key ;
-        sh:name "key" ;
-        sh:description "DBLP record key (e.g. journals/cacm/Codd70). Stable identifier / primary key of a record; the join key from authorship." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:type ;
-        sh:name "type" ;
-        sh:description "DBLP entry type: article, inproceedings, proceedings, book, incollection, phdthesis, mastersthesis, www (person/alias page), data." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
+        sh:name "hasSignature" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dblp:CreatorSignatureShape
+    ] .
+
+dblp:ArticleShape
+    a sh:NodeShape ;
+    sh:targetClass dblp:Article ;
+    sh:closed false ;
+    rdfs:label "DBLP Article Shape"@en ;
+    rdfs:comment "Open SHACL shape validating DBLP <article> journal/CoRR records."@en ;
+    sh:node dblp:PublicationShape ;
+    sh:property [ sh:path dblp:journal ; sh:name "journal" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:volume ; sh:name "volume" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:number ; sh:name "number" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+dblp:InproceedingsShape
+    a sh:NodeShape ;
+    sh:targetClass dblp:Inproceedings ;
+    sh:closed false ;
+    rdfs:label "DBLP Inproceedings Shape"@en ;
+    rdfs:comment "Open SHACL shape validating DBLP <inproceedings> conference paper records."@en ;
+    sh:node dblp:PublicationShape ;
+    sh:property [ sh:path dblp:booktitle ; sh:name "booktitle" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:crossref ; sh:name "crossref" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+dblp:ProceedingsShape
+    a sh:NodeShape ;
+    sh:targetClass dblp:Proceedings ;
+    sh:closed false ;
+    rdfs:label "DBLP Proceedings Shape"@en ;
+    rdfs:comment "Open SHACL shape validating DBLP <proceedings> volume records."@en ;
+    sh:node dblp:PublicationShape ;
+    sh:property [ sh:path dblp:booktitle ; sh:name "booktitle" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:publisher ; sh:name "publisher" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:isbn ; sh:name "isbn" ; sh:datatype xsd:string ] .
+
+dblp:BookShape
+    a sh:NodeShape ;
+    sh:targetClass dblp:Book ;
+    sh:closed false ;
+    rdfs:label "DBLP Book Shape"@en ;
+    rdfs:comment "Open SHACL shape validating DBLP <book> monograph and edited collection records."@en ;
+    sh:node dblp:PublicationShape ;
+    sh:property [ sh:path dblp:publisher ; sh:name "publisher" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:isbn ; sh:name "isbn" ; sh:datatype xsd:string ] .
+
+dblp:IncollectionShape
+    a sh:NodeShape ;
+    sh:targetClass dblp:Incollection ;
+    sh:closed false ;
+    rdfs:label "DBLP Incollection Shape"@en ;
+    rdfs:comment "Open SHACL shape validating DBLP <incollection> book chapter records."@en ;
+    sh:node dblp:PublicationShape ;
+    sh:property [ sh:path dblp:booktitle ; sh:name "booktitle" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:crossref ; sh:name "crossref" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:chapter ; sh:name "chapter" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+dblp:PhdthesisShape
+    a sh:NodeShape ;
+    sh:targetClass dblp:Phdthesis ;
+    sh:closed false ;
+    rdfs:label "DBLP Phdthesis Shape"@en ;
+    rdfs:comment "Open SHACL shape validating DBLP <phdthesis> doctoral dissertation records."@en ;
+    sh:node dblp:PublicationShape ;
+    sh:property [ sh:path dblp:school ; sh:name "school" ; sh:datatype xsd:string ] .
+
+dblp:MastersthesisShape
+    a sh:NodeShape ;
+    sh:targetClass dblp:Mastersthesis ;
+    sh:closed false ;
+    rdfs:label "DBLP Mastersthesis Shape"@en ;
+    rdfs:comment "Open SHACL shape validating DBLP <mastersthesis> thesis records."@en ;
+    sh:node dblp:PublicationShape ;
+    sh:property [ sh:path dblp:school ; sh:name "school" ; sh:datatype xsd:string ] .
+
+dblp:DataShape
+    a sh:NodeShape ;
+    sh:targetClass dblp:Data ;
+    sh:closed false ;
+    rdfs:label "DBLP Data Shape"@en ;
+    rdfs:comment "Open SHACL shape validating DBLP <data> artifact and dataset records."@en ;
+    sh:node dblp:PublicationShape ;
+    sh:property [ sh:path dblp:ee ; sh:name "ee" ; sh:datatype xsd:string ] .
+
+dblp:InformalShape
+    a sh:NodeShape ;
+    sh:targetClass dblp:Informal ;
+    sh:closed false ;
+    rdfs:label "DBLP Informal Publication Shape"@en ;
+    rdfs:comment "Open SHACL shape validating DBLP publtype='informal' preprint and report records."@en ;
+    sh:node dblp:PublicationShape ;
+    sh:property [ sh:path dblp:publtype ; sh:name "publtype" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+dblp:PersonShape
+    a sh:NodeShape ;
+    sh:targetClass dblp:Person ;
+    sh:closed false ;
+    rdfs:label "DBLP Person Shape"@en ;
+    rdfs:comment "Open SHACL shape validating DBLP disambiguated <www> person profiles and dblp:Person RDF resources."@en ;
+    sh:property [ sh:path dblp:key ; sh:name "key" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:pid ; sh:name "pid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
     sh:property [
         sh:path dblp:mdate ;
         sh:name "mdate" ;
-        sh:description "Last modification date of the record (YYYY-MM-DD)." ;
-        sh:datatype xsd:string ;
+        sh:or (
+            [ sh:datatype xsd:date ]
+            [ sh:datatype xsd:gYearMonth ]
+            [ sh:datatype xsd:gYear ]
+            [ sh:datatype xsd:string ; sh:pattern "^\\d{4}(-\\d{2}(-\\d{2})?)?" ]
+        ) ;
         sh:maxCount 1
     ] ;
-    sh:property [
-        sh:path dblp:publtype ;
-        sh:name "publtype" ;
-        sh:description "Publication subtype qualifier when present (e.g. informal, withdrawn, encyclopedia)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:crossref ;
-        sh:name "crossref" ;
-        sh:description "Key of the containing proceedings/book (for inproceedings/incollection) — a record→record link." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:nAuthors ;
-        sh:name "n authors" ;
-        sh:description "Number of authors on the record." ;
-        sh:datatype xsd:integer ;
-        sh:minInclusive 0 ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:authorsJson ;
-        sh:name "authors json" ;
-        sh:description "JSON array of authors: [{name, orcid}] (name keeps DBLP's 0001-style disambiguation suffix)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:editorsJson ;
-        sh:name "editors json" ;
-        sh:description "JSON array of editors: [{name, orcid}]." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:eeJson ;
-        sh:name "ee json" ;
-        sh:description "JSON array of electronic-edition URLs (DOIs, publisher links)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:dblpRecordType ;
-        sh:name "DBLP record type" ;
-        sh:description "Classifies the DBLP XML record element type." ;
-        sh:class dblp:DblpRecordTypeEnumeration
-    ] ;
-    sh:property [
-        sh:path dblp:hasIdentifier ;
-        sh:name "has identifier" ;
-        sh:description "Has identifier property in DBLP Computer Science Bibliography." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path dblp:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] .
+    sh:property [ sh:path dblp:primaryCreatorName ; sh:name "primaryCreatorName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:creatorName ; sh:name "creatorName" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:author ; sh:name "author" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:affiliation ; sh:name "affiliation" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:homepage ; sh:name "homepage" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:url ; sh:name "url" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:awardWebpage ; sh:name "awardWebpage" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:orcid ; sh:name "orcid" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:wikidata ; sh:name "wikidata" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:note ; sh:name "note" ; sh:datatype xsd:string ] .
 
-dblp:AuthorshipShape
+dblp:StreamShape
     a sh:NodeShape ;
-    sh:targetClass dblp:Authorship ;
+    sh:targetClass dblp:Stream ;
     sh:closed false ;
-    rdfs:label "Authorship Shape"@en ;
-    rdfs:comment "Open SHACL shape validating Authorship nodes in DBLP Computer Science Bibliography."@en ;
+    rdfs:label "DBLP Stream Shape"@en ;
+    rdfs:comment "Open SHACL shape validating DBLP journal, conference, and series Stream venues."@en ;
+    sh:property [ sh:path dblp:key ; sh:name "key" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:primaryTitle ; sh:name "primaryTitle" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:streamTitle ; sh:name "streamTitle" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:iso4 ; sh:name "iso4" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:issn ; sh:name "issn" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:url ; sh:name "url" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dblp:wikidata ; sh:name "wikidata" ; sh:datatype xsd:string ; sh:maxCount 1 ] .
+
+dblp:CreatorSignatureShape
+    a sh:NodeShape ;
+    sh:targetClass dblp:CreatorSignature ;
+    sh:closed false ;
+    rdfs:label "DBLP CreatorSignature Shape"@en ;
+    rdfs:comment "Open SHACL shape validating reified DBLP creator signatures and authorship rows."@en ;
+    sh:property [ sh:path dblp:key ; sh:name "key" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:author ; sh:name "author" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:creatorName ; sh:name "creatorName" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:signatureOrdinal ; sh:name "signatureOrdinal" ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dblp:orcid ; sh:name "orcid" ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
     sh:property [
-        sh:path dblp:orcid ;
-        sh:name "ORCID iD" ;
-        sh:description "ORCID iD of a creator/signature. Join key to the ORCID dataset." ;
-        sh:datatype xsd:string ;
+        sh:path dblp:signatureCreator ;
+        sh:name "signatureCreator" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dblp:PersonShape ;
         sh:maxCount 1
     ] ;
     sh:property [
-        sh:path dblp:year ;
-        sh:name "year" ;
-        sh:description "Year property in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:gYear ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:key ;
-        sh:name "key" ;
-        sh:description "DBLP record key (e.g. journals/cacm/Codd70). Stable identifier / primary key of a record; the join key from authorship." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:type ;
-        sh:name "type" ;
-        sh:description "DBLP entry type: article, inproceedings, proceedings, book, incollection, phdthesis, mastersthesis, www (person/alias page), data." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:pos ;
-        sh:name "pos" ;
-        sh:description "Author position (0-based order) within the record." ;
-        sh:datatype xsd:integer ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:author ;
-        sh:name "author" ;
-        sh:description "Author name string (with DBLP disambiguation suffix)." ;
-        sh:datatype xsd:string ;
-        sh:maxCount 1
-    ] ;
-    sh:property [
-        sh:path dblp:authorshipPublication ;
-        sh:name "authorship publication" ;
-        sh:description "Links an authorship row to the DBLP publication." ;
-        sh:class dblp:Publication
-    ] ;
-    sh:property [
-        sh:path dblp:authorshipPerson ;
-        sh:name "authorship person" ;
-        sh:description "Links an authorship row to the DBLP creator/person." ;
-        sh:class dblp:Person
-    ] ;
-    sh:property [
-        sh:path dblp:hasIdentifier ;
-        sh:name "has identifier" ;
-        sh:description "Has identifier property in DBLP Computer Science Bibliography." ;
-        sh:nodeKind sh:BlankNodeOrIRI
-    ] ;
-    sh:property [
-        sh:path dblp:platformRecordId ;
-        sh:name "platform record identifier" ;
-        sh:description "Platform-scoped identifier or canonical URI key of a record in DBLP Computer Science Bibliography." ;
-        sh:datatype xsd:string ;
+        sh:path dblp:signaturePublication ;
+        sh:name "signaturePublication" ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:node dblp:PublicationShape ;
         sh:maxCount 1
     ] .
