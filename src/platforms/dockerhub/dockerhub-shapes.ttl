@@ -1,0 +1,226 @@
+@prefix dh: <https://openpulse.science/ontology/platforms/dockerhub#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — Docker Hub Container Registry Index
+# ---------------------------------------------------------
+
+dh:ContainerImageShape
+    a sh:NodeShape ;
+    sh:targetClass dh:ContainerImage ;
+    sh:closed false ;
+    rdfs:label "Container Image Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Container Image nodes in Docker Hub Container Registry Index."@en ;
+    sh:property [
+        sh:path dh:repoId ;
+        sh:name "repo id" ;
+        sh:description "canonical URL https://hub.docker.com/(r/<ns>/<name> | _/<name>) (DuckDB column 'images.repo_id', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dh:namespace ;
+        sh:name "namespace" ;
+        sh:description "Attribute mapped from DuckDB column 'images.namespace' (TEXT) in Docker Hub Container Registry Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dh:name ;
+        sh:name "name" ;
+        sh:description "Attribute mapped from DuckDB column 'images.name' (TEXT) in Docker Hub Container Registry Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dh:description ;
+        sh:name "description" ;
+        sh:description "short tagline (DuckDB column 'images.description', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dh:fullDescription ;
+        sh:name "full description" ;
+        sh:description "README markdown (DuckDB column 'images.full_description', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dh:isOfficial ;
+        sh:name "is official" ;
+        sh:description "Attribute mapped from DuckDB column 'images.is_official' (BOOLEAN) in Docker Hub Container Registry Index." ;
+        sh:datatype xsd:boolean ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dh:isAutomated ;
+        sh:name "is automated" ;
+        sh:description "Attribute mapped from DuckDB column 'images.is_automated' (BOOLEAN) in Docker Hub Container Registry Index." ;
+        sh:datatype xsd:boolean ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dh:isPrivate ;
+        sh:name "is private" ;
+        sh:description "Attribute mapped from DuckDB column 'images.is_private' (BOOLEAN) in Docker Hub Container Registry Index." ;
+        sh:datatype xsd:boolean ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dh:starCount ;
+        sh:name "star count" ;
+        sh:description "Attribute mapped from DuckDB column 'images.star_count' (BIGINT) in Docker Hub Container Registry Index." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dh:pullCount ;
+        sh:name "pull count" ;
+        sh:description "Attribute mapped from DuckDB column 'images.pull_count' (BIGINT) in Docker Hub Container Registry Index." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dh:status ;
+        sh:name "status" ;
+        sh:description "Attribute mapped from DuckDB column 'images.status' (TEXT) in Docker Hub Container Registry Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dh:lastUpdated ;
+        sh:name "last updated" ;
+        sh:description "Attribute mapped from DuckDB column 'images.last_updated' (TIMESTAMP) in Docker Hub Container Registry Index." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dh:dateRegistered ;
+        sh:name "date registered" ;
+        sh:description "Attribute mapped from DuckDB column 'images.date_registered' (TIMESTAMP) in Docker Hub Container Registry Index." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dh:tags ;
+        sh:name "tags" ;
+        sh:description "list of tag strings (DuckDB column 'images.tags', type JSON)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dh:raw ;
+        sh:name "raw" ;
+        sh:description "full /v2/repositories payload (DuckDB column 'images.raw', type JSON)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dh:ingestedAt ;
+        sh:name "ingested at" ;
+        sh:description "Attribute mapped from DuckDB column 'images.ingested_at' (TIMESTAMP) in Docker Hub Container Registry Index." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dh:repositoryTier ;
+        sh:name "repository tier" ;
+        sh:description "Trust/curation tier of the Docker Hub image repository." ;
+        sh:class dh:ImageRepositoryTierEnumeration
+    ] ;
+    sh:property [
+        sh:path dh:imageVisibility ;
+        sh:name "image visibility" ;
+        sh:description "Access visibility of the Docker Hub repository." ;
+        sh:class dh:ImageVisibilityEnumeration
+    ] ;
+    sh:property [
+        sh:path dh:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Docker Hub Container Registry Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+dh:ChunkShape
+    a sh:NodeShape ;
+    sh:targetClass dh:Chunk ;
+    sh:closed false ;
+    rdfs:label "Chunk Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Chunk nodes in Docker Hub Container Registry Index."@en ;
+    sh:property [
+        sh:path dh:chunkId ;
+        sh:name "chunk id" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.chunk_id' (TEXT) in Docker Hub Container Registry Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dh:entityType ;
+        sh:name "entity type" ;
+        sh:description "\"images\" (DuckDB column 'chunks.entity_type', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dh:entityId ;
+        sh:name "entity id" ;
+        sh:description "repo_id (DuckDB column 'chunks.entity_id', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dh:chunkIndex ;
+        sh:name "chunk index" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.chunk_index' (INTEGER) in Docker Hub Container Registry Index." ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dh:text ;
+        sh:name "text" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.text' (TEXT) in Docker Hub Container Registry Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dh:tokenCount ;
+        sh:name "token count" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.token_count' (INTEGER) in Docker Hub Container Registry Index." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dh:vectorId ;
+        sh:name "vector id" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.vector_id' (TEXT) in Docker Hub Container Registry Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dh:embeddedAt ;
+        sh:name "embedded at" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.embedded_at' (TIMESTAMP) in Docker Hub Container Registry Index." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path dh:chunkImage ;
+        sh:name "chunk image" ;
+        sh:description "Links an embedded README/description text chunk to its Docker Hub container image." ;
+        sh:class dh:ContainerImage
+    ] ;
+    sh:property [
+        sh:path dh:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Docker Hub Container Registry Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .

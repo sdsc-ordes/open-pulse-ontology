@@ -1,0 +1,721 @@
+@prefix hf: <https://openpulse.science/ontology/platforms/huggingface#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix scholar: <https://w3id.org/rete/scholar#> .
+@prefix sioc: <http://rdfs.org/sioc/ns#> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/huggingface#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)" ;
+    dct:abstract "Platform ontology uniting the Rete Hugging Face Hub knowledge graph and all six Open Pulse DuckDB stores (huggingface_models, huggingface_datasets, huggingface_spaces, huggingface_papers, huggingface_users, huggingface_organizations): models, datasets, interactive Spaces, arXiv Daily Papers, users, organizations, posts, derivation lineage, and RAG text chunks." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://huggingface.co/>, <https://w3id.org/rete/huggingface#>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# Classes
+hf:DatasetRepo a rdfs:Class, owl:Class ;
+    skos:prefLabel "Dataset repository"@en ;
+    skos:definition "A dataset repository."@en ;
+    rdfs:subClassOf schema:Dataset, hf:Repository, scholar:Work, schema:SoftwareSourceCode ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#DatasetRepo> .
+
+hf:Model a rdfs:Class, owl:Class ;
+    skos:prefLabel "ML model"@en ;
+    skos:definition "A model repository."@en ;
+    rdfs:subClassOf schema:SoftwareSourceCode, hf:Repository, scholar:Work ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#Model> .
+
+hf:Organization a rdfs:Class, owl:Class ;
+    skos:prefLabel "Hub organization"@en ;
+    skos:definition "A Hugging Face organization account (company, lab, community)."@en ;
+    rdfs:subClassOf scholar:Organization, org:Organization, pulse:OrganizationProfile ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#Organization> .
+
+hf:Paper a rdfs:Class, owl:Class ;
+    skos:prefLabel "Paper"@en ;
+    skos:definition "An arXiv paper indexed on the Hub (minted at its DataCite DOI IRI https://doi.org/10.48550/arxiv.{id})."@en ;
+    rdfs:subClassOf schema:ScholarlyArticle, scholar:Work ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#Paper> .
+
+hf:Post a rdfs:Class, owl:Class ;
+    skos:prefLabel "Post"@en ;
+    skos:definition "A social post on the Hub feed."@en ;
+    rdfs:subClassOf schema:SocialMediaPosting ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#Post> .
+
+hf:Repository a rdfs:Class, owl:Class ;
+    skos:prefLabel "Hub repository"@en ;
+    skos:definition "Abstract superclass of the three public repo kinds: model, dataset, space."@en ;
+    rdfs:subClassOf schema:CreativeWork ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#Repository> .
+
+hf:Space a rdfs:Class, owl:Class ;
+    skos:prefLabel "Space"@en ;
+    skos:definition "A Space — a hosted demo application."@en ;
+    rdfs:subClassOf schema:SoftwareApplication, hf:Repository, scholar:Work, schema:SoftwareSourceCode ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#Space> .
+
+hf:User a rdfs:Class, owl:Class ;
+    skos:prefLabel "Hub user"@en ;
+    skos:definition "A Hugging Face user account."@en ;
+    rdfs:subClassOf sioc:UserAccount, scholar:Person, schema:Person, pulse:PlatformProfile ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#User> .
+
+hf:Chunk a rdfs:Class, owl:Class ;
+    skos:prefLabel "Chunk"@en ;
+    skos:definition "Entity class corresponding to the 'chunks' relational store table in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en .
+
+# Properties
+hf:accountName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "account name"@en ;
+    skos:definition "The Hub account handle."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#accountName> .
+
+hf:adapterFor a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "adapter for"@en ;
+    skos:definition "Adapter (e.g. LoRA) → the model it adapts."@en ;
+    rdfs:subPropertyOf hf:baseModel ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#adapterFor> .
+
+hf:arxivId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "arXiv id"@en ;
+    skos:definition "Arxiv id property in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:domain hf:Paper ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#arxivId> .
+
+hf:author a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "author"@en ;
+    skos:definition "Repository or post → the account that owns/published it."@en ;
+    rdfs:subPropertyOf schema:author ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#author> .
+
+hf:authorName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "author name (unlinked)"@en ;
+    skos:definition "Paper → a plain author name with no claimed Hub account."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#authorName> .
+
+hf:baseModel a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "base model"@en ;
+    skos:definition "Model → the model it derives from (unspecified relation kind)."@en ;
+    rdfs:subPropertyOf prov:wasDerivedFrom, schema:isBasedOn ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#baseModel> .
+
+hf:bucketCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "storage buckets"@en ;
+    skos:definition "Count only — the Hub has no public bucket-listing API."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#bucketCount> .
+
+hf:citesPaper a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "cites paper"@en ;
+    skos:definition "Model or dataset repo → an arXiv paper it references (arxiv: tag)."@en ;
+    rdfs:subPropertyOf schema:citation ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#citesPaper> .
+
+hf:datasetCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "datasets owned"@en ;
+    skos:definition "Datasets owned property in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#datasetCount> .
+
+hf:discussionCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "discussions"@en ;
+    skos:definition "Discussions property in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#discussionCount> .
+
+hf:doi a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "DOI"@en ;
+    skos:definition "The paper's arXiv DataCite DOI (10.48550/arxiv.{id})."@en ;
+    rdfs:domain hf:Paper ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf scholar:doi, pulse:doi ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#doi> .
+
+hf:downloads a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "downloads (30-day)"@en ;
+    skos:definition "Downloads (30-day) property in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf pulse:downloadCount ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#downloads> .
+
+hf:downloadsAllTime a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "downloads (all time)"@en ;
+    skos:definition "Downloads (all time) property in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#downloadsAllTime> .
+
+hf:finetunedFrom a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "finetuned from"@en ;
+    skos:definition "Finetuned from property in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:subPropertyOf hf:baseModel ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#finetunedFrom> .
+
+hf:followerCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "followers"@en ;
+    skos:definition "Followers property in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#followerCount> .
+
+hf:followingCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "following"@en ;
+    skos:definition "Following property in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#followingCount> .
+
+hf:follows a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "follows"@en ;
+    skos:definition "Account → account it follows."@en ;
+    rdfs:subPropertyOf sioc:follows ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#follows> .
+
+hf:gated a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "gated"@en ;
+    skos:definition "Access gating: auto | manual (absent = open)."@en ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#gated> .
+
+hf:githubRepo a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "GitHub repository"@en ;
+    skos:definition "Github repository property in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:subPropertyOf rdfs:seeAlso ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#githubRepo> .
+
+hf:hasGguf a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "has GGUF weights"@en ;
+    skos:definition "Has gguf weights property in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#hasGguf> .
+
+hf:hfUrl a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "Hub page"@en ;
+    skos:definition "Paper → its huggingface.co/papers page (papers are minted at doi.org)."@en ;
+    rdfs:subPropertyOf rdfs:seeAlso ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#hfUrl> .
+
+hf:impressions a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "post impressions"@en ;
+    skos:definition "Post impressions property in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#impressions> .
+
+hf:inferenceProvider a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "inference provider"@en ;
+    skos:definition "A provider serving this model (from the provider mapping)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#inferenceProvider> .
+
+hf:isPro a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "PRO account"@en ;
+    skos:definition "Pro account property in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#isPro> .
+
+hf:isVerified a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "verified org"@en ;
+    skos:definition "Verified org property in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#isVerified> .
+
+hf:kernelCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "kernels"@en ;
+    skos:definition "Kernels property in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#kernelCount> .
+
+hf:library a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "library"@en ;
+    skos:definition "Primary library, e.g. transformers, diffusers."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#library> .
+
+hf:likeCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "likes given"@en ;
+    skos:definition "Likes given property in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#likeCount> .
+
+hf:likes a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "likes"@en ;
+    skos:definition "Likes property in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf pulse:likeCount ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#likes> .
+
+hf:memberCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "org members"@en ;
+    skos:definition "Org members property in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#memberCount> .
+
+hf:memberOf a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "member of"@en ;
+    skos:definition "User → organization they belong to."@en ;
+    rdfs:subPropertyOf org:memberOf ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#memberOf> .
+
+hf:mentions a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "mentions"@en ;
+    skos:definition "Post → an account it mentions."@en ;
+    rdfs:subPropertyOf schema:mentions ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#mentions> .
+
+hf:mergedFrom a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "merged from"@en ;
+    skos:definition "Merge → one of its ingredient models."@en ;
+    rdfs:subPropertyOf hf:baseModel ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#mergedFrom> .
+
+hf:modelCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "models owned"@en ;
+    skos:definition "Models owned property in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#modelCount> .
+
+hf:organization a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "paper organization"@en ;
+    skos:definition "Paper → the Hub organization it is associated with."@en ;
+    rdfs:subPropertyOf schema:sourceOrganization ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#organization> .
+
+hf:paperAuthor a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "paper author (claimed account)"@en ;
+    skos:definition "Paper → a Hub account claimed/verified as one of its authors."@en ;
+    rdfs:subPropertyOf schema:author ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#paperAuthor> .
+
+hf:paperCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "papers claimed"@en ;
+    skos:definition "Papers claimed property in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#paperCount> .
+
+hf:paperswithcodeId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Papers-with-Code id"@en ;
+    skos:definition "Papers-with-code id property in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#paperswithcodeId> .
+
+hf:parameterCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "parameter count"@en ;
+    skos:definition "Total parameters from the safetensors metadata."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#parameterCount> .
+
+hf:pipelineTag a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "pipeline tag"@en ;
+    skos:definition "Task, e.g. text-generation, image-classification."@en ;
+    rdfs:domain hf:Model ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#pipelineTag> .
+
+hf:plan a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "org plan"@en ;
+    skos:definition "Org plan property in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#plan> .
+
+hf:projectPage a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "project page"@en ;
+    skos:definition "Project page property in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:subPropertyOf rdfs:seeAlso ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#projectPage> .
+
+hf:quantizedFrom a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "quantized from"@en ;
+    skos:definition "Quantized from property in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:subPropertyOf hf:baseModel ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#quantizedFrom> .
+
+hf:repoId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "repo id"@en ;
+    skos:definition "The Hub repo id, e.g. \"meta-llama/Llama-3.1-8B\"."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#repoId> .
+
+hf:sdk a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "space SDK"@en ;
+    skos:definition "gradio | streamlit | docker | static."@en ;
+    rdfs:domain hf:Space ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#sdk> .
+
+hf:sha a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "head commit sha"@en ;
+    skos:definition "Head commit sha property in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#sha> .
+
+hf:spaceCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "spaces owned"@en ;
+    skos:definition "Spaces owned property in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#spaceCount> .
+
+hf:subdomain a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "space subdomain"@en ;
+    skos:definition "Space subdomain property in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#subdomain> .
+
+hf:submittedBy a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "submitted by"@en ;
+    skos:definition "Paper → the account that submitted it to Daily Papers."@en ;
+    rdfs:subPropertyOf schema:contributor ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#submittedBy> .
+
+hf:trainedOn a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "trained on"@en ;
+    skos:definition "Model → a dataset repository used to train or tune it."@en ;
+    rdfs:subPropertyOf prov:wasDerivedFrom ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#trainedOn> .
+
+hf:trendingScore a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "trending score"@en ;
+    skos:definition "Trending score property in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#trendingScore> .
+
+hf:upvoteCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "upvotes received"@en ;
+    skos:definition "Upvotes received property in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#upvoteCount> .
+
+hf:upvotes a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "paper upvotes"@en ;
+    skos:definition "Paper upvotes property in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:domain hf:Paper ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf pulse:likeCount ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#upvotes> .
+
+hf:uses a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "uses"@en ;
+    skos:definition "Space → a repository it depends on (Hub-computed)."@en ;
+    rdfs:subPropertyOf dct:requires ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#uses> .
+
+hf:usesDataset a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "uses dataset"@en ;
+    skos:definition "Uses dataset property in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:subPropertyOf hf:uses ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#usesDataset> .
+
+hf:usesModel a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "uses model"@en ;
+    skos:definition "Uses model property in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:subPropertyOf hf:uses ;
+    skos:exactMatch <https://w3id.org/rete/huggingface#usesModel> .
+
+hf:authorValue a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "author"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'models.author' (TEXT) in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:range xsd:string .
+
+hf:libraryName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "library name"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'models.library_name' (TEXT) in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:domain hf:Model ;
+    rdfs:range xsd:string .
+
+hf:license a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "license"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'models.license' (TEXT) in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:license .
+
+hf:private a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "private"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'models.private' (BOOLEAN) in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:range xsd:boolean .
+
+hf:createdAt a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "created at"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'models.created_at' (TIMESTAMP) in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf schema:dateCreated .
+
+hf:lastModified a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "last modified"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'models.last_modified' (TIMESTAMP) in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf schema:dateModified .
+
+hf:tags a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "tags"@en ;
+    skos:definition "list of strings (DuckDB column 'models.tags', type JSON)."@en ;
+    rdfs:range xsd:string .
+
+hf:cardData a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "card data"@en ;
+    skos:definition "card.metadata block (DuckDB column 'models.card_data', type JSON)."@en ;
+    rdfs:range xsd:string .
+
+hf:baseModels a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "base models"@en ;
+    skos:definition "list of repo_ids (DuckDB column 'models.base_models', type JSON)."@en ;
+    rdfs:domain hf:Model ;
+    rdfs:range xsd:string .
+
+hf:arxivDois a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "arxiv dois"@en ;
+    skos:definition "arXiv DOIs derived from `arxiv:<id>` tags. arXiv mints a DOI for every preprint as `10.48550/arXiv.<id>`; we store the canonical `https://doi.org/...` form so consumers can dereference directly. (DuckDB column 'models.arxiv_dois', type JSON)."@en ;
+    rdfs:domain hf:Model ;
+    rdfs:range xsd:string .
+
+hf:raw a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "raw"@en ;
+    skos:definition "full HF model_info payload (DuckDB column 'models.raw', type JSON)."@en ;
+    rdfs:range xsd:string .
+
+hf:ingestedAt a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ingested at"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'models.ingested_at' (TIMESTAMP) in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:range xsd:dateTime .
+
+hf:chunkId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "chunk id"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.chunk_id' (TEXT) in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:domain hf:Chunk ;
+    rdfs:range xsd:string .
+
+hf:entityType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "entity type"@en ;
+    skos:definition "\"models\" (DuckDB column 'chunks.entity_type', type TEXT)."@en ;
+    rdfs:domain hf:Chunk ;
+    rdfs:range xsd:string .
+
+hf:entityId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "entity id"@en ;
+    skos:definition "repo_id (DuckDB column 'chunks.entity_id', type TEXT)."@en ;
+    rdfs:domain hf:Chunk ;
+    rdfs:range xsd:string .
+
+hf:chunkIndex a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "chunk index"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.chunk_index' (INTEGER) in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:domain hf:Chunk ;
+    rdfs:range xsd:integer .
+
+hf:text a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "text"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.text' (TEXT) in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:domain hf:Chunk ;
+    rdfs:range xsd:string .
+
+hf:tokenCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "token count"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.token_count' (INTEGER) in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:domain hf:Chunk ;
+    rdfs:range xsd:integer .
+
+hf:vectorId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "vector id"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.vector_id' (TEXT) in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:domain hf:Chunk ;
+    rdfs:range xsd:string .
+
+hf:embeddedAt a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "embedded at"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.embedded_at' (TIMESTAMP) in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:domain hf:Chunk ;
+    rdfs:range xsd:dateTime .
+
+hf:datasetInfo a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "dataset info"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'datasets.dataset_info' (JSON) in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:domain hf:DatasetRepo ;
+    rdfs:range xsd:string .
+
+hf:citationText a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "citation text"@en ;
+    skos:definition "HF dataset payloads carry a BibTeX `citation` field and an optional `paperswithcode_id` linking to paperswithcode.com. We keep the raw BibTeX text and pull any DOIs out into a separate JSON list of `https://doi.org/...` URLs. (DuckDB column 'datasets.citation_text', type TEXT)."@en ;
+    rdfs:domain hf:DatasetRepo ;
+    rdfs:range xsd:string .
+
+hf:paperswithcodeUrl a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "paperswithcode url"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'datasets.paperswithcode_url' (TEXT) in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:domain hf:DatasetRepo ;
+    rdfs:range xsd:string .
+
+hf:citationDois a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "citation dois"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'datasets.citation_dois' (JSON) in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:domain hf:DatasetRepo ;
+    rdfs:range xsd:string .
+
+hf:runtimeStage a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "runtime stage"@en ;
+    skos:definition "RUNNING | SLEEPING | PAUSED | ... (DuckDB column 'spaces.runtime_stage', type TEXT)."@en ;
+    rdfs:domain hf:Space ;
+    rdfs:range xsd:string .
+
+hf:hardware a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "hardware"@en ;
+    skos:definition "cpu-basic | t4-small | ... (DuckDB column 'spaces.hardware', type TEXT)."@en ;
+    rdfs:domain hf:Space ;
+    rdfs:range xsd:string .
+
+hf:title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "title"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'papers.title' (TEXT) in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:domain hf:Paper ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:title, schema:name .
+
+hf:summary a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "summary"@en ;
+    skos:definition "abstract (DuckDB column 'papers.summary', type TEXT)."@en ;
+    rdfs:domain hf:Paper ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description, dct:description .
+
+hf:authors a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "authors"@en ;
+    skos:definition "[{name, hidden, user_id, affiliation}, ...] (DuckDB column 'papers.authors', type JSON)."@en ;
+    rdfs:domain hf:Paper ;
+    rdfs:range xsd:string .
+
+hf:publishedAt a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "published at"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'papers.published_at' (TIMESTAMP) in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:domain hf:Paper ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf schema:datePublished .
+
+hf:submittedAt a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "submitted at"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'papers.submitted_at' (TIMESTAMP) in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:domain hf:Paper ;
+    rdfs:range xsd:dateTime .
+
+hf:numComments a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "num comments"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'papers.num_comments' (BIGINT) in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:domain hf:Paper ;
+    rdfs:range xsd:integer .
+
+hf:isAuthorParticipating a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "is author participating"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'papers.is_author_participating' (BOOLEAN) in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:domain hf:Paper ;
+    rdfs:range xsd:boolean .
+
+hf:aiSummary a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ai summary"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'papers.ai_summary' (TEXT) in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:domain hf:Paper ;
+    rdfs:range xsd:string .
+
+hf:aiKeywords a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ai keywords"@en ;
+    skos:definition "[str, ...] (DuckDB column 'papers.ai_keywords', type JSON)."@en ;
+    rdfs:domain hf:Paper ;
+    rdfs:range xsd:string .
+
+hf:thumbnail a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "thumbnail"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'papers.thumbnail' (TEXT) in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:domain hf:Paper ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:image .
+
+hf:linkedModels a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "linked models"@en ;
+    skos:definition "[{repo_id, ...}, ...] (DuckDB column 'papers.linked_models', type JSON)."@en ;
+    rdfs:domain hf:Paper ;
+    rdfs:range xsd:string .
+
+hf:linkedDatasets a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "linked datasets"@en ;
+    skos:definition "[{repo_id, ...}, ...] (DuckDB column 'papers.linked_datasets', type JSON)."@en ;
+    rdfs:domain hf:Paper ;
+    rdfs:range xsd:string .
+
+hf:slug a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "slug"@en ;
+    skos:definition "canonical URL https://huggingface.co/<slug> (DuckDB column 'users.slug', type TEXT)."@en ;
+    rdfs:range xsd:string .
+
+hf:fullname a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "fullname"@en ;
+    skos:definition "display name (DuckDB column 'users.fullname', type TEXT)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name .
+
+hf:details a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "details"@en ;
+    skos:definition "HF user bio (DuckDB column 'users.details', type TEXT)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf pulse:biography .
+
+hf:avatarUrl a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "avatar url"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'users.avatar_url' (TEXT) in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:image .
+
+hf:numModels a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "num models"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'users.num_models' (BIGINT) in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:range xsd:integer .
+
+hf:numDatasets a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "num datasets"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'users.num_datasets' (BIGINT) in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:range xsd:integer .
+
+hf:numSpaces a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "num spaces"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'users.num_spaces' (BIGINT) in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:range xsd:integer .
+
+hf:numFollowers a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "num followers"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'users.num_followers' (BIGINT) in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf pulse:followerCount .
+
+hf:spaceSdkKind a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "Space SDK kind"@en ;
+    skos:definition "Enumerated SDK used by a Hugging Face Space."@en ;
+    rdfs:domain hf:Space ;
+    rdfs:range hf:SpaceSdkEnumeration .
+
+hf:runtimeStageKind a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "runtime stage kind"@en ;
+    skos:definition "Enumerated runtime lifecycle status of the Space."@en ;
+    rdfs:domain hf:Space ;
+    rdfs:range hf:SpaceRuntimeStageEnumeration .
+
+hf:derivationKind a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "derivation kind"@en ;
+    skos:definition "How this model was derived from its base model(s)."@en ;
+    rdfs:domain hf:Model ;
+    rdfs:range hf:ModelDerivationKindEnumeration .
+
+hf:platformRecordId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "platform record identifier"@en ;
+    skos:definition "Platform-scoped identifier or canonical URI key of a record in Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:identifier .

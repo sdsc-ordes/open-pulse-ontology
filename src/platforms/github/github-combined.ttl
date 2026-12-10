@@ -1,0 +1,1089 @@
+@prefix gh: <https://openpulse.science/ontology/platforms/github#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — GitHub Source Index (Repositories, Users & Organizations)
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/github#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - GitHub Source Index (Repositories, Users & Organizations)" ;
+    dct:abstract "Platform ontology for the Open Pulse GitHub relational stores (github_repos, github_users, github_organizations): repositories, user accounts, organization accounts, contributor summaries, and embedded README/profile chunks." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://github.com/>, <https://docs.github.com/en/rest>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# Classes
+gh:Repository a rdfs:Class, owl:Class ;
+    skos:prefLabel "Repository"@en ;
+    skos:definition "Entity class corresponding to the 'repos' relational store table in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    rdfs:subClassOf schema:SoftwareSourceCode .
+
+gh:Chunk a rdfs:Class, owl:Class ;
+    skos:prefLabel "Chunk"@en ;
+    skos:definition "Entity class corresponding to the 'chunks' relational store table in GitHub Source Index (Repositories, Users & Organizations)."@en .
+
+gh:User a rdfs:Class, owl:Class ;
+    skos:prefLabel "User"@en ;
+    skos:definition "Entity class corresponding to the 'users' relational store table in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    rdfs:subClassOf schema:Person, pulse:PlatformProfile .
+
+gh:Organization a rdfs:Class, owl:Class ;
+    skos:prefLabel "Organization"@en ;
+    skos:definition "Entity class corresponding to the 'organizations' relational store table in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    rdfs:subClassOf org:Organization, pulse:OrganizationProfile .
+
+# Properties
+gh:repoId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "repo id"@en ;
+    skos:definition "canonical URL https://github.com/<owner>/<name> (DuckDB column 'repos.repo_id', type TEXT)."@en ;
+    rdfs:domain gh:Repository ;
+    rdfs:range xsd:string .
+
+gh:owner a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "owner"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'repos.owner' (TEXT) in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    rdfs:domain gh:Repository ;
+    rdfs:range xsd:string .
+
+gh:name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "name"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'repos.name' (TEXT) in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name .
+
+gh:defaultBranch a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "default branch"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'repos.default_branch' (TEXT) in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    rdfs:domain gh:Repository ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf pulse:defaultBranch .
+
+gh:description a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "description"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'repos.description' (TEXT) in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description, dct:description .
+
+gh:homepage a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "homepage"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'repos.homepage' (TEXT) in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    rdfs:domain gh:Repository ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url .
+
+gh:primaryLanguage a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "primary language"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'repos.primary_language' (TEXT) in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    rdfs:domain gh:Repository ;
+    rdfs:range xsd:string .
+
+gh:languages a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "languages"@en ;
+    skos:definition "{lang: bytes} (DuckDB column 'repos.languages', type JSON)."@en ;
+    rdfs:domain gh:Repository ;
+    rdfs:range xsd:string .
+
+gh:topics a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "topics"@en ;
+    skos:definition "list of strings (DuckDB column 'repos.topics', type JSON)."@en ;
+    rdfs:domain gh:Repository ;
+    rdfs:range xsd:string .
+
+gh:licenseSpdx a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "license spdx"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'repos.license_spdx' (TEXT) in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    rdfs:domain gh:Repository ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:license .
+
+gh:isFork a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "is fork"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'repos.is_fork' (BOOLEAN) in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    rdfs:domain gh:Repository ;
+    rdfs:range xsd:boolean .
+
+gh:isArchived a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "is archived"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'repos.is_archived' (BOOLEAN) in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    rdfs:domain gh:Repository ;
+    rdfs:range xsd:boolean ;
+    rdfs:subPropertyOf pulse:archived .
+
+gh:isPrivate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "is private"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'repos.is_private' (BOOLEAN) in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    rdfs:domain gh:Repository ;
+    rdfs:range xsd:boolean .
+
+gh:stargazersCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "stargazers count"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'repos.stargazers_count' (BIGINT) in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    rdfs:domain gh:Repository ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf pulse:repositoryStars .
+
+gh:forksCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "forks count"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'repos.forks_count' (BIGINT) in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    rdfs:domain gh:Repository ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf pulse:repositoryForks .
+
+gh:watchersCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "watchers count"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'repos.watchers_count' (BIGINT) in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    rdfs:domain gh:Repository ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf pulse:watcherCount .
+
+gh:openIssuesCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "open issues count"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'repos.open_issues_count' (BIGINT) in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    rdfs:domain gh:Repository ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf pulse:openIssueCount .
+
+gh:sizeKb a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "size kb"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'repos.size_kb' (BIGINT) in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    rdfs:domain gh:Repository ;
+    rdfs:range xsd:integer .
+
+gh:createdAt a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "created at"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'repos.created_at' (TIMESTAMP) in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf schema:dateCreated .
+
+gh:pushedAt a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "pushed at"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'repos.pushed_at' (TIMESTAMP) in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    rdfs:domain gh:Repository ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf pulse:pushedDate .
+
+gh:readmePath a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "readme path"@en ;
+    skos:definition "relative to <INDEX_DATA_DIR>/github/cards (DuckDB column 'repos.readme_path', type TEXT)."@en ;
+    rdfs:domain gh:Repository ;
+    rdfs:range xsd:string .
+
+gh:contributors a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "contributors"@en ;
+    skos:definition "[{login, contributions}, ...] (DuckDB column 'repos.contributors', type JSON)."@en ;
+    rdfs:domain gh:Repository ;
+    rdfs:range xsd:string .
+
+gh:raw a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "raw"@en ;
+    skos:definition "full REST repos/{owner}/{name} payload (DuckDB column 'repos.raw', type JSON)."@en ;
+    rdfs:range xsd:string .
+
+gh:ingestedAt a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ingested at"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'repos.ingested_at' (TIMESTAMP) in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    rdfs:range xsd:dateTime .
+
+gh:chunkId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "chunk id"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.chunk_id' (TEXT) in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    rdfs:domain gh:Chunk ;
+    rdfs:range xsd:string .
+
+gh:entityType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "entity type"@en ;
+    skos:definition "\"repos\" for now (DuckDB column 'chunks.entity_type', type TEXT)."@en ;
+    rdfs:domain gh:Chunk ;
+    rdfs:range xsd:string .
+
+gh:entityId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "entity id"@en ;
+    skos:definition "repo_id (DuckDB column 'chunks.entity_id', type TEXT)."@en ;
+    rdfs:domain gh:Chunk ;
+    rdfs:range xsd:string .
+
+gh:chunkIndex a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "chunk index"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.chunk_index' (INTEGER) in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    rdfs:domain gh:Chunk ;
+    rdfs:range xsd:integer .
+
+gh:text a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "text"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.text' (TEXT) in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    rdfs:domain gh:Chunk ;
+    rdfs:range xsd:string .
+
+gh:tokenCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "token count"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.token_count' (INTEGER) in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    rdfs:domain gh:Chunk ;
+    rdfs:range xsd:integer .
+
+gh:vectorId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "vector id"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.vector_id' (TEXT) in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    rdfs:domain gh:Chunk ;
+    rdfs:range xsd:string .
+
+gh:embeddedAt a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "embedded at"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.embedded_at' (TIMESTAMP) in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    rdfs:domain gh:Chunk ;
+    rdfs:range xsd:dateTime .
+
+gh:login a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "login"@en ;
+    skos:definition "canonical URL https://github.com/<login> (DuckDB column 'users.login', type TEXT)."@en ;
+    rdfs:range xsd:string .
+
+gh:githubId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "github id"@en ;
+    skos:definition "stable across renames (DuckDB column 'users.github_id', type BIGINT)."@en ;
+    rdfs:range xsd:integer .
+
+gh:nodeId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "node id"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'users.node_id' (TEXT) in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    rdfs:range xsd:string .
+
+gh:bio a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "bio"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'users.bio' (TEXT) in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    rdfs:domain gh:User ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf pulse:biography .
+
+gh:company a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "company"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'users.company' (TEXT) in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    rdfs:range xsd:string .
+
+gh:blog a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "blog"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'users.blog' (TEXT) in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    rdfs:range xsd:string .
+
+gh:location a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "location"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'users.location' (TEXT) in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    rdfs:range xsd:string .
+
+gh:email a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "email"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'users.email' (TEXT) in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:email .
+
+gh:twitterUsername a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "twitter username"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'users.twitter_username' (TEXT) in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    rdfs:range xsd:string .
+
+gh:hireable a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "hireable"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'users.hireable' (BOOLEAN) in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    rdfs:domain gh:User ;
+    rdfs:range xsd:boolean .
+
+gh:publicRepos a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "public repos"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'users.public_repos' (BIGINT) in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    rdfs:range xsd:integer .
+
+gh:publicGists a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "public gists"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'users.public_gists' (BIGINT) in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    rdfs:range xsd:integer .
+
+gh:followers a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "followers"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'users.followers' (BIGINT) in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf pulse:followerCount .
+
+gh:following a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "following"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'users.following' (BIGINT) in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf pulse:followingCount .
+
+gh:accountType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "account type"@en ;
+    skos:definition "\"User\" (always for this table) (DuckDB column 'users.account_type', type TEXT)."@en ;
+    rdfs:range xsd:string .
+
+gh:avatarUrl a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "avatar url"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'users.avatar_url' (TEXT) in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:image .
+
+gh:htmlUrl a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "html url"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'users.html_url' (TEXT) in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url .
+
+gh:updatedAt a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "updated at"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'users.updated_at' (TIMESTAMP) in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf schema:dateModified .
+
+gh:isVerified a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "is verified"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'organizations.is_verified' (BOOLEAN) in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    rdfs:domain gh:Organization ;
+    rdfs:range xsd:boolean .
+
+gh:hasOrganizationProjects a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "has organization projects"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'organizations.has_organization_projects' (BOOLEAN) in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    rdfs:domain gh:Organization ;
+    rdfs:range xsd:boolean .
+
+gh:hasRepositoryProjects a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "has repository projects"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'organizations.has_repository_projects' (BOOLEAN) in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    rdfs:domain gh:Organization ;
+    rdfs:range xsd:boolean .
+
+gh:ownerUser a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "owner user"@en ;
+    skos:definition "Links a repository to its owning GitHub User account when user-owned."@en ;
+    rdfs:domain gh:Repository ;
+    rdfs:range gh:User ;
+    rdfs:subPropertyOf pulse:ownedBy .
+
+gh:ownerOrganization a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "owner organization"@en ;
+    skos:definition "Links a repository to its owning GitHub Organization when org-owned."@en ;
+    rdfs:domain gh:Repository ;
+    rdfs:range gh:Organization ;
+    rdfs:subPropertyOf pulse:ownedBy .
+
+gh:userAccountKind a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "user account kind"@en ;
+    skos:definition "Enumerated GitHub account type for a user record."@en ;
+    rdfs:domain gh:User ;
+    rdfs:range gh:GithubAccountTypeEnumeration .
+
+gh:orgAccountKind a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "organization account kind"@en ;
+    skos:definition "Enumerated GitHub account type for an organization record."@en ;
+    rdfs:domain gh:Organization ;
+    rdfs:range gh:GithubAccountTypeEnumeration .
+
+gh:chunkTargetKind a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "chunk target kind"@en ;
+    skos:definition "Enumerated GitHub entity table referenced by the chunk."@en ;
+    rdfs:domain gh:Chunk ;
+    rdfs:range gh:GithubChunkTargetEnumeration .
+
+gh:platformRecordId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "platform record identifier"@en ;
+    skos:definition "Platform-scoped identifier or canonical URI key of a record in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:identifier .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — GitHub Source Index (Repositories, Users & Organizations)
+# ---------------------------------------------------------
+
+schema:Enumeration a rdfs:Class ; skos:prefLabel "Enumeration"@en ; skos:definition "A type that defines a set of discrete values."@en .
+
+# Enumeration Classes
+gh:GithubAccountTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "GitHub Account Type Enumeration"@en ;
+    skos:definition "Account classification returned by the GitHub REST and GraphQL APIs."@en .
+
+gh:GithubChunkTargetEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "GitHub Chunk Entity Type Enumeration"@en ;
+    skos:definition "Discriminator identifying which GitHub table an embedded text chunk belongs to."@en .
+
+# Enumeration Instances
+gh:UserAccountType a gh:GithubAccountTypeEnumeration ;
+    skos:prefLabel "User"@en ;
+    skos:definition "Personal GitHub user account."@en .
+
+gh:OrganizationAccountType a gh:GithubAccountTypeEnumeration ;
+    skos:prefLabel "Organization"@en ;
+    skos:definition "Shared GitHub organization account."@en .
+
+gh:BotAccountType a gh:GithubAccountTypeEnumeration ;
+    skos:prefLabel "Bot"@en ;
+    skos:definition "Automated GitHub App or bot account."@en .
+
+gh:ReposChunkEntity a gh:GithubChunkTargetEnumeration ;
+    skos:prefLabel "repos"@en ;
+    skos:definition "Chunk derived from a repository README or metadata."@en .
+
+gh:UsersChunkEntity a gh:GithubChunkTargetEnumeration ;
+    skos:prefLabel "users"@en ;
+    skos:definition "Chunk derived from a GitHub user profile."@en .
+
+gh:OrganizationsChunkEntity a gh:GithubChunkTargetEnumeration ;
+    skos:prefLabel "organizations"@en ;
+    skos:definition "Chunk derived from a GitHub organization profile."@en .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — GitHub Source Index (Repositories, Users & Organizations)
+# ---------------------------------------------------------
+
+gh:RepositoryShape
+    a sh:NodeShape ;
+    sh:targetClass gh:Repository ;
+    sh:closed false ;
+    rdfs:label "Repository Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Repository nodes in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    sh:property [
+        sh:path gh:repoId ;
+        sh:name "repo id" ;
+        sh:description "canonical URL https://github.com/<owner>/<name> (DuckDB column 'repos.repo_id', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:owner ;
+        sh:name "owner" ;
+        sh:description "Attribute mapped from DuckDB column 'repos.owner' (TEXT) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:name ;
+        sh:name "name" ;
+        sh:description "Attribute mapped from DuckDB column 'repos.name' (TEXT) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:defaultBranch ;
+        sh:name "default branch" ;
+        sh:description "Attribute mapped from DuckDB column 'repos.default_branch' (TEXT) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:description ;
+        sh:name "description" ;
+        sh:description "Attribute mapped from DuckDB column 'repos.description' (TEXT) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:homepage ;
+        sh:name "homepage" ;
+        sh:description "Attribute mapped from DuckDB column 'repos.homepage' (TEXT) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:primaryLanguage ;
+        sh:name "primary language" ;
+        sh:description "Attribute mapped from DuckDB column 'repos.primary_language' (TEXT) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:languages ;
+        sh:name "languages" ;
+        sh:description "{lang: bytes} (DuckDB column 'repos.languages', type JSON)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:topics ;
+        sh:name "topics" ;
+        sh:description "list of strings (DuckDB column 'repos.topics', type JSON)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:licenseSpdx ;
+        sh:name "license spdx" ;
+        sh:description "Attribute mapped from DuckDB column 'repos.license_spdx' (TEXT) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:isFork ;
+        sh:name "is fork" ;
+        sh:description "Attribute mapped from DuckDB column 'repos.is_fork' (BOOLEAN) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:boolean ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:isArchived ;
+        sh:name "is archived" ;
+        sh:description "Attribute mapped from DuckDB column 'repos.is_archived' (BOOLEAN) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:boolean ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:isPrivate ;
+        sh:name "is private" ;
+        sh:description "Attribute mapped from DuckDB column 'repos.is_private' (BOOLEAN) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:boolean ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:stargazersCount ;
+        sh:name "stargazers count" ;
+        sh:description "Attribute mapped from DuckDB column 'repos.stargazers_count' (BIGINT) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:forksCount ;
+        sh:name "forks count" ;
+        sh:description "Attribute mapped from DuckDB column 'repos.forks_count' (BIGINT) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:watchersCount ;
+        sh:name "watchers count" ;
+        sh:description "Attribute mapped from DuckDB column 'repos.watchers_count' (BIGINT) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:openIssuesCount ;
+        sh:name "open issues count" ;
+        sh:description "Attribute mapped from DuckDB column 'repos.open_issues_count' (BIGINT) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:sizeKb ;
+        sh:name "size kb" ;
+        sh:description "Attribute mapped from DuckDB column 'repos.size_kb' (BIGINT) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:createdAt ;
+        sh:name "created at" ;
+        sh:description "Attribute mapped from DuckDB column 'repos.created_at' (TIMESTAMP) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:pushedAt ;
+        sh:name "pushed at" ;
+        sh:description "Attribute mapped from DuckDB column 'repos.pushed_at' (TIMESTAMP) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:readmePath ;
+        sh:name "readme path" ;
+        sh:description "relative to <INDEX_DATA_DIR>/github/cards (DuckDB column 'repos.readme_path', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:contributors ;
+        sh:name "contributors" ;
+        sh:description "[{login, contributions}, ...] (DuckDB column 'repos.contributors', type JSON)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:raw ;
+        sh:name "raw" ;
+        sh:description "full REST repos/{owner}/{name} payload (DuckDB column 'repos.raw', type JSON)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:ingestedAt ;
+        sh:name "ingested at" ;
+        sh:description "Attribute mapped from DuckDB column 'repos.ingested_at' (TIMESTAMP) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:ownerUser ;
+        sh:name "owner user" ;
+        sh:description "Links a repository to its owning GitHub User account when user-owned." ;
+        sh:class gh:User
+    ] ;
+    sh:property [
+        sh:path gh:ownerOrganization ;
+        sh:name "owner organization" ;
+        sh:description "Links a repository to its owning GitHub Organization when org-owned." ;
+        sh:class gh:Organization
+    ] ;
+    sh:property [
+        sh:path gh:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+gh:ChunkShape
+    a sh:NodeShape ;
+    sh:targetClass gh:Chunk ;
+    sh:closed false ;
+    rdfs:label "Chunk Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Chunk nodes in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    sh:property [
+        sh:path gh:chunkId ;
+        sh:name "chunk id" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.chunk_id' (TEXT) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:entityType ;
+        sh:name "entity type" ;
+        sh:description "\"repos\" for now (DuckDB column 'chunks.entity_type', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:entityId ;
+        sh:name "entity id" ;
+        sh:description "repo_id (DuckDB column 'chunks.entity_id', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:chunkIndex ;
+        sh:name "chunk index" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.chunk_index' (INTEGER) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:text ;
+        sh:name "text" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.text' (TEXT) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:tokenCount ;
+        sh:name "token count" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.token_count' (INTEGER) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:vectorId ;
+        sh:name "vector id" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.vector_id' (TEXT) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:embeddedAt ;
+        sh:name "embedded at" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.embedded_at' (TIMESTAMP) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:chunkTargetKind ;
+        sh:name "chunk target kind" ;
+        sh:description "Enumerated GitHub entity table referenced by the chunk." ;
+        sh:class gh:GithubChunkTargetEnumeration
+    ] ;
+    sh:property [
+        sh:path gh:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+gh:UserShape
+    a sh:NodeShape ;
+    sh:targetClass gh:User ;
+    sh:closed false ;
+    rdfs:label "User Shape"@en ;
+    rdfs:comment "Open SHACL shape validating User nodes in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    sh:property [
+        sh:path gh:name ;
+        sh:name "name" ;
+        sh:description "Attribute mapped from DuckDB column 'repos.name' (TEXT) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:createdAt ;
+        sh:name "created at" ;
+        sh:description "Attribute mapped from DuckDB column 'repos.created_at' (TIMESTAMP) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:raw ;
+        sh:name "raw" ;
+        sh:description "full REST repos/{owner}/{name} payload (DuckDB column 'repos.raw', type JSON)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:ingestedAt ;
+        sh:name "ingested at" ;
+        sh:description "Attribute mapped from DuckDB column 'repos.ingested_at' (TIMESTAMP) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:login ;
+        sh:name "login" ;
+        sh:description "canonical URL https://github.com/<login> (DuckDB column 'users.login', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:githubId ;
+        sh:name "github id" ;
+        sh:description "stable across renames (DuckDB column 'users.github_id', type BIGINT)." ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:nodeId ;
+        sh:name "node id" ;
+        sh:description "Attribute mapped from DuckDB column 'users.node_id' (TEXT) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:bio ;
+        sh:name "bio" ;
+        sh:description "Attribute mapped from DuckDB column 'users.bio' (TEXT) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:company ;
+        sh:name "company" ;
+        sh:description "Attribute mapped from DuckDB column 'users.company' (TEXT) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:blog ;
+        sh:name "blog" ;
+        sh:description "Attribute mapped from DuckDB column 'users.blog' (TEXT) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:location ;
+        sh:name "location" ;
+        sh:description "Attribute mapped from DuckDB column 'users.location' (TEXT) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:email ;
+        sh:name "email" ;
+        sh:description "Attribute mapped from DuckDB column 'users.email' (TEXT) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:twitterUsername ;
+        sh:name "twitter username" ;
+        sh:description "Attribute mapped from DuckDB column 'users.twitter_username' (TEXT) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:hireable ;
+        sh:name "hireable" ;
+        sh:description "Attribute mapped from DuckDB column 'users.hireable' (BOOLEAN) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:boolean ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:publicRepos ;
+        sh:name "public repos" ;
+        sh:description "Attribute mapped from DuckDB column 'users.public_repos' (BIGINT) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:publicGists ;
+        sh:name "public gists" ;
+        sh:description "Attribute mapped from DuckDB column 'users.public_gists' (BIGINT) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:followers ;
+        sh:name "followers" ;
+        sh:description "Attribute mapped from DuckDB column 'users.followers' (BIGINT) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:following ;
+        sh:name "following" ;
+        sh:description "Attribute mapped from DuckDB column 'users.following' (BIGINT) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:accountType ;
+        sh:name "account type" ;
+        sh:description "\"User\" (always for this table) (DuckDB column 'users.account_type', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:avatarUrl ;
+        sh:name "avatar url" ;
+        sh:description "Attribute mapped from DuckDB column 'users.avatar_url' (TEXT) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:htmlUrl ;
+        sh:name "html url" ;
+        sh:description "Attribute mapped from DuckDB column 'users.html_url' (TEXT) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:updatedAt ;
+        sh:name "updated at" ;
+        sh:description "Attribute mapped from DuckDB column 'users.updated_at' (TIMESTAMP) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:userAccountKind ;
+        sh:name "user account kind" ;
+        sh:description "Enumerated GitHub account type for a user record." ;
+        sh:class gh:GithubAccountTypeEnumeration
+    ] ;
+    sh:property [
+        sh:path gh:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+gh:OrganizationShape
+    a sh:NodeShape ;
+    sh:targetClass gh:Organization ;
+    sh:closed false ;
+    rdfs:label "Organization Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Organization nodes in GitHub Source Index (Repositories, Users & Organizations)."@en ;
+    sh:property [
+        sh:path gh:name ;
+        sh:name "name" ;
+        sh:description "Attribute mapped from DuckDB column 'repos.name' (TEXT) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:description ;
+        sh:name "description" ;
+        sh:description "Attribute mapped from DuckDB column 'repos.description' (TEXT) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:createdAt ;
+        sh:name "created at" ;
+        sh:description "Attribute mapped from DuckDB column 'repos.created_at' (TIMESTAMP) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:raw ;
+        sh:name "raw" ;
+        sh:description "full REST repos/{owner}/{name} payload (DuckDB column 'repos.raw', type JSON)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:ingestedAt ;
+        sh:name "ingested at" ;
+        sh:description "Attribute mapped from DuckDB column 'repos.ingested_at' (TIMESTAMP) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:login ;
+        sh:name "login" ;
+        sh:description "canonical URL https://github.com/<login> (DuckDB column 'users.login', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:githubId ;
+        sh:name "github id" ;
+        sh:description "stable across renames (DuckDB column 'users.github_id', type BIGINT)." ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:nodeId ;
+        sh:name "node id" ;
+        sh:description "Attribute mapped from DuckDB column 'users.node_id' (TEXT) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:company ;
+        sh:name "company" ;
+        sh:description "Attribute mapped from DuckDB column 'users.company' (TEXT) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:blog ;
+        sh:name "blog" ;
+        sh:description "Attribute mapped from DuckDB column 'users.blog' (TEXT) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:location ;
+        sh:name "location" ;
+        sh:description "Attribute mapped from DuckDB column 'users.location' (TEXT) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:email ;
+        sh:name "email" ;
+        sh:description "Attribute mapped from DuckDB column 'users.email' (TEXT) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:twitterUsername ;
+        sh:name "twitter username" ;
+        sh:description "Attribute mapped from DuckDB column 'users.twitter_username' (TEXT) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:publicRepos ;
+        sh:name "public repos" ;
+        sh:description "Attribute mapped from DuckDB column 'users.public_repos' (BIGINT) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:publicGists ;
+        sh:name "public gists" ;
+        sh:description "Attribute mapped from DuckDB column 'users.public_gists' (BIGINT) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:followers ;
+        sh:name "followers" ;
+        sh:description "Attribute mapped from DuckDB column 'users.followers' (BIGINT) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:following ;
+        sh:name "following" ;
+        sh:description "Attribute mapped from DuckDB column 'users.following' (BIGINT) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:accountType ;
+        sh:name "account type" ;
+        sh:description "\"User\" (always for this table) (DuckDB column 'users.account_type', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:avatarUrl ;
+        sh:name "avatar url" ;
+        sh:description "Attribute mapped from DuckDB column 'users.avatar_url' (TEXT) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:htmlUrl ;
+        sh:name "html url" ;
+        sh:description "Attribute mapped from DuckDB column 'users.html_url' (TEXT) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:updatedAt ;
+        sh:name "updated at" ;
+        sh:description "Attribute mapped from DuckDB column 'users.updated_at' (TIMESTAMP) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:isVerified ;
+        sh:name "is verified" ;
+        sh:description "Attribute mapped from DuckDB column 'organizations.is_verified' (BOOLEAN) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:boolean ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:hasOrganizationProjects ;
+        sh:name "has organization projects" ;
+        sh:description "Attribute mapped from DuckDB column 'organizations.has_organization_projects' (BOOLEAN) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:boolean ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:hasRepositoryProjects ;
+        sh:name "has repository projects" ;
+        sh:description "Attribute mapped from DuckDB column 'organizations.has_repository_projects' (BOOLEAN) in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:boolean ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gh:orgAccountKind ;
+        sh:name "organization account kind" ;
+        sh:description "Enumerated GitHub account type for an organization record." ;
+        sh:class gh:GithubAccountTypeEnumeration
+    ] ;
+    sh:property [
+        sh:path gh:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in GitHub Source Index (Repositories, Users & Organizations)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .

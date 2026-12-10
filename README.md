@@ -63,6 +63,15 @@ relate and how each is combined):
 All three share the base classes/properties/enumerations declared in
 `ontology-definitions-canonical.ttl` / `ontology-enumerations-canonical.ttl`.
 
+### Platform Ontologies (`src/platforms/`)
+
+Alongside the three core pipeline ontologies, `src/platforms/<name>/` provides standalone, source-faithful vocabularies and open SHACL shapes for each upstream platform and scholarly dataset ingested by Open Pulse Sources (33 platforms in total, covering both DuckDB/RAG index schemas and cataloged `.rete` datasets). Every platform uses the `https://openpulse.science/ontology/platforms/<name>#` namespace, aligns its classes and properties to `pulse:` and standard vocabularies (`schema:`, `org:`, `dct:`, `prov:`, `skos:`, `foaf:`, `fabio:`, `cito:`, `frapo:`, `s66:`), and follows a uniform 4-file layout:
+
+- `<name>-definitions.ttl` — `owl:Ontology` header, classes (`rdfs:Class`, `owl:Class`), and properties (`rdf:Property`, `owl:DatatypeProperty` / `owl:ObjectProperty`)
+- `<name>-enumerations.ttl` — controlled vocabularies (`schema:Enumeration` subclasses and `skos:ConceptScheme` / `skos:Concept` instances)
+- `<name>-shapes.ttl` — standalone open SHACL node and property shapes (`sh:NodeShape`, `sh:PropertyShape`) without `sh:minCount` requirements so partial upstream records validate cleanly
+- `<name>-combined.ttl` — generated single-file bundle produced by `tools/python/build/combine_ontology.py`
+
 ## Validation
 
 ### Running Validation
@@ -71,8 +80,15 @@ All three share the base classes/properties/enumerations declared in
 # Validate test data against any one of the three ontologies
 uv run python tools/python/checks/shacl.py example/test_dataset_large_example.ttl src/ontology/ontology-combined-canonical.ttl
 
-# Run the full test suite (all three ontologies)
+# Run the full test suite (all three core ontologies)
 uv run python tools/python/checks/test_validation.py
+
+# Validate all platform ontologies under src/platforms/ against shacl-shacl.ttl
+uv run python tools/python/checks/validate_platforms.py
+
+# Regenerate all combined ontologies (core + platforms) or check for drift
+uv run python tools/python/build/combine_ontology.py
+uv run python tools/python/build/combine_ontology.py --check
 ```
 
 ### Example Test Cases

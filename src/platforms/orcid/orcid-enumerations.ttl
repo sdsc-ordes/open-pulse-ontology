@@ -1,0 +1,35 @@
+@prefix orcid: <https://openpulse.science/ontology/platforms/orcid#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — ORCID Researcher Registry & Public Data File
+# ---------------------------------------------------------
+
+schema:Enumeration a rdfs:Class ; skos:prefLabel "Enumeration"@en ; skos:definition "A type that defines a set of discrete values."@en .
+
+# Enumeration Classes
+orcid:OrcidDiscoverySourceEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "ORCID Seed Discovery Source Enumeration"@en ;
+    skos:definition "Provenance channels through which an ORCID iD was discovered for indexing."@en .
+
+# Enumeration Instances
+orcid:OpenAlexDiscoverySource a orcid:OrcidDiscoverySourceEnumeration ;
+    skos:prefLabel "openalex"@en ;
+    skos:definition "ORCID iD discovered via OpenAlex Swiss-affiliated authorship."@en .
+
+orcid:OrcidSearchDiscoverySource a orcid:OrcidDiscoverySourceEnumeration ;
+    skos:prefLabel "orcid_search"@en ;
+    skos:definition "ORCID iD discovered via ORCID affiliation/query search."@en .
+
+orcid:CombinedDiscoverySource a orcid:OrcidDiscoverySourceEnumeration ;
+    skos:prefLabel "both"@en ;
+    skos:definition "ORCID iD independently confirmed by both OpenAlex and ORCID search."@en .
+
+orcid:ManualDiscoverySource a orcid:OrcidDiscoverySourceEnumeration ;
+    skos:prefLabel "manual"@en ;
+    skos:definition "ORCID iD seeded explicitly via operator or API ingest."@en .

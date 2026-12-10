@@ -1,0 +1,823 @@
+@prefix gl: <https://openpulse.science/ontology/platforms/gitlab#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/gitlab#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)" ;
+    dct:abstract "Platform ontology for the Open Pulse GitLab family stores (gitlab_{epfl,ethz,datascience}_{projects,groups,users}): self-hosted GitLab projects, hierarchical groups/subgroups, user profiles, and vector chunks." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://gitlab.epfl.ch/>, <https://gitlab.ethz.ch/>, <https://gitlab.datascience.ch/>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# Classes
+gl:Project a rdfs:Class, owl:Class ;
+    skos:prefLabel "Project"@en ;
+    skos:definition "Entity class corresponding to the 'projects' relational store table in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)."@en ;
+    rdfs:subClassOf schema:SoftwareSourceCode .
+
+gl:Chunk a rdfs:Class, owl:Class ;
+    skos:prefLabel "Chunk"@en ;
+    skos:definition "Entity class corresponding to the 'chunks' relational store table in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)."@en .
+
+gl:Group a rdfs:Class, owl:Class ;
+    skos:prefLabel "Group"@en ;
+    skos:definition "Entity class corresponding to the 'groups' relational store table in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)."@en ;
+    rdfs:subClassOf org:Organization, pulse:OrganizationProfile .
+
+gl:User a rdfs:Class, owl:Class ;
+    skos:prefLabel "User"@en ;
+    skos:definition "Entity class corresponding to the 'users' relational store table in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)."@en ;
+    rdfs:subClassOf schema:Person, pulse:PlatformProfile .
+
+# Properties
+gl:projectId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "project id"@en ;
+    skos:definition "canonical web_url (DuckDB column 'projects.project_id', type TEXT)."@en ;
+    rdfs:domain gl:Project ;
+    rdfs:range xsd:string .
+
+gl:host a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "host"@en ;
+    skos:definition "e.g. gitlab.epfl.ch (DuckDB column 'projects.host', type TEXT)."@en ;
+    rdfs:range xsd:string .
+
+gl:fullPath a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "full path"@en ;
+    skos:definition "path_with_namespace (DuckDB column 'projects.full_path', type TEXT)."@en ;
+    rdfs:range xsd:string .
+
+gl:name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "name"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'projects.name' (TEXT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name .
+
+gl:description a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "description"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'projects.description' (TEXT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description, dct:description .
+
+gl:visibility a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "visibility"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'projects.visibility' (TEXT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)."@en ;
+    rdfs:range xsd:string .
+
+gl:isFork a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "is fork"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'projects.is_fork' (BOOLEAN) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)."@en ;
+    rdfs:domain gl:Project ;
+    rdfs:range xsd:boolean .
+
+gl:forkedFrom a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "forked from"@en ;
+    skos:definition "parent project web_url or NULL (DuckDB column 'projects.forked_from', type TEXT)."@en ;
+    rdfs:domain gl:Project ;
+    rdfs:range xsd:string .
+
+gl:namespace a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "namespace"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'projects.namespace' (TEXT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)."@en ;
+    rdfs:domain gl:Project ;
+    rdfs:range xsd:string .
+
+gl:topics a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "topics"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'projects.topics' (JSON) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)."@en ;
+    rdfs:domain gl:Project ;
+    rdfs:range xsd:string .
+
+gl:starCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "star count"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'projects.star_count' (BIGINT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)."@en ;
+    rdfs:domain gl:Project ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf pulse:repositoryStars .
+
+gl:forksCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "forks count"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'projects.forks_count' (BIGINT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)."@en ;
+    rdfs:domain gl:Project ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf pulse:repositoryForks .
+
+gl:defaultBranch a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "default branch"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'projects.default_branch' (TEXT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)."@en ;
+    rdfs:domain gl:Project ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf pulse:defaultBranch .
+
+gl:lastActivityAt a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "last activity at"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'projects.last_activity_at' (TIMESTAMP) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)."@en ;
+    rdfs:domain gl:Project ;
+    rdfs:range xsd:dateTime .
+
+gl:createdAt a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "created at"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'projects.created_at' (TIMESTAMP) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)."@en ;
+    rdfs:domain gl:Project ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf schema:dateCreated .
+
+gl:raw a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "raw"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'projects.raw' (JSON) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)."@en ;
+    rdfs:range xsd:string .
+
+gl:ingestedAt a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ingested at"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'projects.ingested_at' (TIMESTAMP) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)."@en ;
+    rdfs:range xsd:dateTime .
+
+gl:chunkId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "chunk id"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.chunk_id' (TEXT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)."@en ;
+    rdfs:domain gl:Chunk ;
+    rdfs:range xsd:string .
+
+gl:entityType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "entity type"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.entity_type' (TEXT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)."@en ;
+    rdfs:domain gl:Chunk ;
+    rdfs:range xsd:string .
+
+gl:entityId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "entity id"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.entity_id' (TEXT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)."@en ;
+    rdfs:domain gl:Chunk ;
+    rdfs:range xsd:string .
+
+gl:chunkIndex a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "chunk index"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.chunk_index' (INTEGER) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)."@en ;
+    rdfs:domain gl:Chunk ;
+    rdfs:range xsd:integer .
+
+gl:text a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "text"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.text' (TEXT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)."@en ;
+    rdfs:domain gl:Chunk ;
+    rdfs:range xsd:string .
+
+gl:tokenCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "token count"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.token_count' (INTEGER) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)."@en ;
+    rdfs:domain gl:Chunk ;
+    rdfs:range xsd:integer .
+
+gl:vectorId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "vector id"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.vector_id' (TEXT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)."@en ;
+    rdfs:domain gl:Chunk ;
+    rdfs:range xsd:string .
+
+gl:embeddedAt a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "embedded at"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.embedded_at' (TIMESTAMP) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)."@en ;
+    rdfs:domain gl:Chunk ;
+    rdfs:range xsd:dateTime .
+
+gl:groupId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "group id"@en ;
+    skos:definition "canonical web_url (https://<host>/groups/<full_path>) (DuckDB column 'groups.group_id', type TEXT)."@en ;
+    rdfs:domain gl:Group ;
+    rdfs:range xsd:string .
+
+gl:parent a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "parent"@en ;
+    skos:definition "parent group web_url or NULL (DuckDB column 'groups.parent', type TEXT)."@en ;
+    rdfs:domain gl:Group ;
+    rdfs:range xsd:string .
+
+gl:webUrl a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "web url"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'groups.web_url' (TEXT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url .
+
+gl:userId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "user id"@en ;
+    skos:definition "canonical web_url (https://<host>/<username>) (DuckDB column 'users.user_id', type TEXT)."@en ;
+    rdfs:domain gl:User ;
+    rdfs:range xsd:string .
+
+gl:username a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "username"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'users.username' (TEXT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)."@en ;
+    rdfs:domain gl:User ;
+    rdfs:range xsd:string .
+
+gl:bio a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "bio"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'users.bio' (TEXT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)."@en ;
+    rdfs:domain gl:User ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf pulse:biography .
+
+gl:location a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "location"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'users.location' (TEXT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)."@en ;
+    rdfs:domain gl:User ;
+    rdfs:range xsd:string .
+
+gl:organization a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "organization"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'users.organization' (TEXT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)."@en ;
+    rdfs:domain gl:User ;
+    rdfs:range xsd:string .
+
+gl:jobTitle a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "job title"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'users.job_title' (TEXT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)."@en ;
+    rdfs:domain gl:User ;
+    rdfs:range xsd:string .
+
+gl:publicEmail a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "public email"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'users.public_email' (TEXT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)."@en ;
+    rdfs:domain gl:User ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:email .
+
+gl:websiteUrl a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "website url"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'users.website_url' (TEXT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)."@en ;
+    rdfs:domain gl:User ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url .
+
+gl:linkedin a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "linkedin"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'users.linkedin' (TEXT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)."@en ;
+    rdfs:domain gl:User ;
+    rdfs:range xsd:string .
+
+gl:twitter a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "twitter"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'users.twitter' (TEXT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)."@en ;
+    rdfs:domain gl:User ;
+    rdfs:range xsd:string .
+
+gl:avatarUrl a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "avatar url"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'users.avatar_url' (TEXT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)."@en ;
+    rdfs:domain gl:User ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:image .
+
+gl:forkedFromProject a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "forked from project"@en ;
+    skos:definition "Upstream GitLab project from which this project was forked."@en ;
+    rdfs:domain gl:Project ;
+    rdfs:range gl:Project ;
+    rdfs:subPropertyOf pulse:isForkOf .
+
+gl:owningGroup a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "owning group"@en ;
+    skos:definition "GitLab group namespace hosting the project."@en ;
+    rdfs:domain gl:Project ;
+    rdfs:range gl:Group ;
+    rdfs:subPropertyOf pulse:ownedBy .
+
+gl:parentGroup a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "parent group"@en ;
+    skos:definition "Parent GitLab group for a nested subgroup."@en ;
+    rdfs:domain gl:Group ;
+    rdfs:range gl:Group ;
+    rdfs:subPropertyOf org:unitOf .
+
+gl:projectVisibilityLevel a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "project visibility level"@en ;
+    skos:definition "Enumerated GitLab visibility of the project."@en ;
+    rdfs:domain gl:Project ;
+    rdfs:range gl:GitlabVisibilityEnumeration .
+
+gl:groupVisibilityLevel a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "group visibility level"@en ;
+    skos:definition "Enumerated GitLab visibility of the group."@en ;
+    rdfs:domain gl:Group ;
+    rdfs:range gl:GitlabVisibilityEnumeration .
+
+gl:gitlabInstance a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "GitLab instance"@en ;
+    skos:definition "The self-hosted GitLab deployment hosting this resource."@en ;
+    rdfs:domain gl:Project ;
+    rdfs:range gl:GitlabInstanceEnumeration .
+
+gl:platformRecordId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "platform record identifier"@en ;
+    skos:definition "Platform-scoped identifier or canonical URI key of a record in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:identifier .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)
+# ---------------------------------------------------------
+
+schema:Enumeration a rdfs:Class ; skos:prefLabel "Enumeration"@en ; skos:definition "A type that defines a set of discrete values."@en .
+
+# Enumeration Classes
+gl:GitlabVisibilityEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "GitLab Visibility Enumeration"@en ;
+    skos:definition "Access visibility levels supported by GitLab projects and groups."@en .
+
+gl:GitlabInstanceEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Indexed GitLab Instance Enumeration"@en ;
+    skos:definition "Self-hosted Swiss academic GitLab instances indexed by open-pulse-sources."@en .
+
+# Enumeration Instances
+gl:PublicGitlabVisibility a gl:GitlabVisibilityEnumeration ;
+    skos:prefLabel "public"@en ;
+    skos:definition "Visible without authentication."@en .
+
+gl:InternalGitlabVisibility a gl:GitlabVisibilityEnumeration ;
+    skos:prefLabel "internal"@en ;
+    skos:definition "Visible to any authenticated user on the GitLab instance."@en .
+
+gl:PrivateGitlabVisibility a gl:GitlabVisibilityEnumeration ;
+    skos:prefLabel "private"@en ;
+    skos:definition "Visible only to explicit project or group members."@en .
+
+gl:EpflGitlabInstance a gl:GitlabInstanceEnumeration ;
+    skos:prefLabel "gitlab.epfl.ch"@en ;
+    skos:definition "EPFL institutional GitLab instance."@en .
+
+gl:EthzGitlabInstance a gl:GitlabInstanceEnumeration ;
+    skos:prefLabel "gitlab.ethz.ch"@en ;
+    skos:definition "ETH Zurich institutional GitLab instance."@en .
+
+gl:DataScienceGitlabInstance a gl:GitlabInstanceEnumeration ;
+    skos:prefLabel "gitlab.datascience.ch"@en ;
+    skos:definition "Swiss Data Science Center (SDSC) GitLab instance."@en .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)
+# ---------------------------------------------------------
+
+gl:ProjectShape
+    a sh:NodeShape ;
+    sh:targetClass gl:Project ;
+    sh:closed false ;
+    rdfs:label "Project Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Project nodes in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)."@en ;
+    sh:property [
+        sh:path gl:projectId ;
+        sh:name "project id" ;
+        sh:description "canonical web_url (DuckDB column 'projects.project_id', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:host ;
+        sh:name "host" ;
+        sh:description "e.g. gitlab.epfl.ch (DuckDB column 'projects.host', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:fullPath ;
+        sh:name "full path" ;
+        sh:description "path_with_namespace (DuckDB column 'projects.full_path', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:name ;
+        sh:name "name" ;
+        sh:description "Attribute mapped from DuckDB column 'projects.name' (TEXT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:description ;
+        sh:name "description" ;
+        sh:description "Attribute mapped from DuckDB column 'projects.description' (TEXT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:visibility ;
+        sh:name "visibility" ;
+        sh:description "Attribute mapped from DuckDB column 'projects.visibility' (TEXT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:isFork ;
+        sh:name "is fork" ;
+        sh:description "Attribute mapped from DuckDB column 'projects.is_fork' (BOOLEAN) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)." ;
+        sh:datatype xsd:boolean ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:forkedFrom ;
+        sh:name "forked from" ;
+        sh:description "parent project web_url or NULL (DuckDB column 'projects.forked_from', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:namespace ;
+        sh:name "namespace" ;
+        sh:description "Attribute mapped from DuckDB column 'projects.namespace' (TEXT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:topics ;
+        sh:name "topics" ;
+        sh:description "Attribute mapped from DuckDB column 'projects.topics' (JSON) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:starCount ;
+        sh:name "star count" ;
+        sh:description "Attribute mapped from DuckDB column 'projects.star_count' (BIGINT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:forksCount ;
+        sh:name "forks count" ;
+        sh:description "Attribute mapped from DuckDB column 'projects.forks_count' (BIGINT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:defaultBranch ;
+        sh:name "default branch" ;
+        sh:description "Attribute mapped from DuckDB column 'projects.default_branch' (TEXT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:lastActivityAt ;
+        sh:name "last activity at" ;
+        sh:description "Attribute mapped from DuckDB column 'projects.last_activity_at' (TIMESTAMP) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:createdAt ;
+        sh:name "created at" ;
+        sh:description "Attribute mapped from DuckDB column 'projects.created_at' (TIMESTAMP) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:raw ;
+        sh:name "raw" ;
+        sh:description "Attribute mapped from DuckDB column 'projects.raw' (JSON) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:ingestedAt ;
+        sh:name "ingested at" ;
+        sh:description "Attribute mapped from DuckDB column 'projects.ingested_at' (TIMESTAMP) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:forkedFromProject ;
+        sh:name "forked from project" ;
+        sh:description "Upstream GitLab project from which this project was forked." ;
+        sh:class gl:Project
+    ] ;
+    sh:property [
+        sh:path gl:owningGroup ;
+        sh:name "owning group" ;
+        sh:description "GitLab group namespace hosting the project." ;
+        sh:class gl:Group
+    ] ;
+    sh:property [
+        sh:path gl:projectVisibilityLevel ;
+        sh:name "project visibility level" ;
+        sh:description "Enumerated GitLab visibility of the project." ;
+        sh:class gl:GitlabVisibilityEnumeration
+    ] ;
+    sh:property [
+        sh:path gl:gitlabInstance ;
+        sh:name "GitLab instance" ;
+        sh:description "The self-hosted GitLab deployment hosting this resource." ;
+        sh:class gl:GitlabInstanceEnumeration
+    ] ;
+    sh:property [
+        sh:path gl:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+gl:ChunkShape
+    a sh:NodeShape ;
+    sh:targetClass gl:Chunk ;
+    sh:closed false ;
+    rdfs:label "Chunk Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Chunk nodes in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)."@en ;
+    sh:property [
+        sh:path gl:chunkId ;
+        sh:name "chunk id" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.chunk_id' (TEXT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:entityType ;
+        sh:name "entity type" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.entity_type' (TEXT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:entityId ;
+        sh:name "entity id" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.entity_id' (TEXT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:chunkIndex ;
+        sh:name "chunk index" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.chunk_index' (INTEGER) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)." ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:text ;
+        sh:name "text" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.text' (TEXT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:tokenCount ;
+        sh:name "token count" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.token_count' (INTEGER) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:vectorId ;
+        sh:name "vector id" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.vector_id' (TEXT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:embeddedAt ;
+        sh:name "embedded at" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.embedded_at' (TIMESTAMP) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+gl:GroupShape
+    a sh:NodeShape ;
+    sh:targetClass gl:Group ;
+    sh:closed false ;
+    rdfs:label "Group Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Group nodes in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)."@en ;
+    sh:property [
+        sh:path gl:host ;
+        sh:name "host" ;
+        sh:description "e.g. gitlab.epfl.ch (DuckDB column 'projects.host', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:fullPath ;
+        sh:name "full path" ;
+        sh:description "path_with_namespace (DuckDB column 'projects.full_path', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:name ;
+        sh:name "name" ;
+        sh:description "Attribute mapped from DuckDB column 'projects.name' (TEXT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:description ;
+        sh:name "description" ;
+        sh:description "Attribute mapped from DuckDB column 'projects.description' (TEXT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:visibility ;
+        sh:name "visibility" ;
+        sh:description "Attribute mapped from DuckDB column 'projects.visibility' (TEXT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:raw ;
+        sh:name "raw" ;
+        sh:description "Attribute mapped from DuckDB column 'projects.raw' (JSON) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:ingestedAt ;
+        sh:name "ingested at" ;
+        sh:description "Attribute mapped from DuckDB column 'projects.ingested_at' (TIMESTAMP) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:groupId ;
+        sh:name "group id" ;
+        sh:description "canonical web_url (https://<host>/groups/<full_path>) (DuckDB column 'groups.group_id', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:parent ;
+        sh:name "parent" ;
+        sh:description "parent group web_url or NULL (DuckDB column 'groups.parent', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:webUrl ;
+        sh:name "web url" ;
+        sh:description "Attribute mapped from DuckDB column 'groups.web_url' (TEXT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:parentGroup ;
+        sh:name "parent group" ;
+        sh:description "Parent GitLab group for a nested subgroup." ;
+        sh:class gl:Group
+    ] ;
+    sh:property [
+        sh:path gl:groupVisibilityLevel ;
+        sh:name "group visibility level" ;
+        sh:description "Enumerated GitLab visibility of the group." ;
+        sh:class gl:GitlabVisibilityEnumeration
+    ] ;
+    sh:property [
+        sh:path gl:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+gl:UserShape
+    a sh:NodeShape ;
+    sh:targetClass gl:User ;
+    sh:closed false ;
+    rdfs:label "User Shape"@en ;
+    rdfs:comment "Open SHACL shape validating User nodes in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)."@en ;
+    sh:property [
+        sh:path gl:host ;
+        sh:name "host" ;
+        sh:description "e.g. gitlab.epfl.ch (DuckDB column 'projects.host', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:name ;
+        sh:name "name" ;
+        sh:description "Attribute mapped from DuckDB column 'projects.name' (TEXT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:raw ;
+        sh:name "raw" ;
+        sh:description "Attribute mapped from DuckDB column 'projects.raw' (JSON) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:ingestedAt ;
+        sh:name "ingested at" ;
+        sh:description "Attribute mapped from DuckDB column 'projects.ingested_at' (TIMESTAMP) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:webUrl ;
+        sh:name "web url" ;
+        sh:description "Attribute mapped from DuckDB column 'groups.web_url' (TEXT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:userId ;
+        sh:name "user id" ;
+        sh:description "canonical web_url (https://<host>/<username>) (DuckDB column 'users.user_id', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:username ;
+        sh:name "username" ;
+        sh:description "Attribute mapped from DuckDB column 'users.username' (TEXT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:bio ;
+        sh:name "bio" ;
+        sh:description "Attribute mapped from DuckDB column 'users.bio' (TEXT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:location ;
+        sh:name "location" ;
+        sh:description "Attribute mapped from DuckDB column 'users.location' (TEXT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:organization ;
+        sh:name "organization" ;
+        sh:description "Attribute mapped from DuckDB column 'users.organization' (TEXT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:jobTitle ;
+        sh:name "job title" ;
+        sh:description "Attribute mapped from DuckDB column 'users.job_title' (TEXT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:publicEmail ;
+        sh:name "public email" ;
+        sh:description "Attribute mapped from DuckDB column 'users.public_email' (TEXT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:websiteUrl ;
+        sh:name "website url" ;
+        sh:description "Attribute mapped from DuckDB column 'users.website_url' (TEXT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:linkedin ;
+        sh:name "linkedin" ;
+        sh:description "Attribute mapped from DuckDB column 'users.linkedin' (TEXT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:twitter ;
+        sh:name "twitter" ;
+        sh:description "Attribute mapped from DuckDB column 'users.twitter' (TEXT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:avatarUrl ;
+        sh:name "avatar url" ;
+        sh:description "Attribute mapped from DuckDB column 'users.avatar_url' (TEXT) in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gl:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .

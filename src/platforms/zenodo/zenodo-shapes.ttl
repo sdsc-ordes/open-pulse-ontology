@@ -1,0 +1,998 @@
+@prefix zen: <https://openpulse.science/ontology/platforms/zenodo#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — Zenodo Research Data & Software Archive
+# ---------------------------------------------------------
+
+zen:CommunityShape
+    a sh:NodeShape ;
+    sh:targetClass zen:Community ;
+    sh:closed false ;
+    rdfs:label "Zenodo community Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Zenodo community nodes in Zenodo Research Data & Software Archive."@en ;
+    sh:property [
+        sh:path zen:communitySlug ;
+        sh:name "community slug" ;
+        sh:description "Short identifier of the community (e.g. 'biosyslit')." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path zen:communityTitle ;
+        sh:name "community title" ;
+        sh:description "Community title property in Zenodo Research Data & Software Archive." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path zen:hasRecord ;
+        sh:name "has record" ;
+        sh:description "Has record property in Zenodo Research Data & Software Archive." ;
+        sh:class zen:Record
+    ] ;
+    sh:property [
+        sh:path zen:title ;
+        sh:name "title" ;
+        sh:description "First title (convenience; full list in titles_json)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:url ;
+        sh:name "url" ;
+        sh:description "Landing-page URL (https://zenodo.org/records/<record_id>)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:description ;
+        sh:name "description" ;
+        sh:description "HTML-stripped (DuckDB column 'records.description', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:createdAt ;
+        sh:name "created at" ;
+        sh:description "Lifecycle timestamps from the Zenodo API. `created_at` is the record's first publication; `updated_at` flips on every revision (metadata edit, file replacement). Both come from the top-level `created` / `updated` fields on the API payload, NOT from `metadata.publication_date` (which is the human-set publication date and can lag/lead the record itself). (DuckDB column 'records.created_at', type TIMESTAMP)." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:updatedAt ;
+        sh:name "updated at" ;
+        sh:description "Attribute mapped from DuckDB column 'records.updated_at' (TIMESTAMP) in Zenodo Research Data & Software Archive." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:raw ;
+        sh:name "raw" ;
+        sh:description "Attribute mapped from DuckDB column 'records.raw' (JSON) in Zenodo Research Data & Software Archive." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:ingestedAt ;
+        sh:name "ingested at" ;
+        sh:description "Attribute mapped from DuckDB column 'records.ingested_at' (TIMESTAMP) in Zenodo Research Data & Software Archive." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:communityId ;
+        sh:name "community id" ;
+        sh:description "slug, e.g. \"epfl\" (DuckDB column 'communities.community_id', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:source ;
+        sh:name "source" ;
+        sh:description "'zenodo' (later: 'github', 'openalex', ...) (DuckDB column 'communities.source', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:sourceSlug ;
+        sh:name "source slug" ;
+        sh:description "raw slug at the source (DuckDB column 'communities.source_slug', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:parentOrg ;
+        sh:name "parent org" ;
+        sh:description "'epfl' | 'ethz' | 'cern' | 'cern_openlab' (DuckDB column 'communities.parent_org', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:visibility ;
+        sh:name "visibility" ;
+        sh:description "'public' | 'restricted' | ... (DuckDB column 'communities.visibility', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:curatorNames ;
+        sh:name "curator names" ;
+        sh:description "list of curator display names (DuckDB column 'communities.curator_names', type JSON)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:memberCount ;
+        sh:name "member count" ;
+        sh:description "Attribute mapped from DuckDB column 'communities.member_count' (INTEGER) in Zenodo Research Data & Software Archive." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:recordCount ;
+        sh:name "record count" ;
+        sh:description "Attribute mapped from DuckDB column 'communities.record_count' (INTEGER) in Zenodo Research Data & Software Archive." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:keywords ;
+        sh:name "keywords" ;
+        sh:description "list of free-text keywords / topics (DuckDB column 'communities.keywords', type JSON)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Zenodo Research Data & Software Archive." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+zen:FileShape
+    a sh:NodeShape ;
+    sh:targetClass zen:File ;
+    sh:closed false ;
+    rdfs:label "File Shape"@en ;
+    rdfs:comment "Open SHACL shape validating File nodes in Zenodo Research Data & Software Archive."@en ;
+    sh:property [
+        sh:path zen:byteSize ;
+        sh:name "byte size" ;
+        sh:description "Byte size property in Zenodo Research Data & Software Archive." ;
+        sh:datatype xsd:integer
+    ] ;
+    sh:property [
+        sh:path zen:checksum ;
+        sh:name "checksum" ;
+        sh:description "File checksum, e.g. 'md5:…'." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path zen:fileName ;
+        sh:name "file name" ;
+        sh:description "File name property in Zenodo Research Data & Software Archive." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path zen:mediaType ;
+        sh:name "media type" ;
+        sh:description "Media type property in Zenodo Research Data & Software Archive." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path zen:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Zenodo Research Data & Software Archive." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+zen:RecordShape
+    a sh:NodeShape ;
+    sh:targetClass zen:Record ;
+    sh:closed false ;
+    rdfs:label "Zenodo record Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Zenodo record nodes in Zenodo Research Data & Software Archive."@en ;
+    sh:property [
+        sh:path zen:accessStatus ;
+        sh:name "access status" ;
+        sh:description "Access status: open, embargoed, restricted or closed." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path zen:conceptDoi ;
+        sh:name "concept DOI" ;
+        sh:description "The concept (all-versions) DOI shared by every version of the deposit. NOT a scholar:doi subproperty — that key is the version DOI (dcite:doi); a version dcite:isVersionOf the concept." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:conceptRecordId ;
+        sh:name "concept record id" ;
+        sh:description "The parent (concept) record id shared across versions." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path zen:downloads ;
+        sh:name "downloads" ;
+        sh:description "Total downloads across all versions." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:hasFile ;
+        sh:name "has file" ;
+        sh:description "A file attached to the record." ;
+        sh:class zen:File
+    ] ;
+    sh:property [
+        sh:path zen:iiifManifest ;
+        sh:name "IIIF manifest" ;
+        sh:description "URL of the IIIF Presentation manifest for the record's images." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path zen:inCommunity ;
+        sh:name "in community" ;
+        sh:description "The record belongs to a Zenodo community." ;
+        sh:class zen:Community
+    ] ;
+    sh:property [
+        sh:path zen:publicationDate ;
+        sh:name "publication date" ;
+        sh:description "Full publication date (Zenodo gives a date, not only the DataCite gYear)." ;
+        sh:datatype xsd:date ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:recordId ;
+        sh:name "record id" ;
+        sh:description "Zenodo record id (recid). Landing page: https://zenodo.org/records/{recordId}." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:uniqueDownloads ;
+        sh:name "unique downloads" ;
+        sh:description "Unique downloads property in Zenodo Research Data & Software Archive." ;
+        sh:datatype xsd:integer
+    ] ;
+    sh:property [
+        sh:path zen:uniqueViews ;
+        sh:name "unique views" ;
+        sh:description "Unique views property in Zenodo Research Data & Software Archive." ;
+        sh:datatype xsd:integer
+    ] ;
+    sh:property [
+        sh:path zen:views ;
+        sh:name "views" ;
+        sh:description "Total views across all versions." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:doi ;
+        sh:name "doi" ;
+        sh:description "DOI of the record. Primary cross-dataset join key (DataCite / OpenCitations / OpenAIRE / ORCID / DBLP); lowercase on join." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:prefix ;
+        sh:name "prefix" ;
+        sh:description "DOI prefix (registrant namespace); 10.5281 for Zenodo-minted DOIs." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:publisher ;
+        sh:name "publisher" ;
+        sh:description "Publisher name (Zenodo, or the original publisher for imported DOIs)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:publicationYear ;
+        sh:name "publication year" ;
+        sh:description "Publication year." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:published ;
+        sh:name "published" ;
+        sh:description "Issued date (DataCite date[@dateType=Issued])." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:updated ;
+        sh:name "updated" ;
+        sh:description "Last-updated date (DataCite date[@dateType=Updated])." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:resourceTypeGeneral ;
+        sh:name "resource type general" ;
+        sh:description "DataCite general resource type (Text, Dataset, Software, Image, Preprint, JournalArticle, …)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:resourceType ;
+        sh:name "resource type" ;
+        sh:description "Free-text resource type as supplied." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:title ;
+        sh:name "title" ;
+        sh:description "First title (convenience; full list in titles_json)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:language ;
+        sh:name "language" ;
+        sh:description "Primary language of the resource." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:version ;
+        sh:name "version" ;
+        sh:description "Version label of the resource." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:schemaVersion ;
+        sh:name "schema version" ;
+        sh:description "DataCite metadata schema version of the export (4.5)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:url ;
+        sh:name "url" ;
+        sh:description "Landing-page URL (https://zenodo.org/records/<record_id>)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:typesJson ;
+        sh:name "types json" ;
+        sh:description "JSON object of the DataCite types block (resourceTypeGeneral, resourceType)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:creatorsJson ;
+        sh:name "creators json" ;
+        sh:description "JSON array of creators: name, givenName, familyName, nameIdentifiers (ORCID), affiliation." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:titlesJson ;
+        sh:name "titles json" ;
+        sh:description "JSON array of all titles." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:subjectsJson ;
+        sh:name "subjects json" ;
+        sh:description "JSON array of subjects/keywords." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:contributorsJson ;
+        sh:name "contributors json" ;
+        sh:description "JSON array of contributors with contributorType." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:datesJson ;
+        sh:name "dates json" ;
+        sh:description "JSON array of typed dates." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:relatedIdentifiersJson ;
+        sh:name "related identifiers json" ;
+        sh:description "JSON array of related identifiers: relationType, relatedIdentifier, relatedIdentifierType. The citation/version network." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:descriptionsJson ;
+        sh:name "descriptions json" ;
+        sh:description "JSON array of descriptions/abstracts." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:geoLocationsJson ;
+        sh:name "geo locations json" ;
+        sh:description "JSON array of geo locations." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:fundingReferencesJson ;
+        sh:name "funding references json" ;
+        sh:description "JSON array of funding references (funder, award number)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:rightsListJson ;
+        sh:name "rights list json" ;
+        sh:description "JSON array of rights/licenses (rights, rightsUri, rightsIdentifier, SPDX scheme)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:alternateIdentifiersJson ;
+        sh:name "alternate identifiers json" ;
+        sh:description "JSON array of alternate identifiers (URL, OAI id)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:sizesJson ;
+        sh:name "sizes json" ;
+        sh:description "JSON array of sizes." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:formatsJson ;
+        sh:name "formats json" ;
+        sh:description "JSON array of formats." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:extraJson ;
+        sh:name "extra json" ;
+        sh:description "JSON catch-all of fields not promoted to a column (e.g. datacentreSymbol)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:zenodoId ;
+        sh:name "zenodo id" ;
+        sh:description "canonical version-record ID (post-redirect) (DuckDB column 'records.zenodo_id', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:conceptRecid ;
+        sh:name "concept recid" ;
+        sh:description "Zenodo concept record (groups all versions) (DuckDB column 'records.concept_recid', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:description ;
+        sh:name "description" ;
+        sh:description "HTML-stripped (DuckDB column 'records.description', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:accessRight ;
+        sh:name "access right" ;
+        sh:description "open | embargoed | restricted | closed (DuckDB column 'records.access_right', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:licenseId ;
+        sh:name "license id" ;
+        sh:description "Attribute mapped from DuckDB column 'records.license_id' (TEXT) in Zenodo Research Data & Software Archive." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:revision ;
+        sh:name "revision" ;
+        sh:description "Attribute mapped from DuckDB column 'records.revision' (INTEGER) in Zenodo Research Data & Software Archive." ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:createdAt ;
+        sh:name "created at" ;
+        sh:description "Lifecycle timestamps from the Zenodo API. `created_at` is the record's first publication; `updated_at` flips on every revision (metadata edit, file replacement). Both come from the top-level `created` / `updated` fields on the API payload, NOT from `metadata.publication_date` (which is the human-set publication date and can lag/lead the record itself). (DuckDB column 'records.created_at', type TIMESTAMP)." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:updatedAt ;
+        sh:name "updated at" ;
+        sh:description "Attribute mapped from DuckDB column 'records.updated_at' (TIMESTAMP) in Zenodo Research Data & Software Archive." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:versionViews ;
+        sh:name "version views" ;
+        sh:description "Attribute mapped from DuckDB column 'records.version_views' (BIGINT) in Zenodo Research Data & Software Archive." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:versionUniqueViews ;
+        sh:name "version unique views" ;
+        sh:description "Attribute mapped from DuckDB column 'records.version_unique_views' (BIGINT) in Zenodo Research Data & Software Archive." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:versionDownloads ;
+        sh:name "version downloads" ;
+        sh:description "Attribute mapped from DuckDB column 'records.version_downloads' (BIGINT) in Zenodo Research Data & Software Archive." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:versionUniqueDownloads ;
+        sh:name "version unique downloads" ;
+        sh:description "Attribute mapped from DuckDB column 'records.version_unique_downloads' (BIGINT) in Zenodo Research Data & Software Archive." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:keywordsJson ;
+        sh:name "keywords json" ;
+        sh:description "Attribute mapped from DuckDB column 'records.keywords_json' (JSON) in Zenodo Research Data & Software Archive." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:communityIds ;
+        sh:name "community ids" ;
+        sh:description "Denormalised list of community slugs the record belongs to. Mirrors `record_communities` so consumers can filter `WHERE list_contains(community_ids, 'cernopenlab')` without joining. Refreshed at upsert time. (DuckDB column 'records.community_ids', type JSON)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:primaryCommunityId ;
+        sh:name "primary community id" ;
+        sh:description "The first community we crawled when ingesting this record; handy as a `primary` label when a record lives in multiple communities and we just need a single colour-code field. (DuckDB column 'records.primary_community_id', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:raw ;
+        sh:name "raw" ;
+        sh:description "Attribute mapped from DuckDB column 'records.raw' (JSON) in Zenodo Research Data & Software Archive." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:ingestedAt ;
+        sh:name "ingested at" ;
+        sh:description "Attribute mapped from DuckDB column 'records.ingested_at' (TIMESTAMP) in Zenodo Research Data & Software Archive." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:primaryCommunity ;
+        sh:name "primary community" ;
+        sh:description "Primary Zenodo community through which the record was indexed." ;
+        sh:class zen:Community
+    ] ;
+    sh:property [
+        sh:path zen:zenodoAccessRight ;
+        sh:name "Zenodo access right" ;
+        sh:description "Enumerated access right of the Zenodo record." ;
+        sh:class zen:ZenodoAccessRightEnumeration
+    ] ;
+    sh:property [
+        sh:path zen:zenodoResourceCategory ;
+        sh:name "Zenodo resource category" ;
+        sh:description "Enumerated top-level Zenodo upload category." ;
+        sh:class zen:ZenodoResourceTypeEnumeration
+    ] ;
+    sh:property [
+        sh:path zen:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Zenodo Research Data & Software Archive." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+zen:ResourceTypeShape
+    a sh:NodeShape ;
+    sh:targetClass zen:ResourceType ;
+    sh:closed false ;
+    rdfs:label "Zenodo resource type Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Zenodo resource type nodes in Zenodo Research Data & Software Archive."@en ;
+    sh:property [
+        sh:path zen:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Zenodo Research Data & Software Archive." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+zen:TaxonomicTreatmentShape
+    a sh:NodeShape ;
+    sh:targetClass zen:TaxonomicTreatment ;
+    sh:closed false ;
+    rdfs:label "Taxonomic treatment Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Taxonomic treatment nodes in Zenodo Research Data & Software Archive."@en ;
+    sh:property [
+        sh:path zen:journalTitle ;
+        sh:name "journal title" ;
+        sh:description "Title of the journal the treatment was published in (biosyslit 'journal:journal' custom field)." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path zen:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Zenodo Research Data & Software Archive." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+zen:DeletedRecordShape
+    a sh:NodeShape ;
+    sh:targetClass zen:DeletedRecord ;
+    sh:closed false ;
+    rdfs:label "Deleted Record Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Deleted Record nodes in Zenodo Research Data & Software Archive."@en ;
+    sh:property [
+        sh:path zen:recordId ;
+        sh:name "record id" ;
+        sh:description "Zenodo record id (recid). Landing page: https://zenodo.org/records/{recordId}." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:doi ;
+        sh:name "doi" ;
+        sh:description "DOI of the record. Primary cross-dataset join key (DataCite / OpenCitations / OpenAIRE / ORCID / DBLP); lowercase on join." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:parentId ;
+        sh:name "parent id" ;
+        sh:description "Zenodo concept (parent) record id shared across versions." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:parentDoi ;
+        sh:name "parent doi" ;
+        sh:description "Concept DOI shared across all versions of the deposit." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:removalNote ;
+        sh:name "removal note" ;
+        sh:description "Free-text note about the removal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:removalReason ;
+        sh:name "removal reason" ;
+        sh:description "Reason code for removal (spam, take-down, duplicate, …)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:removalDate ;
+        sh:name "removal date" ;
+        sh:description "Date the record was removed (YYYY-MM-DD)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:citationText ;
+        sh:name "citation text" ;
+        sh:description "Tombstone citation text, when preserved." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Zenodo Research Data & Software Archive." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+zen:CreatorShape
+    a sh:NodeShape ;
+    sh:targetClass zen:Creator ;
+    sh:closed false ;
+    rdfs:label "Creator Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Creator nodes in Zenodo Research Data & Software Archive."@en ;
+    sh:property [
+        sh:path zen:raw ;
+        sh:name "raw" ;
+        sh:description "Attribute mapped from DuckDB column 'records.raw' (JSON) in Zenodo Research Data & Software Archive." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:ingestedAt ;
+        sh:name "ingested at" ;
+        sh:description "Attribute mapped from DuckDB column 'records.ingested_at' (TIMESTAMP) in Zenodo Research Data & Software Archive." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:creatorKey ;
+        sh:name "creator key" ;
+        sh:description "ORCID URL when available, else slugified normalized name (DuckDB column 'creators.creator_key', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:displayName ;
+        sh:name "display name" ;
+        sh:description "Attribute mapped from DuckDB column 'creators.display_name' (TEXT) in Zenodo Research Data & Software Archive." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:orcid ;
+        sh:name "orcid" ;
+        sh:description "Attribute mapped from DuckDB column 'creators.orcid' (TEXT) in Zenodo Research Data & Software Archive." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:affiliation ;
+        sh:name "affiliation" ;
+        sh:description "Attribute mapped from DuckDB column 'creators.affiliation' (TEXT) in Zenodo Research Data & Software Archive." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Zenodo Research Data & Software Archive." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+zen:RecordCreatorShape
+    a sh:NodeShape ;
+    sh:targetClass zen:RecordCreator ;
+    sh:closed false ;
+    rdfs:label "Record Creator Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Record Creator nodes in Zenodo Research Data & Software Archive."@en ;
+    sh:property [
+        sh:path zen:recordId ;
+        sh:name "record id" ;
+        sh:description "Zenodo record id (recid). Landing page: https://zenodo.org/records/{recordId}." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:creatorKey ;
+        sh:name "creator key" ;
+        sh:description "ORCID URL when available, else slugified normalized name (DuckDB column 'creators.creator_key', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:position ;
+        sh:name "position" ;
+        sh:description "Attribute mapped from DuckDB column 'record_creators.position' (INTEGER) in Zenodo Research Data & Software Archive." ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:creatorRecord ;
+        sh:name "creator record" ;
+        sh:description "Zenodo record in an ordered creator association." ;
+        sh:class zen:Record
+    ] ;
+    sh:property [
+        sh:path zen:recordCreator ;
+        sh:name "record creator" ;
+        sh:description "Creator in an ordered Zenodo record authorship association." ;
+        sh:class zen:Creator
+    ] ;
+    sh:property [
+        sh:path zen:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Zenodo Research Data & Software Archive." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+zen:RecordCommunityShape
+    a sh:NodeShape ;
+    sh:targetClass zen:RecordCommunity ;
+    sh:closed false ;
+    rdfs:label "Record Community Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Record Community nodes in Zenodo Research Data & Software Archive."@en ;
+    sh:property [
+        sh:path zen:recordId ;
+        sh:name "record id" ;
+        sh:description "Zenodo record id (recid). Landing page: https://zenodo.org/records/{recordId}." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:communityId ;
+        sh:name "community id" ;
+        sh:description "slug, e.g. \"epfl\" (DuckDB column 'communities.community_id', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:communityRecord ;
+        sh:name "community record" ;
+        sh:description "Zenodo record included in a community." ;
+        sh:class zen:Record
+    ] ;
+    sh:property [
+        sh:path zen:linkedCommunity ;
+        sh:name "linked community" ;
+        sh:description "Zenodo community containing the record." ;
+        sh:class zen:Community
+    ] ;
+    sh:property [
+        sh:path zen:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Zenodo Research Data & Software Archive." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+zen:RecordFileShape
+    a sh:NodeShape ;
+    sh:targetClass zen:RecordFile ;
+    sh:closed false ;
+    rdfs:label "Record File Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Record File nodes in Zenodo Research Data & Software Archive."@en ;
+    sh:property [
+        sh:path zen:recordId ;
+        sh:name "record id" ;
+        sh:description "Zenodo record id (recid). Landing page: https://zenodo.org/records/{recordId}." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:fileKey ;
+        sh:name "file key" ;
+        sh:description "filename (DuckDB column 'files.file_key', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:fileId ;
+        sh:name "file id" ;
+        sh:description "Attribute mapped from DuckDB column 'files.file_id' (TEXT) in Zenodo Research Data & Software Archive." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:sizeBytes ;
+        sh:name "size bytes" ;
+        sh:description "Attribute mapped from DuckDB column 'files.size_bytes' (BIGINT) in Zenodo Research Data & Software Archive." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:downloadUrl ;
+        sh:name "download url" ;
+        sh:description "Attribute mapped from DuckDB column 'files.download_url' (TEXT) in Zenodo Research Data & Software Archive." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:fileRecord ;
+        sh:name "file record" ;
+        sh:description "Zenodo record to which this downloadable file belongs." ;
+        sh:class zen:Record
+    ] ;
+    sh:property [
+        sh:path zen:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Zenodo Research Data & Software Archive." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+zen:ChunkShape
+    a sh:NodeShape ;
+    sh:targetClass zen:Chunk ;
+    sh:closed false ;
+    rdfs:label "Chunk Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Chunk nodes in Zenodo Research Data & Software Archive."@en ;
+    sh:property [
+        sh:path zen:chunkId ;
+        sh:name "chunk id" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.chunk_id' (TEXT) in Zenodo Research Data & Software Archive." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:entityType ;
+        sh:name "entity type" ;
+        sh:description "\"records\" for now (DuckDB column 'chunks.entity_type', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:entityId ;
+        sh:name "entity id" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.entity_id' (TEXT) in Zenodo Research Data & Software Archive." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:chunkIndex ;
+        sh:name "chunk index" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.chunk_index' (INTEGER) in Zenodo Research Data & Software Archive." ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:text ;
+        sh:name "text" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.text' (TEXT) in Zenodo Research Data & Software Archive." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:tokenCount ;
+        sh:name "token count" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.token_count' (INTEGER) in Zenodo Research Data & Software Archive." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:vectorId ;
+        sh:name "vector id" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.vector_id' (TEXT) in Zenodo Research Data & Software Archive." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:embeddedAt ;
+        sh:name "embedded at" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.embedded_at' (TIMESTAMP) in Zenodo Research Data & Software Archive." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path zen:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Zenodo Research Data & Software Archive." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .

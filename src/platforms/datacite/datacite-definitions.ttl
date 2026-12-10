@@ -1,0 +1,1274 @@
+@prefix dcite: <https://openpulse.science/ontology/platforms/datacite#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix fabio: <http://purl.org/spar/fabio/> .
+@prefix cito: <http://purl.org/spar/cito/> .
+@prefix frapo: <http://purl.org/cerif/frapo/> .
+@prefix datacite: <http://purl.org/spar/datacite/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix pro: <http://purl.org/spar/pro/> .
+@prefix pav: <http://purl.org/pav/> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — DataCite Public Data File & PID Graph
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/datacite#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - DataCite Public Data File & PID Graph" ;
+    dct:abstract "Platform ontology for the DataCite Metadata Schema (kernel 4.5) and PID Links graph: DOI-identified datasets, software, preprints, and research outputs, reified agent roles, funding awards, alternate identifiers, and typed PID relationship events." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://schema.datacite.org/>, <https://w3id.org/rete/datacite#>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# Classes
+dcite:Agent a rdfs:Class, owl:Class ;
+    skos:prefLabel "Agent"@en ;
+    skos:definition "A creator or contributor of a resource (person or organization), often carrying an ORCID or ROR identifier."@en ;
+    rdfs:subClassOf prov:Agent, foaf:Agent ;
+    skos:exactMatch <https://w3id.org/rete/datacite#Agent> .
+
+dcite:AgentRole a rdfs:Class, owl:Class ;
+    skos:prefLabel "Agent role"@en ;
+    skos:definition "The reified role an agent plays for a resource (creator/contributor with a DataCite contributorType) and its ordering."@en ;
+    rdfs:subClassOf pro:RoleInTime ;
+    skos:exactMatch <https://w3id.org/rete/datacite#AgentRole> .
+
+dcite:Audiovisual a rdfs:Class, owl:Class ;
+    skos:prefLabel "Audiovisual"@en ;
+    skos:definition "Audiovisual entity in DataCite Public Data File & PID Graph."@en ;
+    rdfs:subClassOf dcite:Resource ;
+    skos:exactMatch <https://w3id.org/rete/datacite#Audiovisual> .
+
+dcite:Award a rdfs:Class, owl:Class ;
+    skos:prefLabel "Award"@en ;
+    skos:definition "Award entity in DataCite Public Data File & PID Graph."@en ;
+    rdfs:subClassOf dcite:Resource ;
+    skos:exactMatch <https://w3id.org/rete/datacite#Award> .
+
+dcite:Book a rdfs:Class, owl:Class ;
+    skos:prefLabel "Book"@en ;
+    skos:definition "Book entity in DataCite Public Data File & PID Graph."@en ;
+    rdfs:subClassOf dcite:Resource ;
+    skos:exactMatch <https://w3id.org/rete/datacite#Book> .
+
+dcite:BookChapter a rdfs:Class, owl:Class ;
+    skos:prefLabel "Book chapter"@en ;
+    skos:definition "Book chapter entity in DataCite Public Data File & PID Graph."@en ;
+    rdfs:subClassOf dcite:Resource ;
+    skos:exactMatch <https://w3id.org/rete/datacite#BookChapter> .
+
+dcite:Collection a rdfs:Class, owl:Class ;
+    skos:prefLabel "Collection"@en ;
+    skos:definition "Collection entity in DataCite Public Data File & PID Graph."@en ;
+    rdfs:subClassOf dcite:Resource ;
+    skos:exactMatch <https://w3id.org/rete/datacite#Collection> .
+
+dcite:ComputationalNotebook a rdfs:Class, owl:Class ;
+    skos:prefLabel "Computational notebook"@en ;
+    skos:definition "Computational notebook entity in DataCite Public Data File & PID Graph."@en ;
+    rdfs:subClassOf dcite:Resource ;
+    skos:exactMatch <https://w3id.org/rete/datacite#ComputationalNotebook> .
+
+dcite:ConferencePaper a rdfs:Class, owl:Class ;
+    skos:prefLabel "Conference paper"@en ;
+    skos:definition "Conference paper entity in DataCite Public Data File & PID Graph."@en ;
+    rdfs:subClassOf dcite:Resource ;
+    skos:exactMatch <https://w3id.org/rete/datacite#ConferencePaper> .
+
+dcite:ConferenceProceeding a rdfs:Class, owl:Class ;
+    skos:prefLabel "Conference proceeding"@en ;
+    skos:definition "Conference proceeding entity in DataCite Public Data File & PID Graph."@en ;
+    rdfs:subClassOf dcite:Resource ;
+    skos:exactMatch <https://w3id.org/rete/datacite#ConferenceProceeding> .
+
+dcite:DataPaper a rdfs:Class, owl:Class ;
+    skos:prefLabel "Data paper"@en ;
+    skos:definition "Data paper entity in DataCite Public Data File & PID Graph."@en ;
+    rdfs:subClassOf dcite:Resource ;
+    skos:exactMatch <https://w3id.org/rete/datacite#DataPaper> .
+
+dcite:Dataset a rdfs:Class, owl:Class ;
+    skos:prefLabel "Dataset"@en ;
+    skos:definition "Dataset entity in DataCite Public Data File & PID Graph."@en ;
+    rdfs:subClassOf dcat:Dataset, dcite:Resource, schema:Dataset ;
+    skos:exactMatch <https://w3id.org/rete/datacite#Dataset> .
+
+dcite:Dissertation a rdfs:Class, owl:Class ;
+    skos:prefLabel "Dissertation"@en ;
+    skos:definition "Dissertation entity in DataCite Public Data File & PID Graph."@en ;
+    rdfs:subClassOf dcite:Resource ;
+    skos:exactMatch <https://w3id.org/rete/datacite#Dissertation> .
+
+dcite:Event a rdfs:Class, owl:Class ;
+    skos:prefLabel "Event"@en ;
+    skos:definition "Event entity in DataCite Public Data File & PID Graph."@en ;
+    rdfs:subClassOf dcite:Resource ;
+    skos:exactMatch <https://w3id.org/rete/datacite#Event> .
+
+dcite:Funder a rdfs:Class, owl:Class ;
+    skos:prefLabel "Funder"@en ;
+    skos:definition "A funding organization referenced by a resource (a fundingReference funderName / funderIdentifier, e.g. a Crossref Funder ID)."@en ;
+    rdfs:subClassOf frapo:FundingAgency, foaf:Organization, org:Organization ;
+    skos:exactMatch <https://w3id.org/rete/datacite#Funder> .
+
+dcite:FundingReference a rdfs:Class, owl:Class ;
+    skos:prefLabel "Funding reference"@en ;
+    skos:definition "One fundingReference of one record (<doi>/funding/<n>): what that record says about a funder (dcite:funderName, an identifier not minted as dcite:rawIdentifier) and the funder IRI it points at (dcite:funder). The statements stay on the reference because a ROR or Funder ID IRI is shared by every record that names it, and one record's name for it is not a fact about the others."@en ;
+    rdfs:subClassOf frapo:Funding ;
+    skos:exactMatch <https://w3id.org/rete/datacite#FundingReference> .
+
+dcite:Identifier a rdfs:Class, owl:Class ;
+    skos:prefLabel "Identifier"@en ;
+    skos:definition "A persistent identifier (DOI, URL, ISSN, handle, …) of a resource or agent, when the datatype shortcut is not enough."@en ;
+    rdfs:subClassOf datacite:Identifier ;
+    skos:exactMatch <https://w3id.org/rete/datacite#Identifier> .
+
+dcite:IdentifierScheme a rdfs:Class, owl:Class ;
+    skos:prefLabel "Identifier scheme"@en ;
+    skos:definition "Identifier scheme entity in DataCite Public Data File & PID Graph."@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:exactMatch <https://w3id.org/rete/datacite#IdentifierScheme> .
+
+dcite:Image a rdfs:Class, owl:Class ;
+    skos:prefLabel "Image"@en ;
+    skos:definition "Image entity in DataCite Public Data File & PID Graph."@en ;
+    rdfs:subClassOf dcite:Resource ;
+    skos:exactMatch <https://w3id.org/rete/datacite#Image> .
+
+dcite:Instrument a rdfs:Class, owl:Class ;
+    skos:prefLabel "Instrument"@en ;
+    skos:definition "Instrument entity in DataCite Public Data File & PID Graph."@en ;
+    rdfs:subClassOf dcite:Resource ;
+    skos:exactMatch <https://w3id.org/rete/datacite#Instrument> .
+
+dcite:InteractiveResource a rdfs:Class, owl:Class ;
+    skos:prefLabel "Interactive resource"@en ;
+    skos:definition "Interactive resource entity in DataCite Public Data File & PID Graph."@en ;
+    rdfs:subClassOf dcite:Resource ;
+    skos:exactMatch <https://w3id.org/rete/datacite#InteractiveResource> .
+
+dcite:Journal a rdfs:Class, owl:Class ;
+    skos:prefLabel "Journal"@en ;
+    skos:definition "Journal entity in DataCite Public Data File & PID Graph."@en ;
+    rdfs:subClassOf dcite:Resource ;
+    skos:exactMatch <https://w3id.org/rete/datacite#Journal> .
+
+dcite:JournalArticle a rdfs:Class, owl:Class ;
+    skos:prefLabel "Journal article"@en ;
+    skos:definition "Journal article entity in DataCite Public Data File & PID Graph."@en ;
+    rdfs:subClassOf dcite:Resource ;
+    skos:exactMatch <https://w3id.org/rete/datacite#JournalArticle> .
+
+dcite:Model a rdfs:Class, owl:Class ;
+    skos:prefLabel "Model"@en ;
+    skos:definition "Model entity in DataCite Public Data File & PID Graph."@en ;
+    rdfs:subClassOf dcite:Resource ;
+    skos:exactMatch <https://w3id.org/rete/datacite#Model> .
+
+dcite:OtherResource a rdfs:Class, owl:Class ;
+    skos:prefLabel "Other"@en ;
+    skos:definition "Other entity in DataCite Public Data File & PID Graph."@en ;
+    rdfs:subClassOf dcite:Resource ;
+    skos:exactMatch <https://w3id.org/rete/datacite#OtherResource> .
+
+dcite:OutputManagementPlan a rdfs:Class, owl:Class ;
+    skos:prefLabel "Output management plan"@en ;
+    skos:definition "Output management plan entity in DataCite Public Data File & PID Graph."@en ;
+    rdfs:subClassOf dcite:Resource ;
+    skos:exactMatch <https://w3id.org/rete/datacite#OutputManagementPlan> .
+
+dcite:PeerReview a rdfs:Class, owl:Class ;
+    skos:prefLabel "Peer review"@en ;
+    skos:definition "Peer review entity in DataCite Public Data File & PID Graph."@en ;
+    rdfs:subClassOf dcite:Resource ;
+    skos:exactMatch <https://w3id.org/rete/datacite#PeerReview> .
+
+dcite:PhysicalObject a rdfs:Class, owl:Class ;
+    skos:prefLabel "Physical object"@en ;
+    skos:definition "Physical object entity in DataCite Public Data File & PID Graph."@en ;
+    rdfs:subClassOf dcite:Resource ;
+    skos:exactMatch <https://w3id.org/rete/datacite#PhysicalObject> .
+
+dcite:PidRelation a rdfs:Class, owl:Class ;
+    skos:prefLabel "PID relation"@en ;
+    skos:definition "A reified relationship event from the DataCite PID Graph ('PID Links' tables): a typed, provenance-bearing edge between a subject and an object PID, with the asserting source and timestamp. One PidRelation is one event, identified by its PID Links uuid, minted under its subject as <{subject}/event/{uuid}>: it has exactly one relationSubject, relationObject, relationType, assertedBy and occurredAt. Reifying it keeps provenance (source_id) and time that a bare triple would lose."@en ;
+    rdfs:subClassOf prov:Activity ;
+    skos:exactMatch <https://w3id.org/rete/datacite#PidRelation> .
+
+dcite:Preprint a rdfs:Class, owl:Class ;
+    skos:prefLabel "Preprint"@en ;
+    skos:definition "Preprint entity in DataCite Public Data File & PID Graph."@en ;
+    rdfs:subClassOf dcite:Resource ;
+    skos:exactMatch <https://w3id.org/rete/datacite#Preprint> .
+
+dcite:Project a rdfs:Class, owl:Class ;
+    skos:prefLabel "Project"@en ;
+    skos:definition "Project entity in DataCite Public Data File & PID Graph."@en ;
+    rdfs:subClassOf dcite:Resource ;
+    skos:exactMatch <https://w3id.org/rete/datacite#Project> .
+
+dcite:RelationType a rdfs:Class, owl:Class ;
+    skos:prefLabel "Relation type"@en ;
+    skos:definition "Relation type entity in DataCite Public Data File & PID Graph."@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:exactMatch <https://w3id.org/rete/datacite#RelationType> .
+
+dcite:Report a rdfs:Class, owl:Class ;
+    skos:prefLabel "Report"@en ;
+    skos:definition "Report entity in DataCite Public Data File & PID Graph."@en ;
+    rdfs:subClassOf dcite:Resource ;
+    skos:exactMatch <https://w3id.org/rete/datacite#Report> .
+
+dcite:Resource a rdfs:Class, owl:Class ;
+    skos:prefLabel "Resource"@en ;
+    skos:definition "A research output identified by a DataCite DOI (one metadata row)."@en ;
+    rdfs:subClassOf fabio:Work, schema:CreativeWork ;
+    skos:exactMatch <https://w3id.org/rete/datacite#Resource> .
+
+dcite:Service a rdfs:Class, owl:Class ;
+    skos:prefLabel "Service"@en ;
+    skos:definition "Service entity in DataCite Public Data File & PID Graph."@en ;
+    rdfs:subClassOf dcite:Resource ;
+    skos:exactMatch <https://w3id.org/rete/datacite#Service> .
+
+dcite:Snapshot a rdfs:Class, owl:Class ;
+    skos:prefLabel "Snapshot"@en ;
+    skos:definition "One DataCite Public Data File (https://datafiles.datacite.org/)."@en ;
+    rdfs:subClassOf dcat:Distribution, prov:Entity ;
+    skos:exactMatch <https://w3id.org/rete/datacite#Snapshot> .
+
+dcite:Software a rdfs:Class, owl:Class ;
+    skos:prefLabel "Software"@en ;
+    skos:definition "Software entity in DataCite Public Data File & PID Graph."@en ;
+    rdfs:subClassOf dcite:Resource, schema:SoftwareSourceCode ;
+    skos:exactMatch <https://w3id.org/rete/datacite#Software> .
+
+dcite:Sound a rdfs:Class, owl:Class ;
+    skos:prefLabel "Sound"@en ;
+    skos:definition "Sound entity in DataCite Public Data File & PID Graph."@en ;
+    rdfs:subClassOf dcite:Resource ;
+    skos:exactMatch <https://w3id.org/rete/datacite#Sound> .
+
+dcite:Standard a rdfs:Class, owl:Class ;
+    skos:prefLabel "Standard"@en ;
+    skos:definition "Standard entity in DataCite Public Data File & PID Graph."@en ;
+    rdfs:subClassOf dcite:Resource ;
+    skos:exactMatch <https://w3id.org/rete/datacite#Standard> .
+
+dcite:StudyRegistration a rdfs:Class, owl:Class ;
+    skos:prefLabel "Study registration"@en ;
+    skos:definition "Study registration entity in DataCite Public Data File & PID Graph."@en ;
+    rdfs:subClassOf dcite:Resource ;
+    skos:exactMatch <https://w3id.org/rete/datacite#StudyRegistration> .
+
+dcite:Text a rdfs:Class, owl:Class ;
+    skos:prefLabel "Text"@en ;
+    skos:definition "Text entity in DataCite Public Data File & PID Graph."@en ;
+    rdfs:subClassOf dcite:Resource ;
+    skos:exactMatch <https://w3id.org/rete/datacite#Text> .
+
+dcite:Workflow a rdfs:Class, owl:Class ;
+    skos:prefLabel "Workflow"@en ;
+    skos:definition "Workflow entity in DataCite Public Data File & PID Graph."@en ;
+    rdfs:subClassOf dcite:Resource ;
+    skos:exactMatch <https://w3id.org/rete/datacite#Workflow> .
+
+# Properties
+dcite:affiliationName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "affiliation name"@en ;
+    skos:definition "An affiliation the record states for the creator, on that record's dcite:AgentRole (1.2.0; on the dcite:Agent before)."@en ;
+    rdfs:domain dcite:AgentRole ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/datacite#affiliationName> .
+
+dcite:agentName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "agent name"@en ;
+    skos:definition "Not emitted since 1.2.0: a name is what one record states, so it is dcite:creatorName on the record's dcite:AgentRole or dcite:funderName on its dcite:FundingReference, never on an identifier (ORCID, ROR, Funder ID) other records share."@en ;
+    rdfs:domain dcite:Agent ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf foaf:name ;
+    skos:exactMatch <https://w3id.org/rete/datacite#agentName> .
+
+dcite:assertedBy a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "asserted by"@en ;
+    skos:definition "The source that asserted a relation (e.g. crossref, datacite-related)."@en ;
+    rdfs:domain dcite:PidRelation ;
+    rdfs:range prov:Agent ;
+    rdfs:subPropertyOf prov:wasAssociatedWith ;
+    skos:exactMatch <https://w3id.org/rete/datacite#assertedBy> .
+
+dcite:citationCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "citation count"@en ;
+    skos:definition "Citation count property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch <https://w3id.org/rete/datacite#citationCount> .
+
+dcite:cites a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "cites"@en ;
+    skos:definition "Cites property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range dcite:Resource ;
+    rdfs:subPropertyOf cito:cites ;
+    owl:inverseOf dcite:isCitedBy ;
+    skos:exactMatch <https://w3id.org/rete/datacite#cites> .
+
+dcite:clientId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "client (repository) id"@en ;
+    skos:definition "Client (repository) id property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/datacite#clientId> .
+
+dcite:collects a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "collects"@en ;
+    skos:definition "Collects property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range dcite:Resource ;
+    rdfs:subPropertyOf dct:relation ;
+    skos:exactMatch <https://w3id.org/rete/datacite#collects> .
+
+dcite:compiles a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "compiles"@en ;
+    skos:definition "Compiles property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range dcite:Resource ;
+    rdfs:subPropertyOf dct:relation ;
+    owl:inverseOf dcite:isCompiledBy ;
+    skos:exactMatch <https://w3id.org/rete/datacite#compiles> .
+
+dcite:continues a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "continues"@en ;
+    skos:definition "Continues property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range dcite:Resource ;
+    rdfs:subPropertyOf dct:relation ;
+    owl:inverseOf dcite:isContinuedBy ;
+    skos:exactMatch <https://w3id.org/rete/datacite#continues> .
+
+dcite:created a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "created"@en ;
+    skos:definition "Created property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf dct:created ;
+    skos:exactMatch <https://w3id.org/rete/datacite#created> .
+
+dcite:creator a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "creator"@en ;
+    skos:definition "Direct resource→agent shortcut for a creator."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range dcite:Agent ;
+    rdfs:subPropertyOf dct:creator ;
+    skos:exactMatch <https://w3id.org/rete/datacite#creator> .
+
+dcite:creatorName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "creator name"@en ;
+    skos:definition "creators.name exactly as the record gives it, on that record's dcite:AgentRole."@en ;
+    rdfs:domain dcite:AgentRole ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/datacite#creatorName> .
+
+dcite:describes a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "describes"@en ;
+    skos:definition "Describes property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range dcite:Resource ;
+    rdfs:subPropertyOf dct:relation ;
+    skos:exactMatch <https://w3id.org/rete/datacite#describes> .
+
+dcite:documents a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "documents"@en ;
+    skos:definition "Documents property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range dcite:Resource ;
+    rdfs:subPropertyOf dct:relation ;
+    owl:inverseOf dcite:isDocumentedBy ;
+    skos:exactMatch <https://w3id.org/rete/datacite#documents> .
+
+dcite:doi a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "DOI"@en ;
+    skos:definition "The DOI of the resource. Primary cross-dataset join key; lowercase on join."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf pulse:doi ;
+    skos:exactMatch <https://w3id.org/rete/datacite#doi> .
+
+dcite:downloadCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "download count"@en ;
+    skos:definition "Download count property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch <https://w3id.org/rete/datacite#downloadCount> .
+
+dcite:fromSnapshot a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "from snapshot"@en ;
+    skos:definition "The DataCite Public Data File this record was converted from. One record per DOI: the newest snapshot that contains the DOI (2025, else 2024, else 2023), so a record taken from 2023 or 2024 is a DOI absent from the later files."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range dcite:Snapshot ;
+    rdfs:subPropertyOf prov:hadPrimarySource ;
+    skos:exactMatch <https://w3id.org/rete/datacite#fromSnapshot> .
+
+dcite:fundedBy a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "funded by"@en ;
+    skos:definition "Funded by property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range dcite:Funder ;
+    rdfs:subPropertyOf frapo:hasFundingAgency ;
+    skos:exactMatch <https://w3id.org/rete/datacite#fundedBy> .
+
+dcite:funder a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "funder"@en ;
+    skos:definition "The funder a funding reference names (ROR, Crossref Funder ID, or a record-scoped IRI when the record gives no usable identifier)."@en ;
+    rdfs:domain dcite:FundingReference ;
+    rdfs:range dcite:Funder ;
+    skos:exactMatch <https://w3id.org/rete/datacite#funder> .
+
+dcite:funderName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "funder name"@en ;
+    skos:definition "fundingReference.funderName exactly as the record gives it."@en ;
+    rdfs:domain dcite:FundingReference ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/datacite#funderName> .
+
+dcite:hasContributor a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "has contributor"@en ;
+    skos:definition "Has contributor property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range dcite:AgentRole ;
+    rdfs:subPropertyOf pro:isDocumentContextFor ;
+    owl:inverseOf dcite:isRoleIn ;
+    skos:exactMatch <https://w3id.org/rete/datacite#hasContributor> .
+
+dcite:hasFundingReference a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "has funding reference"@en ;
+    skos:definition "Has funding reference property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range dcite:FundingReference ;
+    skos:exactMatch <https://w3id.org/rete/datacite#hasFundingReference> .
+
+dcite:hasIdentifier a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "has identifier"@en ;
+    skos:definition "Has identifier property in DataCite Public Data File & PID Graph."@en ;
+    skos:exactMatch <https://w3id.org/rete/datacite#hasIdentifier> .
+
+dcite:hasMetadata a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "has metadata"@en ;
+    skos:definition "Has metadata property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range dcite:Resource ;
+    rdfs:subPropertyOf dct:relation ;
+    skos:exactMatch <https://w3id.org/rete/datacite#hasMetadata> .
+
+dcite:hasPart a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "has part"@en ;
+    skos:definition "Has part property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:subPropertyOf dct:hasPart ;
+    skos:exactMatch <https://w3id.org/rete/datacite#hasPart> .
+
+dcite:hasTranslation a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "has translation"@en ;
+    skos:definition "Has translation property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range dcite:Resource ;
+    rdfs:subPropertyOf dct:relation ;
+    skos:exactMatch <https://w3id.org/rete/datacite#hasTranslation> .
+
+dcite:hasVersion a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "has version"@en ;
+    skos:definition "Has version property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:subPropertyOf dct:hasVersion ;
+    skos:exactMatch <https://w3id.org/rete/datacite#hasVersion> .
+
+dcite:identifierValue a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "identifier value"@en ;
+    skos:definition "Identifier value property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Identifier ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/datacite#identifierValue> .
+
+dcite:isAffiliatedWith a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "is affiliated with"@en ;
+    skos:definition "PID Links is-affiliated-with: a person (ORCID) and an organization (ROR)."@en ;
+    rdfs:domain dcite:Agent ;
+    rdfs:range dcite:Agent ;
+    skos:exactMatch <https://w3id.org/rete/datacite#isAffiliatedWith> .
+
+dcite:isAuthoredAt a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "is authored at"@en ;
+    skos:definition "PID Links is-authored-at: a work and the (ROR) organization its authors were at."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range dcite:Agent ;
+    rdfs:subPropertyOf dct:relation ;
+    skos:exactMatch <https://w3id.org/rete/datacite#isAuthoredAt> .
+
+dcite:isAuthoredBy a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "is authored by"@en ;
+    skos:definition "Is authored by property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range dcite:Agent ;
+    rdfs:subPropertyOf dct:creator ;
+    skos:exactMatch <https://w3id.org/rete/datacite#isAuthoredBy> .
+
+dcite:isCitedBy a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "is cited by"@en ;
+    skos:definition "Is cited by property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range dcite:Resource ;
+    rdfs:subPropertyOf cito:isCitedBy ;
+    skos:exactMatch <https://w3id.org/rete/datacite#isCitedBy> .
+
+dcite:isCollectedBy a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "is collected by"@en ;
+    skos:definition "Is collected by property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range dcite:Resource ;
+    rdfs:subPropertyOf dct:relation ;
+    owl:inverseOf dcite:collects ;
+    skos:exactMatch <https://w3id.org/rete/datacite#isCollectedBy> .
+
+dcite:isCompiledBy a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "is compiled by"@en ;
+    skos:definition "Is compiled by property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range dcite:Resource ;
+    rdfs:subPropertyOf dct:relation ;
+    skos:exactMatch <https://w3id.org/rete/datacite#isCompiledBy> .
+
+dcite:isContinuedBy a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "is continued by"@en ;
+    skos:definition "Is continued by property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range dcite:Resource ;
+    rdfs:subPropertyOf dct:relation ;
+    skos:exactMatch <https://w3id.org/rete/datacite#isContinuedBy> .
+
+dcite:isDerivedFrom a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "is derived from"@en ;
+    skos:definition "Is derived from property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range dcite:Resource ;
+    rdfs:subPropertyOf prov:wasDerivedFrom ;
+    owl:inverseOf dcite:isSourceOf ;
+    skos:exactMatch <https://w3id.org/rete/datacite#isDerivedFrom> .
+
+dcite:isDescribedBy a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "is described by"@en ;
+    skos:definition "Is described by property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range dcite:Resource ;
+    rdfs:subPropertyOf dct:relation ;
+    owl:inverseOf dcite:describes ;
+    skos:exactMatch <https://w3id.org/rete/datacite#isDescribedBy> .
+
+dcite:isDocumentedBy a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "is documented by"@en ;
+    skos:definition "Is documented by property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range dcite:Resource ;
+    rdfs:subPropertyOf dct:relation ;
+    skos:exactMatch <https://w3id.org/rete/datacite#isDocumentedBy> .
+
+dcite:isHeldBy a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "is held by"@en ;
+    skos:definition "Is held by property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:AgentRole ;
+    rdfs:range dcite:Agent ;
+    skos:exactMatch <https://w3id.org/rete/datacite#isHeldBy> .
+
+dcite:isIdenticalTo a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "is identical to"@en ;
+    skos:definition "Two DOIs describing the identical resource (not owl:sameAs — the DOIs remain distinct)."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range dcite:Resource ;
+    rdfs:subPropertyOf skos:exactMatch ;
+    skos:exactMatch <https://w3id.org/rete/datacite#isIdenticalTo> .
+
+dcite:isMetadataFor a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "is metadata for"@en ;
+    skos:definition "Is metadata for property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range dcite:Resource ;
+    rdfs:subPropertyOf dct:relation ;
+    owl:inverseOf dcite:hasMetadata ;
+    skos:exactMatch <https://w3id.org/rete/datacite#isMetadataFor> .
+
+dcite:isNewVersionOf a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "is new version of"@en ;
+    skos:definition "Is new version of property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range dcite:Resource ;
+    rdfs:subPropertyOf pav:previousVersion ;
+    skos:exactMatch <https://w3id.org/rete/datacite#isNewVersionOf> .
+
+dcite:isObsoletedBy a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "is obsoleted by"@en ;
+    skos:definition "Is obsoleted by property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range dcite:Resource ;
+    rdfs:subPropertyOf dct:isReplacedBy ;
+    owl:inverseOf dcite:obsoletes ;
+    skos:exactMatch <https://w3id.org/rete/datacite#isObsoletedBy> .
+
+dcite:isOriginalFormOf a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "is original form of"@en ;
+    skos:definition "Is original form of property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range dcite:Resource ;
+    rdfs:subPropertyOf dct:relation ;
+    owl:inverseOf dcite:isVariantFormOf ;
+    skos:exactMatch <https://w3id.org/rete/datacite#isOriginalFormOf> .
+
+dcite:isPartOf a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "is part of"@en ;
+    skos:definition "Is part of property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range dcite:Resource ;
+    rdfs:subPropertyOf dct:isPartOf ;
+    owl:inverseOf dcite:hasPart ;
+    skos:exactMatch <https://w3id.org/rete/datacite#isPartOf> .
+
+dcite:isPreviousVersionOf a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "is previous version of"@en ;
+    skos:definition "Is previous version of property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range dcite:Resource ;
+    rdfs:subPropertyOf dct:relation ;
+    owl:inverseOf dcite:isNewVersionOf ;
+    skos:exactMatch <https://w3id.org/rete/datacite#isPreviousVersionOf> .
+
+dcite:isPublishedIn a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "is published in"@en ;
+    skos:definition "Is published in property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range dcite:Resource ;
+    rdfs:subPropertyOf dct:relation ;
+    skos:exactMatch <https://w3id.org/rete/datacite#isPublishedIn> .
+
+dcite:isReferencedBy a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "is referenced by"@en ;
+    skos:definition "Is referenced by property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:subPropertyOf cito:isCitedBy ;
+    skos:exactMatch <https://w3id.org/rete/datacite#isReferencedBy> .
+
+dcite:isRelatedTo a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "is related to"@en ;
+    skos:definition "Is related to property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range dcite:Resource ;
+    rdfs:subPropertyOf dct:relation ;
+    skos:exactMatch <https://w3id.org/rete/datacite#isRelatedTo> .
+
+dcite:isRequiredBy a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "is required by"@en ;
+    skos:definition "Is required by property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range dcite:Resource ;
+    rdfs:subPropertyOf dct:isRequiredBy ;
+    owl:inverseOf dcite:requires ;
+    skos:exactMatch <https://w3id.org/rete/datacite#isRequiredBy> .
+
+dcite:isReviewedBy a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "is reviewed by"@en ;
+    skos:definition "Is reviewed by property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range dcite:Resource ;
+    rdfs:subPropertyOf cito:isReviewedBy ;
+    owl:inverseOf dcite:reviews ;
+    skos:exactMatch <https://w3id.org/rete/datacite#isReviewedBy> .
+
+dcite:isRoleIn a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "is role in"@en ;
+    skos:definition "Is role in property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:AgentRole ;
+    rdfs:range dcite:Resource ;
+    rdfs:subPropertyOf pro:relatesToDocument ;
+    skos:exactMatch <https://w3id.org/rete/datacite#isRoleIn> .
+
+dcite:isSourceOf a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "is source of"@en ;
+    skos:definition "Is source of property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range dcite:Resource ;
+    skos:exactMatch <https://w3id.org/rete/datacite#isSourceOf> .
+
+dcite:isSupplementTo a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "is supplement to"@en ;
+    skos:definition "The subject is supplementary material to the object (DataCite IsSupplementTo)."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range dcite:Resource ;
+    rdfs:subPropertyOf dct:relation ;
+    owl:inverseOf dcite:isSupplementedBy ;
+    skos:exactMatch <https://w3id.org/rete/datacite#isSupplementTo> .
+
+dcite:isSupplementedBy a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "is supplemented by"@en ;
+    skos:definition "Is supplemented by property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:subPropertyOf dct:relation ;
+    skos:exactMatch <https://w3id.org/rete/datacite#isSupplementedBy> .
+
+dcite:isTranslationOf a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "is translation of"@en ;
+    skos:definition "Is translation of property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range dcite:Resource ;
+    rdfs:subPropertyOf dct:relation ;
+    owl:inverseOf dcite:hasTranslation ;
+    skos:exactMatch <https://w3id.org/rete/datacite#isTranslationOf> .
+
+dcite:isVariantFormOf a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "is variant form of"@en ;
+    skos:definition "Is variant form of property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range dcite:Resource ;
+    rdfs:subPropertyOf dct:relation ;
+    skos:exactMatch <https://w3id.org/rete/datacite#isVariantFormOf> .
+
+dcite:isVersionOf a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "is version of"@en ;
+    skos:definition "Is version of property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range dcite:Resource ;
+    rdfs:subPropertyOf dct:isVersionOf ;
+    owl:inverseOf dcite:hasVersion ;
+    skos:exactMatch <https://w3id.org/rete/datacite#isVersionOf> .
+
+dcite:landingPage a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "landing page"@en ;
+    skos:definition "Landing page property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:anyURI ;
+    rdfs:subPropertyOf schema:url ;
+    skos:exactMatch <https://w3id.org/rete/datacite#landingPage> .
+
+dcite:language a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "language"@en ;
+    skos:definition "Language property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:language ;
+    rdfs:subPropertyOf dct:language ;
+    skos:exactMatch <https://w3id.org/rete/datacite#language> .
+
+dcite:obsoletes a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "obsoletes"@en ;
+    skos:definition "Obsoletes property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range dcite:Resource ;
+    rdfs:subPropertyOf dct:replaces ;
+    skos:exactMatch <https://w3id.org/rete/datacite#obsoletes> .
+
+dcite:occurredAt a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "occurred at"@en ;
+    skos:definition "Occurred at property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:PidRelation ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf prov:atTime ;
+    skos:exactMatch <https://w3id.org/rete/datacite#occurredAt> .
+
+dcite:orcid a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ORCID iD"@en ;
+    skos:definition "ORCID iD of a creator/contributor (nameIdentifier with scheme ORCID). Join key to the ORCID dataset."@en ;
+    rdfs:domain dcite:Agent ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/datacite#orcid> .
+
+dcite:prefix a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "DOI prefix"@en ;
+    skos:definition "Doi prefix property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/datacite#prefix> .
+
+dcite:publicationYear a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publication year"@en ;
+    skos:definition "Publication year property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:gYear ;
+    skos:exactMatch <https://w3id.org/rete/datacite#publicationYear> .
+
+dcite:publicationYearText a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publication year (as given)"@en ;
+    skos:definition "publicationYear exactly as DataCite has it when it is outside 1000-2027 (0, 9999, …) and so is not asserted as an xsd:gYear."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/datacite#publicationYearText> .
+
+dcite:publishedBy a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "published by"@en ;
+    skos:definition "Published by property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range dcite:Agent ;
+    rdfs:subPropertyOf dct:publisher ;
+    skos:exactMatch <https://w3id.org/rete/datacite#publishedBy> .
+
+dcite:publisherName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publisher name"@en ;
+    skos:definition "Publisher name property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:publisher ;
+    skos:exactMatch <https://w3id.org/rete/datacite#publisherName> .
+
+dcite:rawIdentifier a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "raw identifier"@en ;
+    skos:definition "An identifier exactly as DataCite records it, kept as text because no IRI is minted from it: an ORCID or ROR id whose check digits fail, or a scheme without an IRI rule here (GRID, ISNI, Other). Not a join key."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/datacite#rawIdentifier> .
+
+dcite:rawIdentifierScheme a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "raw identifier scheme"@en ;
+    skos:definition "Raw identifier scheme property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/datacite#rawIdentifierScheme> .
+
+dcite:referenceCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "reference count"@en ;
+    skos:definition "Reference count property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch <https://w3id.org/rete/datacite#referenceCount> .
+
+dcite:references a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "references"@en ;
+    skos:definition "References property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range dcite:Resource ;
+    rdfs:subPropertyOf cito:cites ;
+    owl:inverseOf dcite:isReferencedBy ;
+    skos:exactMatch <https://w3id.org/rete/datacite#references> .
+
+dcite:registered a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "registered"@en ;
+    skos:definition "Registered property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf dct:dateSubmitted ;
+    skos:exactMatch <https://w3id.org/rete/datacite#registered> .
+
+dcite:relationObject a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "relation object"@en ;
+    skos:definition "Relation object property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:PidRelation ;
+    rdfs:range dcite:Resource ;
+    rdfs:subPropertyOf prov:used ;
+    skos:exactMatch <https://w3id.org/rete/datacite#relationObject> .
+
+dcite:relationSubject a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "relation subject"@en ;
+    skos:definition "Relation subject property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:PidRelation ;
+    rdfs:range dcite:Resource ;
+    rdfs:subPropertyOf prov:used ;
+    skos:exactMatch <https://w3id.org/rete/datacite#relationSubject> .
+
+dcite:relationType a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "relation type"@en ;
+    skos:definition "Relation type property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:PidRelation ;
+    rdfs:range skos:Concept ;
+    skos:exactMatch <https://w3id.org/rete/datacite#relationType> .
+
+dcite:requires a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "requires"@en ;
+    skos:definition "Requires property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range dcite:Resource ;
+    rdfs:subPropertyOf dct:requires ;
+    skos:exactMatch <https://w3id.org/rete/datacite#requires> .
+
+dcite:resourceType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "resource type"@en ;
+    skos:definition "Resource type property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:type ;
+    skos:exactMatch <https://w3id.org/rete/datacite#resourceType> .
+
+dcite:resourceTypeGeneralText a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "resourceTypeGeneral (as given)"@en ;
+    skos:definition "resourceTypeGeneral exactly as DataCite has it when it is not one of the 32 DataCite 4.6 values (the record is then typed only dcite:Resource)."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/datacite#resourceTypeGeneralText> .
+
+dcite:reviews a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "reviews"@en ;
+    skos:definition "Reviews property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range dcite:Resource ;
+    rdfs:subPropertyOf cito:reviews ;
+    skos:exactMatch <https://w3id.org/rete/datacite#reviews> .
+
+dcite:rorId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ROR id"@en ;
+    skos:definition "The ROR of an affiliation the record states, on that record's dcite:AgentRole (1.2.0)."@en ;
+    rdfs:domain dcite:AgentRole ;
+    rdfs:range xsd:anyURI ;
+    skos:exactMatch <https://w3id.org/rete/datacite#rorId> .
+
+dcite:schemaVersion a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "schema version"@en ;
+    skos:definition "Schema version property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/datacite#schemaVersion> .
+
+dcite:state a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "state"@en ;
+    skos:definition "State property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/datacite#state> .
+
+dcite:title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "title"@en ;
+    skos:definition "Title property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:title, schema:name ;
+    skos:exactMatch <https://w3id.org/rete/datacite#title> .
+
+dcite:updated a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "updated"@en ;
+    skos:definition "Updated property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf dct:modified, schema:dateModified ;
+    skos:exactMatch <https://w3id.org/rete/datacite#updated> .
+
+dcite:version a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "version"@en ;
+    skos:definition "Version property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/datacite#version> .
+
+dcite:viewCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "view count"@en ;
+    skos:definition "View count property in DataCite Public Data File & PID Graph."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch <https://w3id.org/rete/datacite#viewCount> .
+
+dcite:source a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "source"@en ;
+    skos:definition "How the record was registered (e.g. mds, api)."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:string .
+
+dcite:isActive a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "is active"@en ;
+    skos:definition "Whether the DOI is active."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:boolean .
+
+dcite:published a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "published"@en ;
+    skos:definition "Publication date string as supplied."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:string .
+
+dcite:metadataVersion a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "metadata version"@en ;
+    skos:definition "DataCite metadata version counter."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:integer .
+
+dcite:url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "url"@en ;
+    skos:definition "Landing-page URL the DOI resolves to."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url .
+
+dcite:publisher a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publisher"@en ;
+    skos:definition "Publisher name (2024+ publisher objects flattened to name; original in extra_json.publisher_obj)."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:string .
+
+dcite:resourceTypeGeneral a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "resource type general"@en ;
+    skos:definition "DataCite general resource type (Dataset, Text, Software, Image, PhysicalObject, Collection, …)."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:string .
+
+dcite:reason a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "reason"@en ;
+    skos:definition "Reason a DOI is not findable (usually null here)."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:string .
+
+dcite:versionCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "version count"@en ;
+    skos:definition "Number of versions (2024+ only)."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:integer .
+
+dcite:versionOfCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "version of count"@en ;
+    skos:definition "Number of works this is a version of (2024+ only)."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:integer .
+
+dcite:partCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "part count"@en ;
+    skos:definition "Number of parts (2024+ only)."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:integer .
+
+dcite:partOfCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "part of count"@en ;
+    skos:definition "Number of works this is part of (2024+ only)."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:integer .
+
+dcite:typesJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "types json"@en ;
+    skos:definition "JSON object of the DataCite `types` block (schemaOrg, resourceTypeGeneral, citeproc, bibtex, ris)."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:string .
+
+dcite:containerJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "container json"@en ;
+    skos:definition "JSON of the container (e.g. hosting repository/series)."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:string .
+
+dcite:creatorsJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "creators json"@en ;
+    skos:definition "JSON array of creators: name, givenName, familyName, nameIdentifiers (ORCID), affiliation."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:string .
+
+dcite:titlesJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "titles json"@en ;
+    skos:definition "JSON array of all titles."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:string .
+
+dcite:subjectsJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "subjects json"@en ;
+    skos:definition "JSON array of subjects/keywords."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:string .
+
+dcite:contributorsJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "contributors json"@en ;
+    skos:definition "JSON array of contributors with roles."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:string .
+
+dcite:datesJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "dates json"@en ;
+    skos:definition "JSON array of typed dates."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:string .
+
+dcite:relatedIdentifiersJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "related identifiers json"@en ;
+    skos:definition "JSON array of related identifiers: relationType, relatedIdentifier, type. The citation/derivation network."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:string .
+
+dcite:relatedItemsJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "related items json"@en ;
+    skos:definition "JSON array of related items (structured citations)."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:string .
+
+dcite:descriptionsJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "descriptions json"@en ;
+    skos:definition "JSON array of descriptions/abstracts."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:string .
+
+dcite:geoLocationsJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "geo locations json"@en ;
+    skos:definition "JSON array of geo locations."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:string .
+
+dcite:fundingReferencesJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "funding references json"@en ;
+    skos:definition "JSON array of funding references (funder, award number)."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:string .
+
+dcite:rightsListJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "rights list json"@en ;
+    skos:definition "JSON array of rights/licenses."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:string .
+
+dcite:identifiersJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "identifiers json"@en ;
+    skos:definition "JSON array of alternate identifiers of this resource."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:string .
+
+dcite:alternateIdentifiersJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "alternate identifiers json"@en ;
+    skos:definition "JSON array of legacy alternate identifiers."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:string .
+
+dcite:sizesJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "sizes json"@en ;
+    skos:definition "JSON array of sizes."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:string .
+
+dcite:formatsJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "formats json"@en ;
+    skos:definition "JSON array of formats."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:string .
+
+dcite:contentUrlJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "content url json"@en ;
+    skos:definition "JSON array/string of content URLs."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:string .
+
+dcite:citationsOverTimeJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "citations over time json"@en ;
+    skos:definition "JSON time series of citations (2024+ only)."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:string .
+
+dcite:viewsOverTimeJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "views over time json"@en ;
+    skos:definition "JSON time series of views (2024+ only)."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:string .
+
+dcite:downloadsOverTimeJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "downloads over time json"@en ;
+    skos:definition "JSON time series of downloads (2024+ only)."@en ;
+    rdfs:domain dcite:Resource ;
+    rdfs:range xsd:string .
+
+dcite:extraJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "extra json"@en ;
+    skos:definition "JSON catch-all of any attribute key not promoted to its own column."@en ;
+    rdfs:range xsd:string .
+
+dcite:subjId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "subj id"@en ;
+    skos:definition "Subject PID (bare DOI when a doi.org URL, else full URL). Join key to metadata.doi."@en ;
+    rdfs:domain dcite:PidRelation ;
+    rdfs:range xsd:string .
+
+dcite:objId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "obj id"@en ;
+    skos:definition "Object PID (bare DOI or URL). Join key to metadata.doi."@en ;
+    rdfs:domain dcite:PidRelation ;
+    rdfs:range xsd:string .
+
+dcite:relationTypeValue a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "relation type"@en ;
+    skos:definition "Relation, e.g. references, cites, is-supplement-to, is-identical-to, is-derived-from, is-authored-by."@en ;
+    rdfs:domain dcite:PidRelation ;
+    rdfs:range xsd:string .
+
+dcite:sourceId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "source id"@en ;
+    skos:definition "Provenance of the relation (crossref, datacite-related, datacite-crossref, …)."@en ;
+    rdfs:domain dcite:PidRelation ;
+    rdfs:range xsd:string .
+
+dcite:citationType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "citation type"@en ;
+    skos:definition "schema.org type pair, e.g. ScholarlyArticle-Dataset."@en ;
+    rdfs:domain dcite:PidRelation ;
+    rdfs:range xsd:string .
+
+dcite:subjType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "subj type"@en ;
+    skos:definition "schema.org @type of the subject endpoint."@en ;
+    rdfs:domain dcite:PidRelation ;
+    rdfs:range xsd:string .
+
+dcite:objType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "obj type"@en ;
+    skos:definition "schema.org @type of the object endpoint."@en ;
+    rdfs:domain dcite:PidRelation ;
+    rdfs:range xsd:string .
+
+dcite:subjPublished a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "subj published"@en ;
+    skos:definition "Publication date of the subject endpoint."@en ;
+    rdfs:domain dcite:PidRelation ;
+    rdfs:range xsd:string .
+
+dcite:objPublished a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "obj published"@en ;
+    skos:definition "Publication date of the object endpoint."@en ;
+    rdfs:domain dcite:PidRelation ;
+    rdfs:range xsd:string .
+
+dcite:subjYear a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "subj year"@en ;
+    skos:definition "Publication year of the subject."@en ;
+    rdfs:domain dcite:PidRelation ;
+    rdfs:range xsd:integer .
+
+dcite:objYear a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "obj year"@en ;
+    skos:definition "Publication year of the object."@en ;
+    rdfs:domain dcite:PidRelation ;
+    rdfs:range xsd:integer .
+
+dcite:createdAt a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "created at"@en ;
+    skos:definition "Event creation timestamp."@en ;
+    rdfs:domain dcite:PidRelation ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:dateCreated .
+
+dcite:updatedAt a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "updated at"@en ;
+    skos:definition "Event update timestamp."@en ;
+    rdfs:domain dcite:PidRelation ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:dateModified .
+
+dcite:uuid a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "uuid"@en ;
+    skos:definition "Event UUID."@en ;
+    rdfs:domain dcite:PidRelation ;
+    rdfs:range xsd:string .
+
+dcite:subjExtraJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "subj extra json"@en ;
+    skos:definition "JSON of subject endpoint fields beyond id/@type/date_published."@en ;
+    rdfs:domain dcite:PidRelation ;
+    rdfs:range xsd:string .
+
+dcite:objExtraJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "obj extra json"@en ;
+    skos:definition "JSON of object endpoint fields beyond id/@type/date_published."@en ;
+    rdfs:domain dcite:PidRelation ;
+    rdfs:range xsd:string .
+
+dcite:relationTypeKind a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "relation type kind"@en ;
+    skos:definition "Enumerated DataCite relationType of a PID Graph link."@en ;
+    rdfs:domain dcite:PidRelation ;
+    rdfs:range dcite:RelationTypeEnumeration .
+
+dcite:platformRecordId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "platform record identifier"@en ;
+    skos:definition "Platform-scoped identifier or canonical URI key of a record in DataCite Public Data File & PID Graph."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:identifier .

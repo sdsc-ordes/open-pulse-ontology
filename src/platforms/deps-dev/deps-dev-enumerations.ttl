@@ -1,0 +1,47 @@
+@prefix deps: <https://openpulse.science/ontology/platforms/deps-dev#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — deps.dev Open Source Insights Dependency Graph
+# ---------------------------------------------------------
+
+schema:Enumeration a rdfs:Class ; skos:prefLabel "Enumeration"@en ; skos:definition "A type that defines a set of discrete values."@en .
+
+# Enumeration Classes
+deps:PackageEcosystemEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Package Ecosystem Enumeration"@en ;
+    skos:definition "Package registries indexed in the deps.dev dependency graph."@en .
+
+# Enumeration Instances
+deps:NpmEcosystem a deps:PackageEcosystemEnumeration ;
+    skos:prefLabel "NPM"@en ;
+    skos:definition "Node.js npm registry."@en .
+
+deps:PypiEcosystem a deps:PackageEcosystemEnumeration ;
+    skos:prefLabel "PYPI"@en ;
+    skos:definition "Python Package Index (PyPI)."@en .
+
+deps:CargoEcosystem a deps:PackageEcosystemEnumeration ;
+    skos:prefLabel "CARGO"@en ;
+    skos:definition "Rust crates.io registry."@en .
+
+deps:MavenEcosystem a deps:PackageEcosystemEnumeration ;
+    skos:prefLabel "MAVEN"@en ;
+    skos:definition "Java Maven Central ecosystem."@en .
+
+deps:GoEcosystem a deps:PackageEcosystemEnumeration ;
+    skos:prefLabel "GO"@en ;
+    skos:definition "Go module ecosystem."@en .
+
+deps:NugetEcosystem a deps:PackageEcosystemEnumeration ;
+    skos:prefLabel "NUGET"@en ;
+    skos:definition ".NET NuGet gallery."@en .
+
+deps:RubygemsEcosystem a deps:PackageEcosystemEnumeration ;
+    skos:prefLabel "RUBYGEMS"@en ;
+    skos:definition "RubyGems package registry."@en .

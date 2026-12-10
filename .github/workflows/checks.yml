@@ -12,6 +12,9 @@ on:
       - 'src/ontology/ontology-definitions-raw.ttl'
       - 'src/ontology/ontology-enumerations-raw.ttl'
       - 'src/ontology/ontology-shapes-raw.ttl'
+      - 'src/platforms/**/*.ttl'
+      - 'tools/python/build/combine_ontology.py'
+      - 'tools/python/checks/*.py'
   pull_request:
     paths:
       - 'src/ontology/ontology-combined-canonical.ttl'
@@ -22,6 +25,9 @@ on:
       - 'src/ontology/ontology-definitions-raw.ttl'
       - 'src/ontology/ontology-enumerations-raw.ttl'
       - 'src/ontology/ontology-shapes-raw.ttl'
+      - 'src/platforms/**/*.ttl'
+      - 'tools/python/build/combine_ontology.py'
+      - 'tools/python/checks/*.py'
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -38,6 +44,10 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Check combined ontology files are up to date
+        run: |
+          uv run python tools/python/build/combine_ontology.py --check
+
       - name: SHACL validation (canonical)
         run: |
           uv run python tools/python/checks/shacl.py src/ontology/ontology-combined-canonical.ttl src/quality-checks/shacl-shacl.ttl
@@ -45,3 +55,7 @@ jobs:
       - name: SHACL validation (raw)
         run: |
           uv run python tools/python/checks/shacl.py src/ontology/ontology-combined-raw.ttl src/quality-checks/shacl-shacl.ttl
+
+      - name: SHACL validation (platforms)
+        run: |
+          uv run python tools/python/checks/validate_platforms.py

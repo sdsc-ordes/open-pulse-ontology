@@ -1,0 +1,95 @@
+@prefix figs: <https://openpulse.science/ontology/platforms/figshare#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — figshare Public Research Corpus
+# ---------------------------------------------------------
+
+schema:Enumeration a rdfs:Class ; skos:prefLabel "Enumeration"@en ; skos:definition "A type that defines a set of discrete values."@en .
+
+# Enumeration Classes
+figs:FigshareItemTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "figshare Item Type Enumeration"@en ;
+    skos:definition "The 28 OAI-PMH item_type partition categories defined by figshare."@en .
+
+# Enumeration Instances
+figs:FigureItem a figs:FigshareItemTypeEnumeration ;
+    skos:prefLabel "figure"@en ;
+    skos:definition "Scientific figure, chart, or illustration (item_type_1)."@en .
+
+figs:MediaItem a figs:FigshareItemTypeEnumeration ;
+    skos:prefLabel "media"@en ;
+    skos:definition "Audio or video media asset (item_type_2)."@en .
+
+figs:DatasetItem a figs:FigshareItemTypeEnumeration ;
+    skos:prefLabel "dataset"@en ;
+    skos:definition "Tabular, raw, or processed research dataset (item_type_3)."@en .
+
+figs:PosterItem a figs:FigshareItemTypeEnumeration ;
+    skos:prefLabel "poster"@en ;
+    skos:definition "Conference or academic poster (item_type_5)."@en .
+
+figs:JournalContributionItem a figs:FigshareItemTypeEnumeration ;
+    skos:prefLabel "journal contribution"@en ;
+    skos:definition "Supplementary material or article contribution (item_type_6)."@en .
+
+figs:PresentationItem a figs:FigshareItemTypeEnumeration ;
+    skos:prefLabel "presentation"@en ;
+    skos:definition "Lecture or conference slide presentation (item_type_7)."@en .
+
+figs:ThesisItem a figs:FigshareItemTypeEnumeration ;
+    skos:prefLabel "thesis"@en ;
+    skos:definition "Academic thesis or dissertation (item_type_8)."@en .
+
+figs:SoftwareItem a figs:FigshareItemTypeEnumeration ;
+    skos:prefLabel "software"@en ;
+    skos:definition "Research software source code or archive (item_type_9)."@en .
+
+figs:OnlineResourceItem a figs:FigshareItemTypeEnumeration ;
+    skos:prefLabel "online resource"@en ;
+    skos:definition "Web or online scholarly resource (item_type_11)."@en .
+
+figs:PreprintItem a figs:FigshareItemTypeEnumeration ;
+    skos:prefLabel "preprint"@en ;
+    skos:definition "Preprint manuscript (item_type_12)."@en .
+
+figs:BookItem a figs:FigshareItemTypeEnumeration ;
+    skos:prefLabel "book"@en ;
+    skos:definition "Authored or edited book (item_type_13)."@en .
+
+figs:ConferenceContributionItem a figs:FigshareItemTypeEnumeration ;
+    skos:prefLabel "conference contribution"@en ;
+    skos:definition "Conference paper or abstract (item_type_14)."@en .
+
+figs:ChapterItem a figs:FigshareItemTypeEnumeration ;
+    skos:prefLabel "chapter"@en ;
+    skos:definition "Book chapter (item_type_15)."@en .
+
+figs:PeerReviewItem a figs:FigshareItemTypeEnumeration ;
+    skos:prefLabel "peer review"@en ;
+    skos:definition "Open peer-review report (item_type_16)."@en .
+
+figs:EducationalResourceItem a figs:FigshareItemTypeEnumeration ;
+    skos:prefLabel "educational resource"@en ;
+    skos:definition "Courseware or teaching material (item_type_17)."@en .
+
+figs:ReportItem a figs:FigshareItemTypeEnumeration ;
+    skos:prefLabel "report"@en ;
+    skos:definition "Technical or policy report (item_type_18)."@en .
+
+figs:StandardItem a figs:FigshareItemTypeEnumeration ;
+    skos:prefLabel "standard"@en ;
+    skos:definition "Technical specification or standard (item_type_19)."@en .
+
+figs:WorkflowItem a figs:FigshareItemTypeEnumeration ;
+    skos:prefLabel "workflow"@en ;
+    skos:definition "Computational workflow (item_type_24)."@en .
+
+figs:ModelItem a figs:FigshareItemTypeEnumeration ;
+    skos:prefLabel "model"@en ;
+    skos:definition "Trained machine-learning or simulation model (item_type_29)."@en .

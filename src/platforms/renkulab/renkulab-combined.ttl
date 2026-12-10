@@ -1,0 +1,999 @@
+@prefix renku: <https://openpulse.science/ontology/platforms/renkulab#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — SDSC RenkuLab Collaborative Data Science Platform
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/renkulab#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - SDSC RenkuLab Collaborative Data Science Platform" ;
+    dct:abstract "Platform ontology for the Open Pulse RenkuLab v2 relational store: reproducible research projects, groups, users, cloud/repository data connectors (S3, SWITCHdrive, Polybox, DOI), group and project memberships, and vector chunks." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://renkulab.io/>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# Classes
+renku:Project a rdfs:Class, owl:Class ;
+    skos:prefLabel "Project"@en ;
+    skos:definition "Entity class corresponding to the 'projects' relational store table in SDSC RenkuLab Collaborative Data Science Platform."@en ;
+    rdfs:subClassOf schema:Project, schema:CreativeWork .
+
+renku:Group a rdfs:Class, owl:Class ;
+    skos:prefLabel "Group"@en ;
+    skos:definition "Entity class corresponding to the 'groups' relational store table in SDSC RenkuLab Collaborative Data Science Platform."@en ;
+    rdfs:subClassOf org:Organization .
+
+renku:User a rdfs:Class, owl:Class ;
+    skos:prefLabel "User"@en ;
+    skos:definition "Entity class corresponding to the 'users' relational store table in SDSC RenkuLab Collaborative Data Science Platform."@en ;
+    rdfs:subClassOf schema:Person, pulse:PlatformProfile .
+
+renku:DataConnector a rdfs:Class, owl:Class ;
+    skos:prefLabel "Data Connector"@en ;
+    skos:definition "Entity class corresponding to the 'data_connectors' relational store table in SDSC RenkuLab Collaborative Data Science Platform."@en ;
+    rdfs:subClassOf schema:Dataset .
+
+renku:GroupMember a rdfs:Class, owl:Class ;
+    skos:prefLabel "Group Member"@en ;
+    skos:definition "Entity class corresponding to the 'group_members' relational store table in SDSC RenkuLab Collaborative Data Science Platform."@en ;
+    rdfs:subClassOf org:Membership .
+
+renku:ProjectMember a rdfs:Class, owl:Class ;
+    skos:prefLabel "Project Member"@en ;
+    skos:definition "Entity class corresponding to the 'project_members' relational store table in SDSC RenkuLab Collaborative Data Science Platform."@en ;
+    rdfs:subClassOf org:Membership .
+
+renku:Chunk a rdfs:Class, owl:Class ;
+    skos:prefLabel "Chunk"@en ;
+    skos:definition "Entity class corresponding to the 'chunks' relational store table in SDSC RenkuLab Collaborative Data Science Platform."@en .
+
+# Properties
+renku:projectId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "project id"@en ;
+    skos:definition "ULID, e.g. \"01KN1WYG...\" (DuckDB column 'projects.project_id', type TEXT)."@en ;
+    rdfs:range xsd:string .
+
+renku:slug a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "slug"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'projects.slug' (TEXT) in SDSC RenkuLab Collaborative Data Science Platform."@en ;
+    rdfs:range xsd:string .
+
+renku:name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "name"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'projects.name' (TEXT) in SDSC RenkuLab Collaborative Data Science Platform."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name .
+
+renku:namespace a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "namespace"@en ;
+    skos:definition "\"user.name\" or \"group/project\" (DuckDB column 'projects.namespace', type TEXT)."@en ;
+    rdfs:range xsd:string .
+
+renku:path a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "path"@en ;
+    skos:definition "full namespace + slug path (DuckDB column 'projects.path', type TEXT)."@en ;
+    rdfs:range xsd:string .
+
+renku:description a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "description"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'projects.description' (TEXT) in SDSC RenkuLab Collaborative Data Science Platform."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description, dct:description .
+
+renku:visibility a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "visibility"@en ;
+    skos:definition "public | private | internal (DuckDB column 'projects.visibility', type TEXT)."@en ;
+    rdfs:range xsd:string .
+
+renku:isTemplate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "is template"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'projects.is_template' (BOOLEAN) in SDSC RenkuLab Collaborative Data Science Platform."@en ;
+    rdfs:domain renku:Project ;
+    rdfs:range xsd:boolean ;
+    rdfs:subPropertyOf pulse:isTemplate .
+
+renku:keywordsJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "keywords json"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'projects.keywords_json' (JSON) in SDSC RenkuLab Collaborative Data Science Platform."@en ;
+    rdfs:range xsd:string .
+
+renku:repositoriesJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "repositories json"@en ;
+    skos:definition "list of git URLs (DuckDB column 'projects.repositories_json', type JSON)."@en ;
+    rdfs:domain renku:Project ;
+    rdfs:range xsd:string .
+
+renku:createdBy a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "created by"@en ;
+    skos:definition "user UUID (DuckDB column 'projects.created_by', type TEXT)."@en ;
+    rdfs:range xsd:string .
+
+renku:creationDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "creation date"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'projects.creation_date' (TIMESTAMP) in SDSC RenkuLab Collaborative Data Science Platform."@en ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf schema:dateCreated .
+
+renku:updatedAt a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "updated at"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'projects.updated_at' (TIMESTAMP) in SDSC RenkuLab Collaborative Data Science Platform."@en ;
+    rdfs:domain renku:Project ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf schema:dateModified .
+
+renku:raw a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "raw"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'projects.raw' (JSON) in SDSC RenkuLab Collaborative Data Science Platform."@en ;
+    rdfs:range xsd:string .
+
+renku:ingestedAt a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ingested at"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'projects.ingested_at' (TIMESTAMP) in SDSC RenkuLab Collaborative Data Science Platform."@en ;
+    rdfs:range xsd:dateTime .
+
+renku:groupId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "group id"@en ;
+    skos:definition "ULID (DuckDB column 'groups.group_id', type TEXT)."@en ;
+    rdfs:range xsd:string .
+
+renku:userId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "user id"@en ;
+    skos:definition "UUID (DuckDB column 'users.user_id', type TEXT)."@en ;
+    rdfs:range xsd:string .
+
+renku:firstName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "first name"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'users.first_name' (TEXT) in SDSC RenkuLab Collaborative Data Science Platform."@en ;
+    rdfs:domain renku:User ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:givenName .
+
+renku:lastName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "last name"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'users.last_name' (TEXT) in SDSC RenkuLab Collaborative Data Science Platform."@en ;
+    rdfs:domain renku:User ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:familyName .
+
+renku:dataConnectorId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "data connector id"@en ;
+    skos:definition "ULID (DuckDB column 'data_connectors.data_connector_id', type TEXT)."@en ;
+    rdfs:domain renku:DataConnector ;
+    rdfs:range xsd:string .
+
+renku:storageType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "storage type"@en ;
+    skos:definition "s3 | switchDrive | polybox | doi | ... (DuckDB column 'data_connectors.storage_type', type TEXT)."@en ;
+    rdfs:domain renku:DataConnector ;
+    rdfs:range xsd:string .
+
+renku:storageProvider a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "storage provider"@en ;
+    skos:definition "e.g. envidat_v1, shared (DuckDB column 'data_connectors.storage_provider', type TEXT)."@en ;
+    rdfs:domain renku:DataConnector ;
+    rdfs:range xsd:string .
+
+renku:sourcePath a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "source path"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'data_connectors.source_path' (TEXT) in SDSC RenkuLab Collaborative Data Science Platform."@en ;
+    rdfs:domain renku:DataConnector ;
+    rdfs:range xsd:string .
+
+renku:targetPath a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "target path"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'data_connectors.target_path' (TEXT) in SDSC RenkuLab Collaborative Data Science Platform."@en ;
+    rdfs:domain renku:DataConnector ;
+    rdfs:range xsd:string .
+
+renku:readonly a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "readonly"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'data_connectors.readonly' (BOOLEAN) in SDSC RenkuLab Collaborative Data Science Platform."@en ;
+    rdfs:domain renku:DataConnector ;
+    rdfs:range xsd:boolean .
+
+renku:role a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "role"@en ;
+    skos:definition "owner | editor | viewer (DuckDB column 'group_members.role', type TEXT)."@en ;
+    rdfs:range xsd:string .
+
+renku:chunkId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "chunk id"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.chunk_id' (TEXT) in SDSC RenkuLab Collaborative Data Science Platform."@en ;
+    rdfs:domain renku:Chunk ;
+    rdfs:range xsd:string .
+
+renku:entityType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "entity type"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.entity_type' (TEXT) in SDSC RenkuLab Collaborative Data Science Platform."@en ;
+    rdfs:domain renku:Chunk ;
+    rdfs:range xsd:string .
+
+renku:entityId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "entity id"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.entity_id' (TEXT) in SDSC RenkuLab Collaborative Data Science Platform."@en ;
+    rdfs:domain renku:Chunk ;
+    rdfs:range xsd:string .
+
+renku:chunkIndex a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "chunk index"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.chunk_index' (INTEGER) in SDSC RenkuLab Collaborative Data Science Platform."@en ;
+    rdfs:domain renku:Chunk ;
+    rdfs:range xsd:integer .
+
+renku:text a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "text"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.text' (TEXT) in SDSC RenkuLab Collaborative Data Science Platform."@en ;
+    rdfs:domain renku:Chunk ;
+    rdfs:range xsd:string .
+
+renku:tokenCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "token count"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.token_count' (INTEGER) in SDSC RenkuLab Collaborative Data Science Platform."@en ;
+    rdfs:domain renku:Chunk ;
+    rdfs:range xsd:integer .
+
+renku:vectorId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "vector id"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.vector_id' (TEXT) in SDSC RenkuLab Collaborative Data Science Platform."@en ;
+    rdfs:domain renku:Chunk ;
+    rdfs:range xsd:string .
+
+renku:embeddedAt a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "embedded at"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.embedded_at' (TIMESTAMP) in SDSC RenkuLab Collaborative Data Science Platform."@en ;
+    rdfs:domain renku:Chunk ;
+    rdfs:range xsd:dateTime .
+
+renku:projectCreator a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "project creator"@en ;
+    skos:definition "RenkuLab user who created the project."@en ;
+    rdfs:domain renku:Project ;
+    rdfs:range renku:User ;
+    rdfs:subPropertyOf schema:author .
+
+renku:groupCreator a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "group creator"@en ;
+    skos:definition "RenkuLab user who created the group."@en ;
+    rdfs:domain renku:Group ;
+    rdfs:range renku:User .
+
+renku:connectorCreator a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "connector creator"@en ;
+    skos:definition "RenkuLab user who configured the data connector."@en ;
+    rdfs:domain renku:DataConnector ;
+    rdfs:range renku:User .
+
+renku:memberGroup a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "member group"@en ;
+    skos:definition "Group in a group-membership relation."@en ;
+    rdfs:domain renku:GroupMember ;
+    rdfs:range renku:Group ;
+    rdfs:subPropertyOf org:organization .
+
+renku:groupUser a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "group user"@en ;
+    skos:definition "User holding membership in a RenkuLab group."@en ;
+    rdfs:domain renku:GroupMember ;
+    rdfs:range renku:User .
+
+renku:memberProject a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "member project"@en ;
+    skos:definition "Project in a project-membership relation."@en ;
+    rdfs:domain renku:ProjectMember ;
+    rdfs:range renku:Project .
+
+renku:projectUser a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "project user"@en ;
+    skos:definition "User holding membership in a RenkuLab project."@en ;
+    rdfs:domain renku:ProjectMember ;
+    rdfs:range renku:User .
+
+renku:renkuVisibility a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "Renku visibility"@en ;
+    skos:definition "Enumerated visibility level of the RenkuLab project."@en ;
+    rdfs:domain renku:Project ;
+    rdfs:range renku:RenkuVisibilityEnumeration .
+
+renku:connectorVisibility a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "connector visibility"@en ;
+    skos:definition "Enumerated visibility level of the data connector."@en ;
+    rdfs:domain renku:DataConnector ;
+    rdfs:range renku:RenkuVisibilityEnumeration .
+
+renku:groupRoleKind a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "group role kind"@en ;
+    skos:definition "Enumerated role of the member within the group."@en ;
+    rdfs:domain renku:GroupMember ;
+    rdfs:range renku:RenkuMemberRoleEnumeration .
+
+renku:projectRoleKind a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "project role kind"@en ;
+    skos:definition "Enumerated role of the member within the project."@en ;
+    rdfs:domain renku:ProjectMember ;
+    rdfs:range renku:RenkuMemberRoleEnumeration .
+
+renku:storageBackendKind a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "storage backend kind"@en ;
+    skos:definition "Enumerated storage protocol of the RenkuLab data connector."@en ;
+    rdfs:domain renku:DataConnector ;
+    rdfs:range renku:ConnectorStorageTypeEnumeration .
+
+renku:platformRecordId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "platform record identifier"@en ;
+    skos:definition "Platform-scoped identifier or canonical URI key of a record in SDSC RenkuLab Collaborative Data Science Platform."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:identifier .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — SDSC RenkuLab Collaborative Data Science Platform
+# ---------------------------------------------------------
+
+schema:Enumeration a rdfs:Class ; skos:prefLabel "Enumeration"@en ; skos:definition "A type that defines a set of discrete values."@en .
+
+# Enumeration Classes
+renku:RenkuVisibilityEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "RenkuLab Visibility Enumeration"@en ;
+    skos:definition "Visibility levels for RenkuLab v2 projects and data connectors."@en .
+
+renku:RenkuMemberRoleEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "RenkuLab Member Role Enumeration"@en ;
+    skos:definition "Access-control roles assigned to group and project members in RenkuLab v2."@en .
+
+renku:ConnectorStorageTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "RenkuLab Data Connector Storage Type Enumeration"@en ;
+    skos:definition "Remote storage backends supported by RenkuLab v2 data connectors."@en .
+
+# Enumeration Instances
+renku:PublicRenkuVisibility a renku:RenkuVisibilityEnumeration ;
+    skos:prefLabel "public"@en ;
+    skos:definition "Publicly discoverable on RenkuLab."@en .
+
+renku:PrivateRenkuVisibility a renku:RenkuVisibilityEnumeration ;
+    skos:prefLabel "private"@en ;
+    skos:definition "Accessible only to explicit project/group members."@en .
+
+renku:OwnerMemberRole a renku:RenkuMemberRoleEnumeration ;
+    skos:prefLabel "owner"@en ;
+    skos:definition "Full administrative ownership of the project or group."@en .
+
+renku:EditorMemberRole a renku:RenkuMemberRoleEnumeration ;
+    skos:prefLabel "editor"@en ;
+    skos:definition "Read-write contributor permissions."@en .
+
+renku:ViewerMemberRole a renku:RenkuMemberRoleEnumeration ;
+    skos:prefLabel "viewer"@en ;
+    skos:definition "Read-only viewer permissions."@en .
+
+renku:S3StorageType a renku:ConnectorStorageTypeEnumeration ;
+    skos:prefLabel "s3"@en ;
+    skos:definition "S3-compatible object storage bucket."@en .
+
+renku:SwitchDriveStorageType a renku:ConnectorStorageTypeEnumeration ;
+    skos:prefLabel "switchDrive"@en ;
+    skos:definition "Swiss academic SWITCHdrive WebDAV cloud storage."@en .
+
+renku:PolyboxStorageType a renku:ConnectorStorageTypeEnumeration ;
+    skos:prefLabel "polybox"@en ;
+    skos:definition "ETH Zurich Polybox cloud storage."@en .
+
+renku:DoiStorageType a renku:ConnectorStorageTypeEnumeration ;
+    skos:prefLabel "doi"@en ;
+    skos:definition "DOI-backed research data repository (e.g. Zenodo, Dataverse)."@en .
+
+renku:WebdavStorageType a renku:ConnectorStorageTypeEnumeration ;
+    skos:prefLabel "webdav"@en ;
+    skos:definition "Generic WebDAV storage endpoint."@en .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — SDSC RenkuLab Collaborative Data Science Platform
+# ---------------------------------------------------------
+
+renku:ProjectShape
+    a sh:NodeShape ;
+    sh:targetClass renku:Project ;
+    sh:closed false ;
+    rdfs:label "Project Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Project nodes in SDSC RenkuLab Collaborative Data Science Platform."@en ;
+    sh:property [
+        sh:path renku:projectId ;
+        sh:name "project id" ;
+        sh:description "ULID, e.g. \"01KN1WYG...\" (DuckDB column 'projects.project_id', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:slug ;
+        sh:name "slug" ;
+        sh:description "Attribute mapped from DuckDB column 'projects.slug' (TEXT) in SDSC RenkuLab Collaborative Data Science Platform." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:name ;
+        sh:name "name" ;
+        sh:description "Attribute mapped from DuckDB column 'projects.name' (TEXT) in SDSC RenkuLab Collaborative Data Science Platform." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:namespace ;
+        sh:name "namespace" ;
+        sh:description "\"user.name\" or \"group/project\" (DuckDB column 'projects.namespace', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:path ;
+        sh:name "path" ;
+        sh:description "full namespace + slug path (DuckDB column 'projects.path', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:description ;
+        sh:name "description" ;
+        sh:description "Attribute mapped from DuckDB column 'projects.description' (TEXT) in SDSC RenkuLab Collaborative Data Science Platform." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:visibility ;
+        sh:name "visibility" ;
+        sh:description "public | private | internal (DuckDB column 'projects.visibility', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:isTemplate ;
+        sh:name "is template" ;
+        sh:description "Attribute mapped from DuckDB column 'projects.is_template' (BOOLEAN) in SDSC RenkuLab Collaborative Data Science Platform." ;
+        sh:datatype xsd:boolean ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:keywordsJson ;
+        sh:name "keywords json" ;
+        sh:description "Attribute mapped from DuckDB column 'projects.keywords_json' (JSON) in SDSC RenkuLab Collaborative Data Science Platform." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:repositoriesJson ;
+        sh:name "repositories json" ;
+        sh:description "list of git URLs (DuckDB column 'projects.repositories_json', type JSON)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:createdBy ;
+        sh:name "created by" ;
+        sh:description "user UUID (DuckDB column 'projects.created_by', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:creationDate ;
+        sh:name "creation date" ;
+        sh:description "Attribute mapped from DuckDB column 'projects.creation_date' (TIMESTAMP) in SDSC RenkuLab Collaborative Data Science Platform." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:updatedAt ;
+        sh:name "updated at" ;
+        sh:description "Attribute mapped from DuckDB column 'projects.updated_at' (TIMESTAMP) in SDSC RenkuLab Collaborative Data Science Platform." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:raw ;
+        sh:name "raw" ;
+        sh:description "Attribute mapped from DuckDB column 'projects.raw' (JSON) in SDSC RenkuLab Collaborative Data Science Platform." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:ingestedAt ;
+        sh:name "ingested at" ;
+        sh:description "Attribute mapped from DuckDB column 'projects.ingested_at' (TIMESTAMP) in SDSC RenkuLab Collaborative Data Science Platform." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:projectCreator ;
+        sh:name "project creator" ;
+        sh:description "RenkuLab user who created the project." ;
+        sh:class renku:User
+    ] ;
+    sh:property [
+        sh:path renku:renkuVisibility ;
+        sh:name "Renku visibility" ;
+        sh:description "Enumerated visibility level of the RenkuLab project." ;
+        sh:class renku:RenkuVisibilityEnumeration
+    ] ;
+    sh:property [
+        sh:path renku:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in SDSC RenkuLab Collaborative Data Science Platform." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+renku:GroupShape
+    a sh:NodeShape ;
+    sh:targetClass renku:Group ;
+    sh:closed false ;
+    rdfs:label "Group Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Group nodes in SDSC RenkuLab Collaborative Data Science Platform."@en ;
+    sh:property [
+        sh:path renku:slug ;
+        sh:name "slug" ;
+        sh:description "Attribute mapped from DuckDB column 'projects.slug' (TEXT) in SDSC RenkuLab Collaborative Data Science Platform." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:name ;
+        sh:name "name" ;
+        sh:description "Attribute mapped from DuckDB column 'projects.name' (TEXT) in SDSC RenkuLab Collaborative Data Science Platform." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:description ;
+        sh:name "description" ;
+        sh:description "Attribute mapped from DuckDB column 'projects.description' (TEXT) in SDSC RenkuLab Collaborative Data Science Platform." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:createdBy ;
+        sh:name "created by" ;
+        sh:description "user UUID (DuckDB column 'projects.created_by', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:creationDate ;
+        sh:name "creation date" ;
+        sh:description "Attribute mapped from DuckDB column 'projects.creation_date' (TIMESTAMP) in SDSC RenkuLab Collaborative Data Science Platform." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:raw ;
+        sh:name "raw" ;
+        sh:description "Attribute mapped from DuckDB column 'projects.raw' (JSON) in SDSC RenkuLab Collaborative Data Science Platform." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:ingestedAt ;
+        sh:name "ingested at" ;
+        sh:description "Attribute mapped from DuckDB column 'projects.ingested_at' (TIMESTAMP) in SDSC RenkuLab Collaborative Data Science Platform." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:groupId ;
+        sh:name "group id" ;
+        sh:description "ULID (DuckDB column 'groups.group_id', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:groupCreator ;
+        sh:name "group creator" ;
+        sh:description "RenkuLab user who created the group." ;
+        sh:class renku:User
+    ] ;
+    sh:property [
+        sh:path renku:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in SDSC RenkuLab Collaborative Data Science Platform." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+renku:UserShape
+    a sh:NodeShape ;
+    sh:targetClass renku:User ;
+    sh:closed false ;
+    rdfs:label "User Shape"@en ;
+    rdfs:comment "Open SHACL shape validating User nodes in SDSC RenkuLab Collaborative Data Science Platform."@en ;
+    sh:property [
+        sh:path renku:slug ;
+        sh:name "slug" ;
+        sh:description "Attribute mapped from DuckDB column 'projects.slug' (TEXT) in SDSC RenkuLab Collaborative Data Science Platform." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:path ;
+        sh:name "path" ;
+        sh:description "full namespace + slug path (DuckDB column 'projects.path', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:raw ;
+        sh:name "raw" ;
+        sh:description "Attribute mapped from DuckDB column 'projects.raw' (JSON) in SDSC RenkuLab Collaborative Data Science Platform." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:ingestedAt ;
+        sh:name "ingested at" ;
+        sh:description "Attribute mapped from DuckDB column 'projects.ingested_at' (TIMESTAMP) in SDSC RenkuLab Collaborative Data Science Platform." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:userId ;
+        sh:name "user id" ;
+        sh:description "UUID (DuckDB column 'users.user_id', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:firstName ;
+        sh:name "first name" ;
+        sh:description "Attribute mapped from DuckDB column 'users.first_name' (TEXT) in SDSC RenkuLab Collaborative Data Science Platform." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:lastName ;
+        sh:name "last name" ;
+        sh:description "Attribute mapped from DuckDB column 'users.last_name' (TEXT) in SDSC RenkuLab Collaborative Data Science Platform." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in SDSC RenkuLab Collaborative Data Science Platform." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+renku:DataConnectorShape
+    a sh:NodeShape ;
+    sh:targetClass renku:DataConnector ;
+    sh:closed false ;
+    rdfs:label "Data Connector Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Data Connector nodes in SDSC RenkuLab Collaborative Data Science Platform."@en ;
+    sh:property [
+        sh:path renku:slug ;
+        sh:name "slug" ;
+        sh:description "Attribute mapped from DuckDB column 'projects.slug' (TEXT) in SDSC RenkuLab Collaborative Data Science Platform." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:name ;
+        sh:name "name" ;
+        sh:description "Attribute mapped from DuckDB column 'projects.name' (TEXT) in SDSC RenkuLab Collaborative Data Science Platform." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:namespace ;
+        sh:name "namespace" ;
+        sh:description "\"user.name\" or \"group/project\" (DuckDB column 'projects.namespace', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:path ;
+        sh:name "path" ;
+        sh:description "full namespace + slug path (DuckDB column 'projects.path', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:description ;
+        sh:name "description" ;
+        sh:description "Attribute mapped from DuckDB column 'projects.description' (TEXT) in SDSC RenkuLab Collaborative Data Science Platform." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:visibility ;
+        sh:name "visibility" ;
+        sh:description "public | private | internal (DuckDB column 'projects.visibility', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:keywordsJson ;
+        sh:name "keywords json" ;
+        sh:description "Attribute mapped from DuckDB column 'projects.keywords_json' (JSON) in SDSC RenkuLab Collaborative Data Science Platform." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:createdBy ;
+        sh:name "created by" ;
+        sh:description "user UUID (DuckDB column 'projects.created_by', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:creationDate ;
+        sh:name "creation date" ;
+        sh:description "Attribute mapped from DuckDB column 'projects.creation_date' (TIMESTAMP) in SDSC RenkuLab Collaborative Data Science Platform." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:raw ;
+        sh:name "raw" ;
+        sh:description "Attribute mapped from DuckDB column 'projects.raw' (JSON) in SDSC RenkuLab Collaborative Data Science Platform." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:ingestedAt ;
+        sh:name "ingested at" ;
+        sh:description "Attribute mapped from DuckDB column 'projects.ingested_at' (TIMESTAMP) in SDSC RenkuLab Collaborative Data Science Platform." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:dataConnectorId ;
+        sh:name "data connector id" ;
+        sh:description "ULID (DuckDB column 'data_connectors.data_connector_id', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:storageType ;
+        sh:name "storage type" ;
+        sh:description "s3 | switchDrive | polybox | doi | ... (DuckDB column 'data_connectors.storage_type', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:storageProvider ;
+        sh:name "storage provider" ;
+        sh:description "e.g. envidat_v1, shared (DuckDB column 'data_connectors.storage_provider', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:sourcePath ;
+        sh:name "source path" ;
+        sh:description "Attribute mapped from DuckDB column 'data_connectors.source_path' (TEXT) in SDSC RenkuLab Collaborative Data Science Platform." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:targetPath ;
+        sh:name "target path" ;
+        sh:description "Attribute mapped from DuckDB column 'data_connectors.target_path' (TEXT) in SDSC RenkuLab Collaborative Data Science Platform." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:readonly ;
+        sh:name "readonly" ;
+        sh:description "Attribute mapped from DuckDB column 'data_connectors.readonly' (BOOLEAN) in SDSC RenkuLab Collaborative Data Science Platform." ;
+        sh:datatype xsd:boolean ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:connectorCreator ;
+        sh:name "connector creator" ;
+        sh:description "RenkuLab user who configured the data connector." ;
+        sh:class renku:User
+    ] ;
+    sh:property [
+        sh:path renku:connectorVisibility ;
+        sh:name "connector visibility" ;
+        sh:description "Enumerated visibility level of the data connector." ;
+        sh:class renku:RenkuVisibilityEnumeration
+    ] ;
+    sh:property [
+        sh:path renku:storageBackendKind ;
+        sh:name "storage backend kind" ;
+        sh:description "Enumerated storage protocol of the RenkuLab data connector." ;
+        sh:class renku:ConnectorStorageTypeEnumeration
+    ] ;
+    sh:property [
+        sh:path renku:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in SDSC RenkuLab Collaborative Data Science Platform." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+renku:GroupMemberShape
+    a sh:NodeShape ;
+    sh:targetClass renku:GroupMember ;
+    sh:closed false ;
+    rdfs:label "Group Member Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Group Member nodes in SDSC RenkuLab Collaborative Data Science Platform."@en ;
+    sh:property [
+        sh:path renku:groupId ;
+        sh:name "group id" ;
+        sh:description "ULID (DuckDB column 'groups.group_id', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:userId ;
+        sh:name "user id" ;
+        sh:description "UUID (DuckDB column 'users.user_id', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:role ;
+        sh:name "role" ;
+        sh:description "owner | editor | viewer (DuckDB column 'group_members.role', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:memberGroup ;
+        sh:name "member group" ;
+        sh:description "Group in a group-membership relation." ;
+        sh:class renku:Group
+    ] ;
+    sh:property [
+        sh:path renku:groupUser ;
+        sh:name "group user" ;
+        sh:description "User holding membership in a RenkuLab group." ;
+        sh:class renku:User
+    ] ;
+    sh:property [
+        sh:path renku:groupRoleKind ;
+        sh:name "group role kind" ;
+        sh:description "Enumerated role of the member within the group." ;
+        sh:class renku:RenkuMemberRoleEnumeration
+    ] ;
+    sh:property [
+        sh:path renku:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in SDSC RenkuLab Collaborative Data Science Platform." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+renku:ProjectMemberShape
+    a sh:NodeShape ;
+    sh:targetClass renku:ProjectMember ;
+    sh:closed false ;
+    rdfs:label "Project Member Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Project Member nodes in SDSC RenkuLab Collaborative Data Science Platform."@en ;
+    sh:property [
+        sh:path renku:projectId ;
+        sh:name "project id" ;
+        sh:description "ULID, e.g. \"01KN1WYG...\" (DuckDB column 'projects.project_id', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:userId ;
+        sh:name "user id" ;
+        sh:description "UUID (DuckDB column 'users.user_id', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:role ;
+        sh:name "role" ;
+        sh:description "owner | editor | viewer (DuckDB column 'group_members.role', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:memberProject ;
+        sh:name "member project" ;
+        sh:description "Project in a project-membership relation." ;
+        sh:class renku:Project
+    ] ;
+    sh:property [
+        sh:path renku:projectUser ;
+        sh:name "project user" ;
+        sh:description "User holding membership in a RenkuLab project." ;
+        sh:class renku:User
+    ] ;
+    sh:property [
+        sh:path renku:projectRoleKind ;
+        sh:name "project role kind" ;
+        sh:description "Enumerated role of the member within the project." ;
+        sh:class renku:RenkuMemberRoleEnumeration
+    ] ;
+    sh:property [
+        sh:path renku:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in SDSC RenkuLab Collaborative Data Science Platform." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+renku:ChunkShape
+    a sh:NodeShape ;
+    sh:targetClass renku:Chunk ;
+    sh:closed false ;
+    rdfs:label "Chunk Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Chunk nodes in SDSC RenkuLab Collaborative Data Science Platform."@en ;
+    sh:property [
+        sh:path renku:chunkId ;
+        sh:name "chunk id" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.chunk_id' (TEXT) in SDSC RenkuLab Collaborative Data Science Platform." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:entityType ;
+        sh:name "entity type" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.entity_type' (TEXT) in SDSC RenkuLab Collaborative Data Science Platform." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:entityId ;
+        sh:name "entity id" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.entity_id' (TEXT) in SDSC RenkuLab Collaborative Data Science Platform." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:chunkIndex ;
+        sh:name "chunk index" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.chunk_index' (INTEGER) in SDSC RenkuLab Collaborative Data Science Platform." ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:text ;
+        sh:name "text" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.text' (TEXT) in SDSC RenkuLab Collaborative Data Science Platform." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:tokenCount ;
+        sh:name "token count" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.token_count' (INTEGER) in SDSC RenkuLab Collaborative Data Science Platform." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:vectorId ;
+        sh:name "vector id" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.vector_id' (TEXT) in SDSC RenkuLab Collaborative Data Science Platform." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:embeddedAt ;
+        sh:name "embedded at" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.embedded_at' (TIMESTAMP) in SDSC RenkuLab Collaborative Data Science Platform." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path renku:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in SDSC RenkuLab Collaborative Data Science Platform." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .

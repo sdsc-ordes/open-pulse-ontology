@@ -1,0 +1,56 @@
+@prefix cordis: <https://openpulse.science/ontology/platforms/cordis#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — EU CORDIS (EURIO Knowledge Graph)
+# ---------------------------------------------------------
+
+schema:Enumeration a rdfs:Class ; skos:prefLabel "Enumeration"@en ; skos:definition "A type that defines a set of discrete values."@en .
+
+# Enumeration Classes
+cordis:FrameworkProgrammeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "EU Framework Programme Enumeration"@en ;
+    skos:definition "Major European Union research and innovation funding framework programmes in CORDIS."@en .
+
+cordis:ParticipantRoleEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "CORDIS Participant Role Enumeration"@en ;
+    skos:definition "Participation roles played by organizations in a CORDIS-funded consortium."@en .
+
+# Enumeration Instances
+cordis:HorizonEuropeProgramme a cordis:FrameworkProgrammeEnumeration ;
+    skos:prefLabel "Horizon Europe"@en ;
+    skos:definition "EU Research and Innovation Framework Programme (2021-2027)."@en .
+
+cordis:Horizon2020Programme a cordis:FrameworkProgrammeEnumeration ;
+    skos:prefLabel "Horizon 2020"@en ;
+    skos:definition "EU Eighth Framework Programme for Research and Innovation (2014-2020)."@en .
+
+cordis:FP7Programme a cordis:FrameworkProgrammeEnumeration ;
+    skos:prefLabel "FP7"@en ;
+    skos:definition "Seventh Framework Programme for Research and Technological Development (2007-2013)."@en .
+
+cordis:FP6Programme a cordis:FrameworkProgrammeEnumeration ;
+    skos:prefLabel "FP6"@en ;
+    skos:definition "Sixth Framework Programme (2002-2006)."@en .
+
+cordis:CoordinatorRole a cordis:ParticipantRoleEnumeration ;
+    skos:prefLabel "Coordinator"@en ;
+    skos:definition "Lead coordinating organization of the project consortium."@en .
+
+cordis:ParticipantRole a cordis:ParticipantRoleEnumeration ;
+    skos:prefLabel "Participant"@en ;
+    skos:definition "Beneficiary member organization of the consortium."@en .
+
+cordis:AssociatedPartnerRole a cordis:ParticipantRoleEnumeration ;
+    skos:prefLabel "Associated Partner"@en ;
+    skos:definition "Partner participating without direct EU budget contribution."@en .
+
+cordis:ThirdPartyRole a cordis:ParticipantRoleEnumeration ;
+    skos:prefLabel "Third Party"@en ;
+    skos:definition "Linked third party contributing resources to a beneficiary."@en .

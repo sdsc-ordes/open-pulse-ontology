@@ -1,0 +1,381 @@
+@prefix gha: <https://openpulse.science/ontology/platforms/gharchive#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — GH Archive Public GitHub Event Stream
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/gharchive#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - GH Archive Public GitHub Event Stream" ;
+    dct:abstract "Platform ontology for GH Archive public GitHub timeline snapshots: PROV-modeled activity events across all 16 GitHub event types, actors (users, bots, organizations), repositories, pull requests, issues, commits, and releases." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://www.gharchive.org/>, <https://w3id.org/rete/gharchive#>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# Classes
+gha:Event a rdfs:Class, owl:Class ;
+    skos:prefLabel "GitHub Timeline Event"@en ;
+    skos:definition "A public GitHub event recorded in GH Archive, modeled as a PROV activity."@en ;
+    rdfs:subClassOf prov:Activity .
+
+gha:PushEvent a rdfs:Class, owl:Class ;
+    skos:prefLabel "Push Event"@en ;
+    skos:definition "Git ref push activity on a public GitHub repository."@en ;
+    rdfs:subClassOf gha:Event, prov:Activity .
+
+gha:PullRequestEvent a rdfs:Class, owl:Class ;
+    skos:prefLabel "Pull Request Event"@en ;
+    skos:definition "Lifecycle activity on a GitHub pull request (opened, closed, merged, synchronize)."@en ;
+    rdfs:subClassOf gha:Event, prov:Activity .
+
+gha:IssuesEvent a rdfs:Class, owl:Class ;
+    skos:prefLabel "Issues Event"@en ;
+    skos:definition "Lifecycle activity on a GitHub issue."@en ;
+    rdfs:subClassOf gha:Event, prov:Activity .
+
+gha:IssueCommentEvent a rdfs:Class, owl:Class ;
+    skos:prefLabel "Issue Comment Event"@en ;
+    skos:definition "Comment posted on an issue or pull request."@en ;
+    rdfs:subClassOf gha:Event, prov:Activity .
+
+gha:WatchEvent a rdfs:Class, owl:Class ;
+    skos:prefLabel "Watch / Star Event"@en ;
+    skos:definition "User starring a GitHub repository."@en ;
+    rdfs:subClassOf gha:Event, prov:Activity .
+
+gha:ForkEvent a rdfs:Class, owl:Class ;
+    skos:prefLabel "Fork Event"@en ;
+    skos:definition "Creation of a repository fork."@en ;
+    rdfs:subClassOf gha:Event, prov:Activity .
+
+gha:CreateEvent a rdfs:Class, owl:Class ;
+    skos:prefLabel "Create Event"@en ;
+    skos:definition "Creation of a repository, branch, or tag ref."@en ;
+    rdfs:subClassOf gha:Event, prov:Activity .
+
+gha:DeleteEvent a rdfs:Class, owl:Class ;
+    skos:prefLabel "Delete Event"@en ;
+    skos:definition "Deletion of a branch or tag ref."@en ;
+    rdfs:subClassOf gha:Event, prov:Activity .
+
+gha:ReleaseEvent a rdfs:Class, owl:Class ;
+    skos:prefLabel "Release Event"@en ;
+    skos:definition "Publication or edit of a GitHub release."@en ;
+    rdfs:subClassOf gha:Event, prov:Activity .
+
+gha:PullRequestReviewEvent a rdfs:Class, owl:Class ;
+    skos:prefLabel "Pull Request Review Event"@en ;
+    skos:definition "Submission of a pull-request code review."@en ;
+    rdfs:subClassOf gha:Event, prov:Activity .
+
+gha:PullRequestReviewCommentEvent a rdfs:Class, owl:Class ;
+    skos:prefLabel "Pull Request Review Comment Event"@en ;
+    skos:definition "Inline diff comment on a pull request review."@en ;
+    rdfs:subClassOf gha:Event, prov:Activity .
+
+gha:MemberEvent a rdfs:Class, owl:Class ;
+    skos:prefLabel "Member Event"@en ;
+    skos:definition "Collaborator membership change on a repository."@en ;
+    rdfs:subClassOf gha:Event, prov:Activity .
+
+gha:CommitCommentEvent a rdfs:Class, owl:Class ;
+    skos:prefLabel "Commit Comment Event"@en ;
+    skos:definition "Comment posted directly on a commit."@en ;
+    rdfs:subClassOf gha:Event, prov:Activity .
+
+gha:PublicEvent a rdfs:Class, owl:Class ;
+    skos:prefLabel "Public Event"@en ;
+    skos:definition "Transition of a repository from private to public visibility."@en ;
+    rdfs:subClassOf gha:Event, prov:Activity .
+
+gha:GollumEvent a rdfs:Class, owl:Class ;
+    skos:prefLabel "Wiki (Gollum) Event"@en ;
+    skos:definition "Creation or update of a GitHub Wiki page."@en ;
+    rdfs:subClassOf gha:Event, prov:Activity .
+
+gha:DiscussionEvent a rdfs:Class, owl:Class ;
+    skos:prefLabel "Discussion Event"@en ;
+    skos:definition "Activity on a GitHub Discussions thread."@en ;
+    rdfs:subClassOf gha:Event, prov:Activity .
+
+gha:User a rdfs:Class, owl:Class ;
+    skos:prefLabel "GitHub User"@en ;
+    skos:definition "GitHub user actor appearing in the public event stream."@en ;
+    rdfs:subClassOf schema:Person, prov:Agent .
+
+gha:Bot a rdfs:Class, owl:Class ;
+    skos:prefLabel "GitHub Bot"@en ;
+    skos:definition "Automated bot account acting on GitHub repositories."@en ;
+    rdfs:subClassOf gha:User, prov:SoftwareAgent .
+
+gha:Organization a rdfs:Class, owl:Class ;
+    skos:prefLabel "GitHub Organization"@en ;
+    skos:definition "GitHub organization owning repositories in the event stream."@en ;
+    rdfs:subClassOf org:Organization, prov:Agent .
+
+gha:Repository a rdfs:Class, owl:Class ;
+    skos:prefLabel "GitHub Repository"@en ;
+    skos:definition "GitHub source-code repository targeted by timeline events."@en ;
+    rdfs:subClassOf schema:SoftwareSourceCode .
+
+gha:PullRequest a rdfs:Class, owl:Class ;
+    skos:prefLabel "Pull Request"@en ;
+    skos:definition "GitHub pull request observed in timeline events."@en ;
+    rdfs:subClassOf schema:CreativeWork .
+
+gha:Issue a rdfs:Class, owl:Class ;
+    skos:prefLabel "Issue"@en ;
+    skos:definition "GitHub issue observed in timeline events."@en ;
+    rdfs:subClassOf schema:CreativeWork .
+
+gha:Commit a rdfs:Class, owl:Class ;
+    skos:prefLabel "Git Commit"@en ;
+    skos:definition "Git commit referenced in push or comment events."@en ;
+    rdfs:subClassOf schema:CreativeWork .
+
+gha:Release a rdfs:Class, owl:Class ;
+    skos:prefLabel "GitHub Release"@en ;
+    skos:definition "Tagged software release published on GitHub."@en ;
+    rdfs:subClassOf schema:CreativeWork .
+
+# Properties
+gha:eventId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "event ID"@en ;
+    skos:definition "Unique numeric identifier of the GH Archive event."@en ;
+    rdfs:domain gha:Event ;
+    rdfs:range xsd:string .
+
+gha:atTime a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "at time"@en ;
+    skos:definition "UTC timestamp when the GitHub event occurred."@en ;
+    rdfs:domain gha:Event ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf prov:atTime .
+
+gha:actor a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "actor"@en ;
+    skos:definition "GitHub user or bot that triggered the event."@en ;
+    rdfs:domain gha:Event ;
+    rdfs:range gha:User ;
+    rdfs:subPropertyOf prov:wasAssociatedWith .
+
+gha:repo a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "repository"@en ;
+    skos:definition "Repository in which the event occurred."@en ;
+    rdfs:domain gha:Event ;
+    rdfs:range gha:Repository .
+
+gha:action a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "payload action"@en ;
+    skos:definition "Action verb carried in the event payload (opened, closed, published, created, started)."@en ;
+    rdfs:domain gha:Event ;
+    rdfs:range xsd:string .
+
+gha:ref a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "git ref"@en ;
+    skos:definition "Git ref name affected by a push, create, or delete event."@en ;
+    rdfs:domain gha:Event ;
+    rdfs:range xsd:string .
+
+gha:pullRequest a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "pull request"@en ;
+    skos:definition "Pull request targeted by the event."@en ;
+    rdfs:domain gha:Event ;
+    rdfs:range gha:PullRequest .
+
+gha:issue a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "issue"@en ;
+    skos:definition "Issue targeted by the event."@en ;
+    rdfs:domain gha:Event ;
+    rdfs:range gha:Issue .
+
+gha:release a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "release"@en ;
+    skos:definition "Release targeted by the event."@en ;
+    rdfs:domain gha:Event ;
+    rdfs:range gha:Release .
+
+gha:commit a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "contains commit"@en ;
+    skos:definition "Links a push event to a commit included in the push."@en ;
+    rdfs:domain gha:PushEvent ;
+    rdfs:range gha:Commit .
+
+gha:inOrg a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "in organization"@en ;
+    skos:definition "Organization owning the repository."@en ;
+    rdfs:domain gha:Repository ;
+    rdfs:range gha:Organization ;
+    rdfs:subPropertyOf pulse:ownedBy .
+
+gha:forkOf a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "fork of"@en ;
+    skos:definition "Upstream repository from which this repository was forked."@en ;
+    rdfs:domain gha:Repository ;
+    rdfs:range gha:Repository ;
+    rdfs:subPropertyOf pulse:isForkOf .
+
+gha:stars a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "observed stars"@en ;
+    skos:definition "Stargazer count observed in an event payload snapshot."@en ;
+    rdfs:domain gha:Repository ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf pulse:repositoryStars .
+
+gha:forks a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "observed forks"@en ;
+    skos:definition "Fork count observed in an event payload snapshot."@en ;
+    rdfs:domain gha:Repository ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf pulse:repositoryForks .
+
+gha:openIssues a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "observed open issues"@en ;
+    skos:definition "Open issue count observed in an event payload snapshot."@en ;
+    rdfs:domain gha:Repository ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf pulse:openIssueCount .
+
+gha:sizeKB a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "size in KB"@en ;
+    skos:definition "Repository size in kilobytes observed in payload snapshot."@en ;
+    rdfs:domain gha:Repository ;
+    rdfs:range xsd:integer .
+
+gha:pushedAt a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "pushed at"@en ;
+    skos:definition "Last push timestamp observed on the repository."@en ;
+    rdfs:domain gha:Repository ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf pulse:pushedDate .
+
+gha:isFork a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "is fork"@en ;
+    skos:definition "Whether the repository is a fork."@en ;
+    rdfs:domain gha:Repository ;
+    rdfs:range xsd:boolean .
+
+gha:archived a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "archived"@en ;
+    skos:definition "Whether the repository is archived."@en ;
+    rdfs:domain gha:Repository ;
+    rdfs:range xsd:boolean ;
+    rdfs:subPropertyOf pulse:archived .
+
+gha:defaultBranch a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "default branch"@en ;
+    skos:definition "Name of the default git branch."@en ;
+    rdfs:domain gha:Repository ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf pulse:defaultBranch .
+
+gha:starred a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "starred repository"@en ;
+    skos:definition "Records that a user starred a repository."@en ;
+    rdfs:domain gha:User ;
+    rdfs:range gha:Repository .
+
+gha:forked a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "forked repository"@en ;
+    skos:definition "Records that a user forked a repository."@en ;
+    rdfs:domain gha:User ;
+    rdfs:range gha:Repository .
+
+gha:pushedTo a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "pushed to repository"@en ;
+    skos:definition "Records that a user pushed commits to a repository."@en ;
+    rdfs:domain gha:User ;
+    rdfs:range gha:Repository .
+
+gha:login a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "GitHub login"@en ;
+    skos:definition "GitHub account handle of the user or organization."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf pulse:platformUsername .
+
+gha:inRepo a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "in repository"@en ;
+    skos:definition "Repository to which a PR, issue, commit, or release belongs."@en ;
+    rdfs:range gha:Repository .
+
+gha:author a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "authored by"@en ;
+    skos:definition "User who authored the pull request, issue, or release."@en ;
+    rdfs:range gha:User ;
+    rdfs:subPropertyOf schema:author .
+
+gha:merged a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "merged"@en ;
+    skos:definition "Whether the pull request was merged."@en ;
+    rdfs:domain gha:PullRequest ;
+    rdfs:range xsd:boolean .
+
+gha:mergedBy a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "merged by"@en ;
+    skos:definition "User who merged the pull request."@en ;
+    rdfs:domain gha:PullRequest ;
+    rdfs:range gha:User .
+
+gha:additions a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "added lines"@en ;
+    skos:definition "Lines of code added in the pull request."@en ;
+    rdfs:domain gha:PullRequest ;
+    rdfs:range xsd:integer .
+
+gha:deletions a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "deleted lines"@en ;
+    skos:definition "Lines of code deleted in the pull request."@en ;
+    rdfs:domain gha:PullRequest ;
+    rdfs:range xsd:integer .
+
+gha:changedFiles a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "changed files"@en ;
+    skos:definition "Number of files modified in the pull request."@en ;
+    rdfs:domain gha:PullRequest ;
+    rdfs:range xsd:integer .
+
+gha:label a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "issue label"@en ;
+    skos:definition "Label string attached to an issue or pull request."@en ;
+    rdfs:domain gha:Issue ;
+    rdfs:range xsd:string .
+
+gha:authorName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "commit author name"@en ;
+    skos:definition "Git commit author display name (emails are omitted for privacy)."@en ;
+    rdfs:domain gha:Commit ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf pulse:gitAuthorName .
+
+gha:commitSha a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "commit SHA"@en ;
+    skos:definition "40-character hexadecimal Git commit SHA."@en ;
+    rdfs:domain gha:Commit ;
+    rdfs:range xsd:string .
+
+gha:tag a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "release tag"@en ;
+    skos:definition "Git tag name associated with a GitHub release."@en ;
+    rdfs:domain gha:Release ;
+    rdfs:range xsd:string .
+
+gha:refType a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "ref type"@en ;
+    skos:definition "Kind of Git reference created or deleted in the event."@en ;
+    rdfs:domain gha:Event ;
+    rdfs:range gha:GitRefTypeEnumeration .
+
+gha:platformRecordId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "platform record identifier"@en ;
+    skos:definition "Platform-scoped identifier or canonical URI key of a record in GH Archive Public GitHub Event Stream."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:identifier .

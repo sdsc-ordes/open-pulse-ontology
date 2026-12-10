@@ -1,0 +1,68 @@
+@prefix bsl: <https://openpulse.science/ontology/platforms/biosyslit#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — BioSysLit (Biodiversity Literature Repository)
+# ---------------------------------------------------------
+
+schema:Enumeration a rdfs:Class ; skos:prefLabel "Enumeration"@en ; skos:definition "A type that defines a set of discrete values."@en .
+
+# Enumeration Classes
+bsl:BiodiversityRecordTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Biodiversity Record Type Enumeration"@en ;
+    skos:definition "Resource categories published in the Biodiversity Literature Repository."@en .
+
+bsl:TaxonomicRankEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Taxonomic Rank Enumeration"@en ;
+    skos:definition "Darwin Core biological ranks indexed on BioSysLit taxonomic treatments."@en .
+
+# Enumeration Instances
+bsl:TaxonomicTreatmentType a bsl:BiodiversityRecordTypeEnumeration ;
+    skos:prefLabel "Taxonomic Treatment"@en ;
+    skos:definition "An individual taxonomic treatment extracted from a biodiversity publication."@en .
+
+bsl:PublicationArticleType a bsl:BiodiversityRecordTypeEnumeration ;
+    skos:prefLabel "Journal Article"@en ;
+    skos:definition "A peer-reviewed biodiversity article."@en .
+
+bsl:FigureIllustrationType a bsl:BiodiversityRecordTypeEnumeration ;
+    skos:prefLabel "Figure / Illustration"@en ;
+    skos:definition "A taxonomic plate, figure, or specimen illustration."@en .
+
+bsl:DatasetDepositType a bsl:BiodiversityRecordTypeEnumeration ;
+    skos:prefLabel "Biodiversity Dataset"@en ;
+    skos:definition "A supplementary biodiversity or occurrence dataset."@en .
+
+bsl:KingdomRank a bsl:TaxonomicRankEnumeration ;
+    skos:prefLabel "Kingdom"@en ;
+    skos:definition "Kingdom taxonomic rank."@en .
+
+bsl:PhylumRank a bsl:TaxonomicRankEnumeration ;
+    skos:prefLabel "Phylum"@en ;
+    skos:definition "Phylum taxonomic rank."@en .
+
+bsl:ClassRank a bsl:TaxonomicRankEnumeration ;
+    skos:prefLabel "Class"@en ;
+    skos:definition "Class taxonomic rank."@en .
+
+bsl:OrderRank a bsl:TaxonomicRankEnumeration ;
+    skos:prefLabel "Order"@en ;
+    skos:definition "Order taxonomic rank."@en .
+
+bsl:FamilyRank a bsl:TaxonomicRankEnumeration ;
+    skos:prefLabel "Family"@en ;
+    skos:definition "Family taxonomic rank."@en .
+
+bsl:GenusRank a bsl:TaxonomicRankEnumeration ;
+    skos:prefLabel "Genus"@en ;
+    skos:definition "Genus taxonomic rank."@en .
+
+bsl:SpeciesRank a bsl:TaxonomicRankEnumeration ;
+    skos:prefLabel "Species"@en ;
+    skos:definition "Species taxonomic rank."@en .

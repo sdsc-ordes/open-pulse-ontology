@@ -1,0 +1,52 @@
+@prefix ror: <https://openpulse.science/ontology/platforms/ror#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — Research Organization Registry (ROR)
+# ---------------------------------------------------------
+
+schema:Enumeration a rdfs:Class ; skos:prefLabel "Enumeration"@en ; skos:definition "A type that defines a set of discrete values."@en .
+
+# Enumeration Classes
+ror:RorStatusEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "ROR Organization Status Enumeration"@en ;
+    skos:definition "Lifecycle statuses of organization records in ROR schema v2."@en .
+
+ror:RorScopeModeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "ROR Index Scope Mode Enumeration"@en ;
+    skos:definition "Geographic retrieval scopes indexed in Open Pulse's ROR store."@en .
+
+# Enumeration Instances
+ror:ActiveOrgStatus a ror:RorStatusEnumeration ;
+    skos:prefLabel "active"@en ;
+    skos:definition "Actively operating organization."@en .
+
+ror:InactiveOrgStatus a ror:RorStatusEnumeration ;
+    skos:prefLabel "inactive"@en ;
+    skos:definition "Organization that has ceased operation."@en .
+
+ror:WithdrawnOrgStatus a ror:RorStatusEnumeration ;
+    skos:prefLabel "withdrawn"@en ;
+    skos:definition "Record withdrawn or merged into a successor ROR ID."@en .
+
+ror:EpflEthzScopeMode a ror:RorScopeModeEnumeration ;
+    skos:prefLabel "epfl_ethz"@en ;
+    skos:definition "EPFL, ETH Zurich, and ETH Domain research units."@en .
+
+ror:SwitzerlandScopeMode a ror:RorScopeModeEnumeration ;
+    skos:prefLabel "switzerland"@en ;
+    skos:definition "Organizations located in Switzerland (CH)."@en .
+
+ror:EuropeScopeMode a ror:RorScopeModeEnumeration ;
+    skos:prefLabel "europe"@en ;
+    skos:definition "Organizations located in European countries."@en .
+
+ror:WorldwideScopeMode a ror:RorScopeModeEnumeration ;
+    skos:prefLabel "worldwide"@en ;
+    skos:definition "Complete global ROR dump."@en .

@@ -1,0 +1,55 @@
+@prefix dblp: <https://openpulse.science/ontology/platforms/dblp#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — DBLP Computer Science Bibliography
+# ---------------------------------------------------------
+
+schema:Enumeration a rdfs:Class ; skos:prefLabel "Enumeration"@en ; skos:definition "A type that defines a set of discrete values."@en .
+
+# Enumeration Classes
+dblp:DblpRecordTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "DBLP Record Type Enumeration"@en ;
+    skos:definition "XML element types classifying bibliographic records in the DBLP dump."@en .
+
+# Enumeration Instances
+dblp:ArticleRecord a dblp:DblpRecordTypeEnumeration ;
+    skos:prefLabel "article"@en ;
+    skos:definition "A journal or periodical article."@en .
+
+dblp:InproceedingsRecord a dblp:DblpRecordTypeEnumeration ;
+    skos:prefLabel "inproceedings"@en ;
+    skos:definition "A conference or workshop proceedings paper."@en .
+
+dblp:ProceedingsRecord a dblp:DblpRecordTypeEnumeration ;
+    skos:prefLabel "proceedings"@en ;
+    skos:definition "An edited conference proceedings volume."@en .
+
+dblp:BookRecord a dblp:DblpRecordTypeEnumeration ;
+    skos:prefLabel "book"@en ;
+    skos:definition "An authored or edited book."@en .
+
+dblp:IncollectionRecord a dblp:DblpRecordTypeEnumeration ;
+    skos:prefLabel "incollection"@en ;
+    skos:definition "A chapter or part in a book collection."@en .
+
+dblp:PhdthesisRecord a dblp:DblpRecordTypeEnumeration ;
+    skos:prefLabel "phdthesis"@en ;
+    skos:definition "A doctoral dissertation."@en .
+
+dblp:MastersthesisRecord a dblp:DblpRecordTypeEnumeration ;
+    skos:prefLabel "mastersthesis"@en ;
+    skos:definition "A master's thesis."@en .
+
+dblp:InformalRecord a dblp:DblpRecordTypeEnumeration ;
+    skos:prefLabel "informal"@en ;
+    skos:definition "An informal publication, preprint (CoRR/arXiv), or technical report."@en .
+
+dblp:DataRecord a dblp:DblpRecordTypeEnumeration ;
+    skos:prefLabel "data"@en ;
+    skos:definition "A research dataset or software artifact indexed by DBLP."@en .

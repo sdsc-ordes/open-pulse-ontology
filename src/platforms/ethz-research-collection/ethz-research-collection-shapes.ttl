@@ -1,0 +1,4994 @@
+@prefix ethz: <https://openpulse.science/ontology/platforms/ethz-research-collection#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — ETH Zurich Research Collection
+# ---------------------------------------------------------
+
+ethz:BookChapterShape
+    a sh:NodeShape ;
+    sh:targetClass ethz:BookChapter ;
+    sh:closed false ;
+    rdfs:label "Book Chapter Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Book Chapter nodes in ETH Zurich Research Collection."@en ;
+    sh:property [
+        sh:path ethz:affiliation ;
+        sh:name "ETH affiliation unit" ;
+        sh:description "Eth affiliation unit property in ETH Zurich Research Collection." ;
+        sh:class ethz:OrgUnit
+    ] ;
+    sh:property [
+        sh:path ethz:creator ;
+        sh:name "creator / author" ;
+        sh:description "Creator / author property in ETH Zurich Research Collection." ;
+        sh:class ethz:Person
+    ] ;
+    sh:property [
+        sh:path ethz:doi ;
+        sh:name "DOI" ;
+        sh:description "Doi property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:editor ;
+        sh:name "editor" ;
+        sh:description "Editor property in ETH Zurich Research Collection." ;
+        sh:class ethz:Person
+    ] ;
+    sh:property [
+        sh:path ethz:funding ;
+        sh:name "funded by grant" ;
+        sh:description "Funded by grant property in ETH Zurich Research Collection." ;
+        sh:class ethz:Grant
+    ] ;
+    sh:property [
+        sh:path ethz:handle ;
+        sh:name "Handle" ;
+        sh:description "Handle property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:hasFile ;
+        sh:name "has file" ;
+        sh:description "Has file property in ETH Zurich Research Collection." ;
+        sh:class ethz:File
+    ] ;
+    sh:property [
+        sh:path ethz:journal ;
+        sh:name "published in journal/serial" ;
+        sh:description "Published in journal/serial property in ETH Zurich Research Collection." ;
+        sh:class ethz:Journal
+    ] ;
+    sh:property [
+        sh:path ethz:relatedEntity ;
+        sh:name "related DSpace entity" ;
+        sh:description "Super-property of the specific DSpace relationships (version chains, citations, parts, supplements, research-data links)." ;
+        sh:class ethz:Entity
+    ] ;
+    sh:property [
+        sh:path ethz:supervisor ;
+        sh:name "supervisor" ;
+        sh:description "Supervisor property in ETH Zurich Research Collection." ;
+        sh:class ethz:Person
+    ] ;
+    sh:property [
+        sh:path ethz:subOrganizationOf ;
+        sh:name "sub organization of" ;
+        sh:description "Sub organization of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:arxiv ;
+        sh:name "arXiv id" ;
+        sh:description "Arxiv id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:cites ;
+        sh:name "cites" ;
+        sh:description "Cites property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:ddc ;
+        sh:name "Dewey Decimal code" ;
+        sh:description "Dewey decimal code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:hasPart ;
+        sh:name "has part" ;
+        sh:description "Has part property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isCitedBy ;
+        sh:name "is cited by" ;
+        sh:description "Is cited by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isNewVersionOf ;
+        sh:name "is new version of" ;
+        sh:description "Is new version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPartOf ;
+        sh:name "is part of (entity)" ;
+        sh:description "Is part of (entity) property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPreviousVersionOf ;
+        sh:name "is previous version of" ;
+        sh:description "Is previous version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isReferencedBy ;
+        sh:name "is referenced by" ;
+        sh:description "Is referenced by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementTo ;
+        sh:name "is supplement to" ;
+        sh:description "Is supplement to property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementedBy ;
+        sh:name "is supplemented by" ;
+        sh:description "Is supplemented by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isbn ;
+        sh:name "ISBN" ;
+        sh:description "Isbn property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:jel ;
+        sh:name "JEL code" ;
+        sh:description "Jel code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:nebis ;
+        sh:name "NEBIS id" ;
+        sh:description "Nebis id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:pmid ;
+        sh:name "PMID" ;
+        sh:description "Pmid property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:references ;
+        sh:name "references" ;
+        sh:description "References property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:scopus ;
+        sh:name "Scopus id" ;
+        sh:description "Scopus id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:wos ;
+        sh:name "Web of Science id" ;
+        sh:description "Web of science id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+ethz:ConferencePaperShape
+    a sh:NodeShape ;
+    sh:targetClass ethz:ConferencePaper ;
+    sh:closed false ;
+    rdfs:label "Conference Paper Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Conference Paper nodes in ETH Zurich Research Collection."@en ;
+    sh:property [
+        sh:path ethz:affiliation ;
+        sh:name "ETH affiliation unit" ;
+        sh:description "Eth affiliation unit property in ETH Zurich Research Collection." ;
+        sh:class ethz:OrgUnit
+    ] ;
+    sh:property [
+        sh:path ethz:creator ;
+        sh:name "creator / author" ;
+        sh:description "Creator / author property in ETH Zurich Research Collection." ;
+        sh:class ethz:Person
+    ] ;
+    sh:property [
+        sh:path ethz:doi ;
+        sh:name "DOI" ;
+        sh:description "Doi property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:editor ;
+        sh:name "editor" ;
+        sh:description "Editor property in ETH Zurich Research Collection." ;
+        sh:class ethz:Person
+    ] ;
+    sh:property [
+        sh:path ethz:funding ;
+        sh:name "funded by grant" ;
+        sh:description "Funded by grant property in ETH Zurich Research Collection." ;
+        sh:class ethz:Grant
+    ] ;
+    sh:property [
+        sh:path ethz:handle ;
+        sh:name "Handle" ;
+        sh:description "Handle property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:hasFile ;
+        sh:name "has file" ;
+        sh:description "Has file property in ETH Zurich Research Collection." ;
+        sh:class ethz:File
+    ] ;
+    sh:property [
+        sh:path ethz:journal ;
+        sh:name "published in journal/serial" ;
+        sh:description "Published in journal/serial property in ETH Zurich Research Collection." ;
+        sh:class ethz:Journal
+    ] ;
+    sh:property [
+        sh:path ethz:relatedEntity ;
+        sh:name "related DSpace entity" ;
+        sh:description "Super-property of the specific DSpace relationships (version chains, citations, parts, supplements, research-data links)." ;
+        sh:class ethz:Entity
+    ] ;
+    sh:property [
+        sh:path ethz:supervisor ;
+        sh:name "supervisor" ;
+        sh:description "Supervisor property in ETH Zurich Research Collection." ;
+        sh:class ethz:Person
+    ] ;
+    sh:property [
+        sh:path ethz:subOrganizationOf ;
+        sh:name "sub organization of" ;
+        sh:description "Sub organization of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:arxiv ;
+        sh:name "arXiv id" ;
+        sh:description "Arxiv id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:cites ;
+        sh:name "cites" ;
+        sh:description "Cites property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:ddc ;
+        sh:name "Dewey Decimal code" ;
+        sh:description "Dewey decimal code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:hasPart ;
+        sh:name "has part" ;
+        sh:description "Has part property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isCitedBy ;
+        sh:name "is cited by" ;
+        sh:description "Is cited by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isNewVersionOf ;
+        sh:name "is new version of" ;
+        sh:description "Is new version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPartOf ;
+        sh:name "is part of (entity)" ;
+        sh:description "Is part of (entity) property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPreviousVersionOf ;
+        sh:name "is previous version of" ;
+        sh:description "Is previous version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isReferencedBy ;
+        sh:name "is referenced by" ;
+        sh:description "Is referenced by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementTo ;
+        sh:name "is supplement to" ;
+        sh:description "Is supplement to property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementedBy ;
+        sh:name "is supplemented by" ;
+        sh:description "Is supplemented by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isbn ;
+        sh:name "ISBN" ;
+        sh:description "Isbn property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:jel ;
+        sh:name "JEL code" ;
+        sh:description "Jel code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:nebis ;
+        sh:name "NEBIS id" ;
+        sh:description "Nebis id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:pmid ;
+        sh:name "PMID" ;
+        sh:description "Pmid property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:references ;
+        sh:name "references" ;
+        sh:description "References property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:scopus ;
+        sh:name "Scopus id" ;
+        sh:description "Scopus id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:wos ;
+        sh:name "Web of Science id" ;
+        sh:description "Web of science id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+ethz:DatasetShape
+    a sh:NodeShape ;
+    sh:targetClass ethz:Dataset ;
+    sh:closed false ;
+    rdfs:label "Dataset Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Dataset nodes in ETH Zurich Research Collection."@en ;
+    sh:property [
+        sh:path ethz:affiliation ;
+        sh:name "ETH affiliation unit" ;
+        sh:description "Eth affiliation unit property in ETH Zurich Research Collection." ;
+        sh:class ethz:OrgUnit
+    ] ;
+    sh:property [
+        sh:path ethz:creator ;
+        sh:name "creator / author" ;
+        sh:description "Creator / author property in ETH Zurich Research Collection." ;
+        sh:class ethz:Person
+    ] ;
+    sh:property [
+        sh:path ethz:doi ;
+        sh:name "DOI" ;
+        sh:description "Doi property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:editor ;
+        sh:name "editor" ;
+        sh:description "Editor property in ETH Zurich Research Collection." ;
+        sh:class ethz:Person
+    ] ;
+    sh:property [
+        sh:path ethz:funding ;
+        sh:name "funded by grant" ;
+        sh:description "Funded by grant property in ETH Zurich Research Collection." ;
+        sh:class ethz:Grant
+    ] ;
+    sh:property [
+        sh:path ethz:handle ;
+        sh:name "Handle" ;
+        sh:description "Handle property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:hasFile ;
+        sh:name "has file" ;
+        sh:description "Has file property in ETH Zurich Research Collection." ;
+        sh:class ethz:File
+    ] ;
+    sh:property [
+        sh:path ethz:journal ;
+        sh:name "published in journal/serial" ;
+        sh:description "Published in journal/serial property in ETH Zurich Research Collection." ;
+        sh:class ethz:Journal
+    ] ;
+    sh:property [
+        sh:path ethz:relatedEntity ;
+        sh:name "related DSpace entity" ;
+        sh:description "Super-property of the specific DSpace relationships (version chains, citations, parts, supplements, research-data links)." ;
+        sh:class ethz:Entity
+    ] ;
+    sh:property [
+        sh:path ethz:supervisor ;
+        sh:name "supervisor" ;
+        sh:description "Supervisor property in ETH Zurich Research Collection." ;
+        sh:class ethz:Person
+    ] ;
+    sh:property [
+        sh:path ethz:subOrganizationOf ;
+        sh:name "sub organization of" ;
+        sh:description "Sub organization of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:arxiv ;
+        sh:name "arXiv id" ;
+        sh:description "Arxiv id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:cites ;
+        sh:name "cites" ;
+        sh:description "Cites property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:ddc ;
+        sh:name "Dewey Decimal code" ;
+        sh:description "Dewey decimal code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:hasPart ;
+        sh:name "has part" ;
+        sh:description "Has part property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isCitedBy ;
+        sh:name "is cited by" ;
+        sh:description "Is cited by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isNewVersionOf ;
+        sh:name "is new version of" ;
+        sh:description "Is new version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPartOf ;
+        sh:name "is part of (entity)" ;
+        sh:description "Is part of (entity) property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPreviousVersionOf ;
+        sh:name "is previous version of" ;
+        sh:description "Is previous version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isReferencedBy ;
+        sh:name "is referenced by" ;
+        sh:description "Is referenced by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementTo ;
+        sh:name "is supplement to" ;
+        sh:description "Is supplement to property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementedBy ;
+        sh:name "is supplemented by" ;
+        sh:description "Is supplemented by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isbn ;
+        sh:name "ISBN" ;
+        sh:description "Isbn property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:jel ;
+        sh:name "JEL code" ;
+        sh:description "Jel code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:nebis ;
+        sh:name "NEBIS id" ;
+        sh:description "Nebis id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:pmid ;
+        sh:name "PMID" ;
+        sh:description "Pmid property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:references ;
+        sh:name "references" ;
+        sh:description "References property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:scopus ;
+        sh:name "Scopus id" ;
+        sh:description "Scopus id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:wos ;
+        sh:name "Web of Science id" ;
+        sh:description "Web of science id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+ethz:DoctoralThesisShape
+    a sh:NodeShape ;
+    sh:targetClass ethz:DoctoralThesis ;
+    sh:closed false ;
+    rdfs:label "Doctoral Thesis Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Doctoral Thesis nodes in ETH Zurich Research Collection."@en ;
+    sh:property [
+        sh:path ethz:affiliation ;
+        sh:name "ETH affiliation unit" ;
+        sh:description "Eth affiliation unit property in ETH Zurich Research Collection." ;
+        sh:class ethz:OrgUnit
+    ] ;
+    sh:property [
+        sh:path ethz:creator ;
+        sh:name "creator / author" ;
+        sh:description "Creator / author property in ETH Zurich Research Collection." ;
+        sh:class ethz:Person
+    ] ;
+    sh:property [
+        sh:path ethz:doi ;
+        sh:name "DOI" ;
+        sh:description "Doi property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:editor ;
+        sh:name "editor" ;
+        sh:description "Editor property in ETH Zurich Research Collection." ;
+        sh:class ethz:Person
+    ] ;
+    sh:property [
+        sh:path ethz:funding ;
+        sh:name "funded by grant" ;
+        sh:description "Funded by grant property in ETH Zurich Research Collection." ;
+        sh:class ethz:Grant
+    ] ;
+    sh:property [
+        sh:path ethz:handle ;
+        sh:name "Handle" ;
+        sh:description "Handle property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:hasFile ;
+        sh:name "has file" ;
+        sh:description "Has file property in ETH Zurich Research Collection." ;
+        sh:class ethz:File
+    ] ;
+    sh:property [
+        sh:path ethz:journal ;
+        sh:name "published in journal/serial" ;
+        sh:description "Published in journal/serial property in ETH Zurich Research Collection." ;
+        sh:class ethz:Journal
+    ] ;
+    sh:property [
+        sh:path ethz:relatedEntity ;
+        sh:name "related DSpace entity" ;
+        sh:description "Super-property of the specific DSpace relationships (version chains, citations, parts, supplements, research-data links)." ;
+        sh:class ethz:Entity
+    ] ;
+    sh:property [
+        sh:path ethz:supervisor ;
+        sh:name "supervisor" ;
+        sh:description "Supervisor property in ETH Zurich Research Collection." ;
+        sh:class ethz:Person
+    ] ;
+    sh:property [
+        sh:path ethz:subOrganizationOf ;
+        sh:name "sub organization of" ;
+        sh:description "Sub organization of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:arxiv ;
+        sh:name "arXiv id" ;
+        sh:description "Arxiv id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:cites ;
+        sh:name "cites" ;
+        sh:description "Cites property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:ddc ;
+        sh:name "Dewey Decimal code" ;
+        sh:description "Dewey decimal code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:hasPart ;
+        sh:name "has part" ;
+        sh:description "Has part property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isCitedBy ;
+        sh:name "is cited by" ;
+        sh:description "Is cited by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isNewVersionOf ;
+        sh:name "is new version of" ;
+        sh:description "Is new version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPartOf ;
+        sh:name "is part of (entity)" ;
+        sh:description "Is part of (entity) property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPreviousVersionOf ;
+        sh:name "is previous version of" ;
+        sh:description "Is previous version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isReferencedBy ;
+        sh:name "is referenced by" ;
+        sh:description "Is referenced by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementTo ;
+        sh:name "is supplement to" ;
+        sh:description "Is supplement to property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementedBy ;
+        sh:name "is supplemented by" ;
+        sh:description "Is supplemented by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isbn ;
+        sh:name "ISBN" ;
+        sh:description "Isbn property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:jel ;
+        sh:name "JEL code" ;
+        sh:description "Jel code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:nebis ;
+        sh:name "NEBIS id" ;
+        sh:description "Nebis id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:pmid ;
+        sh:name "PMID" ;
+        sh:description "Pmid property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:references ;
+        sh:name "references" ;
+        sh:description "References property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:scopus ;
+        sh:name "Scopus id" ;
+        sh:description "Scopus id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:wos ;
+        sh:name "Web of Science id" ;
+        sh:description "Web of science id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+ethz:EntityShape
+    a sh:NodeShape ;
+    sh:targetClass ethz:Entity ;
+    sh:closed false ;
+    rdfs:label "DSpace related entity Shape"@en ;
+    rdfs:comment "Open SHACL shape validating DSpace related entity nodes in ETH Zurich Research Collection."@en ;
+    sh:property [
+        sh:path ethz:subOrganizationOf ;
+        sh:name "sub organization of" ;
+        sh:description "Sub organization of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:arxiv ;
+        sh:name "arXiv id" ;
+        sh:description "Arxiv id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:cites ;
+        sh:name "cites" ;
+        sh:description "Cites property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:ddc ;
+        sh:name "Dewey Decimal code" ;
+        sh:description "Dewey decimal code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:hasPart ;
+        sh:name "has part" ;
+        sh:description "Has part property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isCitedBy ;
+        sh:name "is cited by" ;
+        sh:description "Is cited by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isNewVersionOf ;
+        sh:name "is new version of" ;
+        sh:description "Is new version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPartOf ;
+        sh:name "is part of (entity)" ;
+        sh:description "Is part of (entity) property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPreviousVersionOf ;
+        sh:name "is previous version of" ;
+        sh:description "Is previous version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isReferencedBy ;
+        sh:name "is referenced by" ;
+        sh:description "Is referenced by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementTo ;
+        sh:name "is supplement to" ;
+        sh:description "Is supplement to property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementedBy ;
+        sh:name "is supplemented by" ;
+        sh:description "Is supplemented by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isbn ;
+        sh:name "ISBN" ;
+        sh:description "Isbn property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:jel ;
+        sh:name "JEL code" ;
+        sh:description "Jel code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:nebis ;
+        sh:name "NEBIS id" ;
+        sh:description "Nebis id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:pmid ;
+        sh:name "PMID" ;
+        sh:description "Pmid property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:references ;
+        sh:name "references" ;
+        sh:description "References property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:scopus ;
+        sh:name "Scopus id" ;
+        sh:description "Scopus id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:wos ;
+        sh:name "Web of Science id" ;
+        sh:description "Web of science id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+ethz:FileShape
+    a sh:NodeShape ;
+    sh:targetClass ethz:File ;
+    sh:closed false ;
+    rdfs:label "File (bitstream) Shape"@en ;
+    rdfs:comment "Open SHACL shape validating File (bitstream) nodes in ETH Zurich Research Collection."@en ;
+    sh:property [
+        sh:path ethz:bundle ;
+        sh:name "DSpace bundle" ;
+        sh:description "Dspace bundle property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:checksum ;
+        sh:name "checksum" ;
+        sh:description "Checksum property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:checksumAlgorithm ;
+        sh:name "checksum algorithm" ;
+        sh:description "Checksum algorithm property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:downloadURL ;
+        sh:name "download URL" ;
+        sh:description "Download url property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path ethz:sizeBytes ;
+        sh:name "file size (bytes)" ;
+        sh:description "File size (bytes) property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:subOrganizationOf ;
+        sh:name "sub organization of" ;
+        sh:description "Sub organization of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:arxiv ;
+        sh:name "arXiv id" ;
+        sh:description "Arxiv id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:cites ;
+        sh:name "cites" ;
+        sh:description "Cites property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:ddc ;
+        sh:name "Dewey Decimal code" ;
+        sh:description "Dewey decimal code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:hasPart ;
+        sh:name "has part" ;
+        sh:description "Has part property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isCitedBy ;
+        sh:name "is cited by" ;
+        sh:description "Is cited by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isNewVersionOf ;
+        sh:name "is new version of" ;
+        sh:description "Is new version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPartOf ;
+        sh:name "is part of (entity)" ;
+        sh:description "Is part of (entity) property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPreviousVersionOf ;
+        sh:name "is previous version of" ;
+        sh:description "Is previous version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isReferencedBy ;
+        sh:name "is referenced by" ;
+        sh:description "Is referenced by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementTo ;
+        sh:name "is supplement to" ;
+        sh:description "Is supplement to property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementedBy ;
+        sh:name "is supplemented by" ;
+        sh:description "Is supplemented by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isbn ;
+        sh:name "ISBN" ;
+        sh:description "Isbn property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:jel ;
+        sh:name "JEL code" ;
+        sh:description "Jel code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:nebis ;
+        sh:name "NEBIS id" ;
+        sh:description "Nebis id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:pmid ;
+        sh:name "PMID" ;
+        sh:description "Pmid property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:references ;
+        sh:name "references" ;
+        sh:description "References property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:scopus ;
+        sh:name "Scopus id" ;
+        sh:description "Scopus id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:wos ;
+        sh:name "Web of Science id" ;
+        sh:description "Web of science id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+ethz:GrantShape
+    a sh:NodeShape ;
+    sh:targetClass ethz:Grant ;
+    sh:closed false ;
+    rdfs:label "Grant Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Grant nodes in ETH Zurich Research Collection."@en ;
+    sh:property [
+        sh:path ethz:funder ;
+        sh:name "funder" ;
+        sh:description "Funder property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:entity ;
+        sh:name "entity" ;
+        sh:description "Column 'entity' on BitstreamFile in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:name ;
+        sh:name "name" ;
+        sh:description "Column 'name' on BitstreamFile in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:identifier ;
+        sh:name "identifier" ;
+        sh:description "Column 'identifier' on Grant in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:program ;
+        sh:name "program" ;
+        sh:description "Column 'program' on Grant in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:subOrganizationOf ;
+        sh:name "sub organization of" ;
+        sh:description "Sub organization of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:arxiv ;
+        sh:name "arXiv id" ;
+        sh:description "Arxiv id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:cites ;
+        sh:name "cites" ;
+        sh:description "Cites property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:ddc ;
+        sh:name "Dewey Decimal code" ;
+        sh:description "Dewey decimal code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:hasPart ;
+        sh:name "has part" ;
+        sh:description "Has part property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isCitedBy ;
+        sh:name "is cited by" ;
+        sh:description "Is cited by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isNewVersionOf ;
+        sh:name "is new version of" ;
+        sh:description "Is new version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPartOf ;
+        sh:name "is part of (entity)" ;
+        sh:description "Is part of (entity) property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPreviousVersionOf ;
+        sh:name "is previous version of" ;
+        sh:description "Is previous version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isReferencedBy ;
+        sh:name "is referenced by" ;
+        sh:description "Is referenced by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementTo ;
+        sh:name "is supplement to" ;
+        sh:description "Is supplement to property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementedBy ;
+        sh:name "is supplemented by" ;
+        sh:description "Is supplemented by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isbn ;
+        sh:name "ISBN" ;
+        sh:description "Isbn property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:jel ;
+        sh:name "JEL code" ;
+        sh:description "Jel code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:nebis ;
+        sh:name "NEBIS id" ;
+        sh:description "Nebis id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:pmid ;
+        sh:name "PMID" ;
+        sh:description "Pmid property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:references ;
+        sh:name "references" ;
+        sh:description "References property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:scopus ;
+        sh:name "Scopus id" ;
+        sh:description "Scopus id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:wos ;
+        sh:name "Web of Science id" ;
+        sh:description "Web of science id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+ethz:ItemShape
+    a sh:NodeShape ;
+    sh:targetClass ethz:Item ;
+    sh:closed false ;
+    rdfs:label "Repository item Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Repository item nodes in ETH Zurich Research Collection."@en ;
+    sh:property [
+        sh:path ethz:affiliation ;
+        sh:name "ETH affiliation unit" ;
+        sh:description "Eth affiliation unit property in ETH Zurich Research Collection." ;
+        sh:class ethz:OrgUnit
+    ] ;
+    sh:property [
+        sh:path ethz:creator ;
+        sh:name "creator / author" ;
+        sh:description "Creator / author property in ETH Zurich Research Collection." ;
+        sh:class ethz:Person
+    ] ;
+    sh:property [
+        sh:path ethz:doi ;
+        sh:name "DOI" ;
+        sh:description "Doi property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:editor ;
+        sh:name "editor" ;
+        sh:description "Editor property in ETH Zurich Research Collection." ;
+        sh:class ethz:Person
+    ] ;
+    sh:property [
+        sh:path ethz:funding ;
+        sh:name "funded by grant" ;
+        sh:description "Funded by grant property in ETH Zurich Research Collection." ;
+        sh:class ethz:Grant
+    ] ;
+    sh:property [
+        sh:path ethz:handle ;
+        sh:name "Handle" ;
+        sh:description "Handle property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:hasFile ;
+        sh:name "has file" ;
+        sh:description "Has file property in ETH Zurich Research Collection." ;
+        sh:class ethz:File
+    ] ;
+    sh:property [
+        sh:path ethz:journal ;
+        sh:name "published in journal/serial" ;
+        sh:description "Published in journal/serial property in ETH Zurich Research Collection." ;
+        sh:class ethz:Journal
+    ] ;
+    sh:property [
+        sh:path ethz:relatedEntity ;
+        sh:name "related DSpace entity" ;
+        sh:description "Super-property of the specific DSpace relationships (version chains, citations, parts, supplements, research-data links)." ;
+        sh:class ethz:Entity
+    ] ;
+    sh:property [
+        sh:path ethz:supervisor ;
+        sh:name "supervisor" ;
+        sh:description "Supervisor property in ETH Zurich Research Collection." ;
+        sh:class ethz:Person
+    ] ;
+    sh:property [
+        sh:path ethz:subOrganizationOf ;
+        sh:name "sub organization of" ;
+        sh:description "Sub organization of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:arxiv ;
+        sh:name "arXiv id" ;
+        sh:description "Arxiv id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:cites ;
+        sh:name "cites" ;
+        sh:description "Cites property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:ddc ;
+        sh:name "Dewey Decimal code" ;
+        sh:description "Dewey decimal code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:hasPart ;
+        sh:name "has part" ;
+        sh:description "Has part property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isCitedBy ;
+        sh:name "is cited by" ;
+        sh:description "Is cited by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isNewVersionOf ;
+        sh:name "is new version of" ;
+        sh:description "Is new version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPartOf ;
+        sh:name "is part of (entity)" ;
+        sh:description "Is part of (entity) property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPreviousVersionOf ;
+        sh:name "is previous version of" ;
+        sh:description "Is previous version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isReferencedBy ;
+        sh:name "is referenced by" ;
+        sh:description "Is referenced by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementTo ;
+        sh:name "is supplement to" ;
+        sh:description "Is supplement to property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementedBy ;
+        sh:name "is supplemented by" ;
+        sh:description "Is supplemented by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isbn ;
+        sh:name "ISBN" ;
+        sh:description "Isbn property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:jel ;
+        sh:name "JEL code" ;
+        sh:description "Jel code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:nebis ;
+        sh:name "NEBIS id" ;
+        sh:description "Nebis id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:pmid ;
+        sh:name "PMID" ;
+        sh:description "Pmid property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:references ;
+        sh:name "references" ;
+        sh:description "References property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:scopus ;
+        sh:name "Scopus id" ;
+        sh:description "Scopus id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:wos ;
+        sh:name "Web of Science id" ;
+        sh:description "Web of science id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+ethz:JournalShape
+    a sh:NodeShape ;
+    sh:targetClass ethz:Journal ;
+    sh:closed false ;
+    rdfs:label "Journal / serial Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Journal / serial nodes in ETH Zurich Research Collection."@en ;
+    sh:property [
+        sh:path ethz:issn ;
+        sh:name "ISSN" ;
+        sh:description "Issn property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:entity ;
+        sh:name "entity" ;
+        sh:description "Column 'entity' on BitstreamFile in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:title ;
+        sh:name "title" ;
+        sh:description "Column 'title' on Journal in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:subOrganizationOf ;
+        sh:name "sub organization of" ;
+        sh:description "Sub organization of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:arxiv ;
+        sh:name "arXiv id" ;
+        sh:description "Arxiv id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:cites ;
+        sh:name "cites" ;
+        sh:description "Cites property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:ddc ;
+        sh:name "Dewey Decimal code" ;
+        sh:description "Dewey decimal code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:hasPart ;
+        sh:name "has part" ;
+        sh:description "Has part property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isCitedBy ;
+        sh:name "is cited by" ;
+        sh:description "Is cited by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isNewVersionOf ;
+        sh:name "is new version of" ;
+        sh:description "Is new version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPartOf ;
+        sh:name "is part of (entity)" ;
+        sh:description "Is part of (entity) property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPreviousVersionOf ;
+        sh:name "is previous version of" ;
+        sh:description "Is previous version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isReferencedBy ;
+        sh:name "is referenced by" ;
+        sh:description "Is referenced by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementTo ;
+        sh:name "is supplement to" ;
+        sh:description "Is supplement to property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementedBy ;
+        sh:name "is supplemented by" ;
+        sh:description "Is supplemented by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isbn ;
+        sh:name "ISBN" ;
+        sh:description "Isbn property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:jel ;
+        sh:name "JEL code" ;
+        sh:description "Jel code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:nebis ;
+        sh:name "NEBIS id" ;
+        sh:description "Nebis id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:pmid ;
+        sh:name "PMID" ;
+        sh:description "Pmid property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:references ;
+        sh:name "references" ;
+        sh:description "References property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:scopus ;
+        sh:name "Scopus id" ;
+        sh:description "Scopus id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:wos ;
+        sh:name "Web of Science id" ;
+        sh:description "Web of science id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+ethz:JournalArticleShape
+    a sh:NodeShape ;
+    sh:targetClass ethz:JournalArticle ;
+    sh:closed false ;
+    rdfs:label "Journal Article Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Journal Article nodes in ETH Zurich Research Collection."@en ;
+    sh:property [
+        sh:path ethz:affiliation ;
+        sh:name "ETH affiliation unit" ;
+        sh:description "Eth affiliation unit property in ETH Zurich Research Collection." ;
+        sh:class ethz:OrgUnit
+    ] ;
+    sh:property [
+        sh:path ethz:creator ;
+        sh:name "creator / author" ;
+        sh:description "Creator / author property in ETH Zurich Research Collection." ;
+        sh:class ethz:Person
+    ] ;
+    sh:property [
+        sh:path ethz:doi ;
+        sh:name "DOI" ;
+        sh:description "Doi property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:editor ;
+        sh:name "editor" ;
+        sh:description "Editor property in ETH Zurich Research Collection." ;
+        sh:class ethz:Person
+    ] ;
+    sh:property [
+        sh:path ethz:funding ;
+        sh:name "funded by grant" ;
+        sh:description "Funded by grant property in ETH Zurich Research Collection." ;
+        sh:class ethz:Grant
+    ] ;
+    sh:property [
+        sh:path ethz:handle ;
+        sh:name "Handle" ;
+        sh:description "Handle property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:hasFile ;
+        sh:name "has file" ;
+        sh:description "Has file property in ETH Zurich Research Collection." ;
+        sh:class ethz:File
+    ] ;
+    sh:property [
+        sh:path ethz:journal ;
+        sh:name "published in journal/serial" ;
+        sh:description "Published in journal/serial property in ETH Zurich Research Collection." ;
+        sh:class ethz:Journal
+    ] ;
+    sh:property [
+        sh:path ethz:relatedEntity ;
+        sh:name "related DSpace entity" ;
+        sh:description "Super-property of the specific DSpace relationships (version chains, citations, parts, supplements, research-data links)." ;
+        sh:class ethz:Entity
+    ] ;
+    sh:property [
+        sh:path ethz:supervisor ;
+        sh:name "supervisor" ;
+        sh:description "Supervisor property in ETH Zurich Research Collection." ;
+        sh:class ethz:Person
+    ] ;
+    sh:property [
+        sh:path ethz:subOrganizationOf ;
+        sh:name "sub organization of" ;
+        sh:description "Sub organization of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:arxiv ;
+        sh:name "arXiv id" ;
+        sh:description "Arxiv id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:cites ;
+        sh:name "cites" ;
+        sh:description "Cites property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:ddc ;
+        sh:name "Dewey Decimal code" ;
+        sh:description "Dewey decimal code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:hasPart ;
+        sh:name "has part" ;
+        sh:description "Has part property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isCitedBy ;
+        sh:name "is cited by" ;
+        sh:description "Is cited by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isNewVersionOf ;
+        sh:name "is new version of" ;
+        sh:description "Is new version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPartOf ;
+        sh:name "is part of (entity)" ;
+        sh:description "Is part of (entity) property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPreviousVersionOf ;
+        sh:name "is previous version of" ;
+        sh:description "Is previous version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isReferencedBy ;
+        sh:name "is referenced by" ;
+        sh:description "Is referenced by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementTo ;
+        sh:name "is supplement to" ;
+        sh:description "Is supplement to property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementedBy ;
+        sh:name "is supplemented by" ;
+        sh:description "Is supplemented by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isbn ;
+        sh:name "ISBN" ;
+        sh:description "Isbn property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:jel ;
+        sh:name "JEL code" ;
+        sh:description "Jel code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:nebis ;
+        sh:name "NEBIS id" ;
+        sh:description "Nebis id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:pmid ;
+        sh:name "PMID" ;
+        sh:description "Pmid property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:references ;
+        sh:name "references" ;
+        sh:description "References property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:scopus ;
+        sh:name "Scopus id" ;
+        sh:description "Scopus id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:wos ;
+        sh:name "Web of Science id" ;
+        sh:description "Web of science id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+ethz:MasterThesisShape
+    a sh:NodeShape ;
+    sh:targetClass ethz:MasterThesis ;
+    sh:closed false ;
+    rdfs:label "Master Thesis Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Master Thesis nodes in ETH Zurich Research Collection."@en ;
+    sh:property [
+        sh:path ethz:affiliation ;
+        sh:name "ETH affiliation unit" ;
+        sh:description "Eth affiliation unit property in ETH Zurich Research Collection." ;
+        sh:class ethz:OrgUnit
+    ] ;
+    sh:property [
+        sh:path ethz:creator ;
+        sh:name "creator / author" ;
+        sh:description "Creator / author property in ETH Zurich Research Collection." ;
+        sh:class ethz:Person
+    ] ;
+    sh:property [
+        sh:path ethz:doi ;
+        sh:name "DOI" ;
+        sh:description "Doi property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:editor ;
+        sh:name "editor" ;
+        sh:description "Editor property in ETH Zurich Research Collection." ;
+        sh:class ethz:Person
+    ] ;
+    sh:property [
+        sh:path ethz:funding ;
+        sh:name "funded by grant" ;
+        sh:description "Funded by grant property in ETH Zurich Research Collection." ;
+        sh:class ethz:Grant
+    ] ;
+    sh:property [
+        sh:path ethz:handle ;
+        sh:name "Handle" ;
+        sh:description "Handle property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:hasFile ;
+        sh:name "has file" ;
+        sh:description "Has file property in ETH Zurich Research Collection." ;
+        sh:class ethz:File
+    ] ;
+    sh:property [
+        sh:path ethz:journal ;
+        sh:name "published in journal/serial" ;
+        sh:description "Published in journal/serial property in ETH Zurich Research Collection." ;
+        sh:class ethz:Journal
+    ] ;
+    sh:property [
+        sh:path ethz:relatedEntity ;
+        sh:name "related DSpace entity" ;
+        sh:description "Super-property of the specific DSpace relationships (version chains, citations, parts, supplements, research-data links)." ;
+        sh:class ethz:Entity
+    ] ;
+    sh:property [
+        sh:path ethz:supervisor ;
+        sh:name "supervisor" ;
+        sh:description "Supervisor property in ETH Zurich Research Collection." ;
+        sh:class ethz:Person
+    ] ;
+    sh:property [
+        sh:path ethz:subOrganizationOf ;
+        sh:name "sub organization of" ;
+        sh:description "Sub organization of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:arxiv ;
+        sh:name "arXiv id" ;
+        sh:description "Arxiv id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:cites ;
+        sh:name "cites" ;
+        sh:description "Cites property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:ddc ;
+        sh:name "Dewey Decimal code" ;
+        sh:description "Dewey decimal code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:hasPart ;
+        sh:name "has part" ;
+        sh:description "Has part property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isCitedBy ;
+        sh:name "is cited by" ;
+        sh:description "Is cited by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isNewVersionOf ;
+        sh:name "is new version of" ;
+        sh:description "Is new version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPartOf ;
+        sh:name "is part of (entity)" ;
+        sh:description "Is part of (entity) property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPreviousVersionOf ;
+        sh:name "is previous version of" ;
+        sh:description "Is previous version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isReferencedBy ;
+        sh:name "is referenced by" ;
+        sh:description "Is referenced by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementTo ;
+        sh:name "is supplement to" ;
+        sh:description "Is supplement to property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementedBy ;
+        sh:name "is supplemented by" ;
+        sh:description "Is supplemented by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isbn ;
+        sh:name "ISBN" ;
+        sh:description "Isbn property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:jel ;
+        sh:name "JEL code" ;
+        sh:description "Jel code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:nebis ;
+        sh:name "NEBIS id" ;
+        sh:description "Nebis id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:pmid ;
+        sh:name "PMID" ;
+        sh:description "Pmid property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:references ;
+        sh:name "references" ;
+        sh:description "References property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:scopus ;
+        sh:name "Scopus id" ;
+        sh:description "Scopus id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:wos ;
+        sh:name "Web of Science id" ;
+        sh:description "Web of science id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+ethz:MonographShape
+    a sh:NodeShape ;
+    sh:targetClass ethz:Monograph ;
+    sh:closed false ;
+    rdfs:label "Monograph Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Monograph nodes in ETH Zurich Research Collection."@en ;
+    sh:property [
+        sh:path ethz:affiliation ;
+        sh:name "ETH affiliation unit" ;
+        sh:description "Eth affiliation unit property in ETH Zurich Research Collection." ;
+        sh:class ethz:OrgUnit
+    ] ;
+    sh:property [
+        sh:path ethz:creator ;
+        sh:name "creator / author" ;
+        sh:description "Creator / author property in ETH Zurich Research Collection." ;
+        sh:class ethz:Person
+    ] ;
+    sh:property [
+        sh:path ethz:doi ;
+        sh:name "DOI" ;
+        sh:description "Doi property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:editor ;
+        sh:name "editor" ;
+        sh:description "Editor property in ETH Zurich Research Collection." ;
+        sh:class ethz:Person
+    ] ;
+    sh:property [
+        sh:path ethz:funding ;
+        sh:name "funded by grant" ;
+        sh:description "Funded by grant property in ETH Zurich Research Collection." ;
+        sh:class ethz:Grant
+    ] ;
+    sh:property [
+        sh:path ethz:handle ;
+        sh:name "Handle" ;
+        sh:description "Handle property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:hasFile ;
+        sh:name "has file" ;
+        sh:description "Has file property in ETH Zurich Research Collection." ;
+        sh:class ethz:File
+    ] ;
+    sh:property [
+        sh:path ethz:journal ;
+        sh:name "published in journal/serial" ;
+        sh:description "Published in journal/serial property in ETH Zurich Research Collection." ;
+        sh:class ethz:Journal
+    ] ;
+    sh:property [
+        sh:path ethz:relatedEntity ;
+        sh:name "related DSpace entity" ;
+        sh:description "Super-property of the specific DSpace relationships (version chains, citations, parts, supplements, research-data links)." ;
+        sh:class ethz:Entity
+    ] ;
+    sh:property [
+        sh:path ethz:supervisor ;
+        sh:name "supervisor" ;
+        sh:description "Supervisor property in ETH Zurich Research Collection." ;
+        sh:class ethz:Person
+    ] ;
+    sh:property [
+        sh:path ethz:subOrganizationOf ;
+        sh:name "sub organization of" ;
+        sh:description "Sub organization of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:arxiv ;
+        sh:name "arXiv id" ;
+        sh:description "Arxiv id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:cites ;
+        sh:name "cites" ;
+        sh:description "Cites property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:ddc ;
+        sh:name "Dewey Decimal code" ;
+        sh:description "Dewey decimal code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:hasPart ;
+        sh:name "has part" ;
+        sh:description "Has part property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isCitedBy ;
+        sh:name "is cited by" ;
+        sh:description "Is cited by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isNewVersionOf ;
+        sh:name "is new version of" ;
+        sh:description "Is new version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPartOf ;
+        sh:name "is part of (entity)" ;
+        sh:description "Is part of (entity) property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPreviousVersionOf ;
+        sh:name "is previous version of" ;
+        sh:description "Is previous version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isReferencedBy ;
+        sh:name "is referenced by" ;
+        sh:description "Is referenced by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementTo ;
+        sh:name "is supplement to" ;
+        sh:description "Is supplement to property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementedBy ;
+        sh:name "is supplemented by" ;
+        sh:description "Is supplemented by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isbn ;
+        sh:name "ISBN" ;
+        sh:description "Isbn property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:jel ;
+        sh:name "JEL code" ;
+        sh:description "Jel code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:nebis ;
+        sh:name "NEBIS id" ;
+        sh:description "Nebis id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:pmid ;
+        sh:name "PMID" ;
+        sh:description "Pmid property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:references ;
+        sh:name "references" ;
+        sh:description "References property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:scopus ;
+        sh:name "Scopus id" ;
+        sh:description "Scopus id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:wos ;
+        sh:name "Web of Science id" ;
+        sh:description "Web of science id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+ethz:OrgUnitShape
+    a sh:NodeShape ;
+    sh:targetClass ethz:OrgUnit ;
+    sh:closed false ;
+    rdfs:label "ETH organisational unit Shape"@en ;
+    rdfs:comment "Open SHACL shape validating ETH organisational unit nodes in ETH Zurich Research Collection."@en ;
+    sh:property [
+        sh:path ethz:leitzahlCode ;
+        sh:name "Leitzahl code" ;
+        sh:description "Leitzahl code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:entity ;
+        sh:name "entity" ;
+        sh:description "Column 'entity' on BitstreamFile in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:name ;
+        sh:name "name" ;
+        sh:description "Column 'name' on BitstreamFile in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:raw ;
+        sh:name "raw" ;
+        sh:description "Attribute mapped from DuckDB column 'articles.raw' (JSON) in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:ingestedAt ;
+        sh:name "ingested at" ;
+        sh:description "Attribute mapped from DuckDB column 'articles.ingested_at' (TIMESTAMP) in ETH Zurich Research Collection." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:orgUuid ;
+        sh:name "org uuid" ;
+        sh:description "Attribute mapped from DuckDB column 'organizations.org_uuid' (TEXT) in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:acronym ;
+        sh:name "acronym" ;
+        sh:description "Attribute mapped from DuckDB column 'organizations.acronym' (TEXT) in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:parentOrgUuid ;
+        sh:name "parent org uuid" ;
+        sh:description "Attribute mapped from DuckDB column 'organizations.parent_org_uuid' (TEXT) in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:sciperUnitId ;
+        sh:name "sciper unit id" ;
+        sh:description "Attribute mapped from DuckDB column 'organizations.sciper_unit_id' (TEXT) in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:rorId ;
+        sh:name "ror id" ;
+        sh:description "Attribute mapped from DuckDB column 'organizations.ror_id' (TEXT) in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:parentUnit ;
+        sh:name "parent unit" ;
+        sh:description "Parent organizational unit in the ETH hierarchy." ;
+        sh:class ethz:OrgUnit
+    ] ;
+    sh:property [
+        sh:path ethz:subOrganizationOf ;
+        sh:name "sub organization of" ;
+        sh:description "Sub organization of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:arxiv ;
+        sh:name "arXiv id" ;
+        sh:description "Arxiv id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:cites ;
+        sh:name "cites" ;
+        sh:description "Cites property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:ddc ;
+        sh:name "Dewey Decimal code" ;
+        sh:description "Dewey decimal code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:hasPart ;
+        sh:name "has part" ;
+        sh:description "Has part property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isCitedBy ;
+        sh:name "is cited by" ;
+        sh:description "Is cited by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isNewVersionOf ;
+        sh:name "is new version of" ;
+        sh:description "Is new version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPartOf ;
+        sh:name "is part of (entity)" ;
+        sh:description "Is part of (entity) property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPreviousVersionOf ;
+        sh:name "is previous version of" ;
+        sh:description "Is previous version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isReferencedBy ;
+        sh:name "is referenced by" ;
+        sh:description "Is referenced by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementTo ;
+        sh:name "is supplement to" ;
+        sh:description "Is supplement to property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementedBy ;
+        sh:name "is supplemented by" ;
+        sh:description "Is supplemented by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isbn ;
+        sh:name "ISBN" ;
+        sh:description "Isbn property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:jel ;
+        sh:name "JEL code" ;
+        sh:description "Jel code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:nebis ;
+        sh:name "NEBIS id" ;
+        sh:description "Nebis id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:pmid ;
+        sh:name "PMID" ;
+        sh:description "Pmid property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:references ;
+        sh:name "references" ;
+        sh:description "References property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:scopus ;
+        sh:name "Scopus id" ;
+        sh:description "Scopus id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:wos ;
+        sh:name "Web of Science id" ;
+        sh:description "Web of science id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+ethz:OtherPublicationShape
+    a sh:NodeShape ;
+    sh:targetClass ethz:OtherPublication ;
+    sh:closed false ;
+    rdfs:label "Other Publication Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Other Publication nodes in ETH Zurich Research Collection."@en ;
+    sh:property [
+        sh:path ethz:affiliation ;
+        sh:name "ETH affiliation unit" ;
+        sh:description "Eth affiliation unit property in ETH Zurich Research Collection." ;
+        sh:class ethz:OrgUnit
+    ] ;
+    sh:property [
+        sh:path ethz:creator ;
+        sh:name "creator / author" ;
+        sh:description "Creator / author property in ETH Zurich Research Collection." ;
+        sh:class ethz:Person
+    ] ;
+    sh:property [
+        sh:path ethz:doi ;
+        sh:name "DOI" ;
+        sh:description "Doi property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:editor ;
+        sh:name "editor" ;
+        sh:description "Editor property in ETH Zurich Research Collection." ;
+        sh:class ethz:Person
+    ] ;
+    sh:property [
+        sh:path ethz:funding ;
+        sh:name "funded by grant" ;
+        sh:description "Funded by grant property in ETH Zurich Research Collection." ;
+        sh:class ethz:Grant
+    ] ;
+    sh:property [
+        sh:path ethz:handle ;
+        sh:name "Handle" ;
+        sh:description "Handle property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:hasFile ;
+        sh:name "has file" ;
+        sh:description "Has file property in ETH Zurich Research Collection." ;
+        sh:class ethz:File
+    ] ;
+    sh:property [
+        sh:path ethz:journal ;
+        sh:name "published in journal/serial" ;
+        sh:description "Published in journal/serial property in ETH Zurich Research Collection." ;
+        sh:class ethz:Journal
+    ] ;
+    sh:property [
+        sh:path ethz:relatedEntity ;
+        sh:name "related DSpace entity" ;
+        sh:description "Super-property of the specific DSpace relationships (version chains, citations, parts, supplements, research-data links)." ;
+        sh:class ethz:Entity
+    ] ;
+    sh:property [
+        sh:path ethz:supervisor ;
+        sh:name "supervisor" ;
+        sh:description "Supervisor property in ETH Zurich Research Collection." ;
+        sh:class ethz:Person
+    ] ;
+    sh:property [
+        sh:path ethz:subOrganizationOf ;
+        sh:name "sub organization of" ;
+        sh:description "Sub organization of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:arxiv ;
+        sh:name "arXiv id" ;
+        sh:description "Arxiv id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:cites ;
+        sh:name "cites" ;
+        sh:description "Cites property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:ddc ;
+        sh:name "Dewey Decimal code" ;
+        sh:description "Dewey decimal code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:hasPart ;
+        sh:name "has part" ;
+        sh:description "Has part property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isCitedBy ;
+        sh:name "is cited by" ;
+        sh:description "Is cited by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isNewVersionOf ;
+        sh:name "is new version of" ;
+        sh:description "Is new version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPartOf ;
+        sh:name "is part of (entity)" ;
+        sh:description "Is part of (entity) property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPreviousVersionOf ;
+        sh:name "is previous version of" ;
+        sh:description "Is previous version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isReferencedBy ;
+        sh:name "is referenced by" ;
+        sh:description "Is referenced by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementTo ;
+        sh:name "is supplement to" ;
+        sh:description "Is supplement to property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementedBy ;
+        sh:name "is supplemented by" ;
+        sh:description "Is supplemented by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isbn ;
+        sh:name "ISBN" ;
+        sh:description "Isbn property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:jel ;
+        sh:name "JEL code" ;
+        sh:description "Jel code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:nebis ;
+        sh:name "NEBIS id" ;
+        sh:description "Nebis id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:pmid ;
+        sh:name "PMID" ;
+        sh:description "Pmid property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:references ;
+        sh:name "references" ;
+        sh:description "References property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:scopus ;
+        sh:name "Scopus id" ;
+        sh:description "Scopus id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:wos ;
+        sh:name "Web of Science id" ;
+        sh:description "Web of science id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+ethz:PersonShape
+    a sh:NodeShape ;
+    sh:targetClass ethz:Person ;
+    sh:closed false ;
+    rdfs:label "Person Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Person nodes in ETH Zurich Research Collection."@en ;
+    sh:property [
+        sh:path ethz:orcid ;
+        sh:name "ORCID iD" ;
+        sh:description "Orcid id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:entity ;
+        sh:name "entity" ;
+        sh:description "Column 'entity' on BitstreamFile in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:name ;
+        sh:name "name" ;
+        sh:description "Column 'name' on BitstreamFile in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:raw ;
+        sh:name "raw" ;
+        sh:description "Attribute mapped from DuckDB column 'articles.raw' (JSON) in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:ingestedAt ;
+        sh:name "ingested at" ;
+        sh:description "Attribute mapped from DuckDB column 'articles.ingested_at' (TIMESTAMP) in ETH Zurich Research Collection." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:personUuid ;
+        sh:name "person uuid" ;
+        sh:description "Attribute mapped from DuckDB column 'persons.person_uuid' (TEXT) in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:displayName ;
+        sh:name "display name" ;
+        sh:description "Attribute mapped from DuckDB column 'persons.display_name' (TEXT) in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:givenName ;
+        sh:name "given name" ;
+        sh:description "Attribute mapped from DuckDB column 'persons.given_name' (TEXT) in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:familyName ;
+        sh:name "family name" ;
+        sh:description "Attribute mapped from DuckDB column 'persons.family_name' (TEXT) in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:sciperId ;
+        sh:name "sciper id" ;
+        sh:description "Attribute mapped from DuckDB column 'persons.sciper_id' (TEXT) in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:primaryAffiliation ;
+        sh:name "primary affiliation" ;
+        sh:description "Attribute mapped from DuckDB column 'persons.primary_affiliation' (TEXT) in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:primaryAffiliationUuid ;
+        sh:name "primary affiliation uuid" ;
+        sh:description "Attribute mapped from DuckDB column 'persons.primary_affiliation_uuid' (TEXT) in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:subOrganizationOf ;
+        sh:name "sub organization of" ;
+        sh:description "Sub organization of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:arxiv ;
+        sh:name "arXiv id" ;
+        sh:description "Arxiv id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:cites ;
+        sh:name "cites" ;
+        sh:description "Cites property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:ddc ;
+        sh:name "Dewey Decimal code" ;
+        sh:description "Dewey decimal code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:hasPart ;
+        sh:name "has part" ;
+        sh:description "Has part property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isCitedBy ;
+        sh:name "is cited by" ;
+        sh:description "Is cited by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isNewVersionOf ;
+        sh:name "is new version of" ;
+        sh:description "Is new version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPartOf ;
+        sh:name "is part of (entity)" ;
+        sh:description "Is part of (entity) property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPreviousVersionOf ;
+        sh:name "is previous version of" ;
+        sh:description "Is previous version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isReferencedBy ;
+        sh:name "is referenced by" ;
+        sh:description "Is referenced by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementTo ;
+        sh:name "is supplement to" ;
+        sh:description "Is supplement to property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementedBy ;
+        sh:name "is supplemented by" ;
+        sh:description "Is supplemented by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isbn ;
+        sh:name "ISBN" ;
+        sh:description "Isbn property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:jel ;
+        sh:name "JEL code" ;
+        sh:description "Jel code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:nebis ;
+        sh:name "NEBIS id" ;
+        sh:description "Nebis id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:pmid ;
+        sh:name "PMID" ;
+        sh:description "Pmid property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:references ;
+        sh:name "references" ;
+        sh:description "References property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:scopus ;
+        sh:name "Scopus id" ;
+        sh:description "Scopus id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:wos ;
+        sh:name "Web of Science id" ;
+        sh:description "Web of science id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+ethz:PresentationShape
+    a sh:NodeShape ;
+    sh:targetClass ethz:Presentation ;
+    sh:closed false ;
+    rdfs:label "Presentation Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Presentation nodes in ETH Zurich Research Collection."@en ;
+    sh:property [
+        sh:path ethz:affiliation ;
+        sh:name "ETH affiliation unit" ;
+        sh:description "Eth affiliation unit property in ETH Zurich Research Collection." ;
+        sh:class ethz:OrgUnit
+    ] ;
+    sh:property [
+        sh:path ethz:creator ;
+        sh:name "creator / author" ;
+        sh:description "Creator / author property in ETH Zurich Research Collection." ;
+        sh:class ethz:Person
+    ] ;
+    sh:property [
+        sh:path ethz:doi ;
+        sh:name "DOI" ;
+        sh:description "Doi property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:editor ;
+        sh:name "editor" ;
+        sh:description "Editor property in ETH Zurich Research Collection." ;
+        sh:class ethz:Person
+    ] ;
+    sh:property [
+        sh:path ethz:funding ;
+        sh:name "funded by grant" ;
+        sh:description "Funded by grant property in ETH Zurich Research Collection." ;
+        sh:class ethz:Grant
+    ] ;
+    sh:property [
+        sh:path ethz:handle ;
+        sh:name "Handle" ;
+        sh:description "Handle property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:hasFile ;
+        sh:name "has file" ;
+        sh:description "Has file property in ETH Zurich Research Collection." ;
+        sh:class ethz:File
+    ] ;
+    sh:property [
+        sh:path ethz:journal ;
+        sh:name "published in journal/serial" ;
+        sh:description "Published in journal/serial property in ETH Zurich Research Collection." ;
+        sh:class ethz:Journal
+    ] ;
+    sh:property [
+        sh:path ethz:relatedEntity ;
+        sh:name "related DSpace entity" ;
+        sh:description "Super-property of the specific DSpace relationships (version chains, citations, parts, supplements, research-data links)." ;
+        sh:class ethz:Entity
+    ] ;
+    sh:property [
+        sh:path ethz:supervisor ;
+        sh:name "supervisor" ;
+        sh:description "Supervisor property in ETH Zurich Research Collection." ;
+        sh:class ethz:Person
+    ] ;
+    sh:property [
+        sh:path ethz:subOrganizationOf ;
+        sh:name "sub organization of" ;
+        sh:description "Sub organization of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:arxiv ;
+        sh:name "arXiv id" ;
+        sh:description "Arxiv id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:cites ;
+        sh:name "cites" ;
+        sh:description "Cites property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:ddc ;
+        sh:name "Dewey Decimal code" ;
+        sh:description "Dewey decimal code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:hasPart ;
+        sh:name "has part" ;
+        sh:description "Has part property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isCitedBy ;
+        sh:name "is cited by" ;
+        sh:description "Is cited by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isNewVersionOf ;
+        sh:name "is new version of" ;
+        sh:description "Is new version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPartOf ;
+        sh:name "is part of (entity)" ;
+        sh:description "Is part of (entity) property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPreviousVersionOf ;
+        sh:name "is previous version of" ;
+        sh:description "Is previous version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isReferencedBy ;
+        sh:name "is referenced by" ;
+        sh:description "Is referenced by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementTo ;
+        sh:name "is supplement to" ;
+        sh:description "Is supplement to property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementedBy ;
+        sh:name "is supplemented by" ;
+        sh:description "Is supplemented by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isbn ;
+        sh:name "ISBN" ;
+        sh:description "Isbn property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:jel ;
+        sh:name "JEL code" ;
+        sh:description "Jel code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:nebis ;
+        sh:name "NEBIS id" ;
+        sh:description "Nebis id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:pmid ;
+        sh:name "PMID" ;
+        sh:description "Pmid property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:references ;
+        sh:name "references" ;
+        sh:description "References property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:scopus ;
+        sh:name "Scopus id" ;
+        sh:description "Scopus id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:wos ;
+        sh:name "Web of Science id" ;
+        sh:description "Web of science id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+ethz:PublicationShape
+    a sh:NodeShape ;
+    sh:targetClass ethz:Publication ;
+    sh:closed false ;
+    rdfs:label "Publication Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Publication nodes in ETH Zurich Research Collection."@en ;
+    sh:property [
+        sh:path ethz:affiliation ;
+        sh:name "ETH affiliation unit" ;
+        sh:description "Eth affiliation unit property in ETH Zurich Research Collection." ;
+        sh:class ethz:OrgUnit
+    ] ;
+    sh:property [
+        sh:path ethz:creator ;
+        sh:name "creator / author" ;
+        sh:description "Creator / author property in ETH Zurich Research Collection." ;
+        sh:class ethz:Person
+    ] ;
+    sh:property [
+        sh:path ethz:doi ;
+        sh:name "DOI" ;
+        sh:description "Doi property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:editor ;
+        sh:name "editor" ;
+        sh:description "Editor property in ETH Zurich Research Collection." ;
+        sh:class ethz:Person
+    ] ;
+    sh:property [
+        sh:path ethz:funding ;
+        sh:name "funded by grant" ;
+        sh:description "Funded by grant property in ETH Zurich Research Collection." ;
+        sh:class ethz:Grant
+    ] ;
+    sh:property [
+        sh:path ethz:handle ;
+        sh:name "Handle" ;
+        sh:description "Handle property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:hasFile ;
+        sh:name "has file" ;
+        sh:description "Has file property in ETH Zurich Research Collection." ;
+        sh:class ethz:File
+    ] ;
+    sh:property [
+        sh:path ethz:journal ;
+        sh:name "published in journal/serial" ;
+        sh:description "Published in journal/serial property in ETH Zurich Research Collection." ;
+        sh:class ethz:Journal
+    ] ;
+    sh:property [
+        sh:path ethz:relatedEntity ;
+        sh:name "related DSpace entity" ;
+        sh:description "Super-property of the specific DSpace relationships (version chains, citations, parts, supplements, research-data links)." ;
+        sh:class ethz:Entity
+    ] ;
+    sh:property [
+        sh:path ethz:supervisor ;
+        sh:name "supervisor" ;
+        sh:description "Supervisor property in ETH Zurich Research Collection." ;
+        sh:class ethz:Person
+    ] ;
+    sh:property [
+        sh:path ethz:subOrganizationOf ;
+        sh:name "sub organization of" ;
+        sh:description "Sub organization of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:arxiv ;
+        sh:name "arXiv id" ;
+        sh:description "Arxiv id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:cites ;
+        sh:name "cites" ;
+        sh:description "Cites property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:ddc ;
+        sh:name "Dewey Decimal code" ;
+        sh:description "Dewey decimal code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:hasPart ;
+        sh:name "has part" ;
+        sh:description "Has part property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isCitedBy ;
+        sh:name "is cited by" ;
+        sh:description "Is cited by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isNewVersionOf ;
+        sh:name "is new version of" ;
+        sh:description "Is new version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPartOf ;
+        sh:name "is part of (entity)" ;
+        sh:description "Is part of (entity) property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPreviousVersionOf ;
+        sh:name "is previous version of" ;
+        sh:description "Is previous version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isReferencedBy ;
+        sh:name "is referenced by" ;
+        sh:description "Is referenced by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementTo ;
+        sh:name "is supplement to" ;
+        sh:description "Is supplement to property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementedBy ;
+        sh:name "is supplemented by" ;
+        sh:description "Is supplemented by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isbn ;
+        sh:name "ISBN" ;
+        sh:description "Isbn property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:jel ;
+        sh:name "JEL code" ;
+        sh:description "Jel code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:nebis ;
+        sh:name "NEBIS id" ;
+        sh:description "Nebis id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:pmid ;
+        sh:name "PMID" ;
+        sh:description "Pmid property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:references ;
+        sh:name "references" ;
+        sh:description "References property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:scopus ;
+        sh:name "Scopus id" ;
+        sh:description "Scopus id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:wos ;
+        sh:name "Web of Science id" ;
+        sh:description "Web of science id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+ethz:ReportShape
+    a sh:NodeShape ;
+    sh:targetClass ethz:Report ;
+    sh:closed false ;
+    rdfs:label "Report Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Report nodes in ETH Zurich Research Collection."@en ;
+    sh:property [
+        sh:path ethz:affiliation ;
+        sh:name "ETH affiliation unit" ;
+        sh:description "Eth affiliation unit property in ETH Zurich Research Collection." ;
+        sh:class ethz:OrgUnit
+    ] ;
+    sh:property [
+        sh:path ethz:creator ;
+        sh:name "creator / author" ;
+        sh:description "Creator / author property in ETH Zurich Research Collection." ;
+        sh:class ethz:Person
+    ] ;
+    sh:property [
+        sh:path ethz:doi ;
+        sh:name "DOI" ;
+        sh:description "Doi property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:editor ;
+        sh:name "editor" ;
+        sh:description "Editor property in ETH Zurich Research Collection." ;
+        sh:class ethz:Person
+    ] ;
+    sh:property [
+        sh:path ethz:funding ;
+        sh:name "funded by grant" ;
+        sh:description "Funded by grant property in ETH Zurich Research Collection." ;
+        sh:class ethz:Grant
+    ] ;
+    sh:property [
+        sh:path ethz:handle ;
+        sh:name "Handle" ;
+        sh:description "Handle property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:hasFile ;
+        sh:name "has file" ;
+        sh:description "Has file property in ETH Zurich Research Collection." ;
+        sh:class ethz:File
+    ] ;
+    sh:property [
+        sh:path ethz:journal ;
+        sh:name "published in journal/serial" ;
+        sh:description "Published in journal/serial property in ETH Zurich Research Collection." ;
+        sh:class ethz:Journal
+    ] ;
+    sh:property [
+        sh:path ethz:relatedEntity ;
+        sh:name "related DSpace entity" ;
+        sh:description "Super-property of the specific DSpace relationships (version chains, citations, parts, supplements, research-data links)." ;
+        sh:class ethz:Entity
+    ] ;
+    sh:property [
+        sh:path ethz:supervisor ;
+        sh:name "supervisor" ;
+        sh:description "Supervisor property in ETH Zurich Research Collection." ;
+        sh:class ethz:Person
+    ] ;
+    sh:property [
+        sh:path ethz:subOrganizationOf ;
+        sh:name "sub organization of" ;
+        sh:description "Sub organization of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:arxiv ;
+        sh:name "arXiv id" ;
+        sh:description "Arxiv id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:cites ;
+        sh:name "cites" ;
+        sh:description "Cites property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:ddc ;
+        sh:name "Dewey Decimal code" ;
+        sh:description "Dewey decimal code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:hasPart ;
+        sh:name "has part" ;
+        sh:description "Has part property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isCitedBy ;
+        sh:name "is cited by" ;
+        sh:description "Is cited by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isNewVersionOf ;
+        sh:name "is new version of" ;
+        sh:description "Is new version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPartOf ;
+        sh:name "is part of (entity)" ;
+        sh:description "Is part of (entity) property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPreviousVersionOf ;
+        sh:name "is previous version of" ;
+        sh:description "Is previous version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isReferencedBy ;
+        sh:name "is referenced by" ;
+        sh:description "Is referenced by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementTo ;
+        sh:name "is supplement to" ;
+        sh:description "Is supplement to property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementedBy ;
+        sh:name "is supplemented by" ;
+        sh:description "Is supplemented by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isbn ;
+        sh:name "ISBN" ;
+        sh:description "Isbn property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:jel ;
+        sh:name "JEL code" ;
+        sh:description "Jel code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:nebis ;
+        sh:name "NEBIS id" ;
+        sh:description "Nebis id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:pmid ;
+        sh:name "PMID" ;
+        sh:description "Pmid property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:references ;
+        sh:name "references" ;
+        sh:description "References property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:scopus ;
+        sh:name "Scopus id" ;
+        sh:description "Scopus id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:wos ;
+        sh:name "Web of Science id" ;
+        sh:description "Web of science id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+ethz:ResearchDataShape
+    a sh:NodeShape ;
+    sh:targetClass ethz:ResearchData ;
+    sh:closed false ;
+    rdfs:label "Research data Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Research data nodes in ETH Zurich Research Collection."@en ;
+    sh:property [
+        sh:path ethz:affiliation ;
+        sh:name "ETH affiliation unit" ;
+        sh:description "Eth affiliation unit property in ETH Zurich Research Collection." ;
+        sh:class ethz:OrgUnit
+    ] ;
+    sh:property [
+        sh:path ethz:creator ;
+        sh:name "creator / author" ;
+        sh:description "Creator / author property in ETH Zurich Research Collection." ;
+        sh:class ethz:Person
+    ] ;
+    sh:property [
+        sh:path ethz:doi ;
+        sh:name "DOI" ;
+        sh:description "Doi property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:editor ;
+        sh:name "editor" ;
+        sh:description "Editor property in ETH Zurich Research Collection." ;
+        sh:class ethz:Person
+    ] ;
+    sh:property [
+        sh:path ethz:funding ;
+        sh:name "funded by grant" ;
+        sh:description "Funded by grant property in ETH Zurich Research Collection." ;
+        sh:class ethz:Grant
+    ] ;
+    sh:property [
+        sh:path ethz:handle ;
+        sh:name "Handle" ;
+        sh:description "Handle property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:hasFile ;
+        sh:name "has file" ;
+        sh:description "Has file property in ETH Zurich Research Collection." ;
+        sh:class ethz:File
+    ] ;
+    sh:property [
+        sh:path ethz:journal ;
+        sh:name "published in journal/serial" ;
+        sh:description "Published in journal/serial property in ETH Zurich Research Collection." ;
+        sh:class ethz:Journal
+    ] ;
+    sh:property [
+        sh:path ethz:relatedEntity ;
+        sh:name "related DSpace entity" ;
+        sh:description "Super-property of the specific DSpace relationships (version chains, citations, parts, supplements, research-data links)." ;
+        sh:class ethz:Entity
+    ] ;
+    sh:property [
+        sh:path ethz:supervisor ;
+        sh:name "supervisor" ;
+        sh:description "Supervisor property in ETH Zurich Research Collection." ;
+        sh:class ethz:Person
+    ] ;
+    sh:property [
+        sh:path ethz:subOrganizationOf ;
+        sh:name "sub organization of" ;
+        sh:description "Sub organization of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:arxiv ;
+        sh:name "arXiv id" ;
+        sh:description "Arxiv id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:cites ;
+        sh:name "cites" ;
+        sh:description "Cites property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:ddc ;
+        sh:name "Dewey Decimal code" ;
+        sh:description "Dewey decimal code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:hasPart ;
+        sh:name "has part" ;
+        sh:description "Has part property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isCitedBy ;
+        sh:name "is cited by" ;
+        sh:description "Is cited by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isNewVersionOf ;
+        sh:name "is new version of" ;
+        sh:description "Is new version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPartOf ;
+        sh:name "is part of (entity)" ;
+        sh:description "Is part of (entity) property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPreviousVersionOf ;
+        sh:name "is previous version of" ;
+        sh:description "Is previous version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isReferencedBy ;
+        sh:name "is referenced by" ;
+        sh:description "Is referenced by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementTo ;
+        sh:name "is supplement to" ;
+        sh:description "Is supplement to property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementedBy ;
+        sh:name "is supplemented by" ;
+        sh:description "Is supplemented by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isbn ;
+        sh:name "ISBN" ;
+        sh:description "Isbn property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:jel ;
+        sh:name "JEL code" ;
+        sh:description "Jel code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:nebis ;
+        sh:name "NEBIS id" ;
+        sh:description "Nebis id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:pmid ;
+        sh:name "PMID" ;
+        sh:description "Pmid property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:references ;
+        sh:name "references" ;
+        sh:description "References property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:scopus ;
+        sh:name "Scopus id" ;
+        sh:description "Scopus id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:wos ;
+        sh:name "Web of Science id" ;
+        sh:description "Web of science id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+ethz:ReviewArticleShape
+    a sh:NodeShape ;
+    sh:targetClass ethz:ReviewArticle ;
+    sh:closed false ;
+    rdfs:label "Review Article Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Review Article nodes in ETH Zurich Research Collection."@en ;
+    sh:property [
+        sh:path ethz:affiliation ;
+        sh:name "ETH affiliation unit" ;
+        sh:description "Eth affiliation unit property in ETH Zurich Research Collection." ;
+        sh:class ethz:OrgUnit
+    ] ;
+    sh:property [
+        sh:path ethz:creator ;
+        sh:name "creator / author" ;
+        sh:description "Creator / author property in ETH Zurich Research Collection." ;
+        sh:class ethz:Person
+    ] ;
+    sh:property [
+        sh:path ethz:doi ;
+        sh:name "DOI" ;
+        sh:description "Doi property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:editor ;
+        sh:name "editor" ;
+        sh:description "Editor property in ETH Zurich Research Collection." ;
+        sh:class ethz:Person
+    ] ;
+    sh:property [
+        sh:path ethz:funding ;
+        sh:name "funded by grant" ;
+        sh:description "Funded by grant property in ETH Zurich Research Collection." ;
+        sh:class ethz:Grant
+    ] ;
+    sh:property [
+        sh:path ethz:handle ;
+        sh:name "Handle" ;
+        sh:description "Handle property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:hasFile ;
+        sh:name "has file" ;
+        sh:description "Has file property in ETH Zurich Research Collection." ;
+        sh:class ethz:File
+    ] ;
+    sh:property [
+        sh:path ethz:journal ;
+        sh:name "published in journal/serial" ;
+        sh:description "Published in journal/serial property in ETH Zurich Research Collection." ;
+        sh:class ethz:Journal
+    ] ;
+    sh:property [
+        sh:path ethz:relatedEntity ;
+        sh:name "related DSpace entity" ;
+        sh:description "Super-property of the specific DSpace relationships (version chains, citations, parts, supplements, research-data links)." ;
+        sh:class ethz:Entity
+    ] ;
+    sh:property [
+        sh:path ethz:supervisor ;
+        sh:name "supervisor" ;
+        sh:description "Supervisor property in ETH Zurich Research Collection." ;
+        sh:class ethz:Person
+    ] ;
+    sh:property [
+        sh:path ethz:subOrganizationOf ;
+        sh:name "sub organization of" ;
+        sh:description "Sub organization of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:arxiv ;
+        sh:name "arXiv id" ;
+        sh:description "Arxiv id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:cites ;
+        sh:name "cites" ;
+        sh:description "Cites property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:ddc ;
+        sh:name "Dewey Decimal code" ;
+        sh:description "Dewey decimal code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:hasPart ;
+        sh:name "has part" ;
+        sh:description "Has part property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isCitedBy ;
+        sh:name "is cited by" ;
+        sh:description "Is cited by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isNewVersionOf ;
+        sh:name "is new version of" ;
+        sh:description "Is new version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPartOf ;
+        sh:name "is part of (entity)" ;
+        sh:description "Is part of (entity) property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPreviousVersionOf ;
+        sh:name "is previous version of" ;
+        sh:description "Is previous version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isReferencedBy ;
+        sh:name "is referenced by" ;
+        sh:description "Is referenced by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementTo ;
+        sh:name "is supplement to" ;
+        sh:description "Is supplement to property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementedBy ;
+        sh:name "is supplemented by" ;
+        sh:description "Is supplemented by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isbn ;
+        sh:name "ISBN" ;
+        sh:description "Isbn property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:jel ;
+        sh:name "JEL code" ;
+        sh:description "Jel code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:nebis ;
+        sh:name "NEBIS id" ;
+        sh:description "Nebis id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:pmid ;
+        sh:name "PMID" ;
+        sh:description "Pmid property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:references ;
+        sh:name "references" ;
+        sh:description "References property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:scopus ;
+        sh:name "Scopus id" ;
+        sh:description "Scopus id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:wos ;
+        sh:name "Web of Science id" ;
+        sh:description "Web of science id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+ethz:WorkingPaperShape
+    a sh:NodeShape ;
+    sh:targetClass ethz:WorkingPaper ;
+    sh:closed false ;
+    rdfs:label "Working Paper Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Working Paper nodes in ETH Zurich Research Collection."@en ;
+    sh:property [
+        sh:path ethz:affiliation ;
+        sh:name "ETH affiliation unit" ;
+        sh:description "Eth affiliation unit property in ETH Zurich Research Collection." ;
+        sh:class ethz:OrgUnit
+    ] ;
+    sh:property [
+        sh:path ethz:creator ;
+        sh:name "creator / author" ;
+        sh:description "Creator / author property in ETH Zurich Research Collection." ;
+        sh:class ethz:Person
+    ] ;
+    sh:property [
+        sh:path ethz:doi ;
+        sh:name "DOI" ;
+        sh:description "Doi property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:editor ;
+        sh:name "editor" ;
+        sh:description "Editor property in ETH Zurich Research Collection." ;
+        sh:class ethz:Person
+    ] ;
+    sh:property [
+        sh:path ethz:funding ;
+        sh:name "funded by grant" ;
+        sh:description "Funded by grant property in ETH Zurich Research Collection." ;
+        sh:class ethz:Grant
+    ] ;
+    sh:property [
+        sh:path ethz:handle ;
+        sh:name "Handle" ;
+        sh:description "Handle property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:hasFile ;
+        sh:name "has file" ;
+        sh:description "Has file property in ETH Zurich Research Collection." ;
+        sh:class ethz:File
+    ] ;
+    sh:property [
+        sh:path ethz:journal ;
+        sh:name "published in journal/serial" ;
+        sh:description "Published in journal/serial property in ETH Zurich Research Collection." ;
+        sh:class ethz:Journal
+    ] ;
+    sh:property [
+        sh:path ethz:relatedEntity ;
+        sh:name "related DSpace entity" ;
+        sh:description "Super-property of the specific DSpace relationships (version chains, citations, parts, supplements, research-data links)." ;
+        sh:class ethz:Entity
+    ] ;
+    sh:property [
+        sh:path ethz:supervisor ;
+        sh:name "supervisor" ;
+        sh:description "Supervisor property in ETH Zurich Research Collection." ;
+        sh:class ethz:Person
+    ] ;
+    sh:property [
+        sh:path ethz:subOrganizationOf ;
+        sh:name "sub organization of" ;
+        sh:description "Sub organization of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:arxiv ;
+        sh:name "arXiv id" ;
+        sh:description "Arxiv id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:cites ;
+        sh:name "cites" ;
+        sh:description "Cites property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:ddc ;
+        sh:name "Dewey Decimal code" ;
+        sh:description "Dewey decimal code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:hasPart ;
+        sh:name "has part" ;
+        sh:description "Has part property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isCitedBy ;
+        sh:name "is cited by" ;
+        sh:description "Is cited by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isNewVersionOf ;
+        sh:name "is new version of" ;
+        sh:description "Is new version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPartOf ;
+        sh:name "is part of (entity)" ;
+        sh:description "Is part of (entity) property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPreviousVersionOf ;
+        sh:name "is previous version of" ;
+        sh:description "Is previous version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isReferencedBy ;
+        sh:name "is referenced by" ;
+        sh:description "Is referenced by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementTo ;
+        sh:name "is supplement to" ;
+        sh:description "Is supplement to property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementedBy ;
+        sh:name "is supplemented by" ;
+        sh:description "Is supplemented by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isbn ;
+        sh:name "ISBN" ;
+        sh:description "Isbn property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:jel ;
+        sh:name "JEL code" ;
+        sh:description "Jel code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:nebis ;
+        sh:name "NEBIS id" ;
+        sh:description "Nebis id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:pmid ;
+        sh:name "PMID" ;
+        sh:description "Pmid property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:references ;
+        sh:name "references" ;
+        sh:description "References property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:scopus ;
+        sh:name "Scopus id" ;
+        sh:description "Scopus id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:wos ;
+        sh:name "Web of Science id" ;
+        sh:description "Web of science id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+ethz:BitstreamFileShape
+    a sh:NodeShape ;
+    sh:targetClass ethz:BitstreamFile ;
+    sh:closed false ;
+    rdfs:label "Bitstream File Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Bitstream File nodes in ETH Zurich Research Collection."@en ;
+    sh:property [
+        sh:path ethz:bundle ;
+        sh:name "DSpace bundle" ;
+        sh:description "Dspace bundle property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:checksum ;
+        sh:name "checksum" ;
+        sh:description "Checksum property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:checksumAlgorithm ;
+        sh:name "checksum algorithm" ;
+        sh:description "Checksum algorithm property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:sizeBytes ;
+        sh:name "file size (bytes)" ;
+        sh:description "File size (bytes) property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:entity ;
+        sh:name "entity" ;
+        sh:description "Column 'entity' on BitstreamFile in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:name ;
+        sh:name "name" ;
+        sh:description "Column 'name' on BitstreamFile in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:mime ;
+        sh:name "mime" ;
+        sh:description "Column 'mime' on BitstreamFile in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:downloadUrl ;
+        sh:name "download url" ;
+        sh:description "Column 'download_url' on BitstreamFile in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:subOrganizationOf ;
+        sh:name "sub organization of" ;
+        sh:description "Sub organization of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:arxiv ;
+        sh:name "arXiv id" ;
+        sh:description "Arxiv id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:cites ;
+        sh:name "cites" ;
+        sh:description "Cites property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:ddc ;
+        sh:name "Dewey Decimal code" ;
+        sh:description "Dewey decimal code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:hasPart ;
+        sh:name "has part" ;
+        sh:description "Has part property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isCitedBy ;
+        sh:name "is cited by" ;
+        sh:description "Is cited by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isNewVersionOf ;
+        sh:name "is new version of" ;
+        sh:description "Is new version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPartOf ;
+        sh:name "is part of (entity)" ;
+        sh:description "Is part of (entity) property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPreviousVersionOf ;
+        sh:name "is previous version of" ;
+        sh:description "Is previous version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isReferencedBy ;
+        sh:name "is referenced by" ;
+        sh:description "Is referenced by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementTo ;
+        sh:name "is supplement to" ;
+        sh:description "Is supplement to property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementedBy ;
+        sh:name "is supplemented by" ;
+        sh:description "Is supplemented by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isbn ;
+        sh:name "ISBN" ;
+        sh:description "Isbn property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:jel ;
+        sh:name "JEL code" ;
+        sh:description "Jel code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:nebis ;
+        sh:name "NEBIS id" ;
+        sh:description "Nebis id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:pmid ;
+        sh:name "PMID" ;
+        sh:description "Pmid property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:references ;
+        sh:name "references" ;
+        sh:description "References property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:scopus ;
+        sh:name "Scopus id" ;
+        sh:description "Scopus id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:wos ;
+        sh:name "Web of Science id" ;
+        sh:description "Web of science id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+ethz:RelationTripleShape
+    a sh:NodeShape ;
+    sh:targetClass ethz:RelationTriple ;
+    sh:closed false ;
+    rdfs:label "Relation Triple Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Relation Triple nodes in ETH Zurich Research Collection."@en ;
+    sh:property [
+        sh:path ethz:subject ;
+        sh:name "subject" ;
+        sh:description "Column 'subject' on RelationTriple in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:predicate ;
+        sh:name "predicate" ;
+        sh:description "Column 'predicate' on RelationTriple in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:object ;
+        sh:name "object" ;
+        sh:description "Column 'object' on RelationTriple in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:otype ;
+        sh:name "otype" ;
+        sh:description "Column 'otype' on RelationTriple in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:value ;
+        sh:name "value" ;
+        sh:description "Column 'value' on RelationTriple in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:datatype ;
+        sh:name "datatype" ;
+        sh:description "Column 'datatype' on RelationTriple in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:lang ;
+        sh:name "lang" ;
+        sh:description "Column 'lang' on RelationTriple in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:subOrganizationOf ;
+        sh:name "sub organization of" ;
+        sh:description "Sub organization of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:arxiv ;
+        sh:name "arXiv id" ;
+        sh:description "Arxiv id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:cites ;
+        sh:name "cites" ;
+        sh:description "Cites property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:ddc ;
+        sh:name "Dewey Decimal code" ;
+        sh:description "Dewey decimal code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:hasPart ;
+        sh:name "has part" ;
+        sh:description "Has part property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isCitedBy ;
+        sh:name "is cited by" ;
+        sh:description "Is cited by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isNewVersionOf ;
+        sh:name "is new version of" ;
+        sh:description "Is new version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPartOf ;
+        sh:name "is part of (entity)" ;
+        sh:description "Is part of (entity) property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPreviousVersionOf ;
+        sh:name "is previous version of" ;
+        sh:description "Is previous version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isReferencedBy ;
+        sh:name "is referenced by" ;
+        sh:description "Is referenced by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementTo ;
+        sh:name "is supplement to" ;
+        sh:description "Is supplement to property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementedBy ;
+        sh:name "is supplemented by" ;
+        sh:description "Is supplemented by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isbn ;
+        sh:name "ISBN" ;
+        sh:description "Isbn property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:jel ;
+        sh:name "JEL code" ;
+        sh:description "Jel code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:nebis ;
+        sh:name "NEBIS id" ;
+        sh:description "Nebis id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:pmid ;
+        sh:name "PMID" ;
+        sh:description "Pmid property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:references ;
+        sh:name "references" ;
+        sh:description "References property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:scopus ;
+        sh:name "Scopus id" ;
+        sh:description "Scopus id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:wos ;
+        sh:name "Web of Science id" ;
+        sh:description "Web of science id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+ethz:ArticleShape
+    a sh:NodeShape ;
+    sh:targetClass ethz:Article ;
+    sh:closed false ;
+    rdfs:label "Article Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Article nodes in ETH Zurich Research Collection."@en ;
+    sh:property [
+        sh:path ethz:availability ;
+        sh:name "availability" ;
+        sh:description "Open access / Metadata only / Closed access / Embargoed / ETHZ users." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:doi ;
+        sh:name "DOI" ;
+        sh:description "Doi property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:handle ;
+        sh:name "Handle" ;
+        sh:description "Handle property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:publicationType ;
+        sh:name "publication type" ;
+        sh:description "Publication type property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:title ;
+        sh:name "title" ;
+        sh:description "Column 'title' on Journal in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:work ;
+        sh:name "work" ;
+        sh:description "Column 'work' on Article in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:type ;
+        sh:name "type" ;
+        sh:description "Column 'type' on Article in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:issued ;
+        sh:name "issued" ;
+        sh:description "Column 'issued' on Article in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:language ;
+        sh:name "language" ;
+        sh:description "Column 'language' on Article in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:publisher ;
+        sh:name "publisher" ;
+        sh:description "Column 'publisher' on Article in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:license ;
+        sh:name "license" ;
+        sh:description "Column 'license' on Article in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:abstract ;
+        sh:name "abstract" ;
+        sh:description "Column 'abstract' on Article in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:authors ;
+        sh:name "authors" ;
+        sh:description "Column 'authors' on Article in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:subjects ;
+        sh:name "subjects" ;
+        sh:description "Column 'subjects' on Article in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:articleUuid ;
+        sh:name "article uuid" ;
+        sh:description "Attribute mapped from DuckDB column 'articles.article_uuid' (TEXT) in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:publicationYear ;
+        sh:name "publication year" ;
+        sh:description "Attribute mapped from DuckDB column 'articles.publication_year' (INTEGER) in ETH Zurich Research Collection." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:journalValue ;
+        sh:name "journal" ;
+        sh:description "Attribute mapped from DuckDB column 'articles.journal' (TEXT) in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:researchCollectionUrl ;
+        sh:name "research collection url" ;
+        sh:description "Attribute mapped from DuckDB column 'articles.research_collection_url' (TEXT) in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:raw ;
+        sh:name "raw" ;
+        sh:description "Attribute mapped from DuckDB column 'articles.raw' (JSON) in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:ingestedAt ;
+        sh:name "ingested at" ;
+        sh:description "Attribute mapped from DuckDB column 'articles.ingested_at' (TIMESTAMP) in ETH Zurich Research Collection." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:subOrganizationOf ;
+        sh:name "sub organization of" ;
+        sh:description "Sub organization of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:arxiv ;
+        sh:name "arXiv id" ;
+        sh:description "Arxiv id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:cites ;
+        sh:name "cites" ;
+        sh:description "Cites property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:ddc ;
+        sh:name "Dewey Decimal code" ;
+        sh:description "Dewey decimal code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:hasPart ;
+        sh:name "has part" ;
+        sh:description "Has part property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isCitedBy ;
+        sh:name "is cited by" ;
+        sh:description "Is cited by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isNewVersionOf ;
+        sh:name "is new version of" ;
+        sh:description "Is new version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPartOf ;
+        sh:name "is part of (entity)" ;
+        sh:description "Is part of (entity) property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPreviousVersionOf ;
+        sh:name "is previous version of" ;
+        sh:description "Is previous version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isReferencedBy ;
+        sh:name "is referenced by" ;
+        sh:description "Is referenced by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementTo ;
+        sh:name "is supplement to" ;
+        sh:description "Is supplement to property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementedBy ;
+        sh:name "is supplemented by" ;
+        sh:description "Is supplemented by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isbn ;
+        sh:name "ISBN" ;
+        sh:description "Isbn property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:jel ;
+        sh:name "JEL code" ;
+        sh:description "Jel code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:nebis ;
+        sh:name "NEBIS id" ;
+        sh:description "Nebis id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:pmid ;
+        sh:name "PMID" ;
+        sh:description "Pmid property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:references ;
+        sh:name "references" ;
+        sh:description "References property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:scopus ;
+        sh:name "Scopus id" ;
+        sh:description "Scopus id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:wos ;
+        sh:name "Web of Science id" ;
+        sh:description "Web of science id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+ethz:ArticlePersonShape
+    a sh:NodeShape ;
+    sh:targetClass ethz:ArticlePerson ;
+    sh:closed false ;
+    rdfs:label "Article Person Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Article Person nodes in ETH Zurich Research Collection."@en ;
+    sh:property [
+        sh:path ethz:articleUuid ;
+        sh:name "article uuid" ;
+        sh:description "Attribute mapped from DuckDB column 'articles.article_uuid' (TEXT) in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:personUuid ;
+        sh:name "person uuid" ;
+        sh:description "Attribute mapped from DuckDB column 'persons.person_uuid' (TEXT) in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:position ;
+        sh:name "position" ;
+        sh:description "Attribute mapped from DuckDB column 'article_persons.position' (INTEGER) in ETH Zurich Research Collection." ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:authoredArticle ;
+        sh:name "authored article" ;
+        sh:description "Article referenced by an ordered author link." ;
+        sh:class ethz:Article
+    ] ;
+    sh:property [
+        sh:path ethz:authorPerson ;
+        sh:name "author person" ;
+        sh:description "Person referenced by an ordered author link." ;
+        sh:class ethz:Person
+    ] ;
+    sh:property [
+        sh:path ethz:subOrganizationOf ;
+        sh:name "sub organization of" ;
+        sh:description "Sub organization of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:arxiv ;
+        sh:name "arXiv id" ;
+        sh:description "Arxiv id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:cites ;
+        sh:name "cites" ;
+        sh:description "Cites property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:ddc ;
+        sh:name "Dewey Decimal code" ;
+        sh:description "Dewey decimal code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:hasPart ;
+        sh:name "has part" ;
+        sh:description "Has part property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isCitedBy ;
+        sh:name "is cited by" ;
+        sh:description "Is cited by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isNewVersionOf ;
+        sh:name "is new version of" ;
+        sh:description "Is new version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPartOf ;
+        sh:name "is part of (entity)" ;
+        sh:description "Is part of (entity) property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPreviousVersionOf ;
+        sh:name "is previous version of" ;
+        sh:description "Is previous version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isReferencedBy ;
+        sh:name "is referenced by" ;
+        sh:description "Is referenced by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementTo ;
+        sh:name "is supplement to" ;
+        sh:description "Is supplement to property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementedBy ;
+        sh:name "is supplemented by" ;
+        sh:description "Is supplemented by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isbn ;
+        sh:name "ISBN" ;
+        sh:description "Isbn property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:jel ;
+        sh:name "JEL code" ;
+        sh:description "Jel code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:nebis ;
+        sh:name "NEBIS id" ;
+        sh:description "Nebis id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:pmid ;
+        sh:name "PMID" ;
+        sh:description "Pmid property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:references ;
+        sh:name "references" ;
+        sh:description "References property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:scopus ;
+        sh:name "Scopus id" ;
+        sh:description "Scopus id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:wos ;
+        sh:name "Web of Science id" ;
+        sh:description "Web of science id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+ethz:ArticleOrgShape
+    a sh:NodeShape ;
+    sh:targetClass ethz:ArticleOrg ;
+    sh:closed false ;
+    rdfs:label "Article Org Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Article Org nodes in ETH Zurich Research Collection."@en ;
+    sh:property [
+        sh:path ethz:articleUuid ;
+        sh:name "article uuid" ;
+        sh:description "Attribute mapped from DuckDB column 'articles.article_uuid' (TEXT) in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:orgUuid ;
+        sh:name "org uuid" ;
+        sh:description "Attribute mapped from DuckDB column 'organizations.org_uuid' (TEXT) in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:field ;
+        sh:name "field" ;
+        sh:description "Attribute mapped from DuckDB column 'article_orgs.field' (TEXT) in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:affiliatedArticle ;
+        sh:name "affiliated article" ;
+        sh:description "Article linked to an ETH organizational unit." ;
+        sh:class ethz:Article
+    ] ;
+    sh:property [
+        sh:path ethz:affiliatedOrgUnit ;
+        sh:name "affiliated org unit" ;
+        sh:description "ETH organizational unit linked to an article." ;
+        sh:class ethz:OrgUnit
+    ] ;
+    sh:property [
+        sh:path ethz:subOrganizationOf ;
+        sh:name "sub organization of" ;
+        sh:description "Sub organization of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:arxiv ;
+        sh:name "arXiv id" ;
+        sh:description "Arxiv id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:cites ;
+        sh:name "cites" ;
+        sh:description "Cites property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:ddc ;
+        sh:name "Dewey Decimal code" ;
+        sh:description "Dewey decimal code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:hasPart ;
+        sh:name "has part" ;
+        sh:description "Has part property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isCitedBy ;
+        sh:name "is cited by" ;
+        sh:description "Is cited by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isNewVersionOf ;
+        sh:name "is new version of" ;
+        sh:description "Is new version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPartOf ;
+        sh:name "is part of (entity)" ;
+        sh:description "Is part of (entity) property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPreviousVersionOf ;
+        sh:name "is previous version of" ;
+        sh:description "Is previous version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isReferencedBy ;
+        sh:name "is referenced by" ;
+        sh:description "Is referenced by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementTo ;
+        sh:name "is supplement to" ;
+        sh:description "Is supplement to property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementedBy ;
+        sh:name "is supplemented by" ;
+        sh:description "Is supplemented by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isbn ;
+        sh:name "ISBN" ;
+        sh:description "Isbn property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:jel ;
+        sh:name "JEL code" ;
+        sh:description "Jel code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:nebis ;
+        sh:name "NEBIS id" ;
+        sh:description "Nebis id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:pmid ;
+        sh:name "PMID" ;
+        sh:description "Pmid property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:references ;
+        sh:name "references" ;
+        sh:description "References property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:scopus ;
+        sh:name "Scopus id" ;
+        sh:description "Scopus id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:wos ;
+        sh:name "Web of Science id" ;
+        sh:description "Web of science id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+ethz:ArticleLinkShape
+    a sh:NodeShape ;
+    sh:targetClass ethz:ArticleLink ;
+    sh:closed false ;
+    rdfs:label "Article Link Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Article Link nodes in ETH Zurich Research Collection."@en ;
+    sh:property [
+        sh:path ethz:articleUuid ;
+        sh:name "article uuid" ;
+        sh:description "Attribute mapped from DuckDB column 'articles.article_uuid' (TEXT) in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:hostLabel ;
+        sh:name "host label" ;
+        sh:description "'github' | 'arxiv' | 'orcid' | ... (DuckDB column 'article_links.host_label', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:url ;
+        sh:name "url" ;
+        sh:description "Attribute mapped from DuckDB column 'article_links.url' (TEXT) in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:source ;
+        sh:name "source" ;
+        sh:description "Attribute mapped from DuckDB column 'article_links.source' (TEXT) in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ethz:linkingArticle ;
+        sh:name "linking article" ;
+        sh:description "Article from whose text or metadata an external artifact URL was extracted." ;
+        sh:class ethz:Article
+    ] ;
+    sh:property [
+        sh:path ethz:extractionSourceKind ;
+        sh:name "extraction source kind" ;
+        sh:description "How the external artifact URL was extracted from the ETH record." ;
+        sh:class ethz:LinkExtractionSourceEnumeration
+    ] ;
+    sh:property [
+        sh:path ethz:subOrganizationOf ;
+        sh:name "sub organization of" ;
+        sh:description "Sub organization of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:arxiv ;
+        sh:name "arXiv id" ;
+        sh:description "Arxiv id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:cites ;
+        sh:name "cites" ;
+        sh:description "Cites property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:ddc ;
+        sh:name "Dewey Decimal code" ;
+        sh:description "Dewey decimal code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:hasPart ;
+        sh:name "has part" ;
+        sh:description "Has part property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isCitedBy ;
+        sh:name "is cited by" ;
+        sh:description "Is cited by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isNewVersionOf ;
+        sh:name "is new version of" ;
+        sh:description "Is new version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPartOf ;
+        sh:name "is part of (entity)" ;
+        sh:description "Is part of (entity) property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isPreviousVersionOf ;
+        sh:name "is previous version of" ;
+        sh:description "Is previous version of property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isReferencedBy ;
+        sh:name "is referenced by" ;
+        sh:description "Is referenced by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementTo ;
+        sh:name "is supplement to" ;
+        sh:description "Is supplement to property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isSupplementedBy ;
+        sh:name "is supplemented by" ;
+        sh:description "Is supplemented by property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:isbn ;
+        sh:name "ISBN" ;
+        sh:description "Isbn property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:jel ;
+        sh:name "JEL code" ;
+        sh:description "Jel code property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:nebis ;
+        sh:name "NEBIS id" ;
+        sh:description "Nebis id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:pmid ;
+        sh:name "PMID" ;
+        sh:description "Pmid property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:references ;
+        sh:name "references" ;
+        sh:description "References property in ETH Zurich Research Collection." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ethz:scopus ;
+        sh:name "Scopus id" ;
+        sh:description "Scopus id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:wos ;
+        sh:name "Web of Science id" ;
+        sh:description "Web of science id property in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path ethz:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ETH Zurich Research Collection." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .

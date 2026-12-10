@@ -1,0 +1,3962 @@
+@prefix orcid: <https://openpulse.science/ontology/platforms/orcid#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — ORCID Researcher Registry & Public Data File
+# ---------------------------------------------------------
+
+orcid:AffiliationShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:Affiliation ;
+    sh:closed false ;
+    rdfs:label "Affiliation Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Affiliation nodes in ORCID Researcher Registry & Public Data File."@en ;
+    sh:property [
+        sh:path orcid:affiliationOf ;
+        sh:name "affiliation of" ;
+        sh:description "Affiliation of property in ORCID Researcher Registry & Public Data File." ;
+        sh:class orcid:Researcher
+    ] ;
+    sh:property [
+        sh:path orcid:affiliationType ;
+        sh:name "affiliation type" ;
+        sh:description "employment | education | qualification | distinction | invited-position | membership | service." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:affiliationWith ;
+        sh:name "affiliation with" ;
+        sh:description "The organization a researcher is affiliated with in this affiliation." ;
+        sh:class orcid:Organization
+    ] ;
+    sh:property [
+        sh:path orcid:department ;
+        sh:name "department" ;
+        sh:description "Department property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orcid:roleTitle ;
+        sh:name "role title" ;
+        sh:description "Role title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:assertedBy ;
+        sh:name "asserted by" ;
+        sh:description "The source (client/member or the researcher) that asserted an activity — e.g. Crossref, Scopus, the individual." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path orcid:countryCode ;
+        sh:name "country code" ;
+        sh:description "Country code property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:endYear ;
+        sh:name "end year" ;
+        sh:description "End year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:hasIdentifier ;
+        sh:name "has identifier" ;
+        sh:description "Attaches a reified orcid:Identifier to a work/person/organization for identifier schemes without a datatype shortcut." ;
+        sh:class orcid:Identifier
+    ] ;
+    sh:property [
+        sh:path orcid:putCode ;
+        sh:name "put-code" ;
+        sh:description "ORCID put-code: stable identifier of an activity within its record." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:sourceName ;
+        sh:name "source name" ;
+        sh:description "Literal name of the source that asserted an activity (e.g. Crossref, Scopus, the researcher). Literal counterpart of orcid:assertedBy." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:startYear ;
+        sh:name "start year" ;
+        sh:description "Start year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:title ;
+        sh:name "title" ;
+        sh:description "Title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:url ;
+        sh:name "url" ;
+        sh:description "Url property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orcid:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+orcid:ContributionShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:Contribution ;
+    sh:closed false ;
+    rdfs:label "Contribution Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Contribution nodes in ORCID Researcher Registry & Public Data File."@en ;
+    sh:property [
+        sh:path orcid:contributionOrder ;
+        sh:name "contribution order" ;
+        sh:description "The author-order index of a contribution within its work." ;
+        sh:datatype xsd:integer
+    ] ;
+    sh:property [
+        sh:path orcid:contributionTo ;
+        sh:name "contribution to" ;
+        sh:description "Contribution to property in ORCID Researcher Registry & Public Data File." ;
+        sh:class orcid:Work
+    ] ;
+    sh:property [
+        sh:path orcid:contributor ;
+        sh:name "contributor" ;
+        sh:description "Contributor property in ORCID Researcher Registry & Public Data File." ;
+        sh:class orcid:Researcher
+    ] ;
+    sh:property [
+        sh:path orcid:withRole ;
+        sh:name "with role" ;
+        sh:description "The role played in a contribution (an orcid:ContributorRole concept: author, editor, …)." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path orcid:assertedBy ;
+        sh:name "asserted by" ;
+        sh:description "The source (client/member or the researcher) that asserted an activity — e.g. Crossref, Scopus, the individual." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path orcid:countryCode ;
+        sh:name "country code" ;
+        sh:description "Country code property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:endYear ;
+        sh:name "end year" ;
+        sh:description "End year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:hasIdentifier ;
+        sh:name "has identifier" ;
+        sh:description "Attaches a reified orcid:Identifier to a work/person/organization for identifier schemes without a datatype shortcut." ;
+        sh:class orcid:Identifier
+    ] ;
+    sh:property [
+        sh:path orcid:putCode ;
+        sh:name "put-code" ;
+        sh:description "ORCID put-code: stable identifier of an activity within its record." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:sourceName ;
+        sh:name "source name" ;
+        sh:description "Literal name of the source that asserted an activity (e.g. Crossref, Scopus, the researcher). Literal counterpart of orcid:assertedBy." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:startYear ;
+        sh:name "start year" ;
+        sh:description "Start year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:title ;
+        sh:name "title" ;
+        sh:description "Title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:url ;
+        sh:name "url" ;
+        sh:description "Url property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orcid:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+orcid:ContributorRoleShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:ContributorRole ;
+    sh:closed false ;
+    rdfs:label "Contributor role Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Contributor role nodes in ORCID Researcher Registry & Public Data File."@en ;
+    sh:property [
+        sh:path orcid:assertedBy ;
+        sh:name "asserted by" ;
+        sh:description "The source (client/member or the researcher) that asserted an activity — e.g. Crossref, Scopus, the individual." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path orcid:countryCode ;
+        sh:name "country code" ;
+        sh:description "Country code property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:endYear ;
+        sh:name "end year" ;
+        sh:description "End year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:hasIdentifier ;
+        sh:name "has identifier" ;
+        sh:description "Attaches a reified orcid:Identifier to a work/person/organization for identifier schemes without a datatype shortcut." ;
+        sh:class orcid:Identifier
+    ] ;
+    sh:property [
+        sh:path orcid:putCode ;
+        sh:name "put-code" ;
+        sh:description "ORCID put-code: stable identifier of an activity within its record." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:sourceName ;
+        sh:name "source name" ;
+        sh:description "Literal name of the source that asserted an activity (e.g. Crossref, Scopus, the researcher). Literal counterpart of orcid:assertedBy." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:startYear ;
+        sh:name "start year" ;
+        sh:description "Start year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:title ;
+        sh:name "title" ;
+        sh:description "Title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:url ;
+        sh:name "url" ;
+        sh:description "Url property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orcid:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+orcid:DistinctionShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:Distinction ;
+    sh:closed false ;
+    rdfs:label "Distinction Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Distinction nodes in ORCID Researcher Registry & Public Data File."@en ;
+    sh:property [
+        sh:path orcid:affiliationOf ;
+        sh:name "affiliation of" ;
+        sh:description "Affiliation of property in ORCID Researcher Registry & Public Data File." ;
+        sh:class orcid:Researcher
+    ] ;
+    sh:property [
+        sh:path orcid:affiliationType ;
+        sh:name "affiliation type" ;
+        sh:description "employment | education | qualification | distinction | invited-position | membership | service." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:affiliationWith ;
+        sh:name "affiliation with" ;
+        sh:description "The organization a researcher is affiliated with in this affiliation." ;
+        sh:class orcid:Organization
+    ] ;
+    sh:property [
+        sh:path orcid:department ;
+        sh:name "department" ;
+        sh:description "Department property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orcid:roleTitle ;
+        sh:name "role title" ;
+        sh:description "Role title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:assertedBy ;
+        sh:name "asserted by" ;
+        sh:description "The source (client/member or the researcher) that asserted an activity — e.g. Crossref, Scopus, the individual." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path orcid:countryCode ;
+        sh:name "country code" ;
+        sh:description "Country code property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:endYear ;
+        sh:name "end year" ;
+        sh:description "End year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:hasIdentifier ;
+        sh:name "has identifier" ;
+        sh:description "Attaches a reified orcid:Identifier to a work/person/organization for identifier schemes without a datatype shortcut." ;
+        sh:class orcid:Identifier
+    ] ;
+    sh:property [
+        sh:path orcid:putCode ;
+        sh:name "put-code" ;
+        sh:description "ORCID put-code: stable identifier of an activity within its record." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:sourceName ;
+        sh:name "source name" ;
+        sh:description "Literal name of the source that asserted an activity (e.g. Crossref, Scopus, the researcher). Literal counterpart of orcid:assertedBy." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:startYear ;
+        sh:name "start year" ;
+        sh:description "Start year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:title ;
+        sh:name "title" ;
+        sh:description "Title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:url ;
+        sh:name "url" ;
+        sh:description "Url property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orcid:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+orcid:EducationShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:Education ;
+    sh:closed false ;
+    rdfs:label "Education Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Education nodes in ORCID Researcher Registry & Public Data File."@en ;
+    sh:property [
+        sh:path orcid:department ;
+        sh:name "department" ;
+        sh:description "Department property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orcid:orcidId ;
+        sh:name "ORCID iD" ;
+        sh:description "The ORCID iD in path form, e.g. 0000-0002-7869-831X." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orcid:seq ;
+        sh:name "seq" ;
+        sh:description "Attribute mapped from DuckDB column 'employments.seq' (INTEGER) in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orcid:organization ;
+        sh:name "organization" ;
+        sh:description "Attribute mapped from DuckDB column 'employments.organization' (TEXT) in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orcid:orgRor ;
+        sh:name "org ror" ;
+        sh:description "Attribute mapped from DuckDB column 'employments.org_ror' (TEXT) in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orcid:role ;
+        sh:name "role" ;
+        sh:description "Attribute mapped from DuckDB column 'employments.role' (TEXT) in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orcid:startDate ;
+        sh:name "start date" ;
+        sh:description "Attribute mapped from DuckDB column 'employments.start_date' (TEXT) in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orcid:endDate ;
+        sh:name "end date" ;
+        sh:description "Attribute mapped from DuckDB column 'employments.end_date' (TEXT) in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orcid:educationResearcher ;
+        sh:name "education researcher" ;
+        sh:description "Researcher holding this ORCID education record." ;
+        sh:class orcid:Researcher
+    ] ;
+    sh:property [
+        sh:path orcid:affiliationOf ;
+        sh:name "affiliation of" ;
+        sh:description "Affiliation of property in ORCID Researcher Registry & Public Data File." ;
+        sh:class orcid:Researcher
+    ] ;
+    sh:property [
+        sh:path orcid:affiliationType ;
+        sh:name "affiliation type" ;
+        sh:description "employment | education | qualification | distinction | invited-position | membership | service." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:affiliationWith ;
+        sh:name "affiliation with" ;
+        sh:description "The organization a researcher is affiliated with in this affiliation." ;
+        sh:class orcid:Organization
+    ] ;
+    sh:property [
+        sh:path orcid:roleTitle ;
+        sh:name "role title" ;
+        sh:description "Role title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:assertedBy ;
+        sh:name "asserted by" ;
+        sh:description "The source (client/member or the researcher) that asserted an activity — e.g. Crossref, Scopus, the individual." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path orcid:countryCode ;
+        sh:name "country code" ;
+        sh:description "Country code property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:endYear ;
+        sh:name "end year" ;
+        sh:description "End year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:hasIdentifier ;
+        sh:name "has identifier" ;
+        sh:description "Attaches a reified orcid:Identifier to a work/person/organization for identifier schemes without a datatype shortcut." ;
+        sh:class orcid:Identifier
+    ] ;
+    sh:property [
+        sh:path orcid:putCode ;
+        sh:name "put-code" ;
+        sh:description "ORCID put-code: stable identifier of an activity within its record." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:sourceName ;
+        sh:name "source name" ;
+        sh:description "Literal name of the source that asserted an activity (e.g. Crossref, Scopus, the researcher). Literal counterpart of orcid:assertedBy." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:startYear ;
+        sh:name "start year" ;
+        sh:description "Start year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:title ;
+        sh:name "title" ;
+        sh:description "Title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:url ;
+        sh:name "url" ;
+        sh:description "Url property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orcid:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+orcid:EmploymentShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:Employment ;
+    sh:closed false ;
+    rdfs:label "Employment Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Employment nodes in ORCID Researcher Registry & Public Data File."@en ;
+    sh:property [
+        sh:path orcid:department ;
+        sh:name "department" ;
+        sh:description "Department property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orcid:orcidId ;
+        sh:name "ORCID iD" ;
+        sh:description "The ORCID iD in path form, e.g. 0000-0002-7869-831X." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orcid:seq ;
+        sh:name "seq" ;
+        sh:description "Attribute mapped from DuckDB column 'employments.seq' (INTEGER) in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orcid:organization ;
+        sh:name "organization" ;
+        sh:description "Attribute mapped from DuckDB column 'employments.organization' (TEXT) in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orcid:orgRor ;
+        sh:name "org ror" ;
+        sh:description "Attribute mapped from DuckDB column 'employments.org_ror' (TEXT) in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orcid:role ;
+        sh:name "role" ;
+        sh:description "Attribute mapped from DuckDB column 'employments.role' (TEXT) in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orcid:startDate ;
+        sh:name "start date" ;
+        sh:description "Attribute mapped from DuckDB column 'employments.start_date' (TEXT) in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orcid:endDate ;
+        sh:name "end date" ;
+        sh:description "Attribute mapped from DuckDB column 'employments.end_date' (TEXT) in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orcid:employmentResearcher ;
+        sh:name "employment researcher" ;
+        sh:description "Researcher holding this ORCID employment record." ;
+        sh:class orcid:Researcher
+    ] ;
+    sh:property [
+        sh:path orcid:affiliationOf ;
+        sh:name "affiliation of" ;
+        sh:description "Affiliation of property in ORCID Researcher Registry & Public Data File." ;
+        sh:class orcid:Researcher
+    ] ;
+    sh:property [
+        sh:path orcid:affiliationType ;
+        sh:name "affiliation type" ;
+        sh:description "employment | education | qualification | distinction | invited-position | membership | service." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:affiliationWith ;
+        sh:name "affiliation with" ;
+        sh:description "The organization a researcher is affiliated with in this affiliation." ;
+        sh:class orcid:Organization
+    ] ;
+    sh:property [
+        sh:path orcid:roleTitle ;
+        sh:name "role title" ;
+        sh:description "Role title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:assertedBy ;
+        sh:name "asserted by" ;
+        sh:description "The source (client/member or the researcher) that asserted an activity — e.g. Crossref, Scopus, the individual." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path orcid:countryCode ;
+        sh:name "country code" ;
+        sh:description "Country code property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:endYear ;
+        sh:name "end year" ;
+        sh:description "End year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:hasIdentifier ;
+        sh:name "has identifier" ;
+        sh:description "Attaches a reified orcid:Identifier to a work/person/organization for identifier schemes without a datatype shortcut." ;
+        sh:class orcid:Identifier
+    ] ;
+    sh:property [
+        sh:path orcid:putCode ;
+        sh:name "put-code" ;
+        sh:description "ORCID put-code: stable identifier of an activity within its record." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:sourceName ;
+        sh:name "source name" ;
+        sh:description "Literal name of the source that asserted an activity (e.g. Crossref, Scopus, the researcher). Literal counterpart of orcid:assertedBy." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:startYear ;
+        sh:name "start year" ;
+        sh:description "Start year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:title ;
+        sh:name "title" ;
+        sh:description "Title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:url ;
+        sh:name "url" ;
+        sh:description "Url property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orcid:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+orcid:FundingShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:Funding ;
+    sh:closed false ;
+    rdfs:label "Funding Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Funding nodes in ORCID Researcher Registry & Public Data File."@en ;
+    sh:property [
+        sh:path orcid:amount ;
+        sh:name "amount" ;
+        sh:description "Amount property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:decimal
+    ] ;
+    sh:property [
+        sh:path orcid:awardedTo ;
+        sh:name "awarded to" ;
+        sh:description "Awarded to property in ORCID Researcher Registry & Public Data File." ;
+        sh:class orcid:Researcher
+    ] ;
+    sh:property [
+        sh:path orcid:currency ;
+        sh:name "currency" ;
+        sh:description "Currency property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:fundedBy ;
+        sh:name "funded by" ;
+        sh:description "The funding organization (agency) that awarded a funding." ;
+        sh:class orcid:Organization
+    ] ;
+    sh:property [
+        sh:path orcid:fundingType ;
+        sh:name "funding type" ;
+        sh:description "e.g. grant, contract, award, salary-award." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:orgDefinedType ;
+        sh:name "organization-defined type" ;
+        sh:description "Organization-defined type property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:assertedBy ;
+        sh:name "asserted by" ;
+        sh:description "The source (client/member or the researcher) that asserted an activity — e.g. Crossref, Scopus, the individual." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path orcid:countryCode ;
+        sh:name "country code" ;
+        sh:description "Country code property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:endYear ;
+        sh:name "end year" ;
+        sh:description "End year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:hasIdentifier ;
+        sh:name "has identifier" ;
+        sh:description "Attaches a reified orcid:Identifier to a work/person/organization for identifier schemes without a datatype shortcut." ;
+        sh:class orcid:Identifier
+    ] ;
+    sh:property [
+        sh:path orcid:putCode ;
+        sh:name "put-code" ;
+        sh:description "ORCID put-code: stable identifier of an activity within its record." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:sourceName ;
+        sh:name "source name" ;
+        sh:description "Literal name of the source that asserted an activity (e.g. Crossref, Scopus, the researcher). Literal counterpart of orcid:assertedBy." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:startYear ;
+        sh:name "start year" ;
+        sh:description "Start year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:title ;
+        sh:name "title" ;
+        sh:description "Title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:url ;
+        sh:name "url" ;
+        sh:description "Url property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orcid:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+orcid:IdentifierShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:Identifier ;
+    sh:closed false ;
+    rdfs:label "Identifier Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Identifier nodes in ORCID Researcher Registry & Public Data File."@en ;
+    sh:property [
+        sh:path orcid:identifierRelationship ;
+        sh:name "identifier relationship" ;
+        sh:description "self | part-of — how the identifier relates to the entity carrying it." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:identifierUrl ;
+        sh:name "identifier URL" ;
+        sh:description "Identifier url property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orcid:identifierValue ;
+        sh:name "identifier value" ;
+        sh:description "Identifier value property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:usesScheme ;
+        sh:name "uses identifier scheme" ;
+        sh:description "Uses identifier scheme property in ORCID Researcher Registry & Public Data File." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path orcid:assertedBy ;
+        sh:name "asserted by" ;
+        sh:description "The source (client/member or the researcher) that asserted an activity — e.g. Crossref, Scopus, the individual." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path orcid:countryCode ;
+        sh:name "country code" ;
+        sh:description "Country code property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:endYear ;
+        sh:name "end year" ;
+        sh:description "End year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:hasIdentifier ;
+        sh:name "has identifier" ;
+        sh:description "Attaches a reified orcid:Identifier to a work/person/organization for identifier schemes without a datatype shortcut." ;
+        sh:class orcid:Identifier
+    ] ;
+    sh:property [
+        sh:path orcid:putCode ;
+        sh:name "put-code" ;
+        sh:description "ORCID put-code: stable identifier of an activity within its record." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:sourceName ;
+        sh:name "source name" ;
+        sh:description "Literal name of the source that asserted an activity (e.g. Crossref, Scopus, the researcher). Literal counterpart of orcid:assertedBy." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:startYear ;
+        sh:name "start year" ;
+        sh:description "Start year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:title ;
+        sh:name "title" ;
+        sh:description "Title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:url ;
+        sh:name "url" ;
+        sh:description "Url property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orcid:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+orcid:IdentifierSchemeShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:IdentifierScheme ;
+    sh:closed false ;
+    rdfs:label "Identifier scheme Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Identifier scheme nodes in ORCID Researcher Registry & Public Data File."@en ;
+    sh:property [
+        sh:path orcid:assertedBy ;
+        sh:name "asserted by" ;
+        sh:description "The source (client/member or the researcher) that asserted an activity — e.g. Crossref, Scopus, the individual." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path orcid:countryCode ;
+        sh:name "country code" ;
+        sh:description "Country code property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:endYear ;
+        sh:name "end year" ;
+        sh:description "End year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:hasIdentifier ;
+        sh:name "has identifier" ;
+        sh:description "Attaches a reified orcid:Identifier to a work/person/organization for identifier schemes without a datatype shortcut." ;
+        sh:class orcid:Identifier
+    ] ;
+    sh:property [
+        sh:path orcid:putCode ;
+        sh:name "put-code" ;
+        sh:description "ORCID put-code: stable identifier of an activity within its record." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:sourceName ;
+        sh:name "source name" ;
+        sh:description "Literal name of the source that asserted an activity (e.g. Crossref, Scopus, the researcher). Literal counterpart of orcid:assertedBy." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:startYear ;
+        sh:name "start year" ;
+        sh:description "Start year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:title ;
+        sh:name "title" ;
+        sh:description "Title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:url ;
+        sh:name "url" ;
+        sh:description "Url property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orcid:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+orcid:InvitedPositionShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:InvitedPosition ;
+    sh:closed false ;
+    rdfs:label "Invited position Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Invited position nodes in ORCID Researcher Registry & Public Data File."@en ;
+    sh:property [
+        sh:path orcid:affiliationOf ;
+        sh:name "affiliation of" ;
+        sh:description "Affiliation of property in ORCID Researcher Registry & Public Data File." ;
+        sh:class orcid:Researcher
+    ] ;
+    sh:property [
+        sh:path orcid:affiliationType ;
+        sh:name "affiliation type" ;
+        sh:description "employment | education | qualification | distinction | invited-position | membership | service." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:affiliationWith ;
+        sh:name "affiliation with" ;
+        sh:description "The organization a researcher is affiliated with in this affiliation." ;
+        sh:class orcid:Organization
+    ] ;
+    sh:property [
+        sh:path orcid:department ;
+        sh:name "department" ;
+        sh:description "Department property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orcid:roleTitle ;
+        sh:name "role title" ;
+        sh:description "Role title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:assertedBy ;
+        sh:name "asserted by" ;
+        sh:description "The source (client/member or the researcher) that asserted an activity — e.g. Crossref, Scopus, the individual." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path orcid:countryCode ;
+        sh:name "country code" ;
+        sh:description "Country code property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:endYear ;
+        sh:name "end year" ;
+        sh:description "End year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:hasIdentifier ;
+        sh:name "has identifier" ;
+        sh:description "Attaches a reified orcid:Identifier to a work/person/organization for identifier schemes without a datatype shortcut." ;
+        sh:class orcid:Identifier
+    ] ;
+    sh:property [
+        sh:path orcid:putCode ;
+        sh:name "put-code" ;
+        sh:description "ORCID put-code: stable identifier of an activity within its record." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:sourceName ;
+        sh:name "source name" ;
+        sh:description "Literal name of the source that asserted an activity (e.g. Crossref, Scopus, the researcher). Literal counterpart of orcid:assertedBy." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:startYear ;
+        sh:name "start year" ;
+        sh:description "Start year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:title ;
+        sh:name "title" ;
+        sh:description "Title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:url ;
+        sh:name "url" ;
+        sh:description "Url property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orcid:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+orcid:MembershipShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:Membership ;
+    sh:closed false ;
+    rdfs:label "Membership Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Membership nodes in ORCID Researcher Registry & Public Data File."@en ;
+    sh:property [
+        sh:path orcid:affiliationOf ;
+        sh:name "affiliation of" ;
+        sh:description "Affiliation of property in ORCID Researcher Registry & Public Data File." ;
+        sh:class orcid:Researcher
+    ] ;
+    sh:property [
+        sh:path orcid:affiliationType ;
+        sh:name "affiliation type" ;
+        sh:description "employment | education | qualification | distinction | invited-position | membership | service." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:affiliationWith ;
+        sh:name "affiliation with" ;
+        sh:description "The organization a researcher is affiliated with in this affiliation." ;
+        sh:class orcid:Organization
+    ] ;
+    sh:property [
+        sh:path orcid:department ;
+        sh:name "department" ;
+        sh:description "Department property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orcid:roleTitle ;
+        sh:name "role title" ;
+        sh:description "Role title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:assertedBy ;
+        sh:name "asserted by" ;
+        sh:description "The source (client/member or the researcher) that asserted an activity — e.g. Crossref, Scopus, the individual." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path orcid:countryCode ;
+        sh:name "country code" ;
+        sh:description "Country code property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:endYear ;
+        sh:name "end year" ;
+        sh:description "End year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:hasIdentifier ;
+        sh:name "has identifier" ;
+        sh:description "Attaches a reified orcid:Identifier to a work/person/organization for identifier schemes without a datatype shortcut." ;
+        sh:class orcid:Identifier
+    ] ;
+    sh:property [
+        sh:path orcid:putCode ;
+        sh:name "put-code" ;
+        sh:description "ORCID put-code: stable identifier of an activity within its record." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:sourceName ;
+        sh:name "source name" ;
+        sh:description "Literal name of the source that asserted an activity (e.g. Crossref, Scopus, the researcher). Literal counterpart of orcid:assertedBy." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:startYear ;
+        sh:name "start year" ;
+        sh:description "Start year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:title ;
+        sh:name "title" ;
+        sh:description "Title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:url ;
+        sh:name "url" ;
+        sh:description "Url property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orcid:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+orcid:OrgIdSchemeShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:OrgIdScheme ;
+    sh:closed false ;
+    rdfs:label "Organization identifier scheme Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Organization identifier scheme nodes in ORCID Researcher Registry & Public Data File."@en ;
+    sh:property [
+        sh:path orcid:assertedBy ;
+        sh:name "asserted by" ;
+        sh:description "The source (client/member or the researcher) that asserted an activity — e.g. Crossref, Scopus, the individual." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path orcid:countryCode ;
+        sh:name "country code" ;
+        sh:description "Country code property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:endYear ;
+        sh:name "end year" ;
+        sh:description "End year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:hasIdentifier ;
+        sh:name "has identifier" ;
+        sh:description "Attaches a reified orcid:Identifier to a work/person/organization for identifier schemes without a datatype shortcut." ;
+        sh:class orcid:Identifier
+    ] ;
+    sh:property [
+        sh:path orcid:putCode ;
+        sh:name "put-code" ;
+        sh:description "ORCID put-code: stable identifier of an activity within its record." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:sourceName ;
+        sh:name "source name" ;
+        sh:description "Literal name of the source that asserted an activity (e.g. Crossref, Scopus, the researcher). Literal counterpart of orcid:assertedBy." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:startYear ;
+        sh:name "start year" ;
+        sh:description "Start year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:title ;
+        sh:name "title" ;
+        sh:description "Title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:url ;
+        sh:name "url" ;
+        sh:description "Url property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orcid:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+orcid:OrganizationShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:Organization ;
+    sh:closed false ;
+    rdfs:label "Organization Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Organization nodes in ORCID Researcher Registry & Public Data File."@en ;
+    sh:property [
+        sh:path orcid:disambiguationSource ;
+        sh:name "disambiguation source" ;
+        sh:description "Scheme of orcid:organizationId: ROR | GRID | RINGGOLD | FUNDREF | LEI (see orcid:OrgIdScheme)." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:hasMember ;
+        sh:name "has member" ;
+        sh:description "Has member property in ORCID Researcher Registry & Public Data File." ;
+        sh:class orcid:Researcher
+    ] ;
+    sh:property [
+        sh:path orcid:orgCity ;
+        sh:name "organization city" ;
+        sh:description "Organization city property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:orgCountry ;
+        sh:name "organization country" ;
+        sh:description "Organization country property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:orgRegion ;
+        sh:name "organization region" ;
+        sh:description "Organization region property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:organizationId ;
+        sh:name "organization identifier" ;
+        sh:description "The disambiguated organization identifier value (e.g. a ROR id https://ror.org/…, GRID, RINGGOLD or Crossref Funder ID)." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:organizationName ;
+        sh:name "organization name" ;
+        sh:description "Organization name property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:assertedBy ;
+        sh:name "asserted by" ;
+        sh:description "The source (client/member or the researcher) that asserted an activity — e.g. Crossref, Scopus, the individual." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path orcid:countryCode ;
+        sh:name "country code" ;
+        sh:description "Country code property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:endYear ;
+        sh:name "end year" ;
+        sh:description "End year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:hasIdentifier ;
+        sh:name "has identifier" ;
+        sh:description "Attaches a reified orcid:Identifier to a work/person/organization for identifier schemes without a datatype shortcut." ;
+        sh:class orcid:Identifier
+    ] ;
+    sh:property [
+        sh:path orcid:putCode ;
+        sh:name "put-code" ;
+        sh:description "ORCID put-code: stable identifier of an activity within its record." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:sourceName ;
+        sh:name "source name" ;
+        sh:description "Literal name of the source that asserted an activity (e.g. Crossref, Scopus, the researcher). Literal counterpart of orcid:assertedBy." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:startYear ;
+        sh:name "start year" ;
+        sh:description "Start year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:title ;
+        sh:name "title" ;
+        sh:description "Title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:url ;
+        sh:name "url" ;
+        sh:description "Url property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orcid:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+orcid:PeerReviewShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:PeerReview ;
+    sh:closed false ;
+    rdfs:label "Peer review Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Peer review nodes in ORCID Researcher Registry & Public Data File."@en ;
+    sh:property [
+        sh:path orcid:completionYear ;
+        sh:name "completion year" ;
+        sh:description "Completion year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:conveningOrganization ;
+        sh:name "convening organization" ;
+        sh:description "Convening organization property in ORCID Researcher Registry & Public Data File." ;
+        sh:class orcid:Organization
+    ] ;
+    sh:property [
+        sh:path orcid:reviewGroupId ;
+        sh:name "review group id" ;
+        sh:description "Group the review belongs to, e.g. issn:0167-6369." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:reviewType ;
+        sh:name "review type" ;
+        sh:description "Review type property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:reviewer ;
+        sh:name "reviewer" ;
+        sh:description "Reviewer property in ORCID Researcher Registry & Public Data File." ;
+        sh:class orcid:Researcher
+    ] ;
+    sh:property [
+        sh:path orcid:reviewerRole ;
+        sh:name "reviewer role" ;
+        sh:description "Reviewer role property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:assertedBy ;
+        sh:name "asserted by" ;
+        sh:description "The source (client/member or the researcher) that asserted an activity — e.g. Crossref, Scopus, the individual." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path orcid:countryCode ;
+        sh:name "country code" ;
+        sh:description "Country code property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:endYear ;
+        sh:name "end year" ;
+        sh:description "End year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:hasIdentifier ;
+        sh:name "has identifier" ;
+        sh:description "Attaches a reified orcid:Identifier to a work/person/organization for identifier schemes without a datatype shortcut." ;
+        sh:class orcid:Identifier
+    ] ;
+    sh:property [
+        sh:path orcid:putCode ;
+        sh:name "put-code" ;
+        sh:description "ORCID put-code: stable identifier of an activity within its record." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:sourceName ;
+        sh:name "source name" ;
+        sh:description "Literal name of the source that asserted an activity (e.g. Crossref, Scopus, the researcher). Literal counterpart of orcid:assertedBy." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:startYear ;
+        sh:name "start year" ;
+        sh:description "Start year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:title ;
+        sh:name "title" ;
+        sh:description "Title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:url ;
+        sh:name "url" ;
+        sh:description "Url property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orcid:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+orcid:QualificationShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:Qualification ;
+    sh:closed false ;
+    rdfs:label "Qualification Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Qualification nodes in ORCID Researcher Registry & Public Data File."@en ;
+    sh:property [
+        sh:path orcid:affiliationOf ;
+        sh:name "affiliation of" ;
+        sh:description "Affiliation of property in ORCID Researcher Registry & Public Data File." ;
+        sh:class orcid:Researcher
+    ] ;
+    sh:property [
+        sh:path orcid:affiliationType ;
+        sh:name "affiliation type" ;
+        sh:description "employment | education | qualification | distinction | invited-position | membership | service." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:affiliationWith ;
+        sh:name "affiliation with" ;
+        sh:description "The organization a researcher is affiliated with in this affiliation." ;
+        sh:class orcid:Organization
+    ] ;
+    sh:property [
+        sh:path orcid:department ;
+        sh:name "department" ;
+        sh:description "Department property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orcid:roleTitle ;
+        sh:name "role title" ;
+        sh:description "Role title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:assertedBy ;
+        sh:name "asserted by" ;
+        sh:description "The source (client/member or the researcher) that asserted an activity — e.g. Crossref, Scopus, the individual." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path orcid:countryCode ;
+        sh:name "country code" ;
+        sh:description "Country code property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:endYear ;
+        sh:name "end year" ;
+        sh:description "End year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:hasIdentifier ;
+        sh:name "has identifier" ;
+        sh:description "Attaches a reified orcid:Identifier to a work/person/organization for identifier schemes without a datatype shortcut." ;
+        sh:class orcid:Identifier
+    ] ;
+    sh:property [
+        sh:path orcid:putCode ;
+        sh:name "put-code" ;
+        sh:description "ORCID put-code: stable identifier of an activity within its record." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:sourceName ;
+        sh:name "source name" ;
+        sh:description "Literal name of the source that asserted an activity (e.g. Crossref, Scopus, the researcher). Literal counterpart of orcid:assertedBy." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:startYear ;
+        sh:name "start year" ;
+        sh:description "Start year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:title ;
+        sh:name "title" ;
+        sh:description "Title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:url ;
+        sh:name "url" ;
+        sh:description "Url property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orcid:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+orcid:ResearchResourceShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:ResearchResource ;
+    sh:closed false ;
+    rdfs:label "Research resource Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Research resource nodes in ORCID Researcher Registry & Public Data File."@en ;
+    sh:property [
+        sh:path orcid:hostedBy ;
+        sh:name "hosted by" ;
+        sh:description "Hosted by property in ORCID Researcher Registry & Public Data File." ;
+        sh:class orcid:Organization
+    ] ;
+    sh:property [
+        sh:path orcid:assertedBy ;
+        sh:name "asserted by" ;
+        sh:description "The source (client/member or the researcher) that asserted an activity — e.g. Crossref, Scopus, the individual." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path orcid:countryCode ;
+        sh:name "country code" ;
+        sh:description "Country code property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:endYear ;
+        sh:name "end year" ;
+        sh:description "End year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:hasIdentifier ;
+        sh:name "has identifier" ;
+        sh:description "Attaches a reified orcid:Identifier to a work/person/organization for identifier schemes without a datatype shortcut." ;
+        sh:class orcid:Identifier
+    ] ;
+    sh:property [
+        sh:path orcid:putCode ;
+        sh:name "put-code" ;
+        sh:description "ORCID put-code: stable identifier of an activity within its record." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:sourceName ;
+        sh:name "source name" ;
+        sh:description "Literal name of the source that asserted an activity (e.g. Crossref, Scopus, the researcher). Literal counterpart of orcid:assertedBy." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:startYear ;
+        sh:name "start year" ;
+        sh:description "Start year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:title ;
+        sh:name "title" ;
+        sh:description "Title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:url ;
+        sh:name "url" ;
+        sh:description "Url property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orcid:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+orcid:ResearcherShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:Researcher ;
+    sh:closed false ;
+    rdfs:label "Researcher Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Researcher nodes in ORCID Researcher Registry & Public Data File."@en ;
+    sh:property [
+        sh:path orcid:authorOf ;
+        sh:name "author of" ;
+        sh:description "Author of property in ORCID Researcher Registry & Public Data File." ;
+        sh:class orcid:Work
+    ] ;
+    sh:property [
+        sh:path orcid:biography ;
+        sh:name "biography" ;
+        sh:description "Biography property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orcid:claimed ;
+        sh:name "claimed" ;
+        sh:description "Whether the record has been claimed by the individual." ;
+        sh:datatype xsd:boolean
+    ] ;
+    sh:property [
+        sh:path orcid:coAuthorOf ;
+        sh:name "co-author of" ;
+        sh:description "Two researchers who contributed to the same work. Symmetric; asserted from the co-authorship edge list (ORCID activities), not inferred (property chains are outside OWL 2 QL)." ;
+        sh:class orcid:Researcher
+    ] ;
+    sh:property [
+        sh:path orcid:creationMethod ;
+        sh:name "creation method" ;
+        sh:description "How the record was created, e.g. Direct, Member-referred." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:creditName ;
+        sh:name "credit name" ;
+        sh:description "Credit name property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:familyName ;
+        sh:name "family name" ;
+        sh:description "Family name property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orcid:givenNames ;
+        sh:name "given names" ;
+        sh:description "Given names property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:hasAffiliation ;
+        sh:name "has affiliation" ;
+        sh:description "Has affiliation property in ORCID Researcher Registry & Public Data File." ;
+        sh:class orcid:Affiliation
+    ] ;
+    sh:property [
+        sh:path orcid:hasContribution ;
+        sh:name "has contribution" ;
+        sh:description "Links a researcher to one of their reified contributions." ;
+        sh:class orcid:Contribution
+    ] ;
+    sh:property [
+        sh:path orcid:hasFunding ;
+        sh:name "has funding" ;
+        sh:description "Has funding property in ORCID Researcher Registry & Public Data File." ;
+        sh:class orcid:Funding
+    ] ;
+    sh:property [
+        sh:path orcid:keyword ;
+        sh:name "keyword" ;
+        sh:description "Keyword property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:lastModifiedDate ;
+        sh:name "last modified date" ;
+        sh:description "Last modified date property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:dateTime
+    ] ;
+    sh:property [
+        sh:path orcid:locale ;
+        sh:name "locale" ;
+        sh:description "Locale property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:memberOf ;
+        sh:name "member of" ;
+        sh:description "Direct researcher→organization shortcut across all affiliations." ;
+        sh:class orcid:Organization
+    ] ;
+    sh:property [
+        sh:path orcid:orcidId ;
+        sh:name "ORCID iD" ;
+        sh:description "The ORCID iD in path form, e.g. 0000-0002-7869-831X." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orcid:otherName ;
+        sh:name "other name" ;
+        sh:description "An alternative name the researcher is also known by." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:performedReview ;
+        sh:name "performed review" ;
+        sh:description "Performed review property in ORCID Researcher Registry & Public Data File." ;
+        sh:class orcid:PeerReview
+    ] ;
+    sh:property [
+        sh:path orcid:researcherUrl ;
+        sh:name "researcher URL" ;
+        sh:description "Researcher url property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orcid:submissionDate ;
+        sh:name "submission date" ;
+        sh:description "Submission date property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:dateTime
+    ] ;
+    sh:property [
+        sh:path orcid:verifiedEmail ;
+        sh:name "verified email" ;
+        sh:description "Verified email property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:boolean
+    ] ;
+    sh:property [
+        sh:path orcid:givenName ;
+        sh:name "given name" ;
+        sh:description "Attribute mapped from DuckDB column 'persons.given_name' (TEXT) in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orcid:displayName ;
+        sh:name "display name" ;
+        sh:description "Attribute mapped from DuckDB column 'persons.display_name' (TEXT) in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orcid:inScope ;
+        sh:name "in scope" ;
+        sh:description "Attribute mapped from DuckDB column 'persons.in_scope' (BOOLEAN) in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:boolean ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orcid:scopeReason ;
+        sh:name "scope reason" ;
+        sh:description "Attribute mapped from DuckDB column 'persons.scope_reason' (TEXT) in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orcid:discoveredVia ;
+        sh:name "discovered via" ;
+        sh:description "'openalex' | 'orcid_search' | 'both' | 'manual' (DuckDB column 'persons.discovered_via', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orcid:raw ;
+        sh:name "raw" ;
+        sh:description "Attribute mapped from DuckDB column 'persons.raw' (JSON) in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orcid:ingestedAt ;
+        sh:name "ingested at" ;
+        sh:description "Attribute mapped from DuckDB column 'persons.ingested_at' (TIMESTAMP) in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orcid:discoveryChannel ;
+        sh:name "discovery channel" ;
+        sh:description "Enumerated channel through which this researcher profile entered the index." ;
+        sh:class orcid:OrcidDiscoverySourceEnumeration
+    ] ;
+    sh:property [
+        sh:path orcid:assertedBy ;
+        sh:name "asserted by" ;
+        sh:description "The source (client/member or the researcher) that asserted an activity — e.g. Crossref, Scopus, the individual." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path orcid:countryCode ;
+        sh:name "country code" ;
+        sh:description "Country code property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:endYear ;
+        sh:name "end year" ;
+        sh:description "End year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:hasIdentifier ;
+        sh:name "has identifier" ;
+        sh:description "Attaches a reified orcid:Identifier to a work/person/organization for identifier schemes without a datatype shortcut." ;
+        sh:class orcid:Identifier
+    ] ;
+    sh:property [
+        sh:path orcid:putCode ;
+        sh:name "put-code" ;
+        sh:description "ORCID put-code: stable identifier of an activity within its record." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:sourceName ;
+        sh:name "source name" ;
+        sh:description "Literal name of the source that asserted an activity (e.g. Crossref, Scopus, the researcher). Literal counterpart of orcid:assertedBy." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:startYear ;
+        sh:name "start year" ;
+        sh:description "Start year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:title ;
+        sh:name "title" ;
+        sh:description "Title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:url ;
+        sh:name "url" ;
+        sh:description "Url property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orcid:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+orcid:ServiceShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:Service ;
+    sh:closed false ;
+    rdfs:label "Service Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Service nodes in ORCID Researcher Registry & Public Data File."@en ;
+    sh:property [
+        sh:path orcid:affiliationOf ;
+        sh:name "affiliation of" ;
+        sh:description "Affiliation of property in ORCID Researcher Registry & Public Data File." ;
+        sh:class orcid:Researcher
+    ] ;
+    sh:property [
+        sh:path orcid:affiliationType ;
+        sh:name "affiliation type" ;
+        sh:description "employment | education | qualification | distinction | invited-position | membership | service." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:affiliationWith ;
+        sh:name "affiliation with" ;
+        sh:description "The organization a researcher is affiliated with in this affiliation." ;
+        sh:class orcid:Organization
+    ] ;
+    sh:property [
+        sh:path orcid:department ;
+        sh:name "department" ;
+        sh:description "Department property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orcid:roleTitle ;
+        sh:name "role title" ;
+        sh:description "Role title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:assertedBy ;
+        sh:name "asserted by" ;
+        sh:description "The source (client/member or the researcher) that asserted an activity — e.g. Crossref, Scopus, the individual." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path orcid:countryCode ;
+        sh:name "country code" ;
+        sh:description "Country code property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:endYear ;
+        sh:name "end year" ;
+        sh:description "End year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:hasIdentifier ;
+        sh:name "has identifier" ;
+        sh:description "Attaches a reified orcid:Identifier to a work/person/organization for identifier schemes without a datatype shortcut." ;
+        sh:class orcid:Identifier
+    ] ;
+    sh:property [
+        sh:path orcid:putCode ;
+        sh:name "put-code" ;
+        sh:description "ORCID put-code: stable identifier of an activity within its record." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:sourceName ;
+        sh:name "source name" ;
+        sh:description "Literal name of the source that asserted an activity (e.g. Crossref, Scopus, the researcher). Literal counterpart of orcid:assertedBy." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:startYear ;
+        sh:name "start year" ;
+        sh:description "Start year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:title ;
+        sh:name "title" ;
+        sh:description "Title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:url ;
+        sh:name "url" ;
+        sh:description "Url property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orcid:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+orcid:WorkShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:Work ;
+    sh:closed false ;
+    rdfs:label "Work Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Work nodes in ORCID Researcher Registry & Public Data File."@en ;
+    sh:property [
+        sh:path orcid:abstract ;
+        sh:name "abstract" ;
+        sh:description "Abstract property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:creator ;
+        sh:name "creator" ;
+        sh:description "Direct work→researcher shortcut for a contributor (any role). Convenience over the reified Contribution." ;
+        sh:class orcid:Researcher
+    ] ;
+    sh:property [
+        sh:path orcid:doi ;
+        sh:name "DOI" ;
+        sh:description "Digital Object Identifier of a work (lowercased, bare form). The primary join key to DataCite, OpenAIRE, DBLP and OpenCitations." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:journalTitle ;
+        sh:name "journal title" ;
+        sh:description "Journal title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:languageCode ;
+        sh:name "language code" ;
+        sh:description "Language code property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:language
+    ] ;
+    sh:property [
+        sh:path orcid:publicationDate ;
+        sh:name "publication date" ;
+        sh:description "Publication date property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:date
+    ] ;
+    sh:property [
+        sh:path orcid:publicationYear ;
+        sh:name "publication year" ;
+        sh:description "Publication year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:subtitle ;
+        sh:name "subtitle" ;
+        sh:description "Subtitle property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:translatedTitle ;
+        sh:name "translated title" ;
+        sh:description "Translated title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:workType ;
+        sh:name "work type" ;
+        sh:description "Work type property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:assertedBy ;
+        sh:name "asserted by" ;
+        sh:description "The source (client/member or the researcher) that asserted an activity — e.g. Crossref, Scopus, the individual." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path orcid:countryCode ;
+        sh:name "country code" ;
+        sh:description "Country code property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:endYear ;
+        sh:name "end year" ;
+        sh:description "End year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:hasIdentifier ;
+        sh:name "has identifier" ;
+        sh:description "Attaches a reified orcid:Identifier to a work/person/organization for identifier schemes without a datatype shortcut." ;
+        sh:class orcid:Identifier
+    ] ;
+    sh:property [
+        sh:path orcid:putCode ;
+        sh:name "put-code" ;
+        sh:description "ORCID put-code: stable identifier of an activity within its record." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:sourceName ;
+        sh:name "source name" ;
+        sh:description "Literal name of the source that asserted an activity (e.g. Crossref, Scopus, the researcher). Literal counterpart of orcid:assertedBy." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:startYear ;
+        sh:name "start year" ;
+        sh:description "Start year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:title ;
+        sh:name "title" ;
+        sh:description "Title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:url ;
+        sh:name "url" ;
+        sh:description "Url property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orcid:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+orcid:BookShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:Book ;
+    sh:closed false ;
+    rdfs:label "Book Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Book nodes in ORCID Researcher Registry & Public Data File."@en ;
+    sh:property [
+        sh:path orcid:abstract ;
+        sh:name "abstract" ;
+        sh:description "Abstract property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:creator ;
+        sh:name "creator" ;
+        sh:description "Direct work→researcher shortcut for a contributor (any role). Convenience over the reified Contribution." ;
+        sh:class orcid:Researcher
+    ] ;
+    sh:property [
+        sh:path orcid:doi ;
+        sh:name "DOI" ;
+        sh:description "Digital Object Identifier of a work (lowercased, bare form). The primary join key to DataCite, OpenAIRE, DBLP and OpenCitations." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:journalTitle ;
+        sh:name "journal title" ;
+        sh:description "Journal title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:languageCode ;
+        sh:name "language code" ;
+        sh:description "Language code property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:language
+    ] ;
+    sh:property [
+        sh:path orcid:publicationDate ;
+        sh:name "publication date" ;
+        sh:description "Publication date property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:date
+    ] ;
+    sh:property [
+        sh:path orcid:publicationYear ;
+        sh:name "publication year" ;
+        sh:description "Publication year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:subtitle ;
+        sh:name "subtitle" ;
+        sh:description "Subtitle property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:translatedTitle ;
+        sh:name "translated title" ;
+        sh:description "Translated title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:workType ;
+        sh:name "work type" ;
+        sh:description "Work type property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:assertedBy ;
+        sh:name "asserted by" ;
+        sh:description "The source (client/member or the researcher) that asserted an activity — e.g. Crossref, Scopus, the individual." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path orcid:countryCode ;
+        sh:name "country code" ;
+        sh:description "Country code property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:endYear ;
+        sh:name "end year" ;
+        sh:description "End year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:hasIdentifier ;
+        sh:name "has identifier" ;
+        sh:description "Attaches a reified orcid:Identifier to a work/person/organization for identifier schemes without a datatype shortcut." ;
+        sh:class orcid:Identifier
+    ] ;
+    sh:property [
+        sh:path orcid:putCode ;
+        sh:name "put-code" ;
+        sh:description "ORCID put-code: stable identifier of an activity within its record." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:sourceName ;
+        sh:name "source name" ;
+        sh:description "Literal name of the source that asserted an activity (e.g. Crossref, Scopus, the researcher). Literal counterpart of orcid:assertedBy." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:startYear ;
+        sh:name "start year" ;
+        sh:description "Start year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:title ;
+        sh:name "title" ;
+        sh:description "Title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:url ;
+        sh:name "url" ;
+        sh:description "Url property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orcid:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+orcid:BookChapterShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:BookChapter ;
+    sh:closed false ;
+    rdfs:label "Book chapter Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Book chapter nodes in ORCID Researcher Registry & Public Data File."@en ;
+    sh:property [
+        sh:path orcid:abstract ;
+        sh:name "abstract" ;
+        sh:description "Abstract property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:creator ;
+        sh:name "creator" ;
+        sh:description "Direct work→researcher shortcut for a contributor (any role). Convenience over the reified Contribution." ;
+        sh:class orcid:Researcher
+    ] ;
+    sh:property [
+        sh:path orcid:doi ;
+        sh:name "DOI" ;
+        sh:description "Digital Object Identifier of a work (lowercased, bare form). The primary join key to DataCite, OpenAIRE, DBLP and OpenCitations." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:journalTitle ;
+        sh:name "journal title" ;
+        sh:description "Journal title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:languageCode ;
+        sh:name "language code" ;
+        sh:description "Language code property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:language
+    ] ;
+    sh:property [
+        sh:path orcid:publicationDate ;
+        sh:name "publication date" ;
+        sh:description "Publication date property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:date
+    ] ;
+    sh:property [
+        sh:path orcid:publicationYear ;
+        sh:name "publication year" ;
+        sh:description "Publication year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:subtitle ;
+        sh:name "subtitle" ;
+        sh:description "Subtitle property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:translatedTitle ;
+        sh:name "translated title" ;
+        sh:description "Translated title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:workType ;
+        sh:name "work type" ;
+        sh:description "Work type property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:assertedBy ;
+        sh:name "asserted by" ;
+        sh:description "The source (client/member or the researcher) that asserted an activity — e.g. Crossref, Scopus, the individual." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path orcid:countryCode ;
+        sh:name "country code" ;
+        sh:description "Country code property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:endYear ;
+        sh:name "end year" ;
+        sh:description "End year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:hasIdentifier ;
+        sh:name "has identifier" ;
+        sh:description "Attaches a reified orcid:Identifier to a work/person/organization for identifier schemes without a datatype shortcut." ;
+        sh:class orcid:Identifier
+    ] ;
+    sh:property [
+        sh:path orcid:putCode ;
+        sh:name "put-code" ;
+        sh:description "ORCID put-code: stable identifier of an activity within its record." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:sourceName ;
+        sh:name "source name" ;
+        sh:description "Literal name of the source that asserted an activity (e.g. Crossref, Scopus, the researcher). Literal counterpart of orcid:assertedBy." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:startYear ;
+        sh:name "start year" ;
+        sh:description "Start year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:title ;
+        sh:name "title" ;
+        sh:description "Title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:url ;
+        sh:name "url" ;
+        sh:description "Url property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orcid:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+orcid:ConferencePaperShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:ConferencePaper ;
+    sh:closed false ;
+    rdfs:label "Conference paper Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Conference paper nodes in ORCID Researcher Registry & Public Data File."@en ;
+    sh:property [
+        sh:path orcid:abstract ;
+        sh:name "abstract" ;
+        sh:description "Abstract property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:creator ;
+        sh:name "creator" ;
+        sh:description "Direct work→researcher shortcut for a contributor (any role). Convenience over the reified Contribution." ;
+        sh:class orcid:Researcher
+    ] ;
+    sh:property [
+        sh:path orcid:doi ;
+        sh:name "DOI" ;
+        sh:description "Digital Object Identifier of a work (lowercased, bare form). The primary join key to DataCite, OpenAIRE, DBLP and OpenCitations." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:journalTitle ;
+        sh:name "journal title" ;
+        sh:description "Journal title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:languageCode ;
+        sh:name "language code" ;
+        sh:description "Language code property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:language
+    ] ;
+    sh:property [
+        sh:path orcid:publicationDate ;
+        sh:name "publication date" ;
+        sh:description "Publication date property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:date
+    ] ;
+    sh:property [
+        sh:path orcid:publicationYear ;
+        sh:name "publication year" ;
+        sh:description "Publication year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:subtitle ;
+        sh:name "subtitle" ;
+        sh:description "Subtitle property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:translatedTitle ;
+        sh:name "translated title" ;
+        sh:description "Translated title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:workType ;
+        sh:name "work type" ;
+        sh:description "Work type property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:assertedBy ;
+        sh:name "asserted by" ;
+        sh:description "The source (client/member or the researcher) that asserted an activity — e.g. Crossref, Scopus, the individual." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path orcid:countryCode ;
+        sh:name "country code" ;
+        sh:description "Country code property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:endYear ;
+        sh:name "end year" ;
+        sh:description "End year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:hasIdentifier ;
+        sh:name "has identifier" ;
+        sh:description "Attaches a reified orcid:Identifier to a work/person/organization for identifier schemes without a datatype shortcut." ;
+        sh:class orcid:Identifier
+    ] ;
+    sh:property [
+        sh:path orcid:putCode ;
+        sh:name "put-code" ;
+        sh:description "ORCID put-code: stable identifier of an activity within its record." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:sourceName ;
+        sh:name "source name" ;
+        sh:description "Literal name of the source that asserted an activity (e.g. Crossref, Scopus, the researcher). Literal counterpart of orcid:assertedBy." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:startYear ;
+        sh:name "start year" ;
+        sh:description "Start year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:title ;
+        sh:name "title" ;
+        sh:description "Title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:url ;
+        sh:name "url" ;
+        sh:description "Url property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orcid:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+orcid:DatasetShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:Dataset ;
+    sh:closed false ;
+    rdfs:label "Dataset Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Dataset nodes in ORCID Researcher Registry & Public Data File."@en ;
+    sh:property [
+        sh:path orcid:abstract ;
+        sh:name "abstract" ;
+        sh:description "Abstract property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:creator ;
+        sh:name "creator" ;
+        sh:description "Direct work→researcher shortcut for a contributor (any role). Convenience over the reified Contribution." ;
+        sh:class orcid:Researcher
+    ] ;
+    sh:property [
+        sh:path orcid:doi ;
+        sh:name "DOI" ;
+        sh:description "Digital Object Identifier of a work (lowercased, bare form). The primary join key to DataCite, OpenAIRE, DBLP and OpenCitations." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:journalTitle ;
+        sh:name "journal title" ;
+        sh:description "Journal title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:languageCode ;
+        sh:name "language code" ;
+        sh:description "Language code property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:language
+    ] ;
+    sh:property [
+        sh:path orcid:publicationDate ;
+        sh:name "publication date" ;
+        sh:description "Publication date property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:date
+    ] ;
+    sh:property [
+        sh:path orcid:publicationYear ;
+        sh:name "publication year" ;
+        sh:description "Publication year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:subtitle ;
+        sh:name "subtitle" ;
+        sh:description "Subtitle property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:translatedTitle ;
+        sh:name "translated title" ;
+        sh:description "Translated title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:workType ;
+        sh:name "work type" ;
+        sh:description "Work type property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:assertedBy ;
+        sh:name "asserted by" ;
+        sh:description "The source (client/member or the researcher) that asserted an activity — e.g. Crossref, Scopus, the individual." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path orcid:countryCode ;
+        sh:name "country code" ;
+        sh:description "Country code property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:endYear ;
+        sh:name "end year" ;
+        sh:description "End year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:hasIdentifier ;
+        sh:name "has identifier" ;
+        sh:description "Attaches a reified orcid:Identifier to a work/person/organization for identifier schemes without a datatype shortcut." ;
+        sh:class orcid:Identifier
+    ] ;
+    sh:property [
+        sh:path orcid:putCode ;
+        sh:name "put-code" ;
+        sh:description "ORCID put-code: stable identifier of an activity within its record." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:sourceName ;
+        sh:name "source name" ;
+        sh:description "Literal name of the source that asserted an activity (e.g. Crossref, Scopus, the researcher). Literal counterpart of orcid:assertedBy." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:startYear ;
+        sh:name "start year" ;
+        sh:description "Start year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:title ;
+        sh:name "title" ;
+        sh:description "Title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:url ;
+        sh:name "url" ;
+        sh:description "Url property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orcid:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+orcid:DissertationShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:Dissertation ;
+    sh:closed false ;
+    rdfs:label "Dissertation / thesis Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Dissertation / thesis nodes in ORCID Researcher Registry & Public Data File."@en ;
+    sh:property [
+        sh:path orcid:abstract ;
+        sh:name "abstract" ;
+        sh:description "Abstract property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:creator ;
+        sh:name "creator" ;
+        sh:description "Direct work→researcher shortcut for a contributor (any role). Convenience over the reified Contribution." ;
+        sh:class orcid:Researcher
+    ] ;
+    sh:property [
+        sh:path orcid:doi ;
+        sh:name "DOI" ;
+        sh:description "Digital Object Identifier of a work (lowercased, bare form). The primary join key to DataCite, OpenAIRE, DBLP and OpenCitations." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:journalTitle ;
+        sh:name "journal title" ;
+        sh:description "Journal title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:languageCode ;
+        sh:name "language code" ;
+        sh:description "Language code property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:language
+    ] ;
+    sh:property [
+        sh:path orcid:publicationDate ;
+        sh:name "publication date" ;
+        sh:description "Publication date property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:date
+    ] ;
+    sh:property [
+        sh:path orcid:publicationYear ;
+        sh:name "publication year" ;
+        sh:description "Publication year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:subtitle ;
+        sh:name "subtitle" ;
+        sh:description "Subtitle property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:translatedTitle ;
+        sh:name "translated title" ;
+        sh:description "Translated title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:workType ;
+        sh:name "work type" ;
+        sh:description "Work type property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:assertedBy ;
+        sh:name "asserted by" ;
+        sh:description "The source (client/member or the researcher) that asserted an activity — e.g. Crossref, Scopus, the individual." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path orcid:countryCode ;
+        sh:name "country code" ;
+        sh:description "Country code property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:endYear ;
+        sh:name "end year" ;
+        sh:description "End year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:hasIdentifier ;
+        sh:name "has identifier" ;
+        sh:description "Attaches a reified orcid:Identifier to a work/person/organization for identifier schemes without a datatype shortcut." ;
+        sh:class orcid:Identifier
+    ] ;
+    sh:property [
+        sh:path orcid:putCode ;
+        sh:name "put-code" ;
+        sh:description "ORCID put-code: stable identifier of an activity within its record." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:sourceName ;
+        sh:name "source name" ;
+        sh:description "Literal name of the source that asserted an activity (e.g. Crossref, Scopus, the researcher). Literal counterpart of orcid:assertedBy." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:startYear ;
+        sh:name "start year" ;
+        sh:description "Start year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:title ;
+        sh:name "title" ;
+        sh:description "Title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:url ;
+        sh:name "url" ;
+        sh:description "Url property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orcid:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+orcid:JournalArticleShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:JournalArticle ;
+    sh:closed false ;
+    rdfs:label "Journal article Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Journal article nodes in ORCID Researcher Registry & Public Data File."@en ;
+    sh:property [
+        sh:path orcid:abstract ;
+        sh:name "abstract" ;
+        sh:description "Abstract property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:creator ;
+        sh:name "creator" ;
+        sh:description "Direct work→researcher shortcut for a contributor (any role). Convenience over the reified Contribution." ;
+        sh:class orcid:Researcher
+    ] ;
+    sh:property [
+        sh:path orcid:doi ;
+        sh:name "DOI" ;
+        sh:description "Digital Object Identifier of a work (lowercased, bare form). The primary join key to DataCite, OpenAIRE, DBLP and OpenCitations." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:journalTitle ;
+        sh:name "journal title" ;
+        sh:description "Journal title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:languageCode ;
+        sh:name "language code" ;
+        sh:description "Language code property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:language
+    ] ;
+    sh:property [
+        sh:path orcid:publicationDate ;
+        sh:name "publication date" ;
+        sh:description "Publication date property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:date
+    ] ;
+    sh:property [
+        sh:path orcid:publicationYear ;
+        sh:name "publication year" ;
+        sh:description "Publication year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:subtitle ;
+        sh:name "subtitle" ;
+        sh:description "Subtitle property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:translatedTitle ;
+        sh:name "translated title" ;
+        sh:description "Translated title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:workType ;
+        sh:name "work type" ;
+        sh:description "Work type property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:assertedBy ;
+        sh:name "asserted by" ;
+        sh:description "The source (client/member or the researcher) that asserted an activity — e.g. Crossref, Scopus, the individual." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path orcid:countryCode ;
+        sh:name "country code" ;
+        sh:description "Country code property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:endYear ;
+        sh:name "end year" ;
+        sh:description "End year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:hasIdentifier ;
+        sh:name "has identifier" ;
+        sh:description "Attaches a reified orcid:Identifier to a work/person/organization for identifier schemes without a datatype shortcut." ;
+        sh:class orcid:Identifier
+    ] ;
+    sh:property [
+        sh:path orcid:putCode ;
+        sh:name "put-code" ;
+        sh:description "ORCID put-code: stable identifier of an activity within its record." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:sourceName ;
+        sh:name "source name" ;
+        sh:description "Literal name of the source that asserted an activity (e.g. Crossref, Scopus, the researcher). Literal counterpart of orcid:assertedBy." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:startYear ;
+        sh:name "start year" ;
+        sh:description "Start year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:title ;
+        sh:name "title" ;
+        sh:description "Title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:url ;
+        sh:name "url" ;
+        sh:description "Url property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orcid:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+orcid:OtherWorkShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:OtherWork ;
+    sh:closed false ;
+    rdfs:label "Other output Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Other output nodes in ORCID Researcher Registry & Public Data File."@en ;
+    sh:property [
+        sh:path orcid:abstract ;
+        sh:name "abstract" ;
+        sh:description "Abstract property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:creator ;
+        sh:name "creator" ;
+        sh:description "Direct work→researcher shortcut for a contributor (any role). Convenience over the reified Contribution." ;
+        sh:class orcid:Researcher
+    ] ;
+    sh:property [
+        sh:path orcid:doi ;
+        sh:name "DOI" ;
+        sh:description "Digital Object Identifier of a work (lowercased, bare form). The primary join key to DataCite, OpenAIRE, DBLP and OpenCitations." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:journalTitle ;
+        sh:name "journal title" ;
+        sh:description "Journal title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:languageCode ;
+        sh:name "language code" ;
+        sh:description "Language code property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:language
+    ] ;
+    sh:property [
+        sh:path orcid:publicationDate ;
+        sh:name "publication date" ;
+        sh:description "Publication date property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:date
+    ] ;
+    sh:property [
+        sh:path orcid:publicationYear ;
+        sh:name "publication year" ;
+        sh:description "Publication year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:subtitle ;
+        sh:name "subtitle" ;
+        sh:description "Subtitle property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:translatedTitle ;
+        sh:name "translated title" ;
+        sh:description "Translated title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:workType ;
+        sh:name "work type" ;
+        sh:description "Work type property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:assertedBy ;
+        sh:name "asserted by" ;
+        sh:description "The source (client/member or the researcher) that asserted an activity — e.g. Crossref, Scopus, the individual." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path orcid:countryCode ;
+        sh:name "country code" ;
+        sh:description "Country code property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:endYear ;
+        sh:name "end year" ;
+        sh:description "End year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:hasIdentifier ;
+        sh:name "has identifier" ;
+        sh:description "Attaches a reified orcid:Identifier to a work/person/organization for identifier schemes without a datatype shortcut." ;
+        sh:class orcid:Identifier
+    ] ;
+    sh:property [
+        sh:path orcid:putCode ;
+        sh:name "put-code" ;
+        sh:description "ORCID put-code: stable identifier of an activity within its record." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:sourceName ;
+        sh:name "source name" ;
+        sh:description "Literal name of the source that asserted an activity (e.g. Crossref, Scopus, the researcher). Literal counterpart of orcid:assertedBy." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:startYear ;
+        sh:name "start year" ;
+        sh:description "Start year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:title ;
+        sh:name "title" ;
+        sh:description "Title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:url ;
+        sh:name "url" ;
+        sh:description "Url property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orcid:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+orcid:PatentShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:Patent ;
+    sh:closed false ;
+    rdfs:label "Patent Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Patent nodes in ORCID Researcher Registry & Public Data File."@en ;
+    sh:property [
+        sh:path orcid:abstract ;
+        sh:name "abstract" ;
+        sh:description "Abstract property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:creator ;
+        sh:name "creator" ;
+        sh:description "Direct work→researcher shortcut for a contributor (any role). Convenience over the reified Contribution." ;
+        sh:class orcid:Researcher
+    ] ;
+    sh:property [
+        sh:path orcid:doi ;
+        sh:name "DOI" ;
+        sh:description "Digital Object Identifier of a work (lowercased, bare form). The primary join key to DataCite, OpenAIRE, DBLP and OpenCitations." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:journalTitle ;
+        sh:name "journal title" ;
+        sh:description "Journal title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:languageCode ;
+        sh:name "language code" ;
+        sh:description "Language code property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:language
+    ] ;
+    sh:property [
+        sh:path orcid:publicationDate ;
+        sh:name "publication date" ;
+        sh:description "Publication date property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:date
+    ] ;
+    sh:property [
+        sh:path orcid:publicationYear ;
+        sh:name "publication year" ;
+        sh:description "Publication year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:subtitle ;
+        sh:name "subtitle" ;
+        sh:description "Subtitle property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:translatedTitle ;
+        sh:name "translated title" ;
+        sh:description "Translated title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:workType ;
+        sh:name "work type" ;
+        sh:description "Work type property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:assertedBy ;
+        sh:name "asserted by" ;
+        sh:description "The source (client/member or the researcher) that asserted an activity — e.g. Crossref, Scopus, the individual." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path orcid:countryCode ;
+        sh:name "country code" ;
+        sh:description "Country code property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:endYear ;
+        sh:name "end year" ;
+        sh:description "End year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:hasIdentifier ;
+        sh:name "has identifier" ;
+        sh:description "Attaches a reified orcid:Identifier to a work/person/organization for identifier schemes without a datatype shortcut." ;
+        sh:class orcid:Identifier
+    ] ;
+    sh:property [
+        sh:path orcid:putCode ;
+        sh:name "put-code" ;
+        sh:description "ORCID put-code: stable identifier of an activity within its record." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:sourceName ;
+        sh:name "source name" ;
+        sh:description "Literal name of the source that asserted an activity (e.g. Crossref, Scopus, the researcher). Literal counterpart of orcid:assertedBy." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:startYear ;
+        sh:name "start year" ;
+        sh:description "Start year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:title ;
+        sh:name "title" ;
+        sh:description "Title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:url ;
+        sh:name "url" ;
+        sh:description "Url property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orcid:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+orcid:PreprintShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:Preprint ;
+    sh:closed false ;
+    rdfs:label "Preprint Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Preprint nodes in ORCID Researcher Registry & Public Data File."@en ;
+    sh:property [
+        sh:path orcid:abstract ;
+        sh:name "abstract" ;
+        sh:description "Abstract property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:creator ;
+        sh:name "creator" ;
+        sh:description "Direct work→researcher shortcut for a contributor (any role). Convenience over the reified Contribution." ;
+        sh:class orcid:Researcher
+    ] ;
+    sh:property [
+        sh:path orcid:doi ;
+        sh:name "DOI" ;
+        sh:description "Digital Object Identifier of a work (lowercased, bare form). The primary join key to DataCite, OpenAIRE, DBLP and OpenCitations." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:journalTitle ;
+        sh:name "journal title" ;
+        sh:description "Journal title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:languageCode ;
+        sh:name "language code" ;
+        sh:description "Language code property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:language
+    ] ;
+    sh:property [
+        sh:path orcid:publicationDate ;
+        sh:name "publication date" ;
+        sh:description "Publication date property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:date
+    ] ;
+    sh:property [
+        sh:path orcid:publicationYear ;
+        sh:name "publication year" ;
+        sh:description "Publication year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:subtitle ;
+        sh:name "subtitle" ;
+        sh:description "Subtitle property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:translatedTitle ;
+        sh:name "translated title" ;
+        sh:description "Translated title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:workType ;
+        sh:name "work type" ;
+        sh:description "Work type property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:assertedBy ;
+        sh:name "asserted by" ;
+        sh:description "The source (client/member or the researcher) that asserted an activity — e.g. Crossref, Scopus, the individual." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path orcid:countryCode ;
+        sh:name "country code" ;
+        sh:description "Country code property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:endYear ;
+        sh:name "end year" ;
+        sh:description "End year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:hasIdentifier ;
+        sh:name "has identifier" ;
+        sh:description "Attaches a reified orcid:Identifier to a work/person/organization for identifier schemes without a datatype shortcut." ;
+        sh:class orcid:Identifier
+    ] ;
+    sh:property [
+        sh:path orcid:putCode ;
+        sh:name "put-code" ;
+        sh:description "ORCID put-code: stable identifier of an activity within its record." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:sourceName ;
+        sh:name "source name" ;
+        sh:description "Literal name of the source that asserted an activity (e.g. Crossref, Scopus, the researcher). Literal counterpart of orcid:assertedBy." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:startYear ;
+        sh:name "start year" ;
+        sh:description "Start year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:title ;
+        sh:name "title" ;
+        sh:description "Title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:url ;
+        sh:name "url" ;
+        sh:description "Url property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orcid:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+orcid:ReportShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:Report ;
+    sh:closed false ;
+    rdfs:label "Report Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Report nodes in ORCID Researcher Registry & Public Data File."@en ;
+    sh:property [
+        sh:path orcid:abstract ;
+        sh:name "abstract" ;
+        sh:description "Abstract property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:creator ;
+        sh:name "creator" ;
+        sh:description "Direct work→researcher shortcut for a contributor (any role). Convenience over the reified Contribution." ;
+        sh:class orcid:Researcher
+    ] ;
+    sh:property [
+        sh:path orcid:doi ;
+        sh:name "DOI" ;
+        sh:description "Digital Object Identifier of a work (lowercased, bare form). The primary join key to DataCite, OpenAIRE, DBLP and OpenCitations." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:journalTitle ;
+        sh:name "journal title" ;
+        sh:description "Journal title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:languageCode ;
+        sh:name "language code" ;
+        sh:description "Language code property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:language
+    ] ;
+    sh:property [
+        sh:path orcid:publicationDate ;
+        sh:name "publication date" ;
+        sh:description "Publication date property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:date
+    ] ;
+    sh:property [
+        sh:path orcid:publicationYear ;
+        sh:name "publication year" ;
+        sh:description "Publication year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:subtitle ;
+        sh:name "subtitle" ;
+        sh:description "Subtitle property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:translatedTitle ;
+        sh:name "translated title" ;
+        sh:description "Translated title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:workType ;
+        sh:name "work type" ;
+        sh:description "Work type property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:assertedBy ;
+        sh:name "asserted by" ;
+        sh:description "The source (client/member or the researcher) that asserted an activity — e.g. Crossref, Scopus, the individual." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path orcid:countryCode ;
+        sh:name "country code" ;
+        sh:description "Country code property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:endYear ;
+        sh:name "end year" ;
+        sh:description "End year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:hasIdentifier ;
+        sh:name "has identifier" ;
+        sh:description "Attaches a reified orcid:Identifier to a work/person/organization for identifier schemes without a datatype shortcut." ;
+        sh:class orcid:Identifier
+    ] ;
+    sh:property [
+        sh:path orcid:putCode ;
+        sh:name "put-code" ;
+        sh:description "ORCID put-code: stable identifier of an activity within its record." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:sourceName ;
+        sh:name "source name" ;
+        sh:description "Literal name of the source that asserted an activity (e.g. Crossref, Scopus, the researcher). Literal counterpart of orcid:assertedBy." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:startYear ;
+        sh:name "start year" ;
+        sh:description "Start year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:title ;
+        sh:name "title" ;
+        sh:description "Title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:url ;
+        sh:name "url" ;
+        sh:description "Url property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orcid:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+orcid:ReviewShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:Review ;
+    sh:closed false ;
+    rdfs:label "Review Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Review nodes in ORCID Researcher Registry & Public Data File."@en ;
+    sh:property [
+        sh:path orcid:abstract ;
+        sh:name "abstract" ;
+        sh:description "Abstract property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:creator ;
+        sh:name "creator" ;
+        sh:description "Direct work→researcher shortcut for a contributor (any role). Convenience over the reified Contribution." ;
+        sh:class orcid:Researcher
+    ] ;
+    sh:property [
+        sh:path orcid:doi ;
+        sh:name "DOI" ;
+        sh:description "Digital Object Identifier of a work (lowercased, bare form). The primary join key to DataCite, OpenAIRE, DBLP and OpenCitations." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:journalTitle ;
+        sh:name "journal title" ;
+        sh:description "Journal title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:languageCode ;
+        sh:name "language code" ;
+        sh:description "Language code property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:language
+    ] ;
+    sh:property [
+        sh:path orcid:publicationDate ;
+        sh:name "publication date" ;
+        sh:description "Publication date property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:date
+    ] ;
+    sh:property [
+        sh:path orcid:publicationYear ;
+        sh:name "publication year" ;
+        sh:description "Publication year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:subtitle ;
+        sh:name "subtitle" ;
+        sh:description "Subtitle property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:translatedTitle ;
+        sh:name "translated title" ;
+        sh:description "Translated title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:workType ;
+        sh:name "work type" ;
+        sh:description "Work type property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:assertedBy ;
+        sh:name "asserted by" ;
+        sh:description "The source (client/member or the researcher) that asserted an activity — e.g. Crossref, Scopus, the individual." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path orcid:countryCode ;
+        sh:name "country code" ;
+        sh:description "Country code property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:endYear ;
+        sh:name "end year" ;
+        sh:description "End year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:hasIdentifier ;
+        sh:name "has identifier" ;
+        sh:description "Attaches a reified orcid:Identifier to a work/person/organization for identifier schemes without a datatype shortcut." ;
+        sh:class orcid:Identifier
+    ] ;
+    sh:property [
+        sh:path orcid:putCode ;
+        sh:name "put-code" ;
+        sh:description "ORCID put-code: stable identifier of an activity within its record." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:sourceName ;
+        sh:name "source name" ;
+        sh:description "Literal name of the source that asserted an activity (e.g. Crossref, Scopus, the researcher). Literal counterpart of orcid:assertedBy." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:startYear ;
+        sh:name "start year" ;
+        sh:description "Start year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:title ;
+        sh:name "title" ;
+        sh:description "Title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:url ;
+        sh:name "url" ;
+        sh:description "Url property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orcid:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+orcid:SoftwareShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:Software ;
+    sh:closed false ;
+    rdfs:label "Software Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Software nodes in ORCID Researcher Registry & Public Data File."@en ;
+    sh:property [
+        sh:path orcid:abstract ;
+        sh:name "abstract" ;
+        sh:description "Abstract property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:creator ;
+        sh:name "creator" ;
+        sh:description "Direct work→researcher shortcut for a contributor (any role). Convenience over the reified Contribution." ;
+        sh:class orcid:Researcher
+    ] ;
+    sh:property [
+        sh:path orcid:doi ;
+        sh:name "DOI" ;
+        sh:description "Digital Object Identifier of a work (lowercased, bare form). The primary join key to DataCite, OpenAIRE, DBLP and OpenCitations." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:journalTitle ;
+        sh:name "journal title" ;
+        sh:description "Journal title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:languageCode ;
+        sh:name "language code" ;
+        sh:description "Language code property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:language
+    ] ;
+    sh:property [
+        sh:path orcid:publicationDate ;
+        sh:name "publication date" ;
+        sh:description "Publication date property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:date
+    ] ;
+    sh:property [
+        sh:path orcid:publicationYear ;
+        sh:name "publication year" ;
+        sh:description "Publication year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:subtitle ;
+        sh:name "subtitle" ;
+        sh:description "Subtitle property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:translatedTitle ;
+        sh:name "translated title" ;
+        sh:description "Translated title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:workType ;
+        sh:name "work type" ;
+        sh:description "Work type property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:assertedBy ;
+        sh:name "asserted by" ;
+        sh:description "The source (client/member or the researcher) that asserted an activity — e.g. Crossref, Scopus, the individual." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path orcid:countryCode ;
+        sh:name "country code" ;
+        sh:description "Country code property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:endYear ;
+        sh:name "end year" ;
+        sh:description "End year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:hasIdentifier ;
+        sh:name "has identifier" ;
+        sh:description "Attaches a reified orcid:Identifier to a work/person/organization for identifier schemes without a datatype shortcut." ;
+        sh:class orcid:Identifier
+    ] ;
+    sh:property [
+        sh:path orcid:putCode ;
+        sh:name "put-code" ;
+        sh:description "ORCID put-code: stable identifier of an activity within its record." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:sourceName ;
+        sh:name "source name" ;
+        sh:description "Literal name of the source that asserted an activity (e.g. Crossref, Scopus, the researcher). Literal counterpart of orcid:assertedBy." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:startYear ;
+        sh:name "start year" ;
+        sh:description "Start year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:title ;
+        sh:name "title" ;
+        sh:description "Title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:url ;
+        sh:name "url" ;
+        sh:description "Url property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orcid:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+orcid:StandardShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:Standard ;
+    sh:closed false ;
+    rdfs:label "Standard Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Standard nodes in ORCID Researcher Registry & Public Data File."@en ;
+    sh:property [
+        sh:path orcid:abstract ;
+        sh:name "abstract" ;
+        sh:description "Abstract property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:creator ;
+        sh:name "creator" ;
+        sh:description "Direct work→researcher shortcut for a contributor (any role). Convenience over the reified Contribution." ;
+        sh:class orcid:Researcher
+    ] ;
+    sh:property [
+        sh:path orcid:doi ;
+        sh:name "DOI" ;
+        sh:description "Digital Object Identifier of a work (lowercased, bare form). The primary join key to DataCite, OpenAIRE, DBLP and OpenCitations." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:journalTitle ;
+        sh:name "journal title" ;
+        sh:description "Journal title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:languageCode ;
+        sh:name "language code" ;
+        sh:description "Language code property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:language
+    ] ;
+    sh:property [
+        sh:path orcid:publicationDate ;
+        sh:name "publication date" ;
+        sh:description "Publication date property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:date
+    ] ;
+    sh:property [
+        sh:path orcid:publicationYear ;
+        sh:name "publication year" ;
+        sh:description "Publication year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:subtitle ;
+        sh:name "subtitle" ;
+        sh:description "Subtitle property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:translatedTitle ;
+        sh:name "translated title" ;
+        sh:description "Translated title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:workType ;
+        sh:name "work type" ;
+        sh:description "Work type property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:assertedBy ;
+        sh:name "asserted by" ;
+        sh:description "The source (client/member or the researcher) that asserted an activity — e.g. Crossref, Scopus, the individual." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path orcid:countryCode ;
+        sh:name "country code" ;
+        sh:description "Country code property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:endYear ;
+        sh:name "end year" ;
+        sh:description "End year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:hasIdentifier ;
+        sh:name "has identifier" ;
+        sh:description "Attaches a reified orcid:Identifier to a work/person/organization for identifier schemes without a datatype shortcut." ;
+        sh:class orcid:Identifier
+    ] ;
+    sh:property [
+        sh:path orcid:putCode ;
+        sh:name "put-code" ;
+        sh:description "ORCID put-code: stable identifier of an activity within its record." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:sourceName ;
+        sh:name "source name" ;
+        sh:description "Literal name of the source that asserted an activity (e.g. Crossref, Scopus, the researcher). Literal counterpart of orcid:assertedBy." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:startYear ;
+        sh:name "start year" ;
+        sh:description "Start year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:title ;
+        sh:name "title" ;
+        sh:description "Title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:url ;
+        sh:name "url" ;
+        sh:description "Url property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orcid:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+orcid:DiscoverySeedShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:DiscoverySeed ;
+    sh:closed false ;
+    rdfs:label "Discovery Seed Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Discovery Seed nodes in ORCID Researcher Registry & Public Data File."@en ;
+    sh:property [
+        sh:path orcid:orcidId ;
+        sh:name "ORCID iD" ;
+        sh:description "The ORCID iD in path form, e.g. 0000-0002-7869-831X." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orcid:discoveredVia ;
+        sh:name "discovered via" ;
+        sh:description "'openalex' | 'orcid_search' | 'both' | 'manual' (DuckDB column 'persons.discovered_via', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orcid:hint ;
+        sh:name "hint" ;
+        sh:description "Attribute mapped from DuckDB column 'seeds.hint' (TEXT) in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orcid:discoveredAt ;
+        sh:name "discovered at" ;
+        sh:description "Attribute mapped from DuckDB column 'seeds.discovered_at' (TIMESTAMP) in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orcid:seedResearcher ;
+        sh:name "seed researcher" ;
+        sh:description "Researcher record hydrated from this ORCID discovery seed." ;
+        sh:class orcid:Researcher
+    ] ;
+    sh:property [
+        sh:path orcid:assertedBy ;
+        sh:name "asserted by" ;
+        sh:description "The source (client/member or the researcher) that asserted an activity — e.g. Crossref, Scopus, the individual." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path orcid:countryCode ;
+        sh:name "country code" ;
+        sh:description "Country code property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:endYear ;
+        sh:name "end year" ;
+        sh:description "End year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:hasIdentifier ;
+        sh:name "has identifier" ;
+        sh:description "Attaches a reified orcid:Identifier to a work/person/organization for identifier schemes without a datatype shortcut." ;
+        sh:class orcid:Identifier
+    ] ;
+    sh:property [
+        sh:path orcid:putCode ;
+        sh:name "put-code" ;
+        sh:description "ORCID put-code: stable identifier of an activity within its record." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:sourceName ;
+        sh:name "source name" ;
+        sh:description "Literal name of the source that asserted an activity (e.g. Crossref, Scopus, the researcher). Literal counterpart of orcid:assertedBy." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:startYear ;
+        sh:name "start year" ;
+        sh:description "Start year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:title ;
+        sh:name "title" ;
+        sh:description "Title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:url ;
+        sh:name "url" ;
+        sh:description "Url property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orcid:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+orcid:ChunkShape
+    a sh:NodeShape ;
+    sh:targetClass orcid:Chunk ;
+    sh:closed false ;
+    rdfs:label "Chunk Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Chunk nodes in ORCID Researcher Registry & Public Data File."@en ;
+    sh:property [
+        sh:path orcid:chunkId ;
+        sh:name "chunk id" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.chunk_id' (TEXT) in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orcid:entityType ;
+        sh:name "entity type" ;
+        sh:description "'persons' | 'employments' | 'educations' (DuckDB column 'chunks.entity_type', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orcid:entityId ;
+        sh:name "entity id" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.entity_id' (TEXT) in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orcid:chunkIndex ;
+        sh:name "chunk index" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.chunk_index' (INTEGER) in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orcid:text ;
+        sh:name "text" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.text' (TEXT) in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orcid:tokenCount ;
+        sh:name "token count" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.token_count' (INTEGER) in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orcid:vectorId ;
+        sh:name "vector id" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.vector_id' (TEXT) in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orcid:embeddedAt ;
+        sh:name "embedded at" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.embedded_at' (TIMESTAMP) in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orcid:assertedBy ;
+        sh:name "asserted by" ;
+        sh:description "The source (client/member or the researcher) that asserted an activity — e.g. Crossref, Scopus, the individual." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path orcid:countryCode ;
+        sh:name "country code" ;
+        sh:description "Country code property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:endYear ;
+        sh:name "end year" ;
+        sh:description "End year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:hasIdentifier ;
+        sh:name "has identifier" ;
+        sh:description "Attaches a reified orcid:Identifier to a work/person/organization for identifier schemes without a datatype shortcut." ;
+        sh:class orcid:Identifier
+    ] ;
+    sh:property [
+        sh:path orcid:putCode ;
+        sh:name "put-code" ;
+        sh:description "ORCID put-code: stable identifier of an activity within its record." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:sourceName ;
+        sh:name "source name" ;
+        sh:description "Literal name of the source that asserted an activity (e.g. Crossref, Scopus, the researcher). Literal counterpart of orcid:assertedBy." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:startYear ;
+        sh:name "start year" ;
+        sh:description "Start year property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:gYear
+    ] ;
+    sh:property [
+        sh:path orcid:title ;
+        sh:name "title" ;
+        sh:description "Title property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orcid:url ;
+        sh:name "url" ;
+        sh:description "Url property in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orcid:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in ORCID Researcher Registry & Public Data File." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .

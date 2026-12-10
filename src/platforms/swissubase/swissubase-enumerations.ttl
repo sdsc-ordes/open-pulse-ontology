@@ -1,0 +1,35 @@
+@prefix swb: <https://openpulse.science/ontology/platforms/swissubase#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — SWISSUbase Research Data Catalogue
+# ---------------------------------------------------------
+
+schema:Enumeration a rdfs:Class ; skos:prefLabel "Enumeration"@en ; skos:definition "A type that defines a set of discrete values."@en .
+
+# Enumeration Classes
+swb:DomainSchemaCodeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "SWISSUbase Domain Schema Code Enumeration"@en ;
+    skos:definition "Disciplinary DDI metadata-schema profiles in SWISSUbase."@en .
+
+# Enumeration Instances
+swb:SocialSciencesSchema a swb:DomainSchemaCodeEnumeration ;
+    skos:prefLabel "social-sciences"@en ;
+    skos:definition "FORS social-sciences metadata profile."@en .
+
+swb:LinguisticsSchema a swb:DomainSchemaCodeEnumeration ;
+    skos:prefLabel "linguistics"@en ;
+    skos:definition "UZH/LaRS linguistics corpus metadata profile."@en .
+
+swb:HumanitiesSchema a swb:DomainSchemaCodeEnumeration ;
+    skos:prefLabel "humanities"@en ;
+    skos:definition "DaSCH humanities metadata profile."@en .
+
+swb:GeneralResearchSchema a swb:DomainSchemaCodeEnumeration ;
+    skos:prefLabel "other"@en ;
+    skos:definition "General cross-disciplinary research data profile."@en .

@@ -1,0 +1,933 @@
+@prefix orcid: <https://openpulse.science/ontology/platforms/orcid#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix fabio: <http://purl.org/spar/fabio/> .
+@prefix frapo: <http://purl.org/cerif/frapo/> .
+@prefix datacite: <http://purl.org/spar/datacite/> .
+@prefix pro: <http://purl.org/spar/pro/> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — ORCID Researcher Registry & Public Data File
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/orcid#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - ORCID Researcher Registry & Public Data File" ;
+    dct:abstract "Platform ontology uniting the ORCID 2025 Public Data File ontology and Open Pulse's ORCID DuckDB store: researcher profiles, employment and education affiliations (linked to ROR/GRID/Ringgold), qualifications, memberships, funding awards, works, external identifiers, discovery seeds, and RAG chunks." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://orcid.org/>, <https://w3id.org/rete/orcid#>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# Classes
+orcid:Affiliation a rdfs:Class, owl:Class ;
+    skos:prefLabel "Affiliation"@en ;
+    skos:definition "The reified relationship of a researcher to an organization over a period of time in a given role. Superclass of the seven ORCID affiliation types."@en ;
+    rdfs:subClassOf org:Membership ;
+    skos:exactMatch <https://w3id.org/rete/orcid#Affiliation> .
+
+orcid:Contribution a rdfs:Class, owl:Class ;
+    skos:prefLabel "Contribution"@en ;
+    skos:definition "The reified participation of a researcher in a work with a given role (author, editor, …) and ordering position. Reifying it — rather than a bare work→person edge — is what lets co-authorship, author order and role be represented losslessly."@en ;
+    rdfs:subClassOf pro:RoleInTime ;
+    skos:exactMatch <https://w3id.org/rete/orcid#Contribution> .
+
+orcid:ContributorRole a rdfs:Class, owl:Class ;
+    skos:prefLabel "Contributor role"@en ;
+    skos:definition "Contributor role entity in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:exactMatch <https://w3id.org/rete/orcid#ContributorRole> .
+
+orcid:Distinction a rdfs:Class, owl:Class ;
+    skos:prefLabel "Distinction"@en ;
+    skos:definition "Distinction entity in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:subClassOf orcid:Affiliation ;
+    skos:exactMatch <https://w3id.org/rete/orcid#Distinction> .
+
+orcid:Education a rdfs:Class, owl:Class ;
+    skos:prefLabel "Education"@en ;
+    skos:definition "Education entity in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:subClassOf orcid:Affiliation, org:Membership ;
+    skos:exactMatch <https://w3id.org/rete/orcid#Education> .
+
+orcid:Employment a rdfs:Class, owl:Class ;
+    skos:prefLabel "Employment"@en ;
+    skos:definition "Employment entity in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:subClassOf <http://vivoweb.org/ontology/core#Position>, orcid:Affiliation, org:Membership ;
+    skos:exactMatch <https://w3id.org/rete/orcid#Employment> .
+
+orcid:Funding a rdfs:Class, owl:Class ;
+    skos:prefLabel "Funding"@en ;
+    skos:definition "A grant, award or contract that supports a researcher's work."@en ;
+    rdfs:subClassOf frapo:Grant, pulse:Funding ;
+    skos:exactMatch <https://w3id.org/rete/orcid#Funding> .
+
+orcid:Identifier a rdfs:Class, owl:Class ;
+    skos:prefLabel "Identifier"@en ;
+    skos:definition "A persistent identifier (DOI, ISSN, PMID, Scopus Author ID, …) attached to a work, person or organization via orcid:hasIdentifier, when a typed literal shortcut is not enough."@en ;
+    rdfs:subClassOf datacite:Identifier ;
+    skos:exactMatch <https://w3id.org/rete/orcid#Identifier> .
+
+orcid:IdentifierScheme a rdfs:Class, owl:Class ;
+    skos:prefLabel "Identifier scheme"@en ;
+    skos:definition "Identifier scheme entity in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:exactMatch <https://w3id.org/rete/orcid#IdentifierScheme> .
+
+orcid:InvitedPosition a rdfs:Class, owl:Class ;
+    skos:prefLabel "Invited position"@en ;
+    skos:definition "Invited position entity in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:subClassOf <http://vivoweb.org/ontology/core#Position>, orcid:Affiliation ;
+    skos:exactMatch <https://w3id.org/rete/orcid#InvitedPosition> .
+
+orcid:Membership a rdfs:Class, owl:Class ;
+    skos:prefLabel "Membership"@en ;
+    skos:definition "Membership entity in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:subClassOf orcid:Affiliation ;
+    skos:exactMatch <https://w3id.org/rete/orcid#Membership> .
+
+orcid:OrgIdScheme a rdfs:Class, owl:Class ;
+    skos:prefLabel "Organization identifier scheme"@en ;
+    skos:definition "Organization identifier scheme entity in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:exactMatch <https://w3id.org/rete/orcid#OrgIdScheme> .
+
+orcid:Organization a rdfs:Class, owl:Class ;
+    skos:prefLabel "Organization"@en ;
+    skos:definition "An organization named in an affiliation, funding or peer review — often carrying a disambiguated identifier (ROR, GRID, RINGGOLD, Crossref Funder ID)."@en ;
+    rdfs:subClassOf org:Organization, foaf:Organization ;
+    skos:exactMatch <https://w3id.org/rete/orcid#Organization> .
+
+orcid:PeerReview a rdfs:Class, owl:Class ;
+    skos:prefLabel "Peer review"@en ;
+    skos:definition "A peer-review activity performed by a researcher for a convening organization."@en ;
+    rdfs:subClassOf fabio:Review ;
+    skos:exactMatch <https://w3id.org/rete/orcid#PeerReview> .
+
+orcid:Qualification a rdfs:Class, owl:Class ;
+    skos:prefLabel "Qualification"@en ;
+    skos:definition "Qualification entity in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:subClassOf orcid:Affiliation ;
+    skos:exactMatch <https://w3id.org/rete/orcid#Qualification> .
+
+orcid:ResearchResource a rdfs:Class, owl:Class ;
+    skos:prefLabel "Research resource"@en ;
+    skos:definition "Use of an infrastructure/resource (equipment, collections, compute) hosted by an organization."@en ;
+    skos:exactMatch <https://w3id.org/rete/orcid#ResearchResource> .
+
+orcid:Researcher a rdfs:Class, owl:Class ;
+    skos:prefLabel "Researcher"@en ;
+    skos:definition "A person who holds an ORCID iD (one summary record)."@en ;
+    rdfs:subClassOf <http://vivoweb.org/ontology/core#Researcher>, prov:Agent, foaf:Person, schema:Person ;
+    skos:exactMatch <https://w3id.org/rete/orcid#Researcher> .
+
+orcid:Service a rdfs:Class, owl:Class ;
+    skos:prefLabel "Service"@en ;
+    skos:definition "Service entity in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:subClassOf orcid:Affiliation ;
+    skos:exactMatch <https://w3id.org/rete/orcid#Service> .
+
+orcid:Work a rdfs:Class, owl:Class ;
+    skos:prefLabel "Work"@en ;
+    skos:definition "A research output claimed on an ORCID record (article, dataset, software, book, patent, …)."@en ;
+    rdfs:subClassOf fabio:Work, schema:ScholarlyArticle ;
+    skos:exactMatch <https://w3id.org/rete/orcid#Work> .
+
+orcid:Book a rdfs:Class, owl:Class ;
+    skos:prefLabel "Book"@en ;
+    skos:definition "Book entity in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:subClassOf orcid:Work ;
+    skos:exactMatch <https://w3id.org/rete/orcid#book> .
+
+orcid:BookChapter a rdfs:Class, owl:Class ;
+    skos:prefLabel "Book chapter"@en ;
+    skos:definition "Book chapter entity in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:subClassOf orcid:Work ;
+    skos:exactMatch <https://w3id.org/rete/orcid#book-chapter> .
+
+orcid:ConferencePaper a rdfs:Class, owl:Class ;
+    skos:prefLabel "Conference paper"@en ;
+    skos:definition "Conference paper entity in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:subClassOf orcid:Work ;
+    skos:exactMatch <https://w3id.org/rete/orcid#conference-paper> .
+
+orcid:Dataset a rdfs:Class, owl:Class ;
+    skos:prefLabel "Dataset"@en ;
+    skos:definition "Dataset entity in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:subClassOf orcid:Work ;
+    skos:exactMatch <https://w3id.org/rete/orcid#dataset> .
+
+orcid:Dissertation a rdfs:Class, owl:Class ;
+    skos:prefLabel "Dissertation / thesis"@en ;
+    skos:definition "Dissertation / thesis entity in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:subClassOf orcid:Work ;
+    skos:exactMatch <https://w3id.org/rete/orcid#dissertation> .
+
+orcid:JournalArticle a rdfs:Class, owl:Class ;
+    skos:prefLabel "Journal article"@en ;
+    skos:definition "Journal article entity in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:subClassOf orcid:Work ;
+    skos:exactMatch <https://w3id.org/rete/orcid#journal-article> .
+
+orcid:OtherWork a rdfs:Class, owl:Class ;
+    skos:prefLabel "Other output"@en ;
+    skos:definition "Other output entity in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:subClassOf orcid:Work ;
+    skos:exactMatch <https://w3id.org/rete/orcid#other-work> .
+
+orcid:Patent a rdfs:Class, owl:Class ;
+    skos:prefLabel "Patent"@en ;
+    skos:definition "Patent entity in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:subClassOf orcid:Work ;
+    skos:exactMatch <https://w3id.org/rete/orcid#patent> .
+
+orcid:Preprint a rdfs:Class, owl:Class ;
+    skos:prefLabel "Preprint"@en ;
+    skos:definition "Preprint entity in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:subClassOf orcid:Work ;
+    skos:exactMatch <https://w3id.org/rete/orcid#preprint> .
+
+orcid:Report a rdfs:Class, owl:Class ;
+    skos:prefLabel "Report"@en ;
+    skos:definition "Report entity in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:subClassOf orcid:Work ;
+    skos:exactMatch <https://w3id.org/rete/orcid#report> .
+
+orcid:Review a rdfs:Class, owl:Class ;
+    skos:prefLabel "Review"@en ;
+    skos:definition "Review entity in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:subClassOf orcid:Work ;
+    skos:exactMatch <https://w3id.org/rete/orcid#review> .
+
+orcid:Software a rdfs:Class, owl:Class ;
+    skos:prefLabel "Software"@en ;
+    skos:definition "Software entity in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:subClassOf orcid:Work ;
+    skos:exactMatch <https://w3id.org/rete/orcid#software> .
+
+orcid:Standard a rdfs:Class, owl:Class ;
+    skos:prefLabel "Standard"@en ;
+    skos:definition "Standard entity in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:subClassOf orcid:Work ;
+    skos:exactMatch <https://w3id.org/rete/orcid#standard> .
+
+orcid:DiscoverySeed a rdfs:Class, owl:Class ;
+    skos:prefLabel "Discovery Seed"@en ;
+    skos:definition "Entity class corresponding to the 'seeds' relational store table in ORCID Researcher Registry & Public Data File."@en .
+
+orcid:Chunk a rdfs:Class, owl:Class ;
+    skos:prefLabel "Chunk"@en ;
+    skos:definition "Entity class corresponding to the 'chunks' relational store table in ORCID Researcher Registry & Public Data File."@en .
+
+# Properties
+orcid:abstract a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "abstract"@en ;
+    skos:definition "Abstract property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Work ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:abstract ;
+    skos:exactMatch <https://w3id.org/rete/orcid#abstract> .
+
+orcid:affiliationOf a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "affiliation of"@en ;
+    skos:definition "Affiliation of property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Affiliation ;
+    rdfs:range orcid:Researcher ;
+    rdfs:subPropertyOf org:member ;
+    skos:exactMatch <https://w3id.org/rete/orcid#affiliationOf> .
+
+orcid:affiliationType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "affiliation type"@en ;
+    skos:definition "employment | education | qualification | distinction | invited-position | membership | service."@en ;
+    rdfs:domain orcid:Affiliation ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/orcid#affiliationType> .
+
+orcid:affiliationWith a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "affiliation with"@en ;
+    skos:definition "The organization a researcher is affiliated with in this affiliation."@en ;
+    rdfs:domain orcid:Affiliation ;
+    rdfs:range orcid:Organization ;
+    rdfs:subPropertyOf org:organization ;
+    skos:exactMatch <https://w3id.org/rete/orcid#affiliationWith> .
+
+orcid:amount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "amount"@en ;
+    skos:definition "Amount property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Funding ;
+    rdfs:range xsd:decimal ;
+    rdfs:subPropertyOf schema:amount ;
+    skos:exactMatch <https://w3id.org/rete/orcid#amount> .
+
+orcid:assertedBy a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "asserted by"@en ;
+    skos:definition "The source (client/member or the researcher) that asserted an activity — e.g. Crossref, Scopus, the individual."@en ;
+    rdfs:range prov:Agent ;
+    rdfs:subPropertyOf prov:wasAttributedTo ;
+    skos:exactMatch <https://w3id.org/rete/orcid#assertedBy> .
+
+orcid:authorOf a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "author of"@en ;
+    skos:definition "Author of property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Researcher ;
+    rdfs:range orcid:Work ;
+    skos:exactMatch <https://w3id.org/rete/orcid#authorOf> .
+
+orcid:awardedTo a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "awarded to"@en ;
+    skos:definition "Awarded to property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Funding ;
+    rdfs:range orcid:Researcher ;
+    skos:exactMatch <https://w3id.org/rete/orcid#awardedTo> .
+
+orcid:biography a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "biography"@en ;
+    skos:definition "Biography property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Researcher ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf <http://vivoweb.org/ontology/core#overview>, pulse:biography ;
+    skos:exactMatch <https://w3id.org/rete/orcid#biography> .
+
+orcid:claimed a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "claimed"@en ;
+    skos:definition "Whether the record has been claimed by the individual."@en ;
+    rdfs:domain orcid:Researcher ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch <https://w3id.org/rete/orcid#claimed> .
+
+orcid:coAuthorOf a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "co-author of"@en ;
+    skos:definition "Two researchers who contributed to the same work. Symmetric; asserted from the co-authorship edge list (ORCID activities), not inferred (property chains are outside OWL 2 QL)."@en ;
+    rdfs:domain orcid:Researcher ;
+    rdfs:range orcid:Researcher ;
+    rdfs:subPropertyOf foaf:knows ;
+    skos:exactMatch <https://w3id.org/rete/orcid#coAuthorOf> .
+
+orcid:completionYear a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "completion year"@en ;
+    skos:definition "Completion year property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:PeerReview ;
+    rdfs:range xsd:gYear ;
+    rdfs:subPropertyOf dct:date ;
+    skos:exactMatch <https://w3id.org/rete/orcid#completionYear> .
+
+orcid:contributionOrder a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "contribution order"@en ;
+    skos:definition "The author-order index of a contribution within its work."@en ;
+    rdfs:domain orcid:Contribution ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch <https://w3id.org/rete/orcid#contributionOrder> .
+
+orcid:contributionTo a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "contribution to"@en ;
+    skos:definition "Contribution to property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Contribution ;
+    rdfs:range orcid:Work ;
+    rdfs:subPropertyOf pro:relatesToDocument ;
+    skos:exactMatch <https://w3id.org/rete/orcid#contributionTo> .
+
+orcid:contributor a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "contributor"@en ;
+    skos:definition "Contributor property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Contribution ;
+    rdfs:range orcid:Researcher ;
+    rdfs:subPropertyOf pro:isHeldBy ;
+    skos:exactMatch <https://w3id.org/rete/orcid#contributor> .
+
+orcid:conveningOrganization a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "convening organization"@en ;
+    skos:definition "Convening organization property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:PeerReview ;
+    rdfs:range orcid:Organization ;
+    skos:exactMatch <https://w3id.org/rete/orcid#conveningOrganization> .
+
+orcid:countryCode a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "country code"@en ;
+    skos:definition "Country code property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:addressCountry ;
+    skos:exactMatch <https://w3id.org/rete/orcid#countryCode> .
+
+orcid:creationMethod a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "creation method"@en ;
+    skos:definition "How the record was created, e.g. Direct, Member-referred."@en ;
+    rdfs:domain orcid:Researcher ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/orcid#creationMethod> .
+
+orcid:creator a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "creator"@en ;
+    skos:definition "Direct work→researcher shortcut for a contributor (any role). Convenience over the reified Contribution."@en ;
+    rdfs:domain orcid:Work ;
+    rdfs:range orcid:Researcher ;
+    rdfs:subPropertyOf dct:creator ;
+    owl:inverseOf orcid:authorOf ;
+    skos:exactMatch <https://w3id.org/rete/orcid#creator> .
+
+orcid:creditName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "credit name"@en ;
+    skos:definition "Credit name property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Researcher ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf foaf:name ;
+    skos:exactMatch <https://w3id.org/rete/orcid#creditName> .
+
+orcid:currency a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "currency"@en ;
+    skos:definition "Currency property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Funding ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:currency ;
+    skos:exactMatch <https://w3id.org/rete/orcid#currency> .
+
+orcid:department a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "department"@en ;
+    skos:definition "Department property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/orcid#department> .
+
+orcid:disambiguationSource a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "disambiguation source"@en ;
+    skos:definition "Scheme of orcid:organizationId: ROR | GRID | RINGGOLD | FUNDREF | LEI (see orcid:OrgIdScheme)."@en ;
+    rdfs:domain orcid:Organization ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/orcid#disambiguationSource> .
+
+orcid:doi a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "DOI"@en ;
+    skos:definition "Digital Object Identifier of a work (lowercased, bare form). The primary join key to DataCite, OpenAIRE, DBLP and OpenCitations."@en ;
+    rdfs:domain orcid:Work ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/orcid#doi> .
+
+orcid:endYear a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "end year"@en ;
+    skos:definition "End year property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:range xsd:gYear ;
+    rdfs:subPropertyOf dct:date ;
+    skos:exactMatch <https://w3id.org/rete/orcid#endYear> .
+
+orcid:familyName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "family name"@en ;
+    skos:definition "Family name property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Researcher ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf foaf:familyName, schema:familyName ;
+    skos:exactMatch <https://w3id.org/rete/orcid#familyName> .
+
+orcid:fundedBy a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "funded by"@en ;
+    skos:definition "The funding organization (agency) that awarded a funding."@en ;
+    rdfs:domain orcid:Funding ;
+    rdfs:range orcid:Organization ;
+    rdfs:subPropertyOf frapo:hasFundingAgency ;
+    skos:exactMatch <https://w3id.org/rete/orcid#fundedBy> .
+
+orcid:fundingType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "funding type"@en ;
+    skos:definition "e.g. grant, contract, award, salary-award."@en ;
+    rdfs:domain orcid:Funding ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/orcid#fundingType> .
+
+orcid:givenNames a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "given names"@en ;
+    skos:definition "Given names property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Researcher ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf foaf:givenName ;
+    skos:exactMatch <https://w3id.org/rete/orcid#givenNames> .
+
+orcid:hasAffiliation a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "has affiliation"@en ;
+    skos:definition "Has affiliation property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Researcher ;
+    rdfs:range orcid:Affiliation ;
+    owl:inverseOf orcid:affiliationOf ;
+    skos:exactMatch <https://w3id.org/rete/orcid#hasAffiliation> .
+
+orcid:hasContribution a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "has contribution"@en ;
+    skos:definition "Links a researcher to one of their reified contributions."@en ;
+    rdfs:domain orcid:Researcher ;
+    rdfs:range orcid:Contribution ;
+    owl:inverseOf orcid:contributor ;
+    skos:exactMatch <https://w3id.org/rete/orcid#hasContribution> .
+
+orcid:hasFunding a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "has funding"@en ;
+    skos:definition "Has funding property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Researcher ;
+    rdfs:range orcid:Funding ;
+    owl:inverseOf orcid:awardedTo ;
+    skos:exactMatch <https://w3id.org/rete/orcid#hasFunding> .
+
+orcid:hasIdentifier a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "has identifier"@en ;
+    skos:definition "Attaches a reified orcid:Identifier to a work/person/organization for identifier schemes without a datatype shortcut."@en ;
+    rdfs:range orcid:Identifier ;
+    skos:exactMatch <https://w3id.org/rete/orcid#hasIdentifier> .
+
+orcid:hasMember a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "has member"@en ;
+    skos:definition "Has member property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Organization ;
+    rdfs:range orcid:Researcher ;
+    skos:exactMatch <https://w3id.org/rete/orcid#hasMember> .
+
+orcid:hostedBy a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hosted by"@en ;
+    skos:definition "Hosted by property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:ResearchResource ;
+    rdfs:range orcid:Organization ;
+    skos:exactMatch <https://w3id.org/rete/orcid#hostedBy> .
+
+orcid:identifierRelationship a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "identifier relationship"@en ;
+    skos:definition "self | part-of — how the identifier relates to the entity carrying it."@en ;
+    rdfs:domain orcid:Identifier ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/orcid#identifierRelationship> .
+
+orcid:identifierUrl a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "identifier URL"@en ;
+    skos:definition "Identifier url property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Identifier ;
+    rdfs:range xsd:anyURI ;
+    skos:exactMatch <https://w3id.org/rete/orcid#identifierUrl> .
+
+orcid:identifierValue a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "identifier value"@en ;
+    skos:definition "Identifier value property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Identifier ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/orcid#identifierValue> .
+
+orcid:journalTitle a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "journal title"@en ;
+    skos:definition "Journal title property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Work ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/orcid#journalTitle> .
+
+orcid:keyword a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "keyword"@en ;
+    skos:definition "Keyword property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Researcher ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf <http://vivoweb.org/ontology/core#freetextKeyword> ;
+    skos:exactMatch <https://w3id.org/rete/orcid#keyword> .
+
+orcid:languageCode a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "language code"@en ;
+    skos:definition "Language code property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Work ;
+    rdfs:range xsd:language ;
+    rdfs:subPropertyOf dct:language ;
+    skos:exactMatch <https://w3id.org/rete/orcid#languageCode> .
+
+orcid:lastModifiedDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "last modified date"@en ;
+    skos:definition "Last modified date property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Researcher ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf dct:modified ;
+    skos:exactMatch <https://w3id.org/rete/orcid#lastModifiedDate> .
+
+orcid:locale a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "locale"@en ;
+    skos:definition "Locale property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Researcher ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/orcid#locale> .
+
+orcid:memberOf a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "member of"@en ;
+    skos:definition "Direct researcher→organization shortcut across all affiliations."@en ;
+    rdfs:domain orcid:Researcher ;
+    rdfs:range orcid:Organization ;
+    rdfs:subPropertyOf org:memberOf ;
+    owl:inverseOf orcid:hasMember ;
+    skos:exactMatch <https://w3id.org/rete/orcid#memberOf> .
+
+orcid:orcidId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ORCID iD"@en ;
+    skos:definition "The ORCID iD in path form, e.g. 0000-0002-7869-831X."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf pulse:orcidIdentifier ;
+    skos:exactMatch <https://w3id.org/rete/orcid#orcidId> .
+
+orcid:orgCity a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "organization city"@en ;
+    skos:definition "Organization city property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Organization ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:addressLocality ;
+    skos:exactMatch <https://w3id.org/rete/orcid#orgCity> .
+
+orcid:orgCountry a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "organization country"@en ;
+    skos:definition "Organization country property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Organization ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf orcid:countryCode ;
+    skos:exactMatch <https://w3id.org/rete/orcid#orgCountry> .
+
+orcid:orgDefinedType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "organization-defined type"@en ;
+    skos:definition "Organization-defined type property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Funding ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/orcid#orgDefinedType> .
+
+orcid:orgRegion a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "organization region"@en ;
+    skos:definition "Organization region property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Organization ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:addressRegion ;
+    skos:exactMatch <https://w3id.org/rete/orcid#orgRegion> .
+
+orcid:organizationId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "organization identifier"@en ;
+    skos:definition "The disambiguated organization identifier value (e.g. a ROR id https://ror.org/…, GRID, RINGGOLD or Crossref Funder ID)."@en ;
+    rdfs:domain orcid:Organization ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/orcid#organizationId> .
+
+orcid:organizationName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "organization name"@en ;
+    skos:definition "Organization name property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Organization ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf foaf:name ;
+    skos:exactMatch <https://w3id.org/rete/orcid#organizationName> .
+
+orcid:otherName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "other name"@en ;
+    skos:definition "An alternative name the researcher is also known by."@en ;
+    rdfs:domain orcid:Researcher ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf skos:altLabel ;
+    skos:exactMatch <https://w3id.org/rete/orcid#otherName> .
+
+orcid:performedReview a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "performed review"@en ;
+    skos:definition "Performed review property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Researcher ;
+    rdfs:range orcid:PeerReview ;
+    owl:inverseOf orcid:reviewer ;
+    skos:exactMatch <https://w3id.org/rete/orcid#performedReview> .
+
+orcid:publicationDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publication date"@en ;
+    skos:definition "Publication date property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Work ;
+    rdfs:range xsd:date ;
+    rdfs:subPropertyOf dct:issued ;
+    skos:exactMatch <https://w3id.org/rete/orcid#publicationDate> .
+
+orcid:publicationYear a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publication year"@en ;
+    skos:definition "Publication year property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Work ;
+    rdfs:range xsd:gYear ;
+    skos:exactMatch <https://w3id.org/rete/orcid#publicationYear> .
+
+orcid:putCode a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "put-code"@en ;
+    skos:definition "ORCID put-code: stable identifier of an activity within its record."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/orcid#putCode> .
+
+orcid:researcherUrl a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "researcher URL"@en ;
+    skos:definition "Researcher url property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Researcher ;
+    rdfs:range xsd:anyURI ;
+    rdfs:subPropertyOf foaf:homepage ;
+    skos:exactMatch <https://w3id.org/rete/orcid#researcherUrl> .
+
+orcid:reviewGroupId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "review group id"@en ;
+    skos:definition "Group the review belongs to, e.g. issn:0167-6369."@en ;
+    rdfs:domain orcid:PeerReview ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/orcid#reviewGroupId> .
+
+orcid:reviewType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "review type"@en ;
+    skos:definition "Review type property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:PeerReview ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/orcid#reviewType> .
+
+orcid:reviewer a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "reviewer"@en ;
+    skos:definition "Reviewer property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:PeerReview ;
+    rdfs:range orcid:Researcher ;
+    rdfs:subPropertyOf prov:wasAttributedTo ;
+    skos:exactMatch <https://w3id.org/rete/orcid#reviewer> .
+
+orcid:reviewerRole a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "reviewer role"@en ;
+    skos:definition "Reviewer role property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:PeerReview ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/orcid#reviewerRole> .
+
+orcid:roleTitle a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "role title"@en ;
+    skos:definition "Role title property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Affiliation ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/orcid#roleTitle> .
+
+orcid:sourceName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "source name"@en ;
+    skos:definition "Literal name of the source that asserted an activity (e.g. Crossref, Scopus, the researcher). Literal counterpart of orcid:assertedBy."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:source ;
+    skos:exactMatch <https://w3id.org/rete/orcid#sourceName> .
+
+orcid:startYear a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "start year"@en ;
+    skos:definition "Start year property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:range xsd:gYear ;
+    rdfs:subPropertyOf dct:date ;
+    skos:exactMatch <https://w3id.org/rete/orcid#startYear> .
+
+orcid:submissionDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "submission date"@en ;
+    skos:definition "Submission date property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Researcher ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf dct:created ;
+    skos:exactMatch <https://w3id.org/rete/orcid#submissionDate> .
+
+orcid:subtitle a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "subtitle"@en ;
+    skos:definition "Subtitle property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Work ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/orcid#subtitle> .
+
+orcid:title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "title"@en ;
+    skos:definition "Title property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:title ;
+    skos:exactMatch <https://w3id.org/rete/orcid#title> .
+
+orcid:translatedTitle a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "translated title"@en ;
+    skos:definition "Translated title property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Work ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/orcid#translatedTitle> .
+
+orcid:url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "url"@en ;
+    skos:definition "Url property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:range xsd:anyURI ;
+    skos:exactMatch <https://w3id.org/rete/orcid#url> .
+
+orcid:usesScheme a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "uses identifier scheme"@en ;
+    skos:definition "Uses identifier scheme property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Identifier ;
+    rdfs:range skos:Concept ;
+    skos:exactMatch <https://w3id.org/rete/orcid#usesScheme> .
+
+orcid:verifiedEmail a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "verified email"@en ;
+    skos:definition "Verified email property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Researcher ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch <https://w3id.org/rete/orcid#verifiedEmail> .
+
+orcid:withRole a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "with role"@en ;
+    skos:definition "The role played in a contribution (an orcid:ContributorRole concept: author, editor, …)."@en ;
+    rdfs:domain orcid:Contribution ;
+    rdfs:range skos:Concept ;
+    rdfs:subPropertyOf pro:withRole ;
+    skos:exactMatch <https://w3id.org/rete/orcid#withRole> .
+
+orcid:workType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "work type"@en ;
+    skos:definition "Work type property in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Work ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/orcid#workType> .
+
+orcid:givenName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "given name"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'persons.given_name' (TEXT) in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Researcher ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:givenName .
+
+orcid:displayName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "display name"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'persons.display_name' (TEXT) in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Researcher ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name .
+
+orcid:inScope a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "in scope"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'persons.in_scope' (BOOLEAN) in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Researcher ;
+    rdfs:range xsd:boolean .
+
+orcid:scopeReason a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "scope reason"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'persons.scope_reason' (TEXT) in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Researcher ;
+    rdfs:range xsd:string .
+
+orcid:discoveredVia a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "discovered via"@en ;
+    skos:definition "'openalex' | 'orcid_search' | 'both' | 'manual' (DuckDB column 'persons.discovered_via', type TEXT)."@en ;
+    rdfs:range xsd:string .
+
+orcid:raw a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "raw"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'persons.raw' (JSON) in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Researcher ;
+    rdfs:range xsd:string .
+
+orcid:ingestedAt a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ingested at"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'persons.ingested_at' (TIMESTAMP) in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Researcher ;
+    rdfs:range xsd:dateTime .
+
+orcid:seq a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "seq"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'employments.seq' (INTEGER) in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:range xsd:integer .
+
+orcid:organization a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "organization"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'employments.organization' (TEXT) in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:range xsd:string .
+
+orcid:orgRor a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "org ror"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'employments.org_ror' (TEXT) in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:range xsd:string .
+
+orcid:role a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "role"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'employments.role' (TEXT) in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:range xsd:string .
+
+orcid:startDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "start date"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'employments.start_date' (TEXT) in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:range xsd:string .
+
+orcid:endDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "end date"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'employments.end_date' (TEXT) in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:range xsd:string .
+
+orcid:hint a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "hint"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'seeds.hint' (TEXT) in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:DiscoverySeed ;
+    rdfs:range xsd:string .
+
+orcid:discoveredAt a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "discovered at"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'seeds.discovered_at' (TIMESTAMP) in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:DiscoverySeed ;
+    rdfs:range xsd:dateTime .
+
+orcid:chunkId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "chunk id"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.chunk_id' (TEXT) in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Chunk ;
+    rdfs:range xsd:string .
+
+orcid:entityType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "entity type"@en ;
+    skos:definition "'persons' | 'employments' | 'educations' (DuckDB column 'chunks.entity_type', type TEXT)."@en ;
+    rdfs:domain orcid:Chunk ;
+    rdfs:range xsd:string .
+
+orcid:entityId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "entity id"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.entity_id' (TEXT) in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Chunk ;
+    rdfs:range xsd:string .
+
+orcid:chunkIndex a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "chunk index"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.chunk_index' (INTEGER) in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Chunk ;
+    rdfs:range xsd:integer .
+
+orcid:text a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "text"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.text' (TEXT) in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Chunk ;
+    rdfs:range xsd:string .
+
+orcid:tokenCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "token count"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.token_count' (INTEGER) in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Chunk ;
+    rdfs:range xsd:integer .
+
+orcid:vectorId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "vector id"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.vector_id' (TEXT) in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Chunk ;
+    rdfs:range xsd:string .
+
+orcid:embeddedAt a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "embedded at"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.embedded_at' (TIMESTAMP) in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:domain orcid:Chunk ;
+    rdfs:range xsd:dateTime .
+
+orcid:employmentResearcher a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "employment researcher"@en ;
+    skos:definition "Researcher holding this ORCID employment record."@en ;
+    rdfs:domain orcid:Employment ;
+    rdfs:range orcid:Researcher .
+
+orcid:educationResearcher a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "education researcher"@en ;
+    skos:definition "Researcher holding this ORCID education record."@en ;
+    rdfs:domain orcid:Education ;
+    rdfs:range orcid:Researcher .
+
+orcid:seedResearcher a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "seed researcher"@en ;
+    skos:definition "Researcher record hydrated from this ORCID discovery seed."@en ;
+    rdfs:domain orcid:DiscoverySeed ;
+    rdfs:range orcid:Researcher .
+
+orcid:discoveryChannel a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "discovery channel"@en ;
+    skos:definition "Enumerated channel through which this researcher profile entered the index."@en ;
+    rdfs:domain orcid:Researcher ;
+    rdfs:range orcid:OrcidDiscoverySourceEnumeration .
+
+orcid:platformRecordId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "platform record identifier"@en ;
+    skos:definition "Platform-scoped identifier or canonical URI key of a record in ORCID Researcher Registry & Public Data File."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:identifier .

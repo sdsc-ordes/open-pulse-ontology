@@ -1,0 +1,56 @@
+@prefix oa: <https://openpulse.science/ontology/platforms/openalex#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — OpenAlex Scholarly Knowledge Graph Index
+# ---------------------------------------------------------
+
+schema:Enumeration a rdfs:Class ; skos:prefLabel "Enumeration"@en ; skos:definition "A type that defines a set of discrete values."@en .
+
+# Enumeration Classes
+oa:OpenAlexSourceTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "OpenAlex Source Type Enumeration"@en ;
+    skos:definition "Venue types classified by OpenAlex Sources."@en .
+
+oa:GithubUrlMentionSourceEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "GitHub URL Mention Source Enumeration"@en ;
+    skos:definition "Text section of an OpenAlex work from which a GitHub repository URL was extracted."@en .
+
+# Enumeration Instances
+oa:JournalVenueType a oa:OpenAlexSourceTypeEnumeration ;
+    skos:prefLabel "journal"@en ;
+    skos:definition "Peer-reviewed or serial academic journal."@en .
+
+oa:RepositoryVenueType a oa:OpenAlexSourceTypeEnumeration ;
+    skos:prefLabel "repository"@en ;
+    skos:definition "Preprint server or institutional/disciplinary repository."@en .
+
+oa:ConferenceVenueType a oa:OpenAlexSourceTypeEnumeration ;
+    skos:prefLabel "conference"@en ;
+    skos:definition "Conference proceedings series."@en .
+
+oa:EbookPlatformVenueType a oa:OpenAlexSourceTypeEnumeration ;
+    skos:prefLabel "ebook platform"@en ;
+    skos:definition "Online book hosting platform."@en .
+
+oa:BookSeriesVenueType a oa:OpenAlexSourceTypeEnumeration ;
+    skos:prefLabel "book series"@en ;
+    skos:definition "Multi-volume book series."@en .
+
+oa:MetadataVenueType a oa:OpenAlexSourceTypeEnumeration ;
+    skos:prefLabel "metadata"@en ;
+    skos:definition "Metadata aggregator source."@en .
+
+oa:AbstractMentionSource a oa:GithubUrlMentionSourceEnumeration ;
+    skos:prefLabel "abstract"@en ;
+    skos:definition "URL extracted from the work's abstract."@en .
+
+oa:FulltextMentionSource a oa:GithubUrlMentionSourceEnumeration ;
+    skos:prefLabel "fulltext"@en ;
+    skos:definition "URL extracted from the work's open-access full text."@en .

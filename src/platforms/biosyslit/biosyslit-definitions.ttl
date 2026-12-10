@@ -1,0 +1,405 @@
+@prefix bsl: <https://openpulse.science/ontology/platforms/biosyslit#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix scholar: <https://w3id.org/rete/scholar#> .
+@prefix fabio: <http://purl.org/spar/fabio/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — BioSysLit (Biodiversity Literature Repository)
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/biosyslit#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - BioSysLit (Biodiversity Literature Repository)" ;
+    dct:abstract "Platform ontology for the Biodiversity Literature Repository (BioSysLit) on Zenodo: taxonomic treatments, biodiversity publications, Darwin Core taxonomic classifications, IIIF image manifests, DataCite relations, and deletion ledgers." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://zenodo.org/communities/biosyslit>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# Classes
+bsl:Community a rdfs:Class, owl:Class ;
+    skos:prefLabel "Zenodo community"@en ;
+    skos:definition "A curated Zenodo community (collection of records), e.g. 'biosyslit' = the Biodiversity Literature Repository."@en ;
+    rdfs:subClassOf dcat:Catalog, foaf:Group, pulse:Community ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#Community> .
+
+bsl:File a rdfs:Class, owl:Class ;
+    skos:prefLabel "File"@en ;
+    skos:definition "A file attached to a Zenodo record."@en ;
+    rdfs:subClassOf schema:MediaObject ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#File> .
+
+bsl:Record a rdfs:Class, owl:Class ;
+    skos:prefLabel "Zenodo record"@en ;
+    skos:definition "One published Zenodo record version, identified by a recid and a DataCite DOI. Described with DataCite kernel-4.5 metadata plus a Zenodo landing page, community memberships, files and usage statistics. Every version of a deposit is its own record; they share a concept (parent) DOI."@en ;
+    rdfs:subClassOf <https://w3id.org/rete/datacite#Resource>, scholar:Work, schema:CreativeWork, pulse:Deposit ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#Record> .
+
+bsl:ResourceType a rdfs:Class, owl:Class ;
+    skos:prefLabel "Zenodo resource type"@en ;
+    skos:definition "Zenodo resource type entity in BioSysLit (Biodiversity Literature Repository)."@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#ResourceType> .
+
+bsl:TaxonomicTreatment a rdfs:Class, owl:Class ;
+    skos:prefLabel "Taxonomic treatment"@en ;
+    skos:definition "A taxonomic treatment (Biodiversity Literature Repository / Plazi): a text resource describing a taxon, carrying Darwin Core taxonomy (dwc:kingdom … dwc:genus, dwc:taxonRank, dwc:scientificNameAuthorship)."@en ;
+    rdfs:subClassOf <https://w3id.org/rete/datacite#Text> ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#TaxonomicTreatment> .
+
+bsl:BiodiversityRecord a rdfs:Class, owl:Class ;
+    skos:prefLabel "Biodiversity Record"@en ;
+    skos:definition "Biodiversity Literature Repository community records (Zenodo-native JSON) with file/IIIF links, usage stats and Darwin Core taxonomy."@en ;
+    rdfs:subClassOf schema:ScholarlyArticle, fabio:Work .
+
+bsl:DeletedRecord a rdfs:Class, owl:Class ;
+    skos:prefLabel "Deleted Record"@en ;
+    skos:definition "Deletion ledger for the Biodiversity Literature Repository community."@en .
+
+# Properties
+bsl:accessStatus a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "access status"@en ;
+    skos:definition "Access status: open, embargoed, restricted or closed."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:accessRights ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#accessStatus> .
+
+bsl:byteSize a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "byte size"@en ;
+    skos:definition "Byte size property in BioSysLit (Biodiversity Literature Repository)."@en ;
+    rdfs:domain bsl:File ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf schema:contentSize ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#byteSize> .
+
+bsl:checksum a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "checksum"@en ;
+    skos:definition "File checksum, e.g. 'md5:…'."@en ;
+    rdfs:domain bsl:File ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#checksum> .
+
+bsl:communitySlug a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "community slug"@en ;
+    skos:definition "Short identifier of the community (e.g. 'biosyslit')."@en ;
+    rdfs:domain bsl:Community ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#communitySlug> .
+
+bsl:communityTitle a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "community title"@en ;
+    skos:definition "Community title property in BioSysLit (Biodiversity Literature Repository)."@en ;
+    rdfs:domain bsl:Community ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:title ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#communityTitle> .
+
+bsl:conceptDoi a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "concept DOI"@en ;
+    skos:definition "The concept (all-versions) DOI shared by every version of the deposit. NOT a scholar:doi subproperty — that key is the version DOI (dcite:doi); a version dcite:isVersionOf the concept."@en ;
+    rdfs:domain bsl:Record ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#conceptDoi> .
+
+bsl:conceptRecordId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "concept record id"@en ;
+    skos:definition "The parent (concept) record id shared across versions."@en ;
+    rdfs:domain bsl:Record ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#conceptRecordId> .
+
+bsl:downloads a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "downloads"@en ;
+    skos:definition "Total downloads across all versions."@en ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf <https://w3id.org/rete/datacite#downloadCount>, pulse:downloadCount ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#downloads> .
+
+bsl:fileName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "file name"@en ;
+    skos:definition "File name property in BioSysLit (Biodiversity Literature Repository)."@en ;
+    rdfs:domain bsl:File ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#fileName> .
+
+bsl:hasFile a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "has file"@en ;
+    skos:definition "A file attached to the record."@en ;
+    rdfs:domain bsl:Record ;
+    rdfs:range bsl:File ;
+    rdfs:subPropertyOf schema:associatedMedia ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#hasFile> .
+
+bsl:hasRecord a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "has record"@en ;
+    skos:definition "Has record property in BioSysLit (Biodiversity Literature Repository)."@en ;
+    rdfs:domain bsl:Community ;
+    rdfs:range bsl:Record ;
+    rdfs:subPropertyOf dcat:dataset ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#hasRecord> .
+
+bsl:iiifManifest a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "IIIF manifest"@en ;
+    skos:definition "URL of the IIIF Presentation manifest for the record's images."@en ;
+    rdfs:range xsd:anyURI ;
+    rdfs:subPropertyOf foaf:page ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#iiifManifest> .
+
+bsl:inCommunity a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "in community"@en ;
+    skos:definition "The record belongs to a Zenodo community."@en ;
+    rdfs:domain bsl:Record ;
+    rdfs:range bsl:Community ;
+    rdfs:subPropertyOf dct:isPartOf ;
+    owl:inverseOf bsl:hasRecord ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#inCommunity> .
+
+bsl:journalTitle a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "journal title"@en ;
+    skos:definition "Title of the journal the treatment was published in (biosyslit 'journal:journal' custom field)."@en ;
+    rdfs:domain bsl:TaxonomicTreatment ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:isPartOf ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#journalTitle> .
+
+bsl:mediaType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "media type"@en ;
+    skos:definition "Media type property in BioSysLit (Biodiversity Literature Repository)."@en ;
+    rdfs:domain bsl:File ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:encodingFormat ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#mediaType> .
+
+bsl:publicationDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publication date"@en ;
+    skos:definition "Full publication date (Zenodo gives a date, not only the DataCite gYear)."@en ;
+    rdfs:range xsd:date ;
+    rdfs:subPropertyOf dct:issued, schema:datePublished ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#publicationDate> .
+
+bsl:recordId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "record id"@en ;
+    skos:definition "Zenodo record id (recid). Landing page: https://zenodo.org/records/{recordId}."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#recordId> .
+
+bsl:uniqueDownloads a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "unique downloads"@en ;
+    skos:definition "Unique downloads property in BioSysLit (Biodiversity Literature Repository)."@en ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#uniqueDownloads> .
+
+bsl:uniqueViews a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "unique views"@en ;
+    skos:definition "Unique views property in BioSysLit (Biodiversity Literature Repository)."@en ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#uniqueViews> .
+
+bsl:views a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "views"@en ;
+    skos:definition "Total views across all versions."@en ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf <https://w3id.org/rete/datacite#viewCount> ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#views> .
+
+bsl:doi a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "doi"@en ;
+    skos:definition "DOI of the record. Primary cross-dataset join key (DataCite / OpenCitations / OpenAIRE / ORCID / DBLP); lowercase on join."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf pulse:doi .
+
+bsl:parentId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "parent id"@en ;
+    skos:definition "Zenodo concept (parent) record id shared across versions."@en ;
+    rdfs:range xsd:string .
+
+bsl:parentDoi a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "parent doi"@en ;
+    skos:definition "Concept DOI shared across all versions of the deposit."@en ;
+    rdfs:range xsd:string .
+
+bsl:created a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "created"@en ;
+    skos:definition "Record creation timestamp (ISO 8601)."@en ;
+    rdfs:domain bsl:BiodiversityRecord ;
+    rdfs:range xsd:string .
+
+bsl:updated a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "updated"@en ;
+    skos:definition "Last-updated date (DataCite date[@dateType=Updated])."@en ;
+    rdfs:domain bsl:BiodiversityRecord ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:dateModified .
+
+bsl:publisher a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publisher"@en ;
+    skos:definition "Publisher name (Zenodo, or the original publisher for imported DOIs)."@en ;
+    rdfs:domain bsl:BiodiversityRecord ;
+    rdfs:range xsd:string .
+
+bsl:resourceTypeId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "resource type id"@en ;
+    skos:definition "Zenodo resource type id (e.g. publication-taxonomictreatment, publication-article)."@en ;
+    rdfs:domain bsl:BiodiversityRecord ;
+    rdfs:range xsd:string .
+
+bsl:resourceTypeTitle a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "resource type title"@en ;
+    skos:definition "English label of the Zenodo resource type."@en ;
+    rdfs:domain bsl:BiodiversityRecord ;
+    rdfs:range xsd:string .
+
+bsl:title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "title"@en ;
+    skos:definition "First title (convenience; full list in titles_json)."@en ;
+    rdfs:domain bsl:BiodiversityRecord ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:title, schema:name .
+
+bsl:isPublished a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "is published"@en ;
+    skos:definition "Whether the record is published."@en ;
+    rdfs:domain bsl:BiodiversityRecord ;
+    rdfs:range xsd:boolean .
+
+bsl:communities a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "communities"@en ;
+    skos:definition "JSON array of Zenodo community slugs the record belongs to (always includes biosyslit)."@en ;
+    rdfs:domain bsl:BiodiversityRecord ;
+    rdfs:range xsd:string .
+
+bsl:fileCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "file count"@en ;
+    skos:definition "Number of files attached to the record."@en ;
+    rdfs:domain bsl:BiodiversityRecord ;
+    rdfs:range xsd:integer .
+
+bsl:totalBytes a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "total bytes"@en ;
+    skos:definition "Total size of the record's files in bytes."@en ;
+    rdfs:domain bsl:BiodiversityRecord ;
+    rdfs:range xsd:integer .
+
+bsl:description a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "description"@en ;
+    skos:definition "Primary description/abstract (HTML as supplied)."@en ;
+    rdfs:domain bsl:BiodiversityRecord ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description, dct:description .
+
+bsl:creatorsJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "creators json"@en ;
+    skos:definition "JSON array of creators: name, givenName, familyName, nameIdentifiers (ORCID), affiliation."@en ;
+    rdfs:domain bsl:BiodiversityRecord ;
+    rdfs:range xsd:string .
+
+bsl:subjectsJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "subjects json"@en ;
+    skos:definition "JSON array of subjects/keywords."@en ;
+    rdfs:domain bsl:BiodiversityRecord ;
+    rdfs:range xsd:string .
+
+bsl:identifiersJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "identifiers json"@en ;
+    skos:definition "JSON array of the record's own alternate identifiers (e.g. Plazi treatment URL)."@en ;
+    rdfs:domain bsl:BiodiversityRecord ;
+    rdfs:range xsd:string .
+
+bsl:relatedIdentifiersJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "related identifiers json"@en ;
+    skos:definition "JSON array of related identifiers: relationType, relatedIdentifier, relatedIdentifierType. The citation/version network."@en ;
+    rdfs:domain bsl:BiodiversityRecord ;
+    rdfs:range xsd:string .
+
+bsl:rightsJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "rights json"@en ;
+    skos:definition "JSON array of rights/licenses (Zenodo REST shape)."@en ;
+    rdfs:domain bsl:BiodiversityRecord ;
+    rdfs:range xsd:string .
+
+bsl:additionalDescriptionsJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "additional descriptions json"@en ;
+    skos:definition "JSON array of additional descriptions with types."@en ;
+    rdfs:domain bsl:BiodiversityRecord ;
+    rdfs:range xsd:string .
+
+bsl:referencesJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "references json"@en ;
+    skos:definition "JSON array of cited references."@en ;
+    rdfs:domain bsl:BiodiversityRecord ;
+    rdfs:range xsd:string .
+
+bsl:customFieldsJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "custom fields json"@en ;
+    skos:definition "JSON object of custom fields — Darwin Core taxonomy (dwc:kingdom/phylum/class/order/family/genus, dwc:taxonRank, dwc:scientificNameAuthorship) and journal:journal."@en ;
+    rdfs:domain bsl:BiodiversityRecord ;
+    rdfs:range xsd:string .
+
+bsl:filesJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "files json"@en ;
+    skos:definition "JSON object of file entries (key, checksum, size, mimetype)."@en ;
+    rdfs:domain bsl:BiodiversityRecord ;
+    rdfs:range xsd:string .
+
+bsl:pidsJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "pids json"@en ;
+    skos:definition "JSON object of persistent identifiers (doi provider/client, oai id)."@en ;
+    rdfs:domain bsl:BiodiversityRecord ;
+    rdfs:range xsd:string .
+
+bsl:extraJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "extra json"@en ;
+    skos:definition "JSON catch-all of fields not promoted to a column (e.g. datacentreSymbol)."@en ;
+    rdfs:domain bsl:BiodiversityRecord ;
+    rdfs:range xsd:string .
+
+bsl:removalNote a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "removal note"@en ;
+    skos:definition "Free-text note about the removal."@en ;
+    rdfs:domain bsl:DeletedRecord ;
+    rdfs:range xsd:string .
+
+bsl:removalReason a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "removal reason"@en ;
+    skos:definition "Reason code for removal (spam, take-down, duplicate, …)."@en ;
+    rdfs:domain bsl:DeletedRecord ;
+    rdfs:range xsd:string .
+
+bsl:removalDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "removal date"@en ;
+    skos:definition "Date the record was removed (YYYY-MM-DD)."@en ;
+    rdfs:domain bsl:DeletedRecord ;
+    rdfs:range xsd:string .
+
+bsl:citationText a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "citation text"@en ;
+    skos:definition "Tombstone citation text, when preserved."@en ;
+    rdfs:domain bsl:DeletedRecord ;
+    rdfs:range xsd:string .
+
+bsl:biodiversityRecordType a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "biodiversity record type"@en ;
+    skos:definition "Categorizes the biodiversity deposit in BioSysLit."@en ;
+    rdfs:domain bsl:BiodiversityRecord ;
+    rdfs:range bsl:BiodiversityRecordTypeEnumeration .
+
+bsl:taxonomicRank a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "taxonomic rank"@en ;
+    skos:definition "Primary Darwin Core rank described by a taxonomic treatment."@en ;
+    rdfs:domain bsl:BiodiversityRecord ;
+    rdfs:range bsl:TaxonomicRankEnumeration .
+
+bsl:platformRecordId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "platform record identifier"@en ;
+    skos:definition "Platform-scoped identifier or canonical URI key of a record in BioSysLit (Biodiversity Literature Repository)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:identifier .

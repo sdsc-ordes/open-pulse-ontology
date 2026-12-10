@@ -1,0 +1,2461 @@
+@prefix snsf: <https://openpulse.science/ontology/platforms/snsf#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — Swiss National Science Foundation (SNSF) Data Portal
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/snsf#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - Swiss National Science Foundation (SNSF) Data Portal" ;
+    dct:abstract "Platform ontology for the Open Pulse SNSF relational store: funded research grants (1975-present) with quadrilingual lay summaries, applicants and project partners, SNSF-to-FOR discipline taxonomy, 7 research-output tables (publications, datasets, academic events, collaborations, knowledge transfers, public communications, use-inspired patents/startups/licenses), and faceted grant-person/country/count views." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://data.snf.ch/>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# Classes
+snsf:Grant a rdfs:Class, owl:Class ;
+    skos:prefLabel "Grant"@en ;
+    skos:definition "Entity class corresponding to the 'grants' relational store table in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:subClassOf pulse:Funding, schema:Project .
+
+snsf:Person a rdfs:Class, owl:Class ;
+    skos:prefLabel "Person"@en ;
+    skos:definition "Entity class corresponding to the 'persons' relational store table in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:subClassOf schema:Person .
+
+snsf:DisciplineTaxonomy a rdfs:Class, owl:Class ;
+    skos:prefLabel "Discipline Taxonomy"@en ;
+    skos:definition "Entity class corresponding to the 'discipline_taxonomy' relational store table in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:subClassOf skos:Concept .
+
+snsf:ScopeRecord a rdfs:Class, owl:Class ;
+    skos:prefLabel "Scope Record"@en ;
+    skos:definition "Entity class corresponding to the 'scope_records' relational store table in Swiss National Science Foundation (SNSF) Data Portal."@en .
+
+snsf:IngestManifest a rdfs:Class, owl:Class ;
+    skos:prefLabel "Ingest Manifest"@en ;
+    skos:definition "Entity class corresponding to the 'manifests' relational store table in Swiss National Science Foundation (SNSF) Data Portal."@en .
+
+snsf:OutputPublication a rdfs:Class, owl:Class ;
+    skos:prefLabel "Output Publication"@en ;
+    skos:definition "Entity class corresponding to the 'output_publications' relational store table in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:subClassOf schema:ScholarlyArticle .
+
+snsf:OutputAcademicEvent a rdfs:Class, owl:Class ;
+    skos:prefLabel "Output Academic Event"@en ;
+    skos:definition "Entity class corresponding to the 'output_academic_events' relational store table in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:subClassOf schema:Event .
+
+snsf:OutputCollaboration a rdfs:Class, owl:Class ;
+    skos:prefLabel "Output Collaboration"@en ;
+    skos:definition "Entity class corresponding to the 'output_collaborations' relational store table in Swiss National Science Foundation (SNSF) Data Portal."@en .
+
+snsf:OutputDataset a rdfs:Class, owl:Class ;
+    skos:prefLabel "Output Dataset"@en ;
+    skos:definition "Entity class corresponding to the 'output_datasets' relational store table in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:subClassOf schema:Dataset .
+
+snsf:OutputKnowledgeTransfer a rdfs:Class, owl:Class ;
+    skos:prefLabel "Output Knowledge Transfer"@en ;
+    skos:definition "Entity class corresponding to the 'output_knowledge_transfers' relational store table in Swiss National Science Foundation (SNSF) Data Portal."@en .
+
+snsf:OutputPublicCommunication a rdfs:Class, owl:Class ;
+    skos:prefLabel "Output Public Communication"@en ;
+    skos:definition "Entity class corresponding to the 'output_public_communications' relational store table in Swiss National Science Foundation (SNSF) Data Portal."@en .
+
+snsf:OutputUseInspired a rdfs:Class, owl:Class ;
+    skos:prefLabel "Output Use Inspired"@en ;
+    skos:definition "Entity class corresponding to the 'output_use_inspired' relational store table in Swiss National Science Foundation (SNSF) Data Portal."@en .
+
+snsf:GrantPersonRole a rdfs:Class, owl:Class ;
+    skos:prefLabel "Grant Person Role"@en ;
+    skos:definition "Entity class corresponding to the 'grant_persons' relational store table in Swiss National Science Foundation (SNSF) Data Portal."@en .
+
+snsf:GrantOutputSummary a rdfs:Class, owl:Class ;
+    skos:prefLabel "Grant Output Summary"@en ;
+    skos:definition "Entity class corresponding to the 'grant_output_counts' relational store table in Swiss National Science Foundation (SNSF) Data Portal."@en .
+
+snsf:GrantCountry a rdfs:Class, owl:Class ;
+    skos:prefLabel "Grant Country"@en ;
+    skos:definition "Entity class corresponding to the 'grant_countries' relational store table in Swiss National Science Foundation (SNSF) Data Portal."@en .
+
+# Properties
+snsf:grantNumber a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "grant number"@en ;
+    skos:definition "v3.0.0: the id is the canonical SNSF grant URL (`https://data.snf.ch/grants/grant/<n>`), not the bare integer. `SnsfStore.bootstrap()` migrates legacy INTEGER rows in place. (DuckDB column 'grants.grant_number', type TEXT)."@en ;
+    rdfs:range xsd:string .
+
+snsf:grantNumberString a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "grant number string"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'grants.grant_number_string' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string .
+
+snsf:title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "title"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'grants.title' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:title, schema:name .
+
+snsf:titleEnglish a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "title english"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'grants.title_english' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string .
+
+snsf:responsibleApplicant a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "responsible applicant"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'grants.responsible_applicant' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string .
+
+snsf:fundingInstrument a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "funding instrument"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'grants.funding_instrument' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string .
+
+snsf:fundingInstrumentReporting a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "funding instrument reporting"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'grants.funding_instrument_reporting' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string .
+
+snsf:fundingInstrumentL1 a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "funding instrument l1"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'grants.funding_instrument_l1' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string .
+
+snsf:institute a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "institute"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'grants.institute' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:range xsd:string .
+
+snsf:instituteCity a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "institute city"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'grants.institute_city' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string .
+
+snsf:instituteCountry a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "institute country"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'grants.institute_country' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:range xsd:string .
+
+snsf:researchInstitution a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "research institution"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'grants.research_institution' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:range xsd:string .
+
+snsf:researchInstitutionType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "research institution type"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'grants.research_institution_type' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:range xsd:string .
+
+snsf:mainDiscipline a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "main discipline"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'grants.main_discipline' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string .
+
+snsf:mainDisciplineNumber a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "main discipline number"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'grants.main_discipline_number' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string .
+
+snsf:mainDisciplineL1 a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "main discipline l1"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'grants.main_discipline_l1' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string .
+
+snsf:mainDisciplineL2 a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "main discipline l2"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'grants.main_discipline_l2' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string .
+
+snsf:allDisciplines a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "all disciplines"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'grants.all_disciplines' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string .
+
+snsf:mainFieldOfResearch a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "main field of research"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'grants.main_field_of_research' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string .
+
+snsf:mainFieldOfResearchLa a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "main field of research la"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'grants.main_field_of_research_la' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string .
+
+snsf:mainFieldOfResearchLb a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "main field of research lb"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'grants.main_field_of_research_lb' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string .
+
+snsf:allFieldOfResearchs a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "all field of researchs"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'grants.all_field_of_researchs' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string .
+
+snsf:startDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "start date"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'grants.start_date' (TIMESTAMP) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:range xsd:dateTime .
+
+snsf:endDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "end date"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'grants.end_date' (TIMESTAMP) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:range xsd:dateTime .
+
+snsf:amountGranted a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "amount granted"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'grants.amount_granted' (BIGINT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:integer .
+
+snsf:keywords a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "keywords"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'grants.keywords' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string .
+
+snsf:abstract a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "abstract"@en ;
+    skos:definition "Full project abstract (technical, English usually). Multi-line free text. (DuckDB column 'grants.abstract', type TEXT)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description, dct:description .
+
+snsf:laySummaryLeadEn a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "lay summary lead en"@en ;
+    skos:definition "Plain-language summary in 4 languages (English / German / French / Italian). The \"lead\" is a single-sentence headline; the full lay summary is a paragraph. (DuckDB column 'grants.lay_summary_lead_en', type TEXT)."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string .
+
+snsf:laySummaryEn a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "lay summary en"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'grants.lay_summary_en' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string .
+
+snsf:laySummaryLeadDe a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "lay summary lead de"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'grants.lay_summary_lead_de' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string .
+
+snsf:laySummaryDe a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "lay summary de"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'grants.lay_summary_de' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string .
+
+snsf:laySummaryLeadFr a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "lay summary lead fr"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'grants.lay_summary_lead_fr' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string .
+
+snsf:laySummaryFr a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "lay summary fr"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'grants.lay_summary_fr' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string .
+
+snsf:laySummaryLeadIt a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "lay summary lead it"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'grants.lay_summary_lead_it' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string .
+
+snsf:laySummaryIt a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "lay summary it"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'grants.lay_summary_it' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string .
+
+snsf:state a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "state"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'grants.state' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:range xsd:string .
+
+snsf:callFullTitle a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "call full title"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'grants.call_full_title' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:string .
+
+snsf:callEndDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "call end date"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'grants.call_end_date' (TIMESTAMP) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:dateTime .
+
+snsf:callDecisionYear a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "call decision year"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'grants.call_decision_year' (INTEGER) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:Grant ;
+    rdfs:range xsd:integer .
+
+snsf:ingestedAt a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ingested at"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'grants.ingested_at' (TIMESTAMP) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:range xsd:dateTime .
+
+snsf:personNumber a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "person number"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'persons.person_number' (INTEGER) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:range xsd:integer .
+
+snsf:firstName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "first name"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'persons.first_name' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:Person ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:givenName .
+
+snsf:lastName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "last name"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'persons.last_name' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:Person ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:familyName .
+
+snsf:institutePlace a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "institute place"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'persons.institute_place' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:Person ;
+    rdfs:range xsd:string .
+
+snsf:orcid a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "orcid"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'persons.orcid' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:Person ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf pulse:orcidIdentifier .
+
+snsf:responsibleApplicantGrants a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "responsible applicant grants"@en ;
+    skos:definition "Per-role grant_number lists, JSON-encoded for `json_each` ergonomics. (DuckDB column 'persons.responsible_applicant_grants', type JSON)."@en ;
+    rdfs:domain snsf:Person ;
+    rdfs:range xsd:string .
+
+snsf:coApplicantGrants a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "co applicant grants"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'persons.co_applicant_grants' (JSON) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:Person ;
+    rdfs:range xsd:string .
+
+snsf:projectPartnerGrants a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "project partner grants"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'persons.project_partner_grants' (JSON) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:Person ;
+    rdfs:range xsd:string .
+
+snsf:practicePartnerGrants a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "practice partner grants"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'persons.practice_partner_grants' (JSON) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:Person ;
+    rdfs:range xsd:string .
+
+snsf:employeeGrants a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "employee grants"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'persons.employee_grants' (JSON) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:Person ;
+    rdfs:range xsd:string .
+
+snsf:contactPersonGrants a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "contact person grants"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'persons.contact_person_grants' (JSON) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:Person ;
+    rdfs:range xsd:string .
+
+snsf:applicantAbroadGrants a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "applicant abroad grants"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'persons.applicant_abroad_grants' (JSON) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:Person ;
+    rdfs:range xsd:string .
+
+snsf:personGrantDiscipline a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "person grant discipline"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'persons.person_grant_discipline' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:Person ;
+    rdfs:range xsd:string .
+
+snsf:personGrantKeywords a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "person grant keywords"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'persons.person_grant_keywords' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:Person ;
+    rdfs:range xsd:string .
+
+snsf:mappingDirection a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "mapping direction"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'discipline_taxonomy.mapping_direction' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:DisciplineTaxonomy ;
+    rdfs:range xsd:string .
+
+snsf:fieldOfResearchNumber a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "field of research number"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'discipline_taxonomy.field_of_research_number' (INTEGER) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:DisciplineTaxonomy ;
+    rdfs:range xsd:integer .
+
+snsf:fieldOfResearch a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "field of research"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'discipline_taxonomy.field_of_research' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:DisciplineTaxonomy ;
+    rdfs:range xsd:string .
+
+snsf:snfDisciplineNumber a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "snf discipline number"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'discipline_taxonomy.snf_discipline_number' (INTEGER) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:DisciplineTaxonomy ;
+    rdfs:range xsd:integer .
+
+snsf:snfDiscipline a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "snf discipline"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'discipline_taxonomy.snf_discipline' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:DisciplineTaxonomy ;
+    rdfs:range xsd:string .
+
+snsf:scopeMode a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "scope mode"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'scope_records.scope_mode' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:range xsd:string .
+
+snsf:recordCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "record count"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'manifests.record_count' (INTEGER) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:IngestManifest ;
+    rdfs:range xsd:integer .
+
+snsf:snapshotIso a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "snapshot iso"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'manifests.snapshot_iso' (TIMESTAMP) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:IngestManifest ;
+    rdfs:range xsd:dateTime .
+
+snsf:sourceDir a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "source dir"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'manifests.source_dir' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:IngestManifest ;
+    rdfs:range xsd:string .
+
+snsf:builtAtIso a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "built at iso"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'manifests.built_at_iso' (TIMESTAMP) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:IngestManifest ;
+    rdfs:range xsd:dateTime .
+
+snsf:publicationId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publication id"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'output_publications.publication_id' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:OutputPublication ;
+    rdfs:range xsd:string .
+
+snsf:peerReviewStatus a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "peer review status"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'output_publications.peer_review_status' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:OutputPublication ;
+    rdfs:range xsd:string .
+
+snsf:type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "type"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'output_publications.type' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:range xsd:string .
+
+snsf:author a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "author"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'output_publications.author' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:range xsd:string .
+
+snsf:year a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "year"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'output_publications.year' (INTEGER) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:range xsd:integer .
+
+snsf:isbn a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "isbn"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'output_publications.isbn' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:OutputPublication ;
+    rdfs:range xsd:string .
+
+snsf:doi a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "doi"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'output_publications.doi' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:OutputPublication ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf pulse:doi .
+
+snsf:importSource a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "import source"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'output_publications.import_source' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:OutputPublication ;
+    rdfs:range xsd:string .
+
+snsf:openAccessYesNo a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "open access yes no"@en ;
+    skos:definition "0/1 in source (DuckDB column 'output_publications.open_access_yes_no', type INTEGER)."@en ;
+    rdfs:domain snsf:OutputPublication ;
+    rdfs:range xsd:integer .
+
+snsf:openAccessStatus a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "open access status"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'output_publications.open_access_status' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:OutputPublication ;
+    rdfs:range xsd:string .
+
+snsf:url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "url"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'output_publications.url' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url .
+
+snsf:publicationTitle a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publication title"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'output_publications.publication_title' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:OutputPublication ;
+    rdfs:range xsd:string .
+
+snsf:publisher a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publisher"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'output_publications.publisher' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:OutputPublication ;
+    rdfs:range xsd:string .
+
+snsf:editor a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "editor"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'output_publications.editor' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:OutputPublication ;
+    rdfs:range xsd:string .
+
+snsf:volume a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "volume"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'output_publications.volume' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:OutputPublication ;
+    rdfs:range xsd:string .
+
+snsf:issueNumber a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "issue number"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'output_publications.issue_number' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:OutputPublication ;
+    rdfs:range xsd:string .
+
+snsf:firstPageNumber a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "first page number"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'output_publications.first_page_number' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:OutputPublication ;
+    rdfs:range xsd:string .
+
+snsf:lastPageNumber a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "last page number"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'output_publications.last_page_number' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:OutputPublication ;
+    rdfs:range xsd:string .
+
+snsf:proceedingLocation a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "proceeding location"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'output_publications.proceeding_location' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:OutputPublication ;
+    rdfs:range xsd:string .
+
+snsf:eventId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "event id"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'output_academic_events.event_id' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:range xsd:string .
+
+snsf:event a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "event"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'output_academic_events.event' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:range xsd:string .
+
+snsf:contributionTitle a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "contribution title"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'output_academic_events.contribution_title' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:OutputAcademicEvent ;
+    rdfs:range xsd:string .
+
+snsf:date a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "date"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'output_academic_events.date' (TIMESTAMP) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:range xsd:dateTime .
+
+snsf:involvedPerson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "involved person"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'output_academic_events.involved_person' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:range xsd:string .
+
+snsf:place a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "place"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'output_academic_events.place' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:range xsd:string .
+
+snsf:collaborationId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "collaboration id"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'output_collaborations.collaboration_id' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:OutputCollaboration ;
+    rdfs:range xsd:string .
+
+snsf:researchGroup a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "research group"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'output_collaborations.research_group' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:OutputCollaboration ;
+    rdfs:range xsd:string .
+
+snsf:country a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "country"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'output_collaborations.country' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:range xsd:string .
+
+snsf:datasetId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "dataset id"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'output_datasets.dataset_id' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:OutputDataset ;
+    rdfs:range xsd:string .
+
+snsf:persistentIdentifier a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "persistent identifier"@en ;
+    skos:definition "DOI / Handle / etc. (DuckDB column 'output_datasets.persistent_identifier', type TEXT)."@en ;
+    rdfs:domain snsf:OutputDataset ;
+    rdfs:range xsd:string .
+
+snsf:repositoryName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "repository name"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'output_datasets.repository_name' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:OutputDataset ;
+    rdfs:range xsd:string .
+
+snsf:repositoryLink a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "repository link"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'output_datasets.repository_link' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:OutputDataset ;
+    rdfs:range xsd:string .
+
+snsf:publicationDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publication date"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'output_datasets.publication_date' (TIMESTAMP) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:OutputDataset ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf schema:datePublished .
+
+snsf:targetGroup a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "target group"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'output_knowledge_transfers.target_group' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:OutputKnowledgeTransfer ;
+    rdfs:range xsd:string .
+
+snsf:communicationId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "communication id"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'output_public_communications.communication_id' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:OutputPublicCommunication ;
+    rdfs:range xsd:string .
+
+snsf:description a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "description"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'output_public_communications.description' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:OutputPublicCommunication ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description, dct:description .
+
+snsf:region a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "region"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'output_public_communications.region' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:OutputPublicCommunication ;
+    rdfs:range xsd:string .
+
+snsf:useInspiredId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "use inspired id"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'output_use_inspired.use_inspired_id' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:OutputUseInspired ;
+    rdfs:range xsd:string .
+
+snsf:priorityDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "priority date"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'output_use_inspired.priority_date' (TIMESTAMP) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:OutputUseInspired ;
+    rdfs:range xsd:dateTime .
+
+snsf:patentNumber a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "patent number"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'output_use_inspired.patent_number' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:OutputUseInspired ;
+    rdfs:range xsd:string .
+
+snsf:patentStatus a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "patent status"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'output_use_inspired.patent_status' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:OutputUseInspired ;
+    rdfs:range xsd:string .
+
+snsf:patentDecisionDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "patent decision date"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'output_use_inspired.patent_decision_date' (TIMESTAMP) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:OutputUseInspired ;
+    rdfs:range xsd:dateTime .
+
+snsf:inventor a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "inventor"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'output_use_inspired.inventor' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:OutputUseInspired ;
+    rdfs:range xsd:string .
+
+snsf:owner a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "owner"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'output_use_inspired.owner' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:OutputUseInspired ;
+    rdfs:range xsd:string .
+
+snsf:patentOwnerDescription a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "patent owner description"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'output_use_inspired.patent_owner_description' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:OutputUseInspired ;
+    rdfs:range xsd:string .
+
+snsf:comment a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "comment"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'output_use_inspired.comment' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:OutputUseInspired ;
+    rdfs:range xsd:string .
+
+snsf:reviewerActivityType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "reviewer activity type"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'output_use_inspired.reviewer_activity_type' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:OutputUseInspired ;
+    rdfs:range xsd:string .
+
+snsf:licenseType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "license type"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'output_use_inspired.license_type' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:OutputUseInspired ;
+    rdfs:range xsd:string .
+
+snsf:role a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "role"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'grant_persons.role' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:GrantPersonRole ;
+    rdfs:range xsd:string .
+
+snsf:nPublications a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "n publications"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'grant_output_counts.n_publications' (INTEGER) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:GrantOutputSummary ;
+    rdfs:range xsd:integer .
+
+snsf:nDatasets a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "n datasets"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'grant_output_counts.n_datasets' (INTEGER) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:GrantOutputSummary ;
+    rdfs:range xsd:integer .
+
+snsf:nCollaborations a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "n collaborations"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'grant_output_counts.n_collaborations' (INTEGER) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:GrantOutputSummary ;
+    rdfs:range xsd:integer .
+
+snsf:nAcademicEvents a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "n academic events"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'grant_output_counts.n_academic_events' (INTEGER) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:GrantOutputSummary ;
+    rdfs:range xsd:integer .
+
+snsf:nKnowledgeTransfers a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "n knowledge transfers"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'grant_output_counts.n_knowledge_transfers' (INTEGER) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:GrantOutputSummary ;
+    rdfs:range xsd:integer .
+
+snsf:nPublicCommunications a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "n public communications"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'grant_output_counts.n_public_communications' (INTEGER) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:GrantOutputSummary ;
+    rdfs:range xsd:integer .
+
+snsf:nUseInspired a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "n use inspired"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'grant_output_counts.n_use_inspired' (INTEGER) in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:domain snsf:GrantOutputSummary ;
+    rdfs:range xsd:integer .
+
+snsf:producingGrant a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "producing grant"@en ;
+    skos:definition "SNSF grant that funded this scientific publication."@en ;
+    rdfs:domain snsf:OutputPublication ;
+    rdfs:range snsf:Grant .
+
+snsf:datasetGrant a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "dataset grant"@en ;
+    skos:definition "SNSF grant that produced this research dataset."@en ;
+    rdfs:domain snsf:OutputDataset ;
+    rdfs:range snsf:Grant .
+
+snsf:eventGrant a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "event grant"@en ;
+    skos:definition "SNSF grant associated with this academic event."@en ;
+    rdfs:domain snsf:OutputAcademicEvent ;
+    rdfs:range snsf:Grant .
+
+snsf:collaborationGrant a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "collaboration grant"@en ;
+    skos:definition "SNSF grant under which this research collaboration took place."@en ;
+    rdfs:domain snsf:OutputCollaboration ;
+    rdfs:range snsf:Grant .
+
+snsf:transferGrant a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "transfer grant"@en ;
+    skos:definition "SNSF grant supporting this knowledge-transfer event."@en ;
+    rdfs:domain snsf:OutputKnowledgeTransfer ;
+    rdfs:range snsf:Grant .
+
+snsf:communicationGrant a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "communication grant"@en ;
+    skos:definition "SNSF grant supporting this public outreach communication."@en ;
+    rdfs:domain snsf:OutputPublicCommunication ;
+    rdfs:range snsf:Grant .
+
+snsf:useInspiredGrant a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "use-inspired grant"@en ;
+    skos:definition "SNSF grant yielding this patent, license, or startup output."@en ;
+    rdfs:domain snsf:OutputUseInspired ;
+    rdfs:range snsf:Grant .
+
+snsf:roleGrant a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "role grant"@en ;
+    skos:definition "Grant in a person-grant role assignment."@en ;
+    rdfs:domain snsf:GrantPersonRole ;
+    rdfs:range snsf:Grant .
+
+snsf:rolePerson a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "role person"@en ;
+    skos:definition "SNSF Person in a person-grant role assignment."@en ;
+    rdfs:domain snsf:GrantPersonRole ;
+    rdfs:range snsf:Person .
+
+snsf:summarizedGrant a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "summarized grant"@en ;
+    skos:definition "Grant whose aggregated output counts are summarized."@en ;
+    rdfs:domain snsf:GrantOutputSummary ;
+    rdfs:range snsf:Grant .
+
+snsf:countryGrant a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "country grant"@en ;
+    skos:definition "Grant linked to a collaboration country."@en ;
+    rdfs:domain snsf:GrantCountry ;
+    rdfs:range snsf:Grant .
+
+snsf:scopedGrant a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "scoped grant"@en ;
+    skos:definition "Grant included in a regional institutional scope."@en ;
+    rdfs:domain snsf:ScopeRecord ;
+    rdfs:range snsf:Grant .
+
+snsf:snsfRoleKind a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "SNSF role kind"@en ;
+    skos:definition "Enumerated participation role played by the person on the grant."@en ;
+    rdfs:domain snsf:GrantPersonRole ;
+    rdfs:range snsf:SnsfPersonRoleEnumeration .
+
+snsf:snsfScopeKind a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "SNSF scope kind"@en ;
+    skos:definition "Enumerated institutional scope mode."@en ;
+    rdfs:domain snsf:ScopeRecord ;
+    rdfs:range snsf:SnsfScopeModeEnumeration .
+
+snsf:platformRecordId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "platform record identifier"@en ;
+    skos:definition "Platform-scoped identifier or canonical URI key of a record in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:identifier .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — Swiss National Science Foundation (SNSF) Data Portal
+# ---------------------------------------------------------
+
+schema:Enumeration a rdfs:Class ; skos:prefLabel "Enumeration"@en ; skos:definition "A type that defines a set of discrete values."@en .
+
+# Enumeration Classes
+snsf:SnsfPersonRoleEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "SNSF Grant Person Role Enumeration"@en ;
+    skos:definition "Participation roles linking researchers and partners to SNSF grants."@en .
+
+snsf:SnsfScopeModeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "SNSF Institutional Scope Mode Enumeration"@en ;
+    skos:definition "Institutional filtering scopes supported by the Open Pulse SNSF index."@en .
+
+# Enumeration Instances
+snsf:ResponsibleApplicantRole a snsf:SnsfPersonRoleEnumeration ;
+    skos:prefLabel "responsible_applicant"@en ;
+    skos:definition "Lead principal investigator / responsible applicant of the grant."@en .
+
+snsf:CoApplicantRole a snsf:SnsfPersonRoleEnumeration ;
+    skos:prefLabel "co_applicant"@en ;
+    skos:definition "Co-applicant investigator on the grant."@en .
+
+snsf:ProjectPartnerRole a snsf:SnsfPersonRoleEnumeration ;
+    skos:prefLabel "project_partner"@en ;
+    skos:definition "Contributing academic project partner."@en .
+
+snsf:PracticePartnerRole a snsf:SnsfPersonRoleEnumeration ;
+    skos:prefLabel "practice_partner"@en ;
+    skos:definition "Industry, clinical, or public-sector practice partner."@en .
+
+snsf:EmployeeRole a snsf:SnsfPersonRoleEnumeration ;
+    skos:prefLabel "employee"@en ;
+    skos:definition "Grant-funded doctoral student, postdoc, or staff member."@en .
+
+snsf:ContactPersonRole a snsf:SnsfPersonRoleEnumeration ;
+    skos:prefLabel "contact_person"@en ;
+    skos:definition "Administrative or scientific contact person."@en .
+
+snsf:ApplicantAbroadRole a snsf:SnsfPersonRoleEnumeration ;
+    skos:prefLabel "applicant_abroad"@en ;
+    skos:definition "Fellowship applicant hosted at an institution abroad."@en .
+
+snsf:SnsfEpflScope a snsf:SnsfScopeModeEnumeration ;
+    skos:prefLabel "epfl"@en ;
+    skos:definition "Grants affiliated with EPFL."@en .
+
+snsf:SnsfEthzScope a snsf:SnsfScopeModeEnumeration ;
+    skos:prefLabel "ethz"@en ;
+    skos:definition "Grants affiliated with ETH Zurich."@en .
+
+snsf:SnsfEthDomainScope a snsf:SnsfScopeModeEnumeration ;
+    skos:prefLabel "eth_domain"@en ;
+    skos:definition "Grants across the ETH Domain (EPFL, ETHZ, PSI, WSL, Empa, Eawag)."@en .
+
+snsf:SnsfSwitzerlandScope a snsf:SnsfScopeModeEnumeration ;
+    skos:prefLabel "switzerland"@en ;
+    skos:definition "Complete national SNSF grant corpus."@en .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — Swiss National Science Foundation (SNSF) Data Portal
+# ---------------------------------------------------------
+
+snsf:GrantShape
+    a sh:NodeShape ;
+    sh:targetClass snsf:Grant ;
+    sh:closed false ;
+    rdfs:label "Grant Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Grant nodes in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    sh:property [
+        sh:path snsf:grantNumber ;
+        sh:name "grant number" ;
+        sh:description "v3.0.0: the id is the canonical SNSF grant URL (`https://data.snf.ch/grants/grant/<n>`), not the bare integer. `SnsfStore.bootstrap()` migrates legacy INTEGER rows in place. (DuckDB column 'grants.grant_number', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:grantNumberString ;
+        sh:name "grant number string" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.grant_number_string' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:title ;
+        sh:name "title" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.title' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:titleEnglish ;
+        sh:name "title english" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.title_english' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:responsibleApplicant ;
+        sh:name "responsible applicant" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.responsible_applicant' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:fundingInstrument ;
+        sh:name "funding instrument" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.funding_instrument' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:fundingInstrumentReporting ;
+        sh:name "funding instrument reporting" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.funding_instrument_reporting' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:fundingInstrumentL1 ;
+        sh:name "funding instrument l1" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.funding_instrument_l1' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:institute ;
+        sh:name "institute" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.institute' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:instituteCity ;
+        sh:name "institute city" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.institute_city' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:instituteCountry ;
+        sh:name "institute country" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.institute_country' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:researchInstitution ;
+        sh:name "research institution" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.research_institution' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:researchInstitutionType ;
+        sh:name "research institution type" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.research_institution_type' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:mainDiscipline ;
+        sh:name "main discipline" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.main_discipline' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:mainDisciplineNumber ;
+        sh:name "main discipline number" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.main_discipline_number' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:mainDisciplineL1 ;
+        sh:name "main discipline l1" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.main_discipline_l1' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:mainDisciplineL2 ;
+        sh:name "main discipline l2" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.main_discipline_l2' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:allDisciplines ;
+        sh:name "all disciplines" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.all_disciplines' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:mainFieldOfResearch ;
+        sh:name "main field of research" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.main_field_of_research' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:mainFieldOfResearchLa ;
+        sh:name "main field of research la" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.main_field_of_research_la' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:mainFieldOfResearchLb ;
+        sh:name "main field of research lb" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.main_field_of_research_lb' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:allFieldOfResearchs ;
+        sh:name "all field of researchs" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.all_field_of_researchs' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:startDate ;
+        sh:name "start date" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.start_date' (TIMESTAMP) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:endDate ;
+        sh:name "end date" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.end_date' (TIMESTAMP) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:amountGranted ;
+        sh:name "amount granted" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.amount_granted' (BIGINT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:keywords ;
+        sh:name "keywords" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.keywords' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:abstract ;
+        sh:name "abstract" ;
+        sh:description "Full project abstract (technical, English usually). Multi-line free text. (DuckDB column 'grants.abstract', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:laySummaryLeadEn ;
+        sh:name "lay summary lead en" ;
+        sh:description "Plain-language summary in 4 languages (English / German / French / Italian). The \"lead\" is a single-sentence headline; the full lay summary is a paragraph. (DuckDB column 'grants.lay_summary_lead_en', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:laySummaryEn ;
+        sh:name "lay summary en" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.lay_summary_en' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:laySummaryLeadDe ;
+        sh:name "lay summary lead de" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.lay_summary_lead_de' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:laySummaryDe ;
+        sh:name "lay summary de" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.lay_summary_de' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:laySummaryLeadFr ;
+        sh:name "lay summary lead fr" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.lay_summary_lead_fr' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:laySummaryFr ;
+        sh:name "lay summary fr" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.lay_summary_fr' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:laySummaryLeadIt ;
+        sh:name "lay summary lead it" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.lay_summary_lead_it' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:laySummaryIt ;
+        sh:name "lay summary it" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.lay_summary_it' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:state ;
+        sh:name "state" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.state' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:callFullTitle ;
+        sh:name "call full title" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.call_full_title' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:callEndDate ;
+        sh:name "call end date" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.call_end_date' (TIMESTAMP) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:callDecisionYear ;
+        sh:name "call decision year" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.call_decision_year' (INTEGER) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:ingestedAt ;
+        sh:name "ingested at" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.ingested_at' (TIMESTAMP) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+snsf:PersonShape
+    a sh:NodeShape ;
+    sh:targetClass snsf:Person ;
+    sh:closed false ;
+    rdfs:label "Person Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Person nodes in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    sh:property [
+        sh:path snsf:institute ;
+        sh:name "institute" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.institute' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:instituteCountry ;
+        sh:name "institute country" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.institute_country' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:researchInstitution ;
+        sh:name "research institution" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.research_institution' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:researchInstitutionType ;
+        sh:name "research institution type" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.research_institution_type' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:ingestedAt ;
+        sh:name "ingested at" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.ingested_at' (TIMESTAMP) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:personNumber ;
+        sh:name "person number" ;
+        sh:description "Attribute mapped from DuckDB column 'persons.person_number' (INTEGER) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:firstName ;
+        sh:name "first name" ;
+        sh:description "Attribute mapped from DuckDB column 'persons.first_name' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:lastName ;
+        sh:name "last name" ;
+        sh:description "Attribute mapped from DuckDB column 'persons.last_name' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:institutePlace ;
+        sh:name "institute place" ;
+        sh:description "Attribute mapped from DuckDB column 'persons.institute_place' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:orcid ;
+        sh:name "orcid" ;
+        sh:description "Attribute mapped from DuckDB column 'persons.orcid' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:responsibleApplicantGrants ;
+        sh:name "responsible applicant grants" ;
+        sh:description "Per-role grant_number lists, JSON-encoded for `json_each` ergonomics. (DuckDB column 'persons.responsible_applicant_grants', type JSON)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:coApplicantGrants ;
+        sh:name "co applicant grants" ;
+        sh:description "Attribute mapped from DuckDB column 'persons.co_applicant_grants' (JSON) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:projectPartnerGrants ;
+        sh:name "project partner grants" ;
+        sh:description "Attribute mapped from DuckDB column 'persons.project_partner_grants' (JSON) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:practicePartnerGrants ;
+        sh:name "practice partner grants" ;
+        sh:description "Attribute mapped from DuckDB column 'persons.practice_partner_grants' (JSON) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:employeeGrants ;
+        sh:name "employee grants" ;
+        sh:description "Attribute mapped from DuckDB column 'persons.employee_grants' (JSON) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:contactPersonGrants ;
+        sh:name "contact person grants" ;
+        sh:description "Attribute mapped from DuckDB column 'persons.contact_person_grants' (JSON) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:applicantAbroadGrants ;
+        sh:name "applicant abroad grants" ;
+        sh:description "Attribute mapped from DuckDB column 'persons.applicant_abroad_grants' (JSON) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:personGrantDiscipline ;
+        sh:name "person grant discipline" ;
+        sh:description "Attribute mapped from DuckDB column 'persons.person_grant_discipline' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:personGrantKeywords ;
+        sh:name "person grant keywords" ;
+        sh:description "Attribute mapped from DuckDB column 'persons.person_grant_keywords' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+snsf:DisciplineTaxonomyShape
+    a sh:NodeShape ;
+    sh:targetClass snsf:DisciplineTaxonomy ;
+    sh:closed false ;
+    rdfs:label "Discipline Taxonomy Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Discipline Taxonomy nodes in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    sh:property [
+        sh:path snsf:mappingDirection ;
+        sh:name "mapping direction" ;
+        sh:description "Attribute mapped from DuckDB column 'discipline_taxonomy.mapping_direction' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:fieldOfResearchNumber ;
+        sh:name "field of research number" ;
+        sh:description "Attribute mapped from DuckDB column 'discipline_taxonomy.field_of_research_number' (INTEGER) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:fieldOfResearch ;
+        sh:name "field of research" ;
+        sh:description "Attribute mapped from DuckDB column 'discipline_taxonomy.field_of_research' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:snfDisciplineNumber ;
+        sh:name "snf discipline number" ;
+        sh:description "Attribute mapped from DuckDB column 'discipline_taxonomy.snf_discipline_number' (INTEGER) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:snfDiscipline ;
+        sh:name "snf discipline" ;
+        sh:description "Attribute mapped from DuckDB column 'discipline_taxonomy.snf_discipline' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+snsf:ScopeRecordShape
+    a sh:NodeShape ;
+    sh:targetClass snsf:ScopeRecord ;
+    sh:closed false ;
+    rdfs:label "Scope Record Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Scope Record nodes in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    sh:property [
+        sh:path snsf:grantNumber ;
+        sh:name "grant number" ;
+        sh:description "v3.0.0: the id is the canonical SNSF grant URL (`https://data.snf.ch/grants/grant/<n>`), not the bare integer. `SnsfStore.bootstrap()` migrates legacy INTEGER rows in place. (DuckDB column 'grants.grant_number', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:scopeMode ;
+        sh:name "scope mode" ;
+        sh:description "Attribute mapped from DuckDB column 'scope_records.scope_mode' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:scopedGrant ;
+        sh:name "scoped grant" ;
+        sh:description "Grant included in a regional institutional scope." ;
+        sh:class snsf:Grant
+    ] ;
+    sh:property [
+        sh:path snsf:snsfScopeKind ;
+        sh:name "SNSF scope kind" ;
+        sh:description "Enumerated institutional scope mode." ;
+        sh:class snsf:SnsfScopeModeEnumeration
+    ] ;
+    sh:property [
+        sh:path snsf:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+snsf:IngestManifestShape
+    a sh:NodeShape ;
+    sh:targetClass snsf:IngestManifest ;
+    sh:closed false ;
+    rdfs:label "Ingest Manifest Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Ingest Manifest nodes in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    sh:property [
+        sh:path snsf:scopeMode ;
+        sh:name "scope mode" ;
+        sh:description "Attribute mapped from DuckDB column 'scope_records.scope_mode' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:recordCount ;
+        sh:name "record count" ;
+        sh:description "Attribute mapped from DuckDB column 'manifests.record_count' (INTEGER) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:snapshotIso ;
+        sh:name "snapshot iso" ;
+        sh:description "Attribute mapped from DuckDB column 'manifests.snapshot_iso' (TIMESTAMP) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:sourceDir ;
+        sh:name "source dir" ;
+        sh:description "Attribute mapped from DuckDB column 'manifests.source_dir' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:builtAtIso ;
+        sh:name "built at iso" ;
+        sh:description "Attribute mapped from DuckDB column 'manifests.built_at_iso' (TIMESTAMP) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+snsf:OutputPublicationShape
+    a sh:NodeShape ;
+    sh:targetClass snsf:OutputPublication ;
+    sh:closed false ;
+    rdfs:label "Output Publication Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Output Publication nodes in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    sh:property [
+        sh:path snsf:grantNumber ;
+        sh:name "grant number" ;
+        sh:description "v3.0.0: the id is the canonical SNSF grant URL (`https://data.snf.ch/grants/grant/<n>`), not the bare integer. `SnsfStore.bootstrap()` migrates legacy INTEGER rows in place. (DuckDB column 'grants.grant_number', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:title ;
+        sh:name "title" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.title' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:abstract ;
+        sh:name "abstract" ;
+        sh:description "Full project abstract (technical, English usually). Multi-line free text. (DuckDB column 'grants.abstract', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:state ;
+        sh:name "state" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.state' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:ingestedAt ;
+        sh:name "ingested at" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.ingested_at' (TIMESTAMP) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:publicationId ;
+        sh:name "publication id" ;
+        sh:description "Attribute mapped from DuckDB column 'output_publications.publication_id' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:peerReviewStatus ;
+        sh:name "peer review status" ;
+        sh:description "Attribute mapped from DuckDB column 'output_publications.peer_review_status' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:type ;
+        sh:name "type" ;
+        sh:description "Attribute mapped from DuckDB column 'output_publications.type' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:author ;
+        sh:name "author" ;
+        sh:description "Attribute mapped from DuckDB column 'output_publications.author' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:year ;
+        sh:name "year" ;
+        sh:description "Attribute mapped from DuckDB column 'output_publications.year' (INTEGER) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:isbn ;
+        sh:name "isbn" ;
+        sh:description "Attribute mapped from DuckDB column 'output_publications.isbn' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:doi ;
+        sh:name "doi" ;
+        sh:description "Attribute mapped from DuckDB column 'output_publications.doi' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:importSource ;
+        sh:name "import source" ;
+        sh:description "Attribute mapped from DuckDB column 'output_publications.import_source' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:openAccessYesNo ;
+        sh:name "open access yes no" ;
+        sh:description "0/1 in source (DuckDB column 'output_publications.open_access_yes_no', type INTEGER)." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:openAccessStatus ;
+        sh:name "open access status" ;
+        sh:description "Attribute mapped from DuckDB column 'output_publications.open_access_status' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:url ;
+        sh:name "url" ;
+        sh:description "Attribute mapped from DuckDB column 'output_publications.url' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:publicationTitle ;
+        sh:name "publication title" ;
+        sh:description "Attribute mapped from DuckDB column 'output_publications.publication_title' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:publisher ;
+        sh:name "publisher" ;
+        sh:description "Attribute mapped from DuckDB column 'output_publications.publisher' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:editor ;
+        sh:name "editor" ;
+        sh:description "Attribute mapped from DuckDB column 'output_publications.editor' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:volume ;
+        sh:name "volume" ;
+        sh:description "Attribute mapped from DuckDB column 'output_publications.volume' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:issueNumber ;
+        sh:name "issue number" ;
+        sh:description "Attribute mapped from DuckDB column 'output_publications.issue_number' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:firstPageNumber ;
+        sh:name "first page number" ;
+        sh:description "Attribute mapped from DuckDB column 'output_publications.first_page_number' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:lastPageNumber ;
+        sh:name "last page number" ;
+        sh:description "Attribute mapped from DuckDB column 'output_publications.last_page_number' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:proceedingLocation ;
+        sh:name "proceeding location" ;
+        sh:description "Attribute mapped from DuckDB column 'output_publications.proceeding_location' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:producingGrant ;
+        sh:name "producing grant" ;
+        sh:description "SNSF grant that funded this scientific publication." ;
+        sh:class snsf:Grant
+    ] ;
+    sh:property [
+        sh:path snsf:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+snsf:OutputAcademicEventShape
+    a sh:NodeShape ;
+    sh:targetClass snsf:OutputAcademicEvent ;
+    sh:closed false ;
+    rdfs:label "Output Academic Event Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Output Academic Event nodes in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    sh:property [
+        sh:path snsf:grantNumber ;
+        sh:name "grant number" ;
+        sh:description "v3.0.0: the id is the canonical SNSF grant URL (`https://data.snf.ch/grants/grant/<n>`), not the bare integer. `SnsfStore.bootstrap()` migrates legacy INTEGER rows in place. (DuckDB column 'grants.grant_number', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:ingestedAt ;
+        sh:name "ingested at" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.ingested_at' (TIMESTAMP) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:type ;
+        sh:name "type" ;
+        sh:description "Attribute mapped from DuckDB column 'output_publications.type' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:url ;
+        sh:name "url" ;
+        sh:description "Attribute mapped from DuckDB column 'output_publications.url' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:eventId ;
+        sh:name "event id" ;
+        sh:description "Attribute mapped from DuckDB column 'output_academic_events.event_id' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:event ;
+        sh:name "event" ;
+        sh:description "Attribute mapped from DuckDB column 'output_academic_events.event' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:contributionTitle ;
+        sh:name "contribution title" ;
+        sh:description "Attribute mapped from DuckDB column 'output_academic_events.contribution_title' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:date ;
+        sh:name "date" ;
+        sh:description "Attribute mapped from DuckDB column 'output_academic_events.date' (TIMESTAMP) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:involvedPerson ;
+        sh:name "involved person" ;
+        sh:description "Attribute mapped from DuckDB column 'output_academic_events.involved_person' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:place ;
+        sh:name "place" ;
+        sh:description "Attribute mapped from DuckDB column 'output_academic_events.place' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:eventGrant ;
+        sh:name "event grant" ;
+        sh:description "SNSF grant associated with this academic event." ;
+        sh:class snsf:Grant
+    ] ;
+    sh:property [
+        sh:path snsf:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+snsf:OutputCollaborationShape
+    a sh:NodeShape ;
+    sh:targetClass snsf:OutputCollaboration ;
+    sh:closed false ;
+    rdfs:label "Output Collaboration Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Output Collaboration nodes in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    sh:property [
+        sh:path snsf:grantNumber ;
+        sh:name "grant number" ;
+        sh:description "v3.0.0: the id is the canonical SNSF grant URL (`https://data.snf.ch/grants/grant/<n>`), not the bare integer. `SnsfStore.bootstrap()` migrates legacy INTEGER rows in place. (DuckDB column 'grants.grant_number', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:startDate ;
+        sh:name "start date" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.start_date' (TIMESTAMP) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:endDate ;
+        sh:name "end date" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.end_date' (TIMESTAMP) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:ingestedAt ;
+        sh:name "ingested at" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.ingested_at' (TIMESTAMP) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:type ;
+        sh:name "type" ;
+        sh:description "Attribute mapped from DuckDB column 'output_publications.type' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:collaborationId ;
+        sh:name "collaboration id" ;
+        sh:description "Attribute mapped from DuckDB column 'output_collaborations.collaboration_id' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:researchGroup ;
+        sh:name "research group" ;
+        sh:description "Attribute mapped from DuckDB column 'output_collaborations.research_group' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:country ;
+        sh:name "country" ;
+        sh:description "Attribute mapped from DuckDB column 'output_collaborations.country' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:collaborationGrant ;
+        sh:name "collaboration grant" ;
+        sh:description "SNSF grant under which this research collaboration took place." ;
+        sh:class snsf:Grant
+    ] ;
+    sh:property [
+        sh:path snsf:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+snsf:OutputDatasetShape
+    a sh:NodeShape ;
+    sh:targetClass snsf:OutputDataset ;
+    sh:closed false ;
+    rdfs:label "Output Dataset Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Output Dataset nodes in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    sh:property [
+        sh:path snsf:grantNumber ;
+        sh:name "grant number" ;
+        sh:description "v3.0.0: the id is the canonical SNSF grant URL (`https://data.snf.ch/grants/grant/<n>`), not the bare integer. `SnsfStore.bootstrap()` migrates legacy INTEGER rows in place. (DuckDB column 'grants.grant_number', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:title ;
+        sh:name "title" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.title' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:abstract ;
+        sh:name "abstract" ;
+        sh:description "Full project abstract (technical, English usually). Multi-line free text. (DuckDB column 'grants.abstract', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:ingestedAt ;
+        sh:name "ingested at" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.ingested_at' (TIMESTAMP) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:author ;
+        sh:name "author" ;
+        sh:description "Attribute mapped from DuckDB column 'output_publications.author' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:datasetId ;
+        sh:name "dataset id" ;
+        sh:description "Attribute mapped from DuckDB column 'output_datasets.dataset_id' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:persistentIdentifier ;
+        sh:name "persistent identifier" ;
+        sh:description "DOI / Handle / etc. (DuckDB column 'output_datasets.persistent_identifier', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:repositoryName ;
+        sh:name "repository name" ;
+        sh:description "Attribute mapped from DuckDB column 'output_datasets.repository_name' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:repositoryLink ;
+        sh:name "repository link" ;
+        sh:description "Attribute mapped from DuckDB column 'output_datasets.repository_link' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:publicationDate ;
+        sh:name "publication date" ;
+        sh:description "Attribute mapped from DuckDB column 'output_datasets.publication_date' (TIMESTAMP) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:datasetGrant ;
+        sh:name "dataset grant" ;
+        sh:description "SNSF grant that produced this research dataset." ;
+        sh:class snsf:Grant
+    ] ;
+    sh:property [
+        sh:path snsf:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+snsf:OutputKnowledgeTransferShape
+    a sh:NodeShape ;
+    sh:targetClass snsf:OutputKnowledgeTransfer ;
+    sh:closed false ;
+    rdfs:label "Output Knowledge Transfer Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Output Knowledge Transfer nodes in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    sh:property [
+        sh:path snsf:grantNumber ;
+        sh:name "grant number" ;
+        sh:description "v3.0.0: the id is the canonical SNSF grant URL (`https://data.snf.ch/grants/grant/<n>`), not the bare integer. `SnsfStore.bootstrap()` migrates legacy INTEGER rows in place. (DuckDB column 'grants.grant_number', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:ingestedAt ;
+        sh:name "ingested at" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.ingested_at' (TIMESTAMP) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:type ;
+        sh:name "type" ;
+        sh:description "Attribute mapped from DuckDB column 'output_publications.type' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:url ;
+        sh:name "url" ;
+        sh:description "Attribute mapped from DuckDB column 'output_publications.url' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:eventId ;
+        sh:name "event id" ;
+        sh:description "Attribute mapped from DuckDB column 'output_academic_events.event_id' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:event ;
+        sh:name "event" ;
+        sh:description "Attribute mapped from DuckDB column 'output_academic_events.event' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:date ;
+        sh:name "date" ;
+        sh:description "Attribute mapped from DuckDB column 'output_academic_events.date' (TIMESTAMP) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:involvedPerson ;
+        sh:name "involved person" ;
+        sh:description "Attribute mapped from DuckDB column 'output_academic_events.involved_person' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:place ;
+        sh:name "place" ;
+        sh:description "Attribute mapped from DuckDB column 'output_academic_events.place' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:targetGroup ;
+        sh:name "target group" ;
+        sh:description "Attribute mapped from DuckDB column 'output_knowledge_transfers.target_group' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:transferGrant ;
+        sh:name "transfer grant" ;
+        sh:description "SNSF grant supporting this knowledge-transfer event." ;
+        sh:class snsf:Grant
+    ] ;
+    sh:property [
+        sh:path snsf:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+snsf:OutputPublicCommunicationShape
+    a sh:NodeShape ;
+    sh:targetClass snsf:OutputPublicCommunication ;
+    sh:closed false ;
+    rdfs:label "Output Public Communication Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Output Public Communication nodes in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    sh:property [
+        sh:path snsf:grantNumber ;
+        sh:name "grant number" ;
+        sh:description "v3.0.0: the id is the canonical SNSF grant URL (`https://data.snf.ch/grants/grant/<n>`), not the bare integer. `SnsfStore.bootstrap()` migrates legacy INTEGER rows in place. (DuckDB column 'grants.grant_number', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:title ;
+        sh:name "title" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.title' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:ingestedAt ;
+        sh:name "ingested at" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.ingested_at' (TIMESTAMP) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:type ;
+        sh:name "type" ;
+        sh:description "Attribute mapped from DuckDB column 'output_publications.type' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:year ;
+        sh:name "year" ;
+        sh:description "Attribute mapped from DuckDB column 'output_publications.year' (INTEGER) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:url ;
+        sh:name "url" ;
+        sh:description "Attribute mapped from DuckDB column 'output_publications.url' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:communicationId ;
+        sh:name "communication id" ;
+        sh:description "Attribute mapped from DuckDB column 'output_public_communications.communication_id' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:description ;
+        sh:name "description" ;
+        sh:description "Attribute mapped from DuckDB column 'output_public_communications.description' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:region ;
+        sh:name "region" ;
+        sh:description "Attribute mapped from DuckDB column 'output_public_communications.region' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:communicationGrant ;
+        sh:name "communication grant" ;
+        sh:description "SNSF grant supporting this public outreach communication." ;
+        sh:class snsf:Grant
+    ] ;
+    sh:property [
+        sh:path snsf:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+snsf:OutputUseInspiredShape
+    a sh:NodeShape ;
+    sh:targetClass snsf:OutputUseInspired ;
+    sh:closed false ;
+    rdfs:label "Output Use Inspired Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Output Use Inspired nodes in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    sh:property [
+        sh:path snsf:grantNumber ;
+        sh:name "grant number" ;
+        sh:description "v3.0.0: the id is the canonical SNSF grant URL (`https://data.snf.ch/grants/grant/<n>`), not the bare integer. `SnsfStore.bootstrap()` migrates legacy INTEGER rows in place. (DuckDB column 'grants.grant_number', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:title ;
+        sh:name "title" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.title' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:ingestedAt ;
+        sh:name "ingested at" ;
+        sh:description "Attribute mapped from DuckDB column 'grants.ingested_at' (TIMESTAMP) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:type ;
+        sh:name "type" ;
+        sh:description "Attribute mapped from DuckDB column 'output_publications.type' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:year ;
+        sh:name "year" ;
+        sh:description "Attribute mapped from DuckDB column 'output_publications.year' (INTEGER) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:url ;
+        sh:name "url" ;
+        sh:description "Attribute mapped from DuckDB column 'output_publications.url' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:useInspiredId ;
+        sh:name "use inspired id" ;
+        sh:description "Attribute mapped from DuckDB column 'output_use_inspired.use_inspired_id' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:priorityDate ;
+        sh:name "priority date" ;
+        sh:description "Attribute mapped from DuckDB column 'output_use_inspired.priority_date' (TIMESTAMP) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:patentNumber ;
+        sh:name "patent number" ;
+        sh:description "Attribute mapped from DuckDB column 'output_use_inspired.patent_number' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:patentStatus ;
+        sh:name "patent status" ;
+        sh:description "Attribute mapped from DuckDB column 'output_use_inspired.patent_status' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:patentDecisionDate ;
+        sh:name "patent decision date" ;
+        sh:description "Attribute mapped from DuckDB column 'output_use_inspired.patent_decision_date' (TIMESTAMP) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:inventor ;
+        sh:name "inventor" ;
+        sh:description "Attribute mapped from DuckDB column 'output_use_inspired.inventor' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:owner ;
+        sh:name "owner" ;
+        sh:description "Attribute mapped from DuckDB column 'output_use_inspired.owner' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:patentOwnerDescription ;
+        sh:name "patent owner description" ;
+        sh:description "Attribute mapped from DuckDB column 'output_use_inspired.patent_owner_description' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:comment ;
+        sh:name "comment" ;
+        sh:description "Attribute mapped from DuckDB column 'output_use_inspired.comment' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:reviewerActivityType ;
+        sh:name "reviewer activity type" ;
+        sh:description "Attribute mapped from DuckDB column 'output_use_inspired.reviewer_activity_type' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:licenseType ;
+        sh:name "license type" ;
+        sh:description "Attribute mapped from DuckDB column 'output_use_inspired.license_type' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:useInspiredGrant ;
+        sh:name "use-inspired grant" ;
+        sh:description "SNSF grant yielding this patent, license, or startup output." ;
+        sh:class snsf:Grant
+    ] ;
+    sh:property [
+        sh:path snsf:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+snsf:GrantPersonRoleShape
+    a sh:NodeShape ;
+    sh:targetClass snsf:GrantPersonRole ;
+    sh:closed false ;
+    rdfs:label "Grant Person Role Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Grant Person Role nodes in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    sh:property [
+        sh:path snsf:grantNumber ;
+        sh:name "grant number" ;
+        sh:description "v3.0.0: the id is the canonical SNSF grant URL (`https://data.snf.ch/grants/grant/<n>`), not the bare integer. `SnsfStore.bootstrap()` migrates legacy INTEGER rows in place. (DuckDB column 'grants.grant_number', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:personNumber ;
+        sh:name "person number" ;
+        sh:description "Attribute mapped from DuckDB column 'persons.person_number' (INTEGER) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:role ;
+        sh:name "role" ;
+        sh:description "Attribute mapped from DuckDB column 'grant_persons.role' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:roleGrant ;
+        sh:name "role grant" ;
+        sh:description "Grant in a person-grant role assignment." ;
+        sh:class snsf:Grant
+    ] ;
+    sh:property [
+        sh:path snsf:rolePerson ;
+        sh:name "role person" ;
+        sh:description "SNSF Person in a person-grant role assignment." ;
+        sh:class snsf:Person
+    ] ;
+    sh:property [
+        sh:path snsf:snsfRoleKind ;
+        sh:name "SNSF role kind" ;
+        sh:description "Enumerated participation role played by the person on the grant." ;
+        sh:class snsf:SnsfPersonRoleEnumeration
+    ] ;
+    sh:property [
+        sh:path snsf:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+snsf:GrantOutputSummaryShape
+    a sh:NodeShape ;
+    sh:targetClass snsf:GrantOutputSummary ;
+    sh:closed false ;
+    rdfs:label "Grant Output Summary Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Grant Output Summary nodes in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    sh:property [
+        sh:path snsf:grantNumber ;
+        sh:name "grant number" ;
+        sh:description "v3.0.0: the id is the canonical SNSF grant URL (`https://data.snf.ch/grants/grant/<n>`), not the bare integer. `SnsfStore.bootstrap()` migrates legacy INTEGER rows in place. (DuckDB column 'grants.grant_number', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:nPublications ;
+        sh:name "n publications" ;
+        sh:description "Attribute mapped from DuckDB column 'grant_output_counts.n_publications' (INTEGER) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:nDatasets ;
+        sh:name "n datasets" ;
+        sh:description "Attribute mapped from DuckDB column 'grant_output_counts.n_datasets' (INTEGER) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:nCollaborations ;
+        sh:name "n collaborations" ;
+        sh:description "Attribute mapped from DuckDB column 'grant_output_counts.n_collaborations' (INTEGER) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:nAcademicEvents ;
+        sh:name "n academic events" ;
+        sh:description "Attribute mapped from DuckDB column 'grant_output_counts.n_academic_events' (INTEGER) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:nKnowledgeTransfers ;
+        sh:name "n knowledge transfers" ;
+        sh:description "Attribute mapped from DuckDB column 'grant_output_counts.n_knowledge_transfers' (INTEGER) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:nPublicCommunications ;
+        sh:name "n public communications" ;
+        sh:description "Attribute mapped from DuckDB column 'grant_output_counts.n_public_communications' (INTEGER) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:nUseInspired ;
+        sh:name "n use inspired" ;
+        sh:description "Attribute mapped from DuckDB column 'grant_output_counts.n_use_inspired' (INTEGER) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:summarizedGrant ;
+        sh:name "summarized grant" ;
+        sh:description "Grant whose aggregated output counts are summarized." ;
+        sh:class snsf:Grant
+    ] ;
+    sh:property [
+        sh:path snsf:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+snsf:GrantCountryShape
+    a sh:NodeShape ;
+    sh:targetClass snsf:GrantCountry ;
+    sh:closed false ;
+    rdfs:label "Grant Country Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Grant Country nodes in Swiss National Science Foundation (SNSF) Data Portal."@en ;
+    sh:property [
+        sh:path snsf:grantNumber ;
+        sh:name "grant number" ;
+        sh:description "v3.0.0: the id is the canonical SNSF grant URL (`https://data.snf.ch/grants/grant/<n>`), not the bare integer. `SnsfStore.bootstrap()` migrates legacy INTEGER rows in place. (DuckDB column 'grants.grant_number', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:country ;
+        sh:name "country" ;
+        sh:description "Attribute mapped from DuckDB column 'output_collaborations.country' (TEXT) in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path snsf:countryGrant ;
+        sh:name "country grant" ;
+        sh:description "Grant linked to a collaboration country." ;
+        sh:class snsf:Grant
+    ] ;
+    sh:property [
+        sh:path snsf:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Swiss National Science Foundation (SNSF) Data Portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .

@@ -1,0 +1,756 @@
+@prefix zen: <https://openpulse.science/ontology/platforms/zenodo#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix scholar: <https://w3id.org/rete/scholar#> .
+@prefix fabio: <http://purl.org/spar/fabio/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — Zenodo Research Data & Software Archive
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/zenodo#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - Zenodo Research Data & Software Archive" ;
+    dct:abstract "Platform ontology uniting the Rete Zenodo DataCite-aligned ontology, Zenodo exporter Parquet schemas, and Open Pulse's zenodo_records and zenodo_communities DuckDB stores: versioned and concept records, creators, curated communities, attached bitstream files, usage statistics, deletion tombstones, and RAG text chunks." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://zenodo.org/>, <https://w3id.org/rete/zenodo#>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# Classes
+zen:Community a rdfs:Class, owl:Class ;
+    skos:prefLabel "Zenodo community"@en ;
+    skos:definition "A curated Zenodo community (collection of records), e.g. 'biosyslit' = the Biodiversity Literature Repository."@en ;
+    rdfs:subClassOf dcat:Catalog, foaf:Group, pulse:Community ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#Community> .
+
+zen:File a rdfs:Class, owl:Class ;
+    skos:prefLabel "File"@en ;
+    skos:definition "A file attached to a Zenodo record."@en ;
+    rdfs:subClassOf schema:MediaObject ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#File> .
+
+zen:Record a rdfs:Class, owl:Class ;
+    skos:prefLabel "Zenodo record"@en ;
+    skos:definition "One published Zenodo record version, identified by a recid and a DataCite DOI. Described with DataCite kernel-4.5 metadata plus a Zenodo landing page, community memberships, files and usage statistics. Every version of a deposit is its own record; they share a concept (parent) DOI."@en ;
+    rdfs:subClassOf <https://w3id.org/rete/datacite#Resource>, scholar:Work, schema:CreativeWork, pulse:Deposit, fabio:Work ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#Record> .
+
+zen:ResourceType a rdfs:Class, owl:Class ;
+    skos:prefLabel "Zenodo resource type"@en ;
+    skos:definition "Zenodo resource type entity in Zenodo Research Data & Software Archive."@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#ResourceType> .
+
+zen:TaxonomicTreatment a rdfs:Class, owl:Class ;
+    skos:prefLabel "Taxonomic treatment"@en ;
+    skos:definition "A taxonomic treatment (Biodiversity Literature Repository / Plazi): a text resource describing a taxon, carrying Darwin Core taxonomy (dwc:kingdom … dwc:genus, dwc:taxonRank, dwc:scientificNameAuthorship)."@en ;
+    rdfs:subClassOf <https://w3id.org/rete/datacite#Text> ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#TaxonomicTreatment> .
+
+zen:DeletedRecord a rdfs:Class, owl:Class ;
+    skos:prefLabel "Deleted Record"@en ;
+    skos:definition "Site-wide deletion ledger: records removed from Zenodo, with reason and date."@en .
+
+zen:Creator a rdfs:Class, owl:Class ;
+    skos:prefLabel "Creator"@en ;
+    skos:definition "Entity class corresponding to the 'creators' relational store table in Zenodo Research Data & Software Archive."@en ;
+    rdfs:subClassOf schema:Person .
+
+zen:RecordCreator a rdfs:Class, owl:Class ;
+    skos:prefLabel "Record Creator"@en ;
+    skos:definition "Entity class corresponding to the 'record_creators' relational store table in Zenodo Research Data & Software Archive."@en .
+
+zen:RecordCommunity a rdfs:Class, owl:Class ;
+    skos:prefLabel "Record Community"@en ;
+    skos:definition "Entity class corresponding to the 'record_communities' relational store table in Zenodo Research Data & Software Archive."@en .
+
+zen:RecordFile a rdfs:Class, owl:Class ;
+    skos:prefLabel "Record File"@en ;
+    skos:definition "Entity class corresponding to the 'files' relational store table in Zenodo Research Data & Software Archive."@en ;
+    rdfs:subClassOf schema:MediaObject .
+
+zen:Chunk a rdfs:Class, owl:Class ;
+    skos:prefLabel "Chunk"@en ;
+    skos:definition "Entity class corresponding to the 'chunks' relational store table in Zenodo Research Data & Software Archive."@en .
+
+# Properties
+zen:accessStatus a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "access status"@en ;
+    skos:definition "Access status: open, embargoed, restricted or closed."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:accessRights ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#accessStatus> .
+
+zen:byteSize a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "byte size"@en ;
+    skos:definition "Byte size property in Zenodo Research Data & Software Archive."@en ;
+    rdfs:domain zen:File ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf schema:contentSize ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#byteSize> .
+
+zen:checksum a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "checksum"@en ;
+    skos:definition "File checksum, e.g. 'md5:…'."@en ;
+    rdfs:domain zen:File ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#checksum> .
+
+zen:communitySlug a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "community slug"@en ;
+    skos:definition "Short identifier of the community (e.g. 'biosyslit')."@en ;
+    rdfs:domain zen:Community ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#communitySlug> .
+
+zen:communityTitle a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "community title"@en ;
+    skos:definition "Community title property in Zenodo Research Data & Software Archive."@en ;
+    rdfs:domain zen:Community ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:title ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#communityTitle> .
+
+zen:conceptDoi a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "concept DOI"@en ;
+    skos:definition "The concept (all-versions) DOI shared by every version of the deposit. NOT a scholar:doi subproperty — that key is the version DOI (dcite:doi); a version dcite:isVersionOf the concept."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf pulse:conceptDoi ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#conceptDoi> .
+
+zen:conceptRecordId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "concept record id"@en ;
+    skos:definition "The parent (concept) record id shared across versions."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#conceptRecordId> .
+
+zen:downloads a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "downloads"@en ;
+    skos:definition "Total downloads across all versions."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf <https://w3id.org/rete/datacite#downloadCount>, pulse:downloadCount ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#downloads> .
+
+zen:fileName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "file name"@en ;
+    skos:definition "File name property in Zenodo Research Data & Software Archive."@en ;
+    rdfs:domain zen:File ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#fileName> .
+
+zen:hasFile a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "has file"@en ;
+    skos:definition "A file attached to the record."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range zen:File ;
+    rdfs:subPropertyOf schema:associatedMedia ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#hasFile> .
+
+zen:hasRecord a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "has record"@en ;
+    skos:definition "Has record property in Zenodo Research Data & Software Archive."@en ;
+    rdfs:domain zen:Community ;
+    rdfs:range zen:Record ;
+    rdfs:subPropertyOf dcat:dataset ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#hasRecord> .
+
+zen:iiifManifest a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "IIIF manifest"@en ;
+    skos:definition "URL of the IIIF Presentation manifest for the record's images."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range xsd:anyURI ;
+    rdfs:subPropertyOf foaf:page ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#iiifManifest> .
+
+zen:inCommunity a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "in community"@en ;
+    skos:definition "The record belongs to a Zenodo community."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range zen:Community ;
+    rdfs:subPropertyOf dct:isPartOf ;
+    owl:inverseOf zen:hasRecord ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#inCommunity> .
+
+zen:journalTitle a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "journal title"@en ;
+    skos:definition "Title of the journal the treatment was published in (biosyslit 'journal:journal' custom field)."@en ;
+    rdfs:domain zen:TaxonomicTreatment ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:isPartOf ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#journalTitle> .
+
+zen:mediaType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "media type"@en ;
+    skos:definition "Media type property in Zenodo Research Data & Software Archive."@en ;
+    rdfs:domain zen:File ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:encodingFormat ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#mediaType> .
+
+zen:publicationDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publication date"@en ;
+    skos:definition "Full publication date (Zenodo gives a date, not only the DataCite gYear)."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range xsd:date ;
+    rdfs:subPropertyOf dct:issued, schema:datePublished ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#publicationDate> .
+
+zen:recordId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "record id"@en ;
+    skos:definition "Zenodo record id (recid). Landing page: https://zenodo.org/records/{recordId}."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#recordId> .
+
+zen:uniqueDownloads a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "unique downloads"@en ;
+    skos:definition "Unique downloads property in Zenodo Research Data & Software Archive."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#uniqueDownloads> .
+
+zen:uniqueViews a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "unique views"@en ;
+    skos:definition "Unique views property in Zenodo Research Data & Software Archive."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#uniqueViews> .
+
+zen:views a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "views"@en ;
+    skos:definition "Total views across all versions."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf <https://w3id.org/rete/datacite#viewCount> ;
+    skos:exactMatch <https://w3id.org/rete/zenodo#views> .
+
+zen:doi a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "doi"@en ;
+    skos:definition "DOI of the record. Primary cross-dataset join key (DataCite / OpenCitations / OpenAIRE / ORCID / DBLP); lowercase on join."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf pulse:doi .
+
+zen:prefix a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "prefix"@en ;
+    skos:definition "DOI prefix (registrant namespace); 10.5281 for Zenodo-minted DOIs."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range xsd:string .
+
+zen:publisher a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publisher"@en ;
+    skos:definition "Publisher name (Zenodo, or the original publisher for imported DOIs)."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range xsd:string .
+
+zen:publicationYear a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publication year"@en ;
+    skos:definition "Publication year."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range xsd:integer .
+
+zen:published a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "published"@en ;
+    skos:definition "Issued date (DataCite date[@dateType=Issued])."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range xsd:string .
+
+zen:updated a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "updated"@en ;
+    skos:definition "Last-updated date (DataCite date[@dateType=Updated])."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:dateModified .
+
+zen:resourceTypeGeneral a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "resource type general"@en ;
+    skos:definition "DataCite general resource type (Text, Dataset, Software, Image, Preprint, JournalArticle, …)."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range xsd:string .
+
+zen:resourceType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "resource type"@en ;
+    skos:definition "Free-text resource type as supplied."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range xsd:string .
+
+zen:title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "title"@en ;
+    skos:definition "First title (convenience; full list in titles_json)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:title, schema:name .
+
+zen:language a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "language"@en ;
+    skos:definition "Primary language of the resource."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range xsd:string .
+
+zen:version a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "version"@en ;
+    skos:definition "Version label of the resource."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range xsd:string .
+
+zen:schemaVersion a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "schema version"@en ;
+    skos:definition "DataCite metadata schema version of the export (4.5)."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range xsd:string .
+
+zen:url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "url"@en ;
+    skos:definition "Landing-page URL (https://zenodo.org/records/<record_id>)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url .
+
+zen:typesJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "types json"@en ;
+    skos:definition "JSON object of the DataCite types block (resourceTypeGeneral, resourceType)."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range xsd:string .
+
+zen:creatorsJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "creators json"@en ;
+    skos:definition "JSON array of creators: name, givenName, familyName, nameIdentifiers (ORCID), affiliation."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range xsd:string .
+
+zen:titlesJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "titles json"@en ;
+    skos:definition "JSON array of all titles."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range xsd:string .
+
+zen:subjectsJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "subjects json"@en ;
+    skos:definition "JSON array of subjects/keywords."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range xsd:string .
+
+zen:contributorsJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "contributors json"@en ;
+    skos:definition "JSON array of contributors with contributorType."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range xsd:string .
+
+zen:datesJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "dates json"@en ;
+    skos:definition "JSON array of typed dates."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range xsd:string .
+
+zen:relatedIdentifiersJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "related identifiers json"@en ;
+    skos:definition "JSON array of related identifiers: relationType, relatedIdentifier, relatedIdentifierType. The citation/version network."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range xsd:string .
+
+zen:descriptionsJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "descriptions json"@en ;
+    skos:definition "JSON array of descriptions/abstracts."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range xsd:string .
+
+zen:geoLocationsJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "geo locations json"@en ;
+    skos:definition "JSON array of geo locations."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range xsd:string .
+
+zen:fundingReferencesJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "funding references json"@en ;
+    skos:definition "JSON array of funding references (funder, award number)."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range xsd:string .
+
+zen:rightsListJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "rights list json"@en ;
+    skos:definition "JSON array of rights/licenses (rights, rightsUri, rightsIdentifier, SPDX scheme)."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range xsd:string .
+
+zen:alternateIdentifiersJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "alternate identifiers json"@en ;
+    skos:definition "JSON array of alternate identifiers (URL, OAI id)."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range xsd:string .
+
+zen:sizesJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "sizes json"@en ;
+    skos:definition "JSON array of sizes."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range xsd:string .
+
+zen:formatsJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "formats json"@en ;
+    skos:definition "JSON array of formats."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range xsd:string .
+
+zen:extraJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "extra json"@en ;
+    skos:definition "JSON catch-all of fields not promoted to a column (e.g. datacentreSymbol)."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range xsd:string .
+
+zen:parentId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "parent id"@en ;
+    skos:definition "Zenodo concept (parent) record id shared across versions."@en ;
+    rdfs:domain zen:DeletedRecord ;
+    rdfs:range xsd:string .
+
+zen:parentDoi a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "parent doi"@en ;
+    skos:definition "Concept DOI shared across all versions of the deposit."@en ;
+    rdfs:domain zen:DeletedRecord ;
+    rdfs:range xsd:string .
+
+zen:removalNote a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "removal note"@en ;
+    skos:definition "Free-text note about the removal."@en ;
+    rdfs:domain zen:DeletedRecord ;
+    rdfs:range xsd:string .
+
+zen:removalReason a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "removal reason"@en ;
+    skos:definition "Reason code for removal (spam, take-down, duplicate, …)."@en ;
+    rdfs:domain zen:DeletedRecord ;
+    rdfs:range xsd:string .
+
+zen:removalDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "removal date"@en ;
+    skos:definition "Date the record was removed (YYYY-MM-DD)."@en ;
+    rdfs:domain zen:DeletedRecord ;
+    rdfs:range xsd:string .
+
+zen:citationText a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "citation text"@en ;
+    skos:definition "Tombstone citation text, when preserved."@en ;
+    rdfs:domain zen:DeletedRecord ;
+    rdfs:range xsd:string .
+
+zen:zenodoId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "zenodo id"@en ;
+    skos:definition "canonical version-record ID (post-redirect) (DuckDB column 'records.zenodo_id', type TEXT)."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range xsd:string .
+
+zen:conceptRecid a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "concept recid"@en ;
+    skos:definition "Zenodo concept record (groups all versions) (DuckDB column 'records.concept_recid', type TEXT)."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range xsd:string .
+
+zen:description a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "description"@en ;
+    skos:definition "HTML-stripped (DuckDB column 'records.description', type TEXT)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description, dct:description .
+
+zen:accessRight a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "access right"@en ;
+    skos:definition "open | embargoed | restricted | closed (DuckDB column 'records.access_right', type TEXT)."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range xsd:string .
+
+zen:licenseId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "license id"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'records.license_id' (TEXT) in Zenodo Research Data & Software Archive."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:license .
+
+zen:revision a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "revision"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'records.revision' (INTEGER) in Zenodo Research Data & Software Archive."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range xsd:integer .
+
+zen:createdAt a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "created at"@en ;
+    skos:definition "Lifecycle timestamps from the Zenodo API. `created_at` is the record's first publication; `updated_at` flips on every revision (metadata edit, file replacement). Both come from the top-level `created` / `updated` fields on the API payload, NOT from `metadata.publication_date` (which is the human-set publication date and can lag/lead the record itself). (DuckDB column 'records.created_at', type TIMESTAMP)."@en ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf schema:dateCreated .
+
+zen:updatedAt a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "updated at"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'records.updated_at' (TIMESTAMP) in Zenodo Research Data & Software Archive."@en ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf schema:dateModified .
+
+zen:versionViews a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "version views"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'records.version_views' (BIGINT) in Zenodo Research Data & Software Archive."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range xsd:integer .
+
+zen:versionUniqueViews a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "version unique views"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'records.version_unique_views' (BIGINT) in Zenodo Research Data & Software Archive."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range xsd:integer .
+
+zen:versionDownloads a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "version downloads"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'records.version_downloads' (BIGINT) in Zenodo Research Data & Software Archive."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range xsd:integer .
+
+zen:versionUniqueDownloads a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "version unique downloads"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'records.version_unique_downloads' (BIGINT) in Zenodo Research Data & Software Archive."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range xsd:integer .
+
+zen:keywordsJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "keywords json"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'records.keywords_json' (JSON) in Zenodo Research Data & Software Archive."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range xsd:string .
+
+zen:communityIds a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "community ids"@en ;
+    skos:definition "Denormalised list of community slugs the record belongs to. Mirrors `record_communities` so consumers can filter `WHERE list_contains(community_ids, 'cernopenlab')` without joining. Refreshed at upsert time. (DuckDB column 'records.community_ids', type JSON)."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range xsd:string .
+
+zen:primaryCommunityId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "primary community id"@en ;
+    skos:definition "The first community we crawled when ingesting this record; handy as a `primary` label when a record lives in multiple communities and we just need a single colour-code field. (DuckDB column 'records.primary_community_id', type TEXT)."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range xsd:string .
+
+zen:raw a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "raw"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'records.raw' (JSON) in Zenodo Research Data & Software Archive."@en ;
+    rdfs:range xsd:string .
+
+zen:ingestedAt a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ingested at"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'records.ingested_at' (TIMESTAMP) in Zenodo Research Data & Software Archive."@en ;
+    rdfs:range xsd:dateTime .
+
+zen:creatorKey a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "creator key"@en ;
+    skos:definition "ORCID URL when available, else slugified normalized name (DuckDB column 'creators.creator_key', type TEXT)."@en ;
+    rdfs:range xsd:string .
+
+zen:displayName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "display name"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'creators.display_name' (TEXT) in Zenodo Research Data & Software Archive."@en ;
+    rdfs:domain zen:Creator ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name .
+
+zen:orcid a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "orcid"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'creators.orcid' (TEXT) in Zenodo Research Data & Software Archive."@en ;
+    rdfs:domain zen:Creator ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf pulse:orcidIdentifier .
+
+zen:affiliation a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "affiliation"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'creators.affiliation' (TEXT) in Zenodo Research Data & Software Archive."@en ;
+    rdfs:domain zen:Creator ;
+    rdfs:range xsd:string .
+
+zen:position a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "position"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'record_creators.position' (INTEGER) in Zenodo Research Data & Software Archive."@en ;
+    rdfs:domain zen:RecordCreator ;
+    rdfs:range xsd:integer .
+
+zen:communityId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "community id"@en ;
+    skos:definition "slug, e.g. \"epfl\" (DuckDB column 'communities.community_id', type TEXT)."@en ;
+    rdfs:range xsd:string .
+
+zen:fileKey a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "file key"@en ;
+    skos:definition "filename (DuckDB column 'files.file_key', type TEXT)."@en ;
+    rdfs:domain zen:RecordFile ;
+    rdfs:range xsd:string .
+
+zen:fileId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "file id"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'files.file_id' (TEXT) in Zenodo Research Data & Software Archive."@en ;
+    rdfs:domain zen:RecordFile ;
+    rdfs:range xsd:string .
+
+zen:sizeBytes a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "size bytes"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'files.size_bytes' (BIGINT) in Zenodo Research Data & Software Archive."@en ;
+    rdfs:domain zen:RecordFile ;
+    rdfs:range xsd:integer .
+
+zen:downloadUrl a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "download url"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'files.download_url' (TEXT) in Zenodo Research Data & Software Archive."@en ;
+    rdfs:domain zen:RecordFile ;
+    rdfs:range xsd:string .
+
+zen:chunkId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "chunk id"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.chunk_id' (TEXT) in Zenodo Research Data & Software Archive."@en ;
+    rdfs:domain zen:Chunk ;
+    rdfs:range xsd:string .
+
+zen:entityType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "entity type"@en ;
+    skos:definition "\"records\" for now (DuckDB column 'chunks.entity_type', type TEXT)."@en ;
+    rdfs:domain zen:Chunk ;
+    rdfs:range xsd:string .
+
+zen:entityId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "entity id"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.entity_id' (TEXT) in Zenodo Research Data & Software Archive."@en ;
+    rdfs:domain zen:Chunk ;
+    rdfs:range xsd:string .
+
+zen:chunkIndex a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "chunk index"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.chunk_index' (INTEGER) in Zenodo Research Data & Software Archive."@en ;
+    rdfs:domain zen:Chunk ;
+    rdfs:range xsd:integer .
+
+zen:text a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "text"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.text' (TEXT) in Zenodo Research Data & Software Archive."@en ;
+    rdfs:domain zen:Chunk ;
+    rdfs:range xsd:string .
+
+zen:tokenCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "token count"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.token_count' (INTEGER) in Zenodo Research Data & Software Archive."@en ;
+    rdfs:domain zen:Chunk ;
+    rdfs:range xsd:integer .
+
+zen:vectorId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "vector id"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.vector_id' (TEXT) in Zenodo Research Data & Software Archive."@en ;
+    rdfs:domain zen:Chunk ;
+    rdfs:range xsd:string .
+
+zen:embeddedAt a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "embedded at"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.embedded_at' (TIMESTAMP) in Zenodo Research Data & Software Archive."@en ;
+    rdfs:domain zen:Chunk ;
+    rdfs:range xsd:dateTime .
+
+zen:source a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "source"@en ;
+    skos:definition "'zenodo' (later: 'github', 'openalex', ...) (DuckDB column 'communities.source', type TEXT)."@en ;
+    rdfs:domain zen:Community ;
+    rdfs:range xsd:string .
+
+zen:sourceSlug a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "source slug"@en ;
+    skos:definition "raw slug at the source (DuckDB column 'communities.source_slug', type TEXT)."@en ;
+    rdfs:domain zen:Community ;
+    rdfs:range xsd:string .
+
+zen:parentOrg a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "parent org"@en ;
+    skos:definition "'epfl' | 'ethz' | 'cern' | 'cern_openlab' (DuckDB column 'communities.parent_org', type TEXT)."@en ;
+    rdfs:domain zen:Community ;
+    rdfs:range xsd:string .
+
+zen:visibility a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "visibility"@en ;
+    skos:definition "'public' | 'restricted' | ... (DuckDB column 'communities.visibility', type TEXT)."@en ;
+    rdfs:domain zen:Community ;
+    rdfs:range xsd:string .
+
+zen:curatorNames a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "curator names"@en ;
+    skos:definition "list of curator display names (DuckDB column 'communities.curator_names', type JSON)."@en ;
+    rdfs:domain zen:Community ;
+    rdfs:range xsd:string .
+
+zen:memberCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "member count"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'communities.member_count' (INTEGER) in Zenodo Research Data & Software Archive."@en ;
+    rdfs:domain zen:Community ;
+    rdfs:range xsd:integer .
+
+zen:recordCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "record count"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'communities.record_count' (INTEGER) in Zenodo Research Data & Software Archive."@en ;
+    rdfs:domain zen:Community ;
+    rdfs:range xsd:integer .
+
+zen:keywords a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "keywords"@en ;
+    skos:definition "list of free-text keywords / topics (DuckDB column 'communities.keywords', type JSON)."@en ;
+    rdfs:domain zen:Community ;
+    rdfs:range xsd:string .
+
+zen:primaryCommunity a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "primary community"@en ;
+    skos:definition "Primary Zenodo community through which the record was indexed."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range zen:Community ;
+    rdfs:subPropertyOf pulse:memberOfCommunity .
+
+zen:creatorRecord a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "creator record"@en ;
+    skos:definition "Zenodo record in an ordered creator association."@en ;
+    rdfs:domain zen:RecordCreator ;
+    rdfs:range zen:Record .
+
+zen:recordCreator a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "record creator"@en ;
+    skos:definition "Creator in an ordered Zenodo record authorship association."@en ;
+    rdfs:domain zen:RecordCreator ;
+    rdfs:range zen:Creator ;
+    rdfs:subPropertyOf schema:author .
+
+zen:communityRecord a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "community record"@en ;
+    skos:definition "Zenodo record included in a community."@en ;
+    rdfs:domain zen:RecordCommunity ;
+    rdfs:range zen:Record .
+
+zen:linkedCommunity a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "linked community"@en ;
+    skos:definition "Zenodo community containing the record."@en ;
+    rdfs:domain zen:RecordCommunity ;
+    rdfs:range zen:Community ;
+    rdfs:subPropertyOf pulse:memberOfCommunity .
+
+zen:fileRecord a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "file record"@en ;
+    skos:definition "Zenodo record to which this downloadable file belongs."@en ;
+    rdfs:domain zen:RecordFile ;
+    rdfs:range zen:Record .
+
+zen:zenodoAccessRight a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "Zenodo access right"@en ;
+    skos:definition "Enumerated access right of the Zenodo record."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range zen:ZenodoAccessRightEnumeration .
+
+zen:zenodoResourceCategory a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "Zenodo resource category"@en ;
+    skos:definition "Enumerated top-level Zenodo upload category."@en ;
+    rdfs:domain zen:Record ;
+    rdfs:range zen:ZenodoResourceTypeEnumeration .
+
+zen:platformRecordId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "platform record identifier"@en ;
+    skos:definition "Platform-scoped identifier or canonical URI key of a record in Zenodo Research Data & Software Archive."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:identifier .

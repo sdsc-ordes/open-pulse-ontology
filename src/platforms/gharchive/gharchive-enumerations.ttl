@@ -1,0 +1,31 @@
+@prefix gha: <https://openpulse.science/ontology/platforms/gharchive#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — GH Archive Public GitHub Event Stream
+# ---------------------------------------------------------
+
+schema:Enumeration a rdfs:Class ; skos:prefLabel "Enumeration"@en ; skos:definition "A type that defines a set of discrete values."@en .
+
+# Enumeration Classes
+gha:GitRefTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Git Ref Type Enumeration"@en ;
+    skos:definition "Target ref types in GitHub CreateEvent and DeleteEvent payloads."@en .
+
+# Enumeration Instances
+gha:BranchRefType a gha:GitRefTypeEnumeration ;
+    skos:prefLabel "branch"@en ;
+    skos:definition "A Git branch reference."@en .
+
+gha:TagRefType a gha:GitRefTypeEnumeration ;
+    skos:prefLabel "tag"@en ;
+    skos:definition "A Git tag reference."@en .
+
+gha:RepositoryRefType a gha:GitRefTypeEnumeration ;
+    skos:prefLabel "repository"@en ;
+    skos:definition "A newly created GitHub repository."@en .

@@ -1,0 +1,524 @@
+@prefix imgp: <https://openpulse.science/ontology/platforms/imaging-plaza#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix sd: <https://w3id.org/okn/o/sd#> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — Imaging Plaza Research Imaging Software Catalogue
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/imaging-plaza#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - Imaging Plaza Research Imaging Software Catalogue" ;
+    dct:abstract "Platform ontology for EPFL / SDSC Imaging Plaza: curated scientific imaging software, algorithms, imaging modalities, FAIR maturity levels, GPU and hardware execution requirements, executable notebooks, datasets, authors, and organizations." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://imaging-plaza.epfl.ch/>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# Classes
+imgp:ComputerLanguage a rdfs:Class, owl:Class ;
+    skos:prefLabel "Computer language"@en ;
+    skos:definition "This type covers computer programming languages such as Scheme and Lisp, as well as other language-like computer representations. Natural languages are best represented with the Language type."@en ;
+    rdfs:subClassOf schema:Intangible .
+
+imgp:DataFeed a rdfs:Class, owl:Class ;
+    skos:prefLabel "Data feed"@en ;
+    skos:definition "A single feed providing structured information about one or more entities or topics."@en ;
+    rdfs:subClassOf schema:Dataset .
+
+imgp:Grant a rdfs:Class, owl:Class ;
+    skos:prefLabel "Grant"@en ;
+    skos:definition "A grant, typically financial or otherwise quantifiable, of resources."@en ;
+    rdfs:subClassOf schema:Intangible, pulse:Funding .
+
+imgp:Organization a rdfs:Class, owl:Class ;
+    skos:prefLabel "Organization"@en ;
+    skos:definition "An organization such as a school, NGO, corporation, club, etc."@en ;
+    rdfs:subClassOf schema:Thing, org:Organization .
+
+imgp:Person a rdfs:Class, owl:Class ;
+    skos:prefLabel "Person"@en ;
+    skos:definition "A person (alive, dead, undead, or fictional)."@en ;
+    rdfs:subClassOf schema:Thing, schema:Person .
+
+imgp:SoftwareSourceCode a rdfs:Class, owl:Class ;
+    skos:prefLabel "Software application"@en ;
+    skos:definition "A software application."@en ;
+    rdfs:subClassOf schema:CreativeWork, schema:SoftwareSourceCode .
+
+imgp:FormalParameter a rdfs:Class, owl:Class ;
+    skos:prefLabel "Formal Parameter"@en ;
+    skos:definition "A FormalParameter is an identified variable used to stand for the actual value(s) that are consumed/produced by a set of steps"@en ;
+    rdfs:subClassOf <http://purl.org/linked-data/cube#DataStructureDefinition> .
+
+imgp:AffiliationEnum a rdfs:Class, owl:Class ;
+    skos:prefLabel "Affiliation Enumeration"@en ;
+    skos:definition "Enumeration class for affiliation"@en ;
+    rdfs:subClassOf imgp:EnumerationType ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#AffiliationEnum> .
+
+imgp:ApplicationCategoryEnum a rdfs:Class, owl:Class ;
+    skos:prefLabel "Application Category Enumeration"@en ;
+    skos:definition "Enumeration class for application category"@en ;
+    rdfs:subClassOf imgp:EnumerationType ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#ApplicationCategoryEnum> .
+
+imgp:ComputerLanguageEnum a rdfs:Class, owl:Class ;
+    skos:prefLabel "Computer Language Enumeration"@en ;
+    skos:definition "Enumeration class for computer languages"@en ;
+    rdfs:subClassOf imgp:EnumerationType ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#ComputerLanguageEnum> .
+
+imgp:DatasetFormatEnumeration a rdfs:Class, owl:Class ;
+    skos:prefLabel "Dataset Format Enumeration"@en ;
+    skos:definition "Enumeration class for dataset formats"@en ;
+    rdfs:subClassOf imgp:EnumerationType ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#DatasetFormatEnumeration> .
+
+imgp:EnumerationType a rdfs:Class, owl:Class ;
+    skos:prefLabel "Enumeration Type"@en ;
+    skos:definition "EnumerationType class used to group all enumeration classes under"@en ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#EnumerationType> .
+
+imgp:ExecutableNotebook a rdfs:Class, owl:Class ;
+    skos:prefLabel "Executable Notebook"@en ;
+    skos:definition "An object representing an executable notebook such as Jupyter Notebook"@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#ExecutableNotebook> .
+
+imgp:FeatureEnum a rdfs:Class, owl:Class ;
+    skos:prefLabel "Feature Enumeration"@en ;
+    skos:definition "Enumeration class for software features"@en ;
+    rdfs:subClassOf imgp:EnumerationType ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#FeatureEnum> .
+
+imgp:HostTypeEnumeration a rdfs:Class, owl:Class ;
+    skos:prefLabel "Host Type Enumeration"@en ;
+    skos:definition "Enumeration class for host type"@en ;
+    rdfs:subClassOf imgp:EnumerationType ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#HostTypeEnumeration> .
+
+imgp:ImageObject a rdfs:Class, owl:Class ;
+    skos:prefLabel "Image object"@en ;
+    skos:definition "An image of the software, typically a screenshot, before/after or a logo."@en ;
+    rdfs:subClassOf schema:Intangible ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#ImageObject> .
+
+imgp:ImageObjectTagEnum a rdfs:Class, owl:Class ;
+    skos:prefLabel "Image Object Tag Enumeration"@en ;
+    skos:definition "Enumeration class for image object tag"@en ;
+    rdfs:subClassOf imgp:EnumerationType ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#ImageObjectTagEnum> .
+
+imgp:ImagingModalityEnum a rdfs:Class, owl:Class ;
+    skos:prefLabel "Imaging Modality Enumeration"@en ;
+    skos:definition "Enumeration class for imaging modality"@en ;
+    rdfs:subClassOf imgp:EnumerationType ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#ImagingModalityEnum> .
+
+imgp:IsPluginModuleOfEnum a rdfs:Class, owl:Class ;
+    skos:prefLabel "Plugin Module Enumeration"@en ;
+    skos:definition "Enumeration class for plugin module"@en ;
+    rdfs:subClassOf imgp:EnumerationType ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#IsPluginModuleOfEnum> .
+
+imgp:OperatingSystemEnum a rdfs:Class, owl:Class ;
+    skos:prefLabel "Operating System Enumeration"@en ;
+    skos:definition "Enumeration class for operating system"@en ;
+    rdfs:subClassOf imgp:EnumerationType ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#OperatingSystemEnum> .
+
+imgp:ProcessorRequirementsEnum a rdfs:Class, owl:Class ;
+    skos:prefLabel "Processor Requirements Enumeration"@en ;
+    skos:definition "Enumeration class for processor requirements"@en ;
+    rdfs:subClassOf imgp:EnumerationType ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#ProcessorRequirementsEnum> .
+
+imgp:RunnableExample a rdfs:Class, owl:Class ;
+    skos:prefLabel "Runnable example"@en ;
+    skos:definition "A runnable example of the software component"@en ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#RunnableExample> .
+
+imgp:SoftwareRequirementsEnum a rdfs:Class, owl:Class ;
+    skos:prefLabel "Software Requirements Enumeration"@en ;
+    skos:definition "Enumeration class for software requirements"@en ;
+    rdfs:subClassOf imgp:EnumerationType ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#SoftwareRequirementsEnum> .
+
+imgp:DatasetSpecification a rdfs:Class, owl:Class ;
+    skos:prefLabel "Dataset Specification"@en ;
+    skos:definition "Class designed to describe a type of input or output used or produced by a model. For example, Topoflow has several inputs. One of them is a text file with precipitation values. The representation of this input is an instance of a dataset specification."@en ;
+    rdfs:subClassOf <http://purl.org/linked-data/cube#DataStructureDefinition> ;
+    skos:exactMatch sd:DatasetSpecification .
+
+imgp:FundingInformation a rdfs:Class, owl:Class ;
+    skos:prefLabel "Funding Information"@en ;
+    skos:definition "A class to represent the funding information of a software project"@en ;
+    skos:exactMatch sd:FundingInformation .
+
+imgp:SoftwareImage a rdfs:Class, owl:Class ;
+    skos:prefLabel "Software Image"@en ;
+    skos:definition "An image that virtualizes the functionality of a given software. For example, a Docker container."@en ;
+    rdfs:subClassOf sd:Software ;
+    skos:exactMatch sd:SoftwareImage .
+
+# Properties
+imgp:affiliation a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Affiliation"@en ;
+    skos:definition "An organization that this person is affiliated with. For example, a university (EPFL/ETHZ), lab, company."@en ;
+    rdfs:range xsd:string .
+
+imgp:applicationCategory a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Application category"@en ;
+    skos:definition "Type of software application, e.g. 'Plugin, gui, desktop app, library'."@en ;
+    rdfs:range xsd:string .
+
+imgp:author a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Author"@en ;
+    skos:definition "The author of the software, this can be organizations or people that are maintainers and/or producers of the software."@en ;
+    rdfs:range xsd:string .
+
+imgp:citation a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Citation DOI"@en ;
+    skos:definition "A DOI https URL citation to publication about this software. Use Zenodo to generate if needed. e.g. https://doi.org/10.1016/j.procs.2017.03.009"@en ;
+    rdfs:range xsd:string .
+
+imgp:codeRepository a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Code repository"@en ;
+    skos:definition "Primary link to the repository where the un-compiled, human readable code and related code is located (GitLab, GitHub, CodePlex etc.)."@en ;
+    rdfs:range xsd:string .
+
+imgp:conditionsOfAccess a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Conditions of access"@en ;
+    skos:definition "Conditions that affect the availability of, or method(s) of access to, an item. e.g. log-in required"@en ;
+    rdfs:range xsd:string .
+
+imgp:contentUrl a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Content URL"@en ;
+    skos:definition "Actual bytes of the media object, for example the image file or video file."@en ;
+    rdfs:range xsd:string .
+
+imgp:dateCreated a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Date created"@en ;
+    skos:definition "The date on which the repository was created."@en ;
+    rdfs:range xsd:string .
+
+imgp:datePublished a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Date published"@en ;
+    skos:definition "Latest published git release date, else, the publish date of the doi."@en ;
+    rdfs:range xsd:string .
+
+imgp:defaultValue a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Default value"@en ;
+    skos:definition "The default value of the input. For properties that expect a literal, the default is a literal value, for properties that expect an object, it's an ID reference to one of the current values."@en ;
+    rdfs:range xsd:string .
+
+imgp:description a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Description"@en ;
+    skos:definition "A description of the item."@en ;
+    rdfs:range xsd:string .
+
+imgp:distribution a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Distribution"@en ;
+    skos:definition "A downloadable form of this dataset, at a specific location, in a specific format."@en ;
+    rdfs:range xsd:string .
+
+imgp:encodingFormat a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Encoding format"@en ;
+    skos:definition "Expressed using a MIME format (http://www.iana.org/assignments/media-types/media-types.xhtml)."@en ;
+    rdfs:range xsd:string .
+
+imgp:familyName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Family name"@en ;
+    skos:definition "Family name. In the U.S., the last name of a Person."@en ;
+    rdfs:range xsd:string .
+
+imgp:featureList a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Feature list"@en ;
+    skos:definition "Features or modules provided by this application (and possibly required by other applications)."@en ;
+    rdfs:range xsd:string .
+
+imgp:givenName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Given name"@en ;
+    skos:definition "Given name. In the U.S., the first name of a Person."@en ;
+    rdfs:range xsd:string .
+
+imgp:identifier a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Identifier"@en ;
+    skos:definition "Represents any kind of unique string to identify something, such as ISBNs, GTIN codes, UUIDs etc."@en ;
+    rdfs:range xsd:string .
+
+imgp:image a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Image"@en ;
+    skos:definition "An image of the item."@en ;
+    rdfs:range xsd:string .
+
+imgp:isAccessibleForFree a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Is accessible for free"@en ;
+    skos:definition "A flag to signal that the item, event, or place is accessible for free."@en ;
+    rdfs:range xsd:string .
+
+imgp:isBasedOn a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Is based on"@en ;
+    skos:definition "A resource from which this work is derived or from which it is a modification or adaption."@en ;
+    rdfs:range xsd:string .
+
+imgp:keywords a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Keywords"@en ;
+    skos:definition "The keywords/tags used to describe this content."@en ;
+    rdfs:range xsd:string .
+
+imgp:legalName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Legal name"@en ;
+    skos:definition "The official name of the organization, e.g. the registered company name."@en ;
+    rdfs:range xsd:string .
+
+imgp:license a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "License"@en ;
+    skos:definition "A license document that applies to this content, typically indicated by URL."@en ;
+    rdfs:range xsd:string .
+
+imgp:measurementTechnique a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Measurement technique"@en ;
+    skos:definition "A technique or technology used in a Dataset corresponding to the method used for measuring the corresponding variable(s)."@en ;
+    rdfs:range xsd:string .
+
+imgp:memoryRequirements a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Memory requirements"@en ;
+    skos:definition "Minimum RAM requirements in GB to run the software, 0 if not applicable."@en ;
+    rdfs:range xsd:string .
+
+imgp:name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Name"@en ;
+    skos:definition "The name of a person, in the US their first and last name(s) seperated by spaces"@en ;
+    rdfs:range xsd:string .
+
+imgp:operatingSystem a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Operating system"@en ;
+    skos:definition "Operating systems supported (Windows 7/10/11, OS X 10.6, Android 1.6)."@en ;
+    rdfs:range xsd:string .
+
+imgp:processorRequirements a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Processor requirements"@en ;
+    skos:definition "Processor architecture required to run the application."@en ;
+    rdfs:range xsd:string .
+
+imgp:programmingLanguage a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Programming Language"@en ;
+    skos:definition "The computer programming language."@en ;
+    rdfs:range xsd:string .
+
+imgp:softwareRequirements a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Software requirements"@en ;
+    skos:definition "Special third party dependencies (e.g. CUDA, Tensorflow etc. related requirements)."@en ;
+    rdfs:range xsd:string .
+
+imgp:softwareVersion a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Software version"@en ;
+    skos:definition "Version of the software instance."@en ;
+    rdfs:range xsd:string .
+
+imgp:supportingData a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Supporting data"@en ;
+    skos:definition "Supporting data for a SoftwareApplication."@en ;
+    rdfs:range xsd:string .
+
+imgp:url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "URL"@en ;
+    skos:definition "Fill in any URL related to this repository. e.g. related lab or project website."@en ;
+    rdfs:range xsd:string .
+
+imgp:valueRequired a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Value required"@en ;
+    skos:definition "Whether the property must be filled in to complete the action. Default is false."@en ;
+    rdfs:range xsd:string .
+
+imgp:variableMeasured a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Variable measured"@en ;
+    skos:definition "The variables that are measured in some dataset, described as text."@en ;
+    rdfs:range xsd:string .
+
+imgp:hasRorId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Has ROR ID"@en ;
+    skos:definition "A Research Organization Registry identifier, that points to a research organization"@en ;
+    rdfs:range xsd:string .
+
+imgp:orcidId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Has ORCID ID"@en ;
+    skos:definition "The ORCID ID of a person"@en ;
+    rdfs:range xsd:string .
+
+imgp:hasPhysicalQuantity a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Has physical quantity"@en ;
+    skos:definition "Property to indicate the physical quantity of the input or output of a dataset specification"@en ;
+    rdfs:range xsd:string .
+
+imgp:bodySite a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Body site"@en ;
+    skos:definition "The part of the body that is being imaged."@en ;
+    rdfs:range xsd:string .
+
+imgp:datasetFormat a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Dataset format"@en ;
+    skos:definition "The format of the dataset. For example, dicom, nifti, tiff, png, jpg, etc."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#datasetFormat> .
+
+imgp:fairLevel a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "FAIR Level"@en ;
+    skos:definition "A score of 1-5 rating the Findability, Accessibility, Interoperability and Reusability of a piece of software based on the presence of certain properties for an instance of software"@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#fairLevel> .
+
+imgp:hasExecutableNotebook a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Has executable notebook"@en ;
+    skos:definition "Property that links a software component with an executable notebook (e.g., Jupyter notebook)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#hasExecutableNotebook> .
+
+imgp:hostType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Host type"@en ;
+    skos:definition "The type of host that the software component is running on. For example, plaza-gradio-application, renku-project, google-colab, wasm, other"@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#hostType> .
+
+imgp:imagingModality a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Imaging modality"@en ;
+    skos:definition "Technique or method used to create images of the interior of a body or an object for which this software was designed."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#imagingModality> .
+
+imgp:isPluginModuleOf a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Is plugin/module of"@en ;
+    skos:definition "The resource for which this tool is a plugin or module."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#isPluginModuleOf> .
+
+imgp:relatedToOrganization a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Related to organization"@en ;
+    skos:definition "The lab/institution/group/project/organization to which a software is related and/or affiliated to"@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#relatedToOrganization> .
+
+imgp:requiresGPU a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Requires GPU"@en ;
+    skos:definition "Stipulates whether something requires a graphical processing unit such as a NVIDEA or AMD graphics card"@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#requiresGPU> .
+
+imgp:resolution a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Resolution"@en ;
+    skos:definition "The resolution of the image."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#resolution> .
+
+imgp:runnableExample a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Runnable example"@en ;
+    skos:definition "A runnable example of the software component"@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://imaging-plaza.epfl.ch/ontology#runnableExample> .
+
+imgp:availableInRegistry a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Available in registry"@en ;
+    skos:definition "URL to registry of where software image can be found. For example, https://hub.docker.com/r/pytorch/pytorch"@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch sd:availableInRegistry .
+
+imgp:fundingGrant a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Funding grant"@en ;
+    skos:definition "Grant number used for funding"@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf <https://codemeta.github.io/terms/funding> ;
+    skos:exactMatch sd:fundingGrant .
+
+imgp:fundingSource a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Funding source"@en ;
+    skos:definition "Link to an organization funding a software/component"@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf owl:topObjectProperty ;
+    skos:exactMatch sd:fundingSource .
+
+imgp:hasAcknowledgements a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Has acknowledgements"@en ;
+    skos:definition "String with the people, organizations and other contributors acknowledged by the authors."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch sd:hasAcknowledgements .
+
+imgp:hasDimensionality a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Has dimensionality"@en ;
+    skos:definition "Property to indicate dimensionality of the input or output of a dataset specification"@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch sd:hasDimensionality .
+
+imgp:hasDocumentation a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Has documentation"@en ;
+    skos:definition "Pointer to the documentation of the model"@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch sd:hasDocumentation .
+
+imgp:hasExecutableInstructions a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Has executable instructions"@en ;
+    skos:definition "URL to Human-readable instructions that indicate how a software component should be executed."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch sd:hasExecutableInstructions .
+
+imgp:hasFormat a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Has format"@en ;
+    skos:definition "Format followed by a file. For example, txt, nc, etc."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch sd:hasFormat .
+
+imgp:hasFunding a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Has funding information"@en ;
+    skos:definition "Property that links a software project to its funding information"@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch sd:hasFunding .
+
+imgp:hasInput a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Has input"@en ;
+    skos:definition "Property that links a model configuration to the input types expected by it."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch sd:hasInput .
+
+imgp:hasOutput a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Has output"@en ;
+    skos:definition "Property that expresses what the outputs of a model are"@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch sd:hasOutput .
+
+imgp:hasParameter a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Has parameter"@en ;
+    skos:definition "Property that indicates the parameters of a model configuration"@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch sd:hasParameter .
+
+imgp:hasSoftwareImage a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Has software image"@en ;
+    skos:definition "Function to link a function with its corresponding container"@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch sd:hasSoftwareImage .
+
+imgp:readme a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Readme"@en ;
+    skos:definition "URL to the Readme file of a software component"@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf <https://codemeta.github.io/terms/readme> ;
+    skos:exactMatch sd:readme .
+
+imgp:fairMaturityTier a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "FAIR maturity tier"@en ;
+    skos:definition "Curated FAIR compliance tier of the imaging software entry."@en ;
+    rdfs:domain imgp:SoftwareSourceCode ;
+    rdfs:range imgp:FairLevelEnumeration .
+
+imgp:platformRecordId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "platform record identifier"@en ;
+    skos:definition "Platform-scoped identifier or canonical URI key of a record in Imaging Plaza Research Imaging Software Catalogue."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:identifier .

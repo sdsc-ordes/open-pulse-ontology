@@ -1,0 +1,893 @@
+@prefix cx: <https://openpulse.science/ontology/platforms/crossref#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix fabio: <http://purl.org/spar/fabio/> .
+@prefix cito: <http://purl.org/spar/cito/> .
+@prefix frapo: <http://purl.org/cerif/frapo/> .
+@prefix prism: <http://prismstandard.org/namespaces/basic/2.1/> .
+@prefix bibo: <http://purl.org/ontology/bibo/> .
+@prefix pro: <http://purl.org/spar/pro/> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — Crossref Public Data File & Citation Graph
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/crossref#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - Crossref Public Data File & Citation Graph" ;
+    dct:abstract "Platform ontology for Crossref scholarly metadata and the DOI-to-DOI citation network: registered works (articles, proceedings, chapters, preprints, datasets), contributors, Crossref Funder Registry awards, serial containers, licenses, and reified bibliographic references." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://www.crossref.org/learning/public-data-file/>, <https://w3id.org/rete/crossref#>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# Classes
+cx:Agent a rdfs:Class, owl:Class ;
+    skos:prefLabel "Agent"@en ;
+    skos:definition "A person or organization that authored, edited, translated or chaired a work; may carry an ORCID (person) or affiliation."@en ;
+    rdfs:subClassOf prov:Agent, foaf:Agent ;
+    skos:exactMatch <https://w3id.org/rete/crossref#Agent> .
+
+cx:AssertionSource a rdfs:Class, owl:Class ;
+    skos:prefLabel "DOI-assertion source"@en ;
+    skos:definition "DOI-assertion source entity in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:exactMatch <https://w3id.org/rete/crossref#AssertionSource> .
+
+cx:Book a rdfs:Class, owl:Class ;
+    skos:prefLabel "Book"@en ;
+    skos:definition "Book entity in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:subClassOf cx:Work ;
+    skos:exactMatch <https://w3id.org/rete/crossref#Book> .
+
+cx:BookChapter a rdfs:Class, owl:Class ;
+    skos:prefLabel "Book chapter"@en ;
+    skos:definition "Book chapter entity in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:subClassOf cx:Work ;
+    skos:exactMatch <https://w3id.org/rete/crossref#BookChapter> .
+
+cx:Component a rdfs:Class, owl:Class ;
+    skos:prefLabel "Component"@en ;
+    skos:definition "A component of a work (figure, table, supplementary file) with its own DOI."@en ;
+    rdfs:subClassOf cx:Work ;
+    skos:exactMatch <https://w3id.org/rete/crossref#Component> .
+
+cx:Contribution a rdfs:Class, owl:Class ;
+    skos:prefLabel "Contribution"@en ;
+    skos:definition "The reified role an agent plays for a work (author/editor/translator/chair) together with its sequence, matching an entry of author_json/editor_json/…."@en ;
+    rdfs:subClassOf pro:RoleInTime ;
+    skos:exactMatch <https://w3id.org/rete/crossref#Contribution> .
+
+cx:Dataset a rdfs:Class, owl:Class ;
+    skos:prefLabel "Dataset"@en ;
+    skos:definition "Dataset entity in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:subClassOf cx:Work ;
+    skos:exactMatch <https://w3id.org/rete/crossref#Dataset> .
+
+cx:Dissertation a rdfs:Class, owl:Class ;
+    skos:prefLabel "Dissertation"@en ;
+    skos:definition "Dissertation entity in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:subClassOf cx:Work ;
+    skos:exactMatch <https://w3id.org/rete/crossref#Dissertation> .
+
+cx:Funder a rdfs:Class, owl:Class ;
+    skos:prefLabel "Funder"@en ;
+    skos:definition "A funding organization referenced by a work (a funder_json entry, typically with a Crossref Funder ID, i.e. a DOI under prefix 10.13039)."@en ;
+    rdfs:subClassOf frapo:FundingAgency, foaf:Organization, org:Organization ;
+    skos:exactMatch <https://w3id.org/rete/crossref#Funder> .
+
+cx:Funding a rdfs:Class, owl:Class ;
+    skos:prefLabel "Funding / award"@en ;
+    skos:definition "A grant/award tying a work to a funder (a funder_json award entry)."@en ;
+    rdfs:subClassOf frapo:Grant, pulse:Funding ;
+    skos:exactMatch <https://w3id.org/rete/crossref#Funding> .
+
+cx:Grant a rdfs:Class, owl:Class ;
+    skos:prefLabel "Grant"@en ;
+    skos:definition "Grant entity in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:subClassOf cx:Work ;
+    skos:exactMatch <https://w3id.org/rete/crossref#Grant> .
+
+cx:JournalArticle a rdfs:Class, owl:Class ;
+    skos:prefLabel "Journal article"@en ;
+    skos:definition "Journal article entity in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:subClassOf cx:Work ;
+    skos:exactMatch <https://w3id.org/rete/crossref#JournalArticle> .
+
+cx:JournalIssue a rdfs:Class, owl:Class ;
+    skos:prefLabel "Journal issue"@en ;
+    skos:definition "Journal issue entity in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:subClassOf cx:Work ;
+    skos:exactMatch <https://w3id.org/rete/crossref#JournalIssue> .
+
+cx:Monograph a rdfs:Class, owl:Class ;
+    skos:prefLabel "Monograph"@en ;
+    skos:definition "Monograph entity in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:subClassOf cx:Work ;
+    skos:exactMatch <https://w3id.org/rete/crossref#Monograph> .
+
+cx:OtherWork a rdfs:Class, owl:Class ;
+    skos:prefLabel "Other"@en ;
+    skos:definition "Other entity in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:subClassOf cx:Work ;
+    skos:exactMatch <https://w3id.org/rete/crossref#OtherWork> .
+
+cx:PeerReview a rdfs:Class, owl:Class ;
+    skos:prefLabel "Peer review"@en ;
+    skos:definition "Peer review entity in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:subClassOf cx:Work ;
+    skos:exactMatch <https://w3id.org/rete/crossref#PeerReview> .
+
+cx:PostedContent a rdfs:Class, owl:Class ;
+    skos:prefLabel "Posted content / preprint"@en ;
+    skos:definition "Posted content / preprint entity in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:subClassOf cx:Work ;
+    skos:exactMatch <https://w3id.org/rete/crossref#PostedContent> .
+
+cx:ProceedingsArticle a rdfs:Class, owl:Class ;
+    skos:prefLabel "Proceedings article"@en ;
+    skos:definition "Proceedings article entity in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:subClassOf cx:Work ;
+    skos:exactMatch <https://w3id.org/rete/crossref#ProceedingsArticle> .
+
+cx:Reference a rdfs:Class, owl:Class ;
+    skos:prefLabel "Reference"@en ;
+    skos:definition "One entry of a work's deposited reference list (one `refs` row): a reified, provenance-bearing citation from the citing work to a cited work. Reifying it keeps the raw unstructured citation string and who asserted the cited DOI (cx:doiAssertedBy), which a bare cito:cites triple would lose. When the reference is DOI-matched, cx:citedDOI gives the cited work and cx:cites links the works directly."@en ;
+    rdfs:subClassOf bibo:BibliographicReference ;
+    skos:exactMatch <https://w3id.org/rete/crossref#Reference> .
+
+cx:ReferenceEntry a rdfs:Class, owl:Class ;
+    skos:prefLabel "Reference entry"@en ;
+    skos:definition "Reference entry entity in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:subClassOf cx:Work ;
+    skos:exactMatch <https://w3id.org/rete/crossref#ReferenceEntry> .
+
+cx:Report a rdfs:Class, owl:Class ;
+    skos:prefLabel "Report"@en ;
+    skos:definition "Report entity in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:subClassOf cx:Work ;
+    skos:exactMatch <https://w3id.org/rete/crossref#Report> .
+
+cx:Standard a rdfs:Class, owl:Class ;
+    skos:prefLabel "Standard"@en ;
+    skos:definition "Standard entity in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:subClassOf cx:Work ;
+    skos:exactMatch <https://w3id.org/rete/crossref#Standard> .
+
+cx:Venue a rdfs:Class, owl:Class ;
+    skos:prefLabel "Venue"@en ;
+    skos:definition "A serial or container a work appears in (journal, book, proceedings), identified by container-title and/or ISSN/ISBN."@en ;
+    rdfs:subClassOf fabio:Work, schema:Periodical ;
+    skos:exactMatch <https://w3id.org/rete/crossref#Venue> .
+
+cx:Work a rdfs:Class, owl:Class ;
+    skos:prefLabel "Work"@en ;
+    skos:definition "A scholarly work registered with Crossref and identified by a DOI (one `works` row)."@en ;
+    rdfs:subClassOf fabio:Work, schema:CreativeWork, schema:ScholarlyArticle ;
+    skos:exactMatch <https://w3id.org/rete/crossref#Work> .
+
+cx:WorkType a rdfs:Class, owl:Class ;
+    skos:prefLabel "Work type"@en ;
+    skos:definition "Work type entity in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:exactMatch <https://w3id.org/rete/crossref#WorkType> .
+
+# Properties
+cx:abstract a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "abstract"@en ;
+    skos:definition "Abstract property in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:abstract, schema:description, dct:description ;
+    skos:exactMatch <https://w3id.org/rete/crossref#abstract> .
+
+cx:affiliationName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "affiliation name"@en ;
+    skos:definition "Affiliation name property in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:domain cx:Agent ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/crossref#affiliationName> .
+
+cx:agentName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "agent name"@en ;
+    skos:definition "Agent name property in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:domain cx:Agent ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf foaf:name ;
+    skos:exactMatch <https://w3id.org/rete/crossref#agentName> .
+
+cx:articleNumber a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "article number"@en ;
+    skos:definition "Article number property in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/crossref#articleNumber> .
+
+cx:author a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "author"@en ;
+    skos:definition "Direct work→agent shortcut for an author."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range cx:Agent ;
+    rdfs:subPropertyOf dct:creator ;
+    skos:exactMatch <https://w3id.org/rete/crossref#author> .
+
+cx:awardNumber a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "award number"@en ;
+    skos:definition "Award number property in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:domain cx:Funding ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf frapo:hasGrantNumber ;
+    skos:exactMatch <https://w3id.org/rete/crossref#awardNumber> .
+
+cx:citedDOI a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "cited DOI"@en ;
+    skos:definition "DOI the reference cites (lowercased), when DOI-matched. Join key to cx:doi."@en ;
+    rdfs:domain cx:Reference ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/crossref#citedDOI> .
+
+cx:citedYear a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "cited year"@en ;
+    skos:definition "Year of the cited work as given in the reference, normalised to 1000–2030 or absent."@en ;
+    rdfs:domain cx:Reference ;
+    rdfs:range xsd:gYear ;
+    skos:exactMatch <https://w3id.org/rete/crossref#citedYear> .
+
+cx:cites a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "cites"@en ;
+    skos:definition "The citing work cites the cited work (a DOI-matched reference)."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range cx:Work ;
+    rdfs:subPropertyOf cito:cites ;
+    owl:inverseOf cx:isCitedBy ;
+    skos:exactMatch <https://w3id.org/rete/crossref#cites> .
+
+cx:citesWork a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "cited work"@en ;
+    skos:definition "The cited work a reference resolves to (present when the reference is DOI-matched)."@en ;
+    rdfs:domain cx:Reference ;
+    rdfs:range cx:Work ;
+    rdfs:subPropertyOf cito:cites ;
+    skos:exactMatch <https://w3id.org/rete/crossref#citesWork> .
+
+cx:containerTitle a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "container title"@en ;
+    skos:definition "Journal / book / proceedings title the work appears in."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:isPartOf ;
+    skos:exactMatch <https://w3id.org/rete/crossref#containerTitle> .
+
+cx:contributor a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "contributor"@en ;
+    skos:definition "Contributor property in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:domain cx:Contribution ;
+    rdfs:range cx:Agent ;
+    skos:exactMatch <https://w3id.org/rete/crossref#contributor> .
+
+cx:created a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "created"@en ;
+    skos:definition "Created property in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf dct:created ;
+    skos:exactMatch <https://w3id.org/rete/crossref#created> .
+
+cx:deposited a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "deposited"@en ;
+    skos:definition "Deposited property in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf dct:dateSubmitted ;
+    skos:exactMatch <https://w3id.org/rete/crossref#deposited> .
+
+cx:doi a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "DOI"@en ;
+    skos:definition "The DOI of the work (lowercased, bare). Primary cross-dataset join key; instance IRI https://doi.org/{doi}."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf pulse:doi ;
+    skos:exactMatch <https://w3id.org/rete/crossref#doi> .
+
+cx:doiAssertedBy a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "DOI asserted by"@en ;
+    skos:definition "Who asserted the cited DOI: 'crossref' (matched) or 'publisher' (deposited)."@en ;
+    rdfs:domain cx:Reference ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/crossref#doiAssertedBy> .
+
+cx:editor a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "editor"@en ;
+    skos:definition "Editor property in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range cx:Agent ;
+    rdfs:subPropertyOf dct:contributor ;
+    skos:exactMatch <https://w3id.org/rete/crossref#editor> .
+
+cx:familyName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "family name"@en ;
+    skos:definition "Family name property in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:domain cx:Agent ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf foaf:familyName ;
+    skos:exactMatch <https://w3id.org/rete/crossref#familyName> .
+
+cx:fundedBy a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "funded by"@en ;
+    skos:definition "Funded by property in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range cx:Funder ;
+    rdfs:subPropertyOf frapo:hasFundingAgency ;
+    skos:exactMatch <https://w3id.org/rete/crossref#fundedBy> .
+
+cx:funderId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Crossref Funder ID"@en ;
+    skos:definition "Crossref Funder ID (a DOI under prefix 10.13039). IRI form https://doi.org/10.13039/{id}."@en ;
+    rdfs:domain cx:Funder ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/crossref#funderId> .
+
+cx:funderName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "funder name"@en ;
+    skos:definition "Funder name property in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:domain cx:Funder ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf foaf:name ;
+    skos:exactMatch <https://w3id.org/rete/crossref#funderName> .
+
+cx:fundingFrom a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "funding from"@en ;
+    skos:definition "Funding from property in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:domain cx:Funding ;
+    rdfs:range cx:Funder ;
+    rdfs:subPropertyOf frapo:hasFundingAgency ;
+    skos:exactMatch <https://w3id.org/rete/crossref#fundingFrom> .
+
+cx:givenName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "given name"@en ;
+    skos:definition "Given name property in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:domain cx:Agent ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf foaf:givenName ;
+    skos:exactMatch <https://w3id.org/rete/crossref#givenName> .
+
+cx:hasContribution a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "has contribution"@en ;
+    skos:definition "Has contribution property in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range cx:Contribution ;
+    rdfs:subPropertyOf pro:isDocumentContextFor ;
+    owl:inverseOf cx:isContributionTo ;
+    skos:exactMatch <https://w3id.org/rete/crossref#hasContribution> .
+
+cx:hasFunding a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "has funding"@en ;
+    skos:definition "Has funding property in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range cx:Funding ;
+    rdfs:subPropertyOf frapo:isSupportedBy ;
+    skos:exactMatch <https://w3id.org/rete/crossref#hasFunding> .
+
+cx:hasPart a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "has part"@en ;
+    skos:definition "Has part property in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:subPropertyOf dct:hasPart ;
+    skos:exactMatch <https://w3id.org/rete/crossref#hasPart> .
+
+cx:hasReference a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "has reference"@en ;
+    skos:definition "Links a work to a reified entry of its reference list. (No standard super-property: FaBiO has no hasReference, and BiRO models reference lists differently; kept standalone.)"@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range cx:Reference ;
+    owl:inverseOf cx:isReferenceOf ;
+    skos:exactMatch <https://w3id.org/rete/crossref#hasReference> .
+
+cx:indexed a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "indexed"@en ;
+    skos:definition "Indexed property in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf dct:modified ;
+    skos:exactMatch <https://w3id.org/rete/crossref#indexed> .
+
+cx:isCitedBy a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "is cited by"@en ;
+    skos:definition "Is cited by property in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range cx:Work ;
+    rdfs:subPropertyOf cito:isCitedBy ;
+    skos:exactMatch <https://w3id.org/rete/crossref#isCitedBy> .
+
+cx:isContributionTo a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "is contribution to"@en ;
+    skos:definition "Is contribution to property in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:domain cx:Contribution ;
+    rdfs:range cx:Work ;
+    rdfs:subPropertyOf pro:relatesToDocument ;
+    skos:exactMatch <https://w3id.org/rete/crossref#isContributionTo> .
+
+cx:isPartOf a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "is part of"@en ;
+    skos:definition "The work appears in this venue (journal/book/proceedings)."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range cx:Venue ;
+    rdfs:subPropertyOf dct:isPartOf ;
+    owl:inverseOf cx:hasPart ;
+    skos:exactMatch <https://w3id.org/rete/crossref#isPartOf> .
+
+cx:isReferenceOf a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "is reference of"@en ;
+    skos:definition "Is reference of property in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:domain cx:Reference ;
+    rdfs:range cx:Work ;
+    skos:exactMatch <https://w3id.org/rete/crossref#isReferenceOf> .
+
+cx:isReferencedByCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "is-referenced-by count"@en ;
+    skos:definition "Number of Crossref works citing this one (inbound citations)."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch <https://w3id.org/rete/crossref#isReferencedByCount> .
+
+cx:isUpdatedBy a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "is updated by"@en ;
+    skos:definition "Is updated by property in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range cx:Work ;
+    rdfs:subPropertyOf dct:relation ;
+    skos:exactMatch <https://w3id.org/rete/crossref#isUpdatedBy> .
+
+cx:isVersionOf a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "is version of"@en ;
+    skos:definition "Crossref relation (e.g. a posted-content preprint of a work)."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range cx:Work ;
+    rdfs:subPropertyOf dct:isVersionOf ;
+    skos:exactMatch <https://w3id.org/rete/crossref#isVersionOf> .
+
+cx:isbn a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ISBN"@en ;
+    skos:definition "Isbn property in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf prism:isbn ;
+    skos:exactMatch <https://w3id.org/rete/crossref#isbn> .
+
+cx:issn a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ISSN"@en ;
+    skos:definition "ISSN of the container serial. IRI form: https://portal.issn.org/resource/ISSN/{issn}."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf prism:issn ;
+    skos:exactMatch <https://w3id.org/rete/crossref#issn> .
+
+cx:issue a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "issue"@en ;
+    skos:definition "Issue property in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf prism:issueIdentifier ;
+    skos:exactMatch <https://w3id.org/rete/crossref#issue> .
+
+cx:issued a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "issued date"@en ;
+    skos:definition "Earliest known publication date, YYYY[-MM[-DD]]."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:issued ;
+    skos:exactMatch <https://w3id.org/rete/crossref#issued> .
+
+cx:issuedYear a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "issued year"@en ;
+    skos:definition "Publication year, normalised to a real 1000–2030 value or absent."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:gYear ;
+    rdfs:subPropertyOf fabio:hasPublicationYear ;
+    skos:exactMatch <https://w3id.org/rete/crossref#issuedYear> .
+
+cx:landingPage a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "landing page"@en ;
+    skos:definition "Landing page property in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:anyURI ;
+    rdfs:subPropertyOf schema:url ;
+    skos:exactMatch <https://w3id.org/rete/crossref#landingPage> .
+
+cx:language a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "language"@en ;
+    skos:definition "Language property in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:language ;
+    rdfs:subPropertyOf dct:language ;
+    skos:exactMatch <https://w3id.org/rete/crossref#language> .
+
+cx:memberId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Crossref member id"@en ;
+    skos:definition "Crossref member id property in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/crossref#memberId> .
+
+cx:orcid a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ORCID iD"@en ;
+    skos:definition "ORCID iD of an author/contributor. Join key to the ORCID dataset; IRI form https://orcid.org/{orcid}."@en ;
+    rdfs:domain cx:Agent ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/crossref#orcid> .
+
+cx:page a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "page range"@en ;
+    skos:definition "Page range property in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/crossref#page> .
+
+cx:prefix a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "DOI prefix"@en ;
+    skos:definition "Doi prefix property in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/crossref#prefix> .
+
+cx:publishedBy a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "published by"@en ;
+    skos:definition "Published by property in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range cx:Agent ;
+    rdfs:subPropertyOf dct:publisher ;
+    skos:exactMatch <https://w3id.org/rete/crossref#publishedBy> .
+
+cx:publisherName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publisher name"@en ;
+    skos:definition "Publisher name property in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:publisher ;
+    skos:exactMatch <https://w3id.org/rete/crossref#publisherName> .
+
+cx:refIndex a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "reference index"@en ;
+    skos:definition "Position of the reference within the citing work (0-based)."@en ;
+    rdfs:domain cx:Reference ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch <https://w3id.org/rete/crossref#refIndex> .
+
+cx:refKey a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "reference key"@en ;
+    skos:definition "Reference key property in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:domain cx:Reference ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/crossref#refKey> .
+
+cx:referencesCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "references count"@en ;
+    skos:definition "Number of references this work deposited (outbound)."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch <https://w3id.org/rete/crossref#referencesCount> .
+
+cx:sequence a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "sequence"@en ;
+    skos:definition "Author ordering, 'first' or 'additional'."@en ;
+    rdfs:domain cx:Contribution ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/crossref#sequence> .
+
+cx:subtitle a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "subtitle"@en ;
+    skos:definition "Subtitle property in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf prism:subtitle ;
+    skos:exactMatch <https://w3id.org/rete/crossref#subtitle> .
+
+cx:title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "title"@en ;
+    skos:definition "Title property in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:title, schema:name ;
+    skos:exactMatch <https://w3id.org/rete/crossref#title> .
+
+cx:unstructured a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "unstructured citation"@en ;
+    skos:definition "Raw citation text when no structured metadata was deposited."@en ;
+    rdfs:domain cx:Reference ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf bibo:content ;
+    skos:exactMatch <https://w3id.org/rete/crossref#unstructured> .
+
+cx:updates a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "updates"@en ;
+    skos:definition "The work corrects/retracts/updates the object work (update-to / updated-by)."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range cx:Work ;
+    rdfs:subPropertyOf dct:relation ;
+    owl:inverseOf cx:isUpdatedBy ;
+    skos:exactMatch <https://w3id.org/rete/crossref#updates> .
+
+cx:volume a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "volume"@en ;
+    skos:definition "Volume property in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf prism:volume ;
+    skos:exactMatch <https://w3id.org/rete/crossref#volume> .
+
+cx:workType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "work type"@en ;
+    skos:definition "Work type property in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:type ;
+    skos:exactMatch <https://w3id.org/rete/crossref#workType> .
+
+cx:member a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "member"@en ;
+    skos:definition "Crossref member id (the depositing organisation/publisher)."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string .
+
+cx:type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "type"@en ;
+    skos:definition "Crossref work type: journal-article, book-chapter, proceedings-article, dataset, posted-content, component, …"@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string .
+
+cx:originalTitle a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "original title"@en ;
+    skos:definition "First original-language title."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string .
+
+cx:shortContainerTitle a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "short container title"@en ;
+    skos:definition "Abbreviated container title (first entry)."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string .
+
+cx:publisher a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publisher"@en ;
+    skos:definition "Publisher name."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string .
+
+cx:publisherLocation a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publisher location"@en ;
+    skos:definition "Publisher location."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string .
+
+cx:issnJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "issn json"@en ;
+    skos:definition "JSON array of {value,type} ISSNs (issn-type)."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string .
+
+cx:isbnJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "isbn json"@en ;
+    skos:definition "JSON array of {value,type} ISBNs (isbn-type)."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string .
+
+cx:published a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "published"@en ;
+    skos:definition "Published date (union of print/online), YYYY[-MM[-DD]]."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string .
+
+cx:publishedPrint a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "published print"@en ;
+    skos:definition "Print publication date."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string .
+
+cx:publishedOnline a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "published online"@en ;
+    skos:definition "Online publication date."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string .
+
+cx:accepted a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "accepted"@en ;
+    skos:definition "Acceptance date."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string .
+
+cx:resourceUrl a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "resource url"@en ;
+    skos:definition "Primary resource URL (publisher landing page); other resource keys in extra_json.resource."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string .
+
+cx:updatePolicy a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "update policy"@en ;
+    skos:definition "DOI of the update policy (Crossmark)."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string .
+
+cx:authorJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "author json"@en ;
+    skos:definition "JSON array of authors: given, family, sequence, affiliation, ORCID."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string .
+
+cx:editorJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "editor json"@en ;
+    skos:definition "JSON array of editors."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string .
+
+cx:translatorJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "translator json"@en ;
+    skos:definition "JSON array of translators."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string .
+
+cx:chairJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "chair json"@en ;
+    skos:definition "JSON array of chairs."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string .
+
+cx:licenseJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "license json"@en ;
+    skos:definition "JSON array of licenses: URL, content-version, start date, delay."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string .
+
+cx:linkJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "link json"@en ;
+    skos:definition "JSON array of full-text links: URL, content-type, intended-application."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string .
+
+cx:funderJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "funder json"@en ;
+    skos:definition "JSON array of funders: name, DOI (Crossref Funder ID), award list. IRI form: https://doi.org/10.13039/{funder-id}."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string .
+
+cx:assertionJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "assertion json"@en ;
+    skos:definition "JSON array of publisher assertions (Crossmark)."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string .
+
+cx:relationJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "relation json"@en ;
+    skos:definition "JSON object of typed relations to other works/entities (has-preprint, is-version-of, has-review, …)."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string .
+
+cx:updateToJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "update to json"@en ;
+    skos:definition "JSON array of works this record updates (corrections/retractions)."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string .
+
+cx:updatedByJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "updated by json"@en ;
+    skos:definition "JSON array of works that update this record."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string .
+
+cx:alternativeIdJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "alternative id json"@en ;
+    skos:definition "JSON array of publisher alternative ids."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string .
+
+cx:archiveJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "archive json"@en ;
+    skos:definition "JSON array of archiving programmes (CLOCKSS, Portico, …)."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string .
+
+cx:eventJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "event json"@en ;
+    skos:definition "JSON object describing the event (for conference proceedings)."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string .
+
+cx:institutionJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "institution json"@en ;
+    skos:definition "JSON array of institutions."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string .
+
+cx:journalIssueJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "journal issue json"@en ;
+    skos:definition "JSON object of journal-issue details (issue, published dates)."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string .
+
+cx:contentDomainJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "content domain json"@en ;
+    skos:definition "JSON object of Crossmark content-domain / crossmark-restriction."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string .
+
+cx:clinicalTrialNumberJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "clinical trial number json"@en ;
+    skos:definition "JSON array of clinical trial numbers + registry."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string .
+
+cx:aliasesJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "aliases json"@en ;
+    skos:definition "JSON array of alias DOIs."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string .
+
+cx:freeToReadJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "free to read json"@en ;
+    skos:definition "JSON object of free-to-read window."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string .
+
+cx:reviewJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "review json"@en ;
+    skos:definition "JSON object of peer-review metadata (type, stage, competing-interest)."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string .
+
+cx:standardsBodyJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "standards body json"@en ;
+    skos:definition "JSON object of the standards body (for standards)."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string .
+
+cx:subjectJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "subject json"@en ;
+    skos:definition "JSON array of subject/category labels (legacy; largely retired by Crossref)."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string .
+
+cx:extraJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "extra json"@en ;
+    skos:definition "JSON catch-all of any field not promoted to its own column, plus *_raw for values that overflowed a typed column and *_rest for dropped array tails."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range xsd:string .
+
+cx:key a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "key"@en ;
+    skos:definition "Crossref per-reference key."@en ;
+    rdfs:domain cx:Reference ;
+    rdfs:range xsd:string .
+
+cx:refDoi a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ref doi"@en ;
+    skos:definition "Cited DOI, lowercased — NULL when the reference is unstructured / not DOI-matched. Join key to work.doi."@en ;
+    rdfs:domain cx:Reference ;
+    rdfs:range xsd:string .
+
+cx:year a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "year"@en ;
+    skos:definition "Cited work's year, normalised to a real 1000–2030 value or NULL; unrecoverable originals kept in rest_json.year_raw."@en ;
+    rdfs:domain cx:Reference ;
+    rdfs:range xsd:integer .
+
+cx:restJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "rest json"@en ;
+    skos:definition "JSON of all other reference fields (author, volume, first-page, journal-title, article-title, ISSN, issue, …) plus year_raw."@en ;
+    rdfs:domain cx:Reference ;
+    rdfs:range xsd:string .
+
+cx:crossrefWorkType a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "Crossref work type"@en ;
+    skos:definition "Enumerated Crossref work deposit type."@en ;
+    rdfs:domain cx:Work ;
+    rdfs:range cx:CrossrefWorkTypeEnumeration .
+
+cx:platformRecordId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "platform record identifier"@en ;
+    skos:definition "Platform-scoped identifier or canonical URI key of a record in Crossref Public Data File & Citation Graph."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:identifier .

@@ -1,0 +1,59 @@
+@prefix dcite: <https://openpulse.science/ontology/platforms/datacite#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — DataCite Public Data File & PID Graph
+# ---------------------------------------------------------
+
+schema:Enumeration a rdfs:Class ; skos:prefLabel "Enumeration"@en ; skos:definition "A type that defines a set of discrete values."@en .
+
+# Enumeration Classes
+dcite:RelationTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "DataCite Relation Type Enumeration"@en ;
+    skos:definition "Typed relationship predicates from the DataCite Metadata Kernel 4.5 relationType vocabulary."@en .
+
+# Enumeration Instances
+dcite:CitesRelation a dcite:RelationTypeEnumeration ;
+    skos:prefLabel "Cites"@en ;
+    skos:definition "Indicates that resource A includes resource B in a citation."@en .
+
+dcite:IsCitedByRelation a dcite:RelationTypeEnumeration ;
+    skos:prefLabel "IsCitedBy"@en ;
+    skos:definition "Indicates that resource B includes resource A in a citation."@en .
+
+dcite:IsSupplementToRelation a dcite:RelationTypeEnumeration ;
+    skos:prefLabel "IsSupplementTo"@en ;
+    skos:definition "Indicates that resource A is a supplement to resource B."@en .
+
+dcite:IsSupplementedByRelation a dcite:RelationTypeEnumeration ;
+    skos:prefLabel "IsSupplementedBy"@en ;
+    skos:definition "Indicates that resource B is a supplement to resource A."@en .
+
+dcite:IsVersionOfRelation a dcite:RelationTypeEnumeration ;
+    skos:prefLabel "IsVersionOf"@en ;
+    skos:definition "Indicates that resource A is a version of resource B."@en .
+
+dcite:HasVersionRelation a dcite:RelationTypeEnumeration ;
+    skos:prefLabel "HasVersion"@en ;
+    skos:definition "Indicates that resource A has a version resource B."@en .
+
+dcite:IsPartOfRelation a dcite:RelationTypeEnumeration ;
+    skos:prefLabel "IsPartOf"@en ;
+    skos:definition "Indicates that resource A is a portion of resource B."@en .
+
+dcite:HasPartRelation a dcite:RelationTypeEnumeration ;
+    skos:prefLabel "HasPart"@en ;
+    skos:definition "Indicates that resource A includes resource B."@en .
+
+dcite:IsDerivedFromRelation a dcite:RelationTypeEnumeration ;
+    skos:prefLabel "IsDerivedFrom"@en ;
+    skos:definition "Indicates that resource B is a source upon which resource A is based."@en .
+
+dcite:IsIdenticalToRelation a dcite:RelationTypeEnumeration ;
+    skos:prefLabel "IsIdenticalTo"@en ;
+    skos:definition "Indicates that resource A is identical to resource B."@en .

@@ -76,15 +76,31 @@ as this repo's `owl:Ontology` header.
 
 `src/ontology/ontology-combined-provenance.ttl` is generated from the shared base + these two files.
 
+### Platform ontologies (`src/platforms/<name>/`)
+
+Each upstream source or scholarly snapshot cataloged in Open Pulse Sources has its own standalone directory `src/platforms/<name>/` using the `<https://openpulse.science/ontology/platforms/<name>#>` namespace and aligned to `pulse:` and standard vocabularies via `rdfs:subClassOf`, `rdfs:subPropertyOf`, and `skos:exactMatch`:
+
+- `src/platforms/<name>/<name>-definitions.ttl` — includes the platform's `owl:Ontology` header (carrying the shared `owl:versionInfo`), classes, and properties.
+- `src/platforms/<name>/<name>-enumerations.ttl` — platform-specific `schema:Enumeration` classes and `skos:ConceptScheme` vocabularies.
+- `src/platforms/<name>/<name>-shapes.ttl` — standalone open SHACL shapes (`sh:closed false`, no `sh:minCount` on raw upstream fields) so individual platform datasets and `.rete` snapshots can be validated and documented (`shacl-play`) independently without `sh:targetClass` collisions against closed canonical shapes.
+- `src/platforms/<name>/<name>-combined.ttl` — **generated** standalone bundle combining the three split files above (never edit by hand).
+
 ### Regenerating
 
-After editing any source file, regenerate all three combined outputs in one step:
+After editing any source file under `src/ontology/` or `src/platforms/`, regenerate all combined outputs in one step:
 
 ```bash
 uv run python tools/python/build/combine_ontology.py
 ```
 
-Commit the regenerated `ontology-combined-canonical.ttl`, `ontology-combined-raw.ttl`, and `ontology-combined-provenance.ttl` together with your source changes.
+Use `--check` (also enforced in CI) to verify that no combined `.ttl` file has drifted from its split sources, and run `validate_platforms.py` to validate every platform ontology against `src/quality-checks/shacl-shacl.ttl`:
+
+```bash
+uv run python tools/python/build/combine_ontology.py --check
+uv run python tools/python/checks/validate_platforms.py
+```
+
+Commit the regenerated `ontology-combined-*.ttl` and `<name>-combined.ttl` files together with your source changes.
 
 ## 1. Branching Strategy
 
@@ -119,8 +135,7 @@ During normal development, you are just adding work to the `develop` bucket.
 4. Open a Pull Request into `develop` and merge it.
 
 🛑 **CRITICAL:** Do **NOT** remove the `-develop` suffix from `owl:versionInfo` in
-`src/ontology/ontology-definitions-canonical.ttl`, `ontology-definitions-raw.ttl`, or
-`ontology-definitions-provenance.ttl` during this phase. Just merge your code. The release bot
+`src/ontology/ontology-definitions-*.ttl` or `src/platforms/*/*-definitions.ttl` during this phase. Just merge your code. The release bot
 will handle versions and collect your commits later.
 
 ## 4. Preparing the Next Version (In Develop)
@@ -128,11 +143,12 @@ will handle versions and collect your commits later.
 After a production release is finished, or when starting a new milestone, ensure the `develop` branch reflects the *upcoming* version with a pre-release suffix.
 
 1. On the `develop` branch, open `src/ontology/ontology-definitions-canonical.ttl`,
-   `ontology-definitions-raw.ttl`, and `ontology-definitions-provenance.ttl`.
-2. Update the `owl:versionInfo` triple in **all three** files to the same next anticipated
+   `ontology-definitions-raw.ttl`, `ontology-definitions-provenance.ttl`, and any
+   `src/platforms/<name>/<name>-definitions.ttl` files.
+2. Update the `owl:versionInfo` triple across all definitions files to the same next anticipated
    version with a development suffix (e.g., bump `v2.2.0` to `v2.3.0-develop`). The canonical
-   file is the source of truth the release bot reads, but all three must match.
-3. Regenerate all three `ontology-combined*.ttl` files (see [Section 0](#0-ontology-source-files)).
+   file is the source of truth the release bot reads, and `prepare-release.yml` strips `-develop` across both `src/ontology/` and `src/platforms/`.
+3. Regenerate all combined `.ttl` files with `tools/python/build/combine_ontology.py` (see [Section 0](#0-ontology-source-files)).
 4. Commit these changes directly or via a quick PR to `develop`.
 
 ## 5. Promoting to Production (Stable Release)

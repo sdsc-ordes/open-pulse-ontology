@@ -1,0 +1,657 @@
+@prefix deps: <https://openpulse.science/ontology/platforms/deps-dev#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — deps.dev Open Source Insights Dependency Graph
+# ---------------------------------------------------------
+
+deps:AdvisoryShape
+    a sh:NodeShape ;
+    sh:targetClass deps:Advisory ;
+    sh:closed false ;
+    rdfs:label "Security advisory Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Security advisory nodes in deps.dev Open Source Insights Dependency Graph."@en ;
+    sh:property [
+        sh:path deps:advisorySource ;
+        sh:name "advisory source" ;
+        sh:description "GHSA, OSV, NSWG, etc." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path deps:affects ;
+        sh:name "affects" ;
+        sh:description "Affects property in deps.dev Open Source Insights Dependency Graph." ;
+        sh:class deps:PackageVersion
+    ] ;
+    sh:property [
+        sh:path deps:alias ;
+        sh:name "advisory alias" ;
+        sh:description "An alternate identifier for the advisory, e.g. a CVE id." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path deps:cvss3Score ;
+        sh:name "CVSS v3 score" ;
+        sh:description "Cvss v3 score property in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:decimal ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:severity ;
+        sh:name "severity" ;
+        sh:description "Severity property in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+deps:PackageVersionShape
+    a sh:NodeShape ;
+    sh:targetClass deps:PackageVersion ;
+    sh:closed false ;
+    rdfs:label "Package version Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Package version nodes in deps.dev Open Source Insights Dependency Graph."@en ;
+    sh:property [
+        sh:path deps:dependencyOf ;
+        sh:name "is dependency of" ;
+        sh:description "Inverse of deps:dependsOn — the 'dependents' direction. ?x deps:dependencyOf V lists the versions that directly depend on V." ;
+        sh:class deps:PackageVersion
+    ] ;
+    sh:property [
+        sh:path deps:dependsOn ;
+        sh:name "depends on" ;
+        sh:description "The subject package version directly depends on the object package version (resolved, version-pinned, MinimumDepth = 1 in deps.dev)." ;
+        sh:class deps:PackageVersion
+    ] ;
+    sh:property [
+        sh:path deps:hasAdvisory ;
+        sh:name "has advisory" ;
+        sh:description "A security advisory that affects this package version." ;
+        sh:class deps:Advisory
+    ] ;
+    sh:property [
+        sh:path deps:hasProject ;
+        sh:name "has project" ;
+        sh:description "Links a package version to its source project / repository." ;
+        sh:class deps:Project
+    ] ;
+    sh:property [
+        sh:path deps:isRelease ;
+        sh:name "is release" ;
+        sh:description "True if this version is a stable release (not a pre-release)." ;
+        sh:datatype xsd:boolean
+    ] ;
+    sh:property [
+        sh:path deps:packageName ;
+        sh:name "package name" ;
+        sh:description "Package name property in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path deps:purl ;
+        sh:name "purl" ;
+        sh:description "Package URL (purl) identifier, e.g. pkg:npm/lodash@4.17.21 — the canonical cross-registry / cross-dataset join key." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:registry ;
+        sh:name "registry URL" ;
+        sh:description "Base URL of the registry the version is published to (empty for Go, which uses the module proxy)." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path deps:slsaSourceRepository ;
+        sh:name "SLSA source repository" ;
+        sh:description "Slsa source repository property in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path deps:slsaVerified ;
+        sh:name "SLSA provenance verified" ;
+        sh:description "Slsa provenance verified property in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:boolean
+    ] ;
+    sh:property [
+        sh:path deps:system ;
+        sh:name "registry system" ;
+        sh:description "The registry/ecosystem: NPM, GO, MAVEN, PYPI, CARGO, NUGET, RUBYGEMS." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:versionOrdinal ;
+        sh:name "version ordinal" ;
+        sh:description "deps.dev's ordering index of this version within its package (higher = newer)." ;
+        sh:datatype xsd:integer
+    ] ;
+    sh:property [
+        sh:path deps:snapshotAt ;
+        sh:name "snapshot at" ;
+        sh:description "Column 'SnapshotAt' on PackageVersion in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:name ;
+        sh:name "name" ;
+        sh:description "Column 'Name' on PackageVersion in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:version ;
+        sh:name "version" ;
+        sh:description "Column 'Version' on PackageVersion in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:licenses ;
+        sh:name "licenses" ;
+        sh:description "Column 'Licenses' on PackageVersion in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path deps:links ;
+        sh:name "links" ;
+        sh:description "Column 'Links' on PackageVersion in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path deps:advisories ;
+        sh:name "advisories" ;
+        sh:description "Column 'Advisories' on PackageVersion in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path deps:versionInfo ;
+        sh:name "version info" ;
+        sh:description "Column 'VersionInfo' on PackageVersion in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:hashes ;
+        sh:name "hashes" ;
+        sh:description "Column 'Hashes' on PackageVersion in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path deps:dependenciesProcessed ;
+        sh:name "dependencies processed" ;
+        sh:description "Column 'DependenciesProcessed' on PackageVersion in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:boolean ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:dependencyError ;
+        sh:name "dependency error" ;
+        sh:description "Column 'DependencyError' on PackageVersion in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:boolean ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:upstreamPublishedAt ;
+        sh:name "upstream published at" ;
+        sh:description "Column 'UpstreamPublishedAt' on PackageVersion in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:registries ;
+        sh:name "registries" ;
+        sh:description "Column 'Registries' on PackageVersion in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path deps:slsaProvenance ;
+        sh:name "slsa provenance" ;
+        sh:description "Column 'SLSAProvenance' on PackageVersion in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:upstreamIdentifiers ;
+        sh:name "upstream identifiers" ;
+        sh:description "Column 'UpstreamIdentifiers' on PackageVersion in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path deps:attestations ;
+        sh:name "attestations" ;
+        sh:description "Column 'Attestations' on PackageVersion in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path deps:description ;
+        sh:name "description" ;
+        sh:description "Column 'Description' on PackageVersion in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:deprecated ;
+        sh:name "deprecated" ;
+        sh:description "Column 'Deprecated' on PackageVersion in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:projectStatus ;
+        sh:name "project status" ;
+        sh:description "Column 'ProjectStatus' on PackageVersion in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:projectStatusReason ;
+        sh:name "project status reason" ;
+        sh:description "Column 'ProjectStatusReason' on PackageVersion in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:packageEcosystem ;
+        sh:name "package ecosystem" ;
+        sh:description "The package manager ecosystem of this package version." ;
+        sh:class deps:PackageEcosystemEnumeration
+    ] ;
+    sh:property [
+        sh:path deps:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+deps:ProjectShape
+    a sh:NodeShape ;
+    sh:targetClass deps:Project ;
+    sh:closed false ;
+    rdfs:label "Project Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Project nodes in deps.dev Open Source Insights Dependency Graph."@en ;
+    sh:property [
+        sh:path deps:forksCount ;
+        sh:name "forks count" ;
+        sh:description "Forks count property in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:openIssuesCount ;
+        sh:name "open issues count" ;
+        sh:description "Open issues count property in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:ossFuzzLineCoverCount ;
+        sh:name "OSS-Fuzz lines covered" ;
+        sh:description "Oss-fuzz lines covered property in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:integer
+    ] ;
+    sh:property [
+        sh:path deps:starsCount ;
+        sh:name "stars count" ;
+        sh:description "Stars count property in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+deps:DependencyEdgeShape
+    a sh:NodeShape ;
+    sh:targetClass deps:DependencyEdge ;
+    sh:closed false ;
+    rdfs:label "Dependency Edge Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Dependency Edge nodes in deps.dev Open Source Insights Dependency Graph."@en ;
+    sh:property [
+        sh:path deps:system ;
+        sh:name "registry system" ;
+        sh:description "The registry/ecosystem: NPM, GO, MAVEN, PYPI, CARGO, NUGET, RUBYGEMS." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:fromName ;
+        sh:name "from name" ;
+        sh:description "Column 'from_name' on DependencyEdge in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:fromVersion ;
+        sh:name "from version" ;
+        sh:description "Column 'from_version' on DependencyEdge in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:depSystem ;
+        sh:name "dep system" ;
+        sh:description "Column 'dep_system' on DependencyEdge in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:toName ;
+        sh:name "to name" ;
+        sh:description "Column 'to_name' on DependencyEdge in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:toVersion ;
+        sh:name "to version" ;
+        sh:description "Column 'to_version' on DependencyEdge in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:fromPackageVersion ;
+        sh:name "from package version" ;
+        sh:description "Dependent package version at the tail of a dependency edge." ;
+        sh:class deps:PackageVersion
+    ] ;
+    sh:property [
+        sh:path deps:toPackageVersion ;
+        sh:name "to package version" ;
+        sh:description "Target required package version at the head of a dependency edge." ;
+        sh:class deps:PackageVersion
+    ] ;
+    sh:property [
+        sh:path deps:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+deps:PackageProjectLinkShape
+    a sh:NodeShape ;
+    sh:targetClass deps:PackageProjectLink ;
+    sh:closed false ;
+    rdfs:label "Package Project Link Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Package Project Link nodes in deps.dev Open Source Insights Dependency Graph."@en ;
+    sh:property [
+        sh:path deps:system ;
+        sh:name "registry system" ;
+        sh:description "The registry/ecosystem: NPM, GO, MAVEN, PYPI, CARGO, NUGET, RUBYGEMS." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:snapshotAt ;
+        sh:name "snapshot at" ;
+        sh:description "Column 'SnapshotAt' on PackageVersion in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:name ;
+        sh:name "name" ;
+        sh:description "Column 'Name' on PackageVersion in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:version ;
+        sh:name "version" ;
+        sh:description "Column 'Version' on PackageVersion in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:projectType ;
+        sh:name "project type" ;
+        sh:description "Column 'ProjectType' on PackageProjectLink in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:projectName ;
+        sh:name "project name" ;
+        sh:description "Column 'ProjectName' on PackageProjectLink in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:relationProvenance ;
+        sh:name "relation provenance" ;
+        sh:description "Column 'RelationProvenance' on PackageProjectLink in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:relationType ;
+        sh:name "relation type" ;
+        sh:description "Column 'RelationType' on PackageProjectLink in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:linkedPackageVersion ;
+        sh:name "linked package version" ;
+        sh:description "Package version linked to an upstream source repository." ;
+        sh:class deps:PackageVersion
+    ] ;
+    sh:property [
+        sh:path deps:linkedSourceProject ;
+        sh:name "linked source project" ;
+        sh:description "Source project (e.g. GitHub/GitLab repository) associated with the package version." ;
+        sh:class deps:SourceProject
+    ] ;
+    sh:property [
+        sh:path deps:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+deps:SourceProjectShape
+    a sh:NodeShape ;
+    sh:targetClass deps:SourceProject ;
+    sh:closed false ;
+    rdfs:label "Source Project Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Source Project nodes in deps.dev Open Source Insights Dependency Graph."@en ;
+    sh:property [
+        sh:path deps:forksCount ;
+        sh:name "forks count" ;
+        sh:description "Forks count property in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:openIssuesCount ;
+        sh:name "open issues count" ;
+        sh:description "Open issues count property in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:starsCount ;
+        sh:name "stars count" ;
+        sh:description "Stars count property in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:snapshotAt ;
+        sh:name "snapshot at" ;
+        sh:description "Column 'SnapshotAt' on PackageVersion in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:name ;
+        sh:name "name" ;
+        sh:description "Column 'Name' on PackageVersion in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:licenses ;
+        sh:name "licenses" ;
+        sh:description "Column 'Licenses' on PackageVersion in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path deps:description ;
+        sh:name "description" ;
+        sh:description "Column 'Description' on PackageVersion in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:type ;
+        sh:name "type" ;
+        sh:description "Column 'Type' on SourceProject in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:homepage ;
+        sh:name "homepage" ;
+        sh:description "Column 'Homepage' on SourceProject in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:ossFuzz ;
+        sh:name "oss fuzz" ;
+        sh:description "Column 'OSSFuzz' on SourceProject in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+deps:SecurityAdvisoryShape
+    a sh:NodeShape ;
+    sh:targetClass deps:SecurityAdvisory ;
+    sh:closed false ;
+    rdfs:label "Security Advisory Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Security Advisory nodes in deps.dev Open Source Insights Dependency Graph."@en ;
+    sh:property [
+        sh:path deps:cvss3Score ;
+        sh:name "CVSS v3 score" ;
+        sh:description "Cvss v3 score property in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:decimal ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:severity ;
+        sh:name "severity" ;
+        sh:description "Severity property in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:snapshotAt ;
+        sh:name "snapshot at" ;
+        sh:description "Column 'SnapshotAt' on PackageVersion in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:description ;
+        sh:name "description" ;
+        sh:description "Column 'Description' on PackageVersion in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:source ;
+        sh:name "source" ;
+        sh:description "Column 'Source' on SecurityAdvisory in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:sourceID ;
+        sh:name "source id" ;
+        sh:description "Column 'SourceID' on SecurityAdvisory in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:sourceURL ;
+        sh:name "source url" ;
+        sh:description "Column 'SourceURL' on SecurityAdvisory in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:title ;
+        sh:name "title" ;
+        sh:description "Column 'Title' on SecurityAdvisory in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:referenceURLs ;
+        sh:name "reference ur ls" ;
+        sh:description "Column 'ReferenceURLs' on SecurityAdvisory in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path deps:gitHubSeverity ;
+        sh:name "git hub severity" ;
+        sh:description "Column 'GitHubSeverity' on SecurityAdvisory in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:disclosed ;
+        sh:name "disclosed" ;
+        sh:description "Column 'Disclosed' on SecurityAdvisory in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path deps:packages ;
+        sh:name "packages" ;
+        sh:description "Column 'Packages' on SecurityAdvisory in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path deps:aliases ;
+        sh:name "aliases" ;
+        sh:description "Column 'Aliases' on SecurityAdvisory in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path deps:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in deps.dev Open Source Insights Dependency Graph." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .

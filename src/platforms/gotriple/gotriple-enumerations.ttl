@@ -1,0 +1,207 @@
+@prefix gtr: <https://openpulse.science/ontology/platforms/gotriple#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — GoTriple Social Sciences & Humanities Discovery Graph
+# ---------------------------------------------------------
+
+schema:Enumeration a rdfs:Class ; skos:prefLabel "Enumeration"@en ; skos:definition "A type that defines a set of discrete values."@en .
+
+# Enumeration Classes
+gtr:DisciplineEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Discipline"@en ;
+    skos:definition "A GoTriple SSH discipline (the classification vocabulary the dataset is partitioned by)."@en .
+
+gtr:SshDisciplineGroupEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "GoTriple SSH Discipline Group Enumeration"@en ;
+    skos:definition "Representative Social Sciences and Humanities discipline categories from the GoTriple MORESS taxonomy."@en .
+
+# Enumeration Instances
+gtr:DisciplineAnthroBio a gtr:DisciplineEnumeration ;
+    skos:prefLabel "Biological Anthropology"@en ;
+    skos:definition "'Biological Anthropology' value in Discipline."@en ;
+    skos:exactMatch <https://w3id.org/rete/gotriple#discipline-anthro-bio> .
+
+gtr:DisciplineAnthroSe a gtr:DisciplineEnumeration ;
+    skos:prefLabel "Social Anthropology and Ethnology"@en ;
+    skos:definition "'Social Anthropology and Ethnology' value in Discipline."@en ;
+    skos:exactMatch <https://w3id.org/rete/gotriple#discipline-anthro-se> .
+
+gtr:DisciplineArcheo a gtr:DisciplineEnumeration ;
+    skos:prefLabel "Archaeology and Prehistory"@en ;
+    skos:definition "'Archaeology and Prehistory' value in Discipline."@en ;
+    skos:exactMatch <https://w3id.org/rete/gotriple#discipline-archeo> .
+
+gtr:DisciplineArchi a gtr:DisciplineEnumeration ;
+    skos:prefLabel "Architecture and Space Management"@en ;
+    skos:definition "'Architecture and Space Management' value in Discipline."@en ;
+    skos:exactMatch <https://w3id.org/rete/gotriple#discipline-archi> .
+
+gtr:DisciplineArt a gtr:DisciplineEnumeration ;
+    skos:prefLabel "Art and Art History"@en ;
+    skos:definition "'Art and Art History' value in Discipline."@en ;
+    skos:exactMatch <https://w3id.org/rete/gotriple#discipline-art> .
+
+gtr:DisciplineClass a gtr:DisciplineEnumeration ;
+    skos:prefLabel "Classical Studies"@en ;
+    skos:definition "'Classical Studies' value in Discipline."@en ;
+    skos:exactMatch <https://w3id.org/rete/gotriple#discipline-class> .
+
+gtr:DisciplineDemo a gtr:DisciplineEnumeration ;
+    skos:prefLabel "Demography"@en ;
+    skos:definition "'Demography' value in Discipline."@en ;
+    skos:exactMatch <https://w3id.org/rete/gotriple#discipline-demo> .
+
+gtr:DisciplineDroit a gtr:DisciplineEnumeration ;
+    skos:prefLabel "Law"@en ;
+    skos:definition "'Law' value in Discipline."@en ;
+    skos:exactMatch <https://w3id.org/rete/gotriple#discipline-droit> .
+
+gtr:DisciplineEco a gtr:DisciplineEnumeration ;
+    skos:prefLabel "Economies and Finances"@en ;
+    skos:definition "'Economies and Finances' value in Discipline."@en ;
+    skos:exactMatch <https://w3id.org/rete/gotriple#discipline-eco> .
+
+gtr:DisciplineEdu a gtr:DisciplineEnumeration ;
+    skos:prefLabel "Education"@en ;
+    skos:definition "'Education' value in Discipline."@en ;
+    skos:exactMatch <https://w3id.org/rete/gotriple#discipline-edu> .
+
+gtr:DisciplineEnvir a gtr:DisciplineEnumeration ;
+    skos:prefLabel "Environmental studies"@en ;
+    skos:definition "'Environmental studies' value in Discipline."@en ;
+    skos:exactMatch <https://w3id.org/rete/gotriple#discipline-envir> .
+
+gtr:DisciplineGenre a gtr:DisciplineEnumeration ;
+    skos:prefLabel "Gender Studies"@en ;
+    skos:definition "'Gender Studies' value in Discipline."@en ;
+    skos:exactMatch <https://w3id.org/rete/gotriple#discipline-genre> .
+
+gtr:DisciplineGeo a gtr:DisciplineEnumeration ;
+    skos:prefLabel "Geography"@en ;
+    skos:definition "'Geography' value in Discipline."@en ;
+    skos:exactMatch <https://w3id.org/rete/gotriple#discipline-geo> .
+
+gtr:DisciplineHisphilso a gtr:DisciplineEnumeration ;
+    skos:prefLabel "History, Philosophy and Sociology of Sciences"@en ;
+    skos:definition "'History, Philosophy and Sociology of Sciences' value in Discipline."@en ;
+    skos:exactMatch <https://w3id.org/rete/gotriple#discipline-hisphilso> .
+
+gtr:DisciplineHist a gtr:DisciplineEnumeration ;
+    skos:prefLabel "History"@en ;
+    skos:definition "'History' value in Discipline."@en ;
+    skos:exactMatch <https://w3id.org/rete/gotriple#discipline-hist> .
+
+gtr:DisciplineInfo a gtr:DisciplineEnumeration ;
+    skos:prefLabel "Communication Sciences"@en ;
+    skos:definition "'Communication Sciences' value in Discipline."@en ;
+    skos:exactMatch <https://w3id.org/rete/gotriple#discipline-info> .
+
+gtr:DisciplineLang a gtr:DisciplineEnumeration ;
+    skos:prefLabel "Linguistics"@en ;
+    skos:definition "'Linguistics' value in Discipline."@en ;
+    skos:exactMatch <https://w3id.org/rete/gotriple#discipline-lang> .
+
+gtr:DisciplineLitt a gtr:DisciplineEnumeration ;
+    skos:prefLabel "Literature"@en ;
+    skos:definition "'Literature' value in Discipline."@en ;
+    skos:exactMatch <https://w3id.org/rete/gotriple#discipline-litt> .
+
+gtr:DisciplineManag a gtr:DisciplineEnumeration ;
+    skos:prefLabel "Management"@en ;
+    skos:definition "'Management' value in Discipline."@en ;
+    skos:exactMatch <https://w3id.org/rete/gotriple#discipline-manag> .
+
+gtr:DisciplineMuseo a gtr:DisciplineEnumeration ;
+    skos:prefLabel "Cultural Heritage and Museology"@en ;
+    skos:definition "'Cultural Heritage and Museology' value in Discipline."@en ;
+    skos:exactMatch <https://w3id.org/rete/gotriple#discipline-museo> .
+
+gtr:DisciplineMusiq a gtr:DisciplineEnumeration ;
+    skos:prefLabel "Musicology and Performing Arts"@en ;
+    skos:definition "'Musicology and Performing Arts' value in Discipline."@en ;
+    skos:exactMatch <https://w3id.org/rete/gotriple#discipline-musiq> .
+
+gtr:DisciplinePhil a gtr:DisciplineEnumeration ;
+    skos:prefLabel "Philosophy"@en ;
+    skos:definition "'Philosophy' value in Discipline."@en ;
+    skos:exactMatch <https://w3id.org/rete/gotriple#discipline-phil> .
+
+gtr:DisciplinePsy a gtr:DisciplineEnumeration ;
+    skos:prefLabel "Psychology"@en ;
+    skos:definition "'Psychology' value in Discipline."@en ;
+    skos:exactMatch <https://w3id.org/rete/gotriple#discipline-psy> .
+
+gtr:DisciplineRelig a gtr:DisciplineEnumeration ;
+    skos:prefLabel "Religions"@en ;
+    skos:definition "'Religions' value in Discipline."@en ;
+    skos:exactMatch <https://w3id.org/rete/gotriple#discipline-relig> .
+
+gtr:DisciplineScipo a gtr:DisciplineEnumeration ;
+    skos:prefLabel "Political Science"@en ;
+    skos:definition "'Political Science' value in Discipline."@en ;
+    skos:exactMatch <https://w3id.org/rete/gotriple#discipline-scipo> .
+
+gtr:DisciplineSocio a gtr:DisciplineEnumeration ;
+    skos:prefLabel "Sociology"@en ;
+    skos:definition "'Sociology' value in Discipline."@en ;
+    skos:exactMatch <https://w3id.org/rete/gotriple#discipline-socio> .
+
+gtr:DisciplineStat a gtr:DisciplineEnumeration ;
+    skos:prefLabel "Methods and Statistics"@en ;
+    skos:definition "'Methods and Statistics' value in Discipline."@en ;
+    skos:exactMatch <https://w3id.org/rete/gotriple#discipline-stat> .
+
+gtr:AnthropologyDiscipline a gtr:SshDisciplineGroupEnumeration ;
+    skos:prefLabel "Anthropology"@en ;
+    skos:definition "Social and cultural anthropology."@en .
+
+gtr:ArchaeologyDiscipline a gtr:SshDisciplineGroupEnumeration ;
+    skos:prefLabel "Archaeology"@en ;
+    skos:definition "Archaeology and prehistory."@en .
+
+gtr:EconomicsDiscipline a gtr:SshDisciplineGroupEnumeration ;
+    skos:prefLabel "Economics"@en ;
+    skos:definition "Economics and business studies."@en .
+
+gtr:EducationDiscipline a gtr:SshDisciplineGroupEnumeration ;
+    skos:prefLabel "Education"@en ;
+    skos:definition "Educational sciences."@en .
+
+gtr:HistoryDiscipline a gtr:SshDisciplineGroupEnumeration ;
+    skos:prefLabel "History"@en ;
+    skos:definition "Historical sciences."@en .
+
+gtr:LawDiscipline a gtr:SshDisciplineGroupEnumeration ;
+    skos:prefLabel "Law"@en ;
+    skos:definition "Legal studies and jurisprudence."@en .
+
+gtr:LinguisticsDiscipline a gtr:SshDisciplineGroupEnumeration ;
+    skos:prefLabel "Linguistics"@en ;
+    skos:definition "Linguistics and philology."@en .
+
+gtr:LiteratureDiscipline a gtr:SshDisciplineGroupEnumeration ;
+    skos:prefLabel "Literature"@en ;
+    skos:definition "Literary studies."@en .
+
+gtr:PhilosophyDiscipline a gtr:SshDisciplineGroupEnumeration ;
+    skos:prefLabel "Philosophy"@en ;
+    skos:definition "Philosophy and ethics."@en .
+
+gtr:PoliticalScienceDiscipline a gtr:SshDisciplineGroupEnumeration ;
+    skos:prefLabel "Political Science"@en ;
+    skos:definition "Political science and public administration."@en .
+
+gtr:PsychologyDiscipline a gtr:SshDisciplineGroupEnumeration ;
+    skos:prefLabel "Psychology"@en ;
+    skos:definition "Psychology and cognitive sciences."@en .
+
+gtr:SociologyDiscipline a gtr:SshDisciplineGroupEnumeration ;
+    skos:prefLabel "Sociology"@en ;
+    skos:definition "Sociology and demography."@en .

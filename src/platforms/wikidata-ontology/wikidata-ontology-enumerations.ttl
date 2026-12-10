@@ -1,0 +1,27 @@
+@prefix wdo: <https://openpulse.science/ontology/platforms/wikidata-ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — Wikidata Class Ontology Graph
+# ---------------------------------------------------------
+
+schema:Enumeration a rdfs:Class ; skos:prefLabel "Enumeration"@en ; skos:definition "A type that defines a set of discrete values."@en .
+
+# Enumeration Classes
+wdo:WikidataEntityKindEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Wikidata Entity Kind Enumeration"@en ;
+    skos:definition "Entity namespaces included in the Wikidata Ontology export."@en .
+
+# Enumeration Instances
+wdo:ItemClassEntity a wdo:WikidataEntityKindEnumeration ;
+    skos:prefLabel "Q-class"@en ;
+    skos:definition "Wikidata Q-item representing a class in the P279/P31 taxonomy."@en .
+
+wdo:PropertyEntityKind a wdo:WikidataEntityKindEnumeration ;
+    skos:prefLabel "P-property"@en ;
+    skos:definition "Wikidata P-entity defining a property in the ontology."@en .

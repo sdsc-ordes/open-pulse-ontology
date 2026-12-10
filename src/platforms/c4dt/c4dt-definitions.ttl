@@ -1,0 +1,668 @@
+@prefix c4dt: <https://openpulse.science/ontology/platforms/c4dt#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — EPFL Center for Digital Trust (C4DT) Showcase
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/c4dt#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - EPFL Center for Digital Trust (C4DT) Showcase" ;
+    dct:abstract "Platform ontology for the EPFL Center for Digital Trust (C4DT) technology showcase: research projects across C4DT-affiliated EPFL labs, software repositories, publications, incubation records, maturity ratings, and controlled vocabularies." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://c4dt.epfl.ch/>, <https://github.com/c4dt/showcase_v2>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# Classes
+c4dt:Incubation a rdfs:Class, owl:Class ;
+    skos:prefLabel "C4DT Incubation"@en ;
+    skos:definition "A reified record of C4DT's engagement with a project: what the centre did, the current status, and the products that came out of it. Reified rather than flattened so the work description, the status and the resulting products stay attached to one another."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#Incubation> .
+
+c4dt:InterestRating a rdfs:Class, owl:Class ;
+    skos:prefLabel "Showcase Interest Rating"@en ;
+    skos:definition "An internal C4DT staff rating (1-5) of how interesting a project is for the showcase. Reified as a schema:Rating so the score keeps its author; a bare integer on the project would lose who gave it. Present on 68 of 315 projects. NOTE: this field is absent from the source repository's own JSON Schema (utils/schemas/project.json) — it exists only in the YAML data."@en ;
+    rdfs:subClassOf schema:Rating ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#InterestRating> .
+
+c4dt:Lab a rdfs:Class, owl:Class ;
+    skos:prefLabel "Research Lab"@en ;
+    skos:definition "An EPFL research laboratory whose projects appear in the showcase. Always org:unitOf EPFL (https://ror.org/02s376052)."@en ;
+    rdfs:subClassOf org:OrganizationalUnit, org:Organization ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#Lab> .
+
+c4dt:License a rdfs:Class, owl:Class ;
+    skos:prefLabel "License"@en ;
+    skos:definition "A software license. Concepts carrying a real SPDX identifier also get schema:url to the SPDX page; the vaguer source values (\"other\", \"various\", \"non-commercial\") remain label-only."@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#License> .
+
+c4dt:Note a rdfs:Class, owl:Class ;
+    skos:prefLabel "Resource Note"@en ;
+    skos:definition "A short editorial annotation attached to a resource, e.g. the venue of a paper or a link to its artifact."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#Note> .
+
+c4dt:Product a rdfs:Class, owl:Class ;
+    skos:prefLabel "Incubation Product"@en ;
+    skos:definition "A deliverable produced by a C4DT incubation — a demo, a hands-on workshop, a pilot, an app, a blog series, a white paper or a report."@en ;
+    rdfs:subClassOf schema:CreativeWork ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#Product> .
+
+c4dt:ProgrammingLanguage a rdfs:Class, owl:Class ;
+    skos:prefLabel "Programming Language"@en ;
+    skos:definition "A programming language a project is written in. Open vocabulary."@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#ProgrammingLanguage> .
+
+c4dt:Project a rdfs:Class, owl:Class ;
+    skos:prefLabel "Showcase Project"@en ;
+    skos:definition "A research project catalogued in the C4DT showcase. A project is an editorial entry, not a repository: it may have no code at all (e.g. a research grant), and two different projects may point at the same repository when two labs collaborate on it."@en ;
+    rdfs:subClassOf schema:CreativeWork, schema:Project ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#Project> .
+
+c4dt:Resource a rdfs:Class, owl:Class ;
+    skos:prefLabel "Related Resource"@en ;
+    skos:definition "A publication, video, blog post, demo or web page related to a project or a lab (the `information[]` entries of the source data). Resources are ADDITIONALLY typed with the matching schema.org class — schema:ScholarlyArticle for papers, schema:VideoObject for videos — so they are reachable by standard-vocabulary queries."@en ;
+    rdfs:subClassOf schema:CreativeWork ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#Resource> .
+
+c4dt:SoftwareProject a rdfs:Class, owl:Class ;
+    skos:prefLabel "Software Project"@en ;
+    skos:definition "A showcase project that ships software — its project type is Application, Library, Framework, Toolset, Simulation or Experiments. Typed also as schema:SoftwareSourceCode, the Open Pulse repository class, so open-pulse software queries reach C4DT projects."@en ;
+    rdfs:subClassOf schema:SoftwareSourceCode, c4dt:Project ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#SoftwareProject> .
+
+c4dt:Tag a rdfs:Class, owl:Class ;
+    skos:prefLabel "Technical Tag"@en ;
+    skos:definition "A free-form technical topic tag. Open vocabulary; 64 tags in use."@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#Tag> .
+
+c4dt:ConceptEntry a rdfs:Class, owl:Class ;
+    skos:prefLabel "Concept Entry"@en ;
+    skos:definition "149 rows."@en .
+
+# Properties
+c4dt:applicationDomain a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "application domain"@en ;
+    skos:definition "Application domain property in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Project ;
+    rdfs:range c4dt:ApplicationDomainEnumeration ;
+    rdfs:subPropertyOf dct:subject ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#applicationDomain> .
+
+c4dt:category a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "category"@en ;
+    skos:definition "Category property in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Project ;
+    rdfs:range c4dt:CategoryEnumeration ;
+    rdfs:subPropertyOf dct:subject ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#category> .
+
+c4dt:codeOwnership a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "code ownership"@en ;
+    skos:definition "Code ownership property in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Project ;
+    rdfs:range c4dt:CodeOwnershipEnumeration ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#codeOwnership> .
+
+c4dt:codePlatform a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "code platform"@en ;
+    skos:definition "Code platform property in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Project ;
+    rdfs:range c4dt:CodePlatformEnumeration ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#codePlatform> .
+
+c4dt:dateAdded a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "date added"@en ;
+    skos:definition "When the project was added to the showcase — not when the project began."@en ;
+    rdfs:domain c4dt:Project ;
+    rdfs:range xsd:date ;
+    rdfs:subPropertyOf dct:date ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#dateAdded> .
+
+c4dt:dateLastCommit a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "date of last commit"@en ;
+    skos:definition "Last commit observed in the project's repository. No domain is declared: it is asserted on both the project and its repository node."@en ;
+    rdfs:domain c4dt:Project ;
+    rdfs:range xsd:date ;
+    rdfs:subPropertyOf schema:dateModified ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#dateLastCommit> .
+
+c4dt:dateUpdated a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "date updated"@en ;
+    skos:definition "When the showcase entry was last revised."@en ;
+    rdfs:domain c4dt:Project ;
+    rdfs:range xsd:date ;
+    rdfs:subPropertyOf schema:dateModified ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#dateUpdated> .
+
+c4dt:developedBy a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "developed by"@en ;
+    skos:definition "Links a showcase project to the EPFL lab that develops it. Sub-property of pulse:ownedBy so Open Pulse ownership queries also return C4DT projects."@en ;
+    rdfs:domain c4dt:Project ;
+    rdfs:range c4dt:Lab ;
+    rdfs:subPropertyOf pulse:ownedBy ;
+    owl:inverseOf c4dt:develops ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#developedBy> .
+
+c4dt:develops a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "develops"@en ;
+    skos:definition "Develops property in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Lab ;
+    rdfs:range c4dt:Project ;
+    rdfs:subPropertyOf pulse:owns ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#develops> .
+
+c4dt:documentation a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "documentation"@en ;
+    skos:definition "The project's documentation site."@en ;
+    rdfs:domain c4dt:Project ;
+    rdfs:subPropertyOf dct:relation ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#documentation> .
+
+c4dt:hasNote a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "has note"@en ;
+    skos:definition "Has note property in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Resource ;
+    rdfs:range c4dt:Note ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#hasNote> .
+
+c4dt:hasProduct a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "has product"@en ;
+    skos:definition "Has product property in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Incubation ;
+    rdfs:range c4dt:Product ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#hasProduct> .
+
+c4dt:hasResource a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "has resource"@en ;
+    skos:definition "Links a project OR a lab to a related resource. NO rdfs:domain is declared on purpose: in the real data both projects and labs carry `information[]` entries, so a domain would force one to be inferred the other."@en ;
+    rdfs:range c4dt:Resource ;
+    rdfs:subPropertyOf dct:relation ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#hasResource> .
+
+c4dt:headOfLab a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "head of lab"@en ;
+    skos:definition "The professor leading the lab. A sub-property of org:hasMember (Organization -> Agent) — NOT org:member, whose domain is org:Membership and which would make the lab be inferred a membership. The reified org:Membership form is emitted alongside."@en ;
+    rdfs:domain c4dt:Lab ;
+    rdfs:range schema:Person ;
+    rdfs:subPropertyOf org:hasMember ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#headOfLab> .
+
+c4dt:highlighted a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "highlighted"@en ;
+    skos:definition "True for the projects featured on the showcase home page (data/config.yaml)."@en ;
+    rdfs:domain c4dt:Project ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#highlighted> .
+
+c4dt:incubation a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "incubation"@en ;
+    skos:definition "Links a project to the record of C4DT's engagement with it."@en ;
+    rdfs:domain c4dt:Project ;
+    rdfs:range c4dt:Incubation ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#incubation> .
+
+c4dt:incubationStatus a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "incubation status"@en ;
+    skos:definition "Incubation status property in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Incubation ;
+    rdfs:range c4dt:IncubationStatusEnumeration ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#incubationStatus> .
+
+c4dt:incubationWork a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "incubation work"@en ;
+    skos:definition "What C4DT actually did for the project."@en ;
+    rdfs:domain c4dt:Incubation ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#incubationWork> .
+
+c4dt:interestRating a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "interest rating"@en ;
+    skos:definition "Interest rating property in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Project ;
+    rdfs:range c4dt:InterestRating ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#interestRating> .
+
+c4dt:labIdentifier a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "lab identifier"@en ;
+    skos:definition "The lab's short code, e.g. \"DEDIS\", \"HexHive\"."@en ;
+    rdfs:domain c4dt:Lab ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:identifier ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#labIdentifier> .
+
+c4dt:laymanDescription a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "layman description"@en ;
+    skos:definition "A 2-3 sentence description for a general audience. Present on all projects."@en ;
+    rdfs:domain c4dt:Project ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#laymanDescription> .
+
+c4dt:license a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "license"@en ;
+    skos:definition "License property in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Project ;
+    rdfs:range c4dt:License ;
+    rdfs:subPropertyOf schema:license ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#license> .
+
+c4dt:linesOfCode a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "lines of code"@en ;
+    skos:definition "Parsed line count. Where the source gives a \"code / test\" split the code figure is used; where it gives per-component counts they are summed. See c4dt:linesOfCodeRaw for the unparsed value."@en ;
+    rdfs:domain c4dt:Project ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#linesOfCode> .
+
+c4dt:linesOfCodeRaw a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "lines of code (raw)"@en ;
+    skos:definition "The source string verbatim, e.g. \"6500 / 1500\" or \"Flexus: 50000, Qemu: 100000\"."@en ;
+    rdfs:domain c4dt:Project ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#linesOfCodeRaw> .
+
+c4dt:maturity a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "maturity"@en ;
+    skos:definition "Code maturity, 0-3. The source JSON Schema documents 1-3 only, but two projects use 0."@en ;
+    rdfs:domain c4dt:Project ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#maturity> .
+
+c4dt:maturityLevel a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "maturity level"@en ;
+    skos:definition "Maturity level property in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Project ;
+    rdfs:range c4dt:MaturityLevelEnumeration ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#maturityLevel> .
+
+c4dt:noteLabel a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "note label"@en ;
+    skos:definition "Note label property in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Note ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#noteLabel> .
+
+c4dt:noteText a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "note text"@en ;
+    skos:definition "Note text property in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Note ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#noteText> .
+
+c4dt:productType a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "product type"@en ;
+    skos:definition "Product type property in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Product ;
+    rdfs:range c4dt:ProductTypeEnumeration ;
+    rdfs:subPropertyOf dct:type ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#productType> .
+
+c4dt:programmingLanguage a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "programming language"@en ;
+    skos:definition "The language a project is written in, as a concept. Complements schema:programmingLanguage (which Open Pulse uses with a plain string literal); both are emitted so either query style works."@en ;
+    rdfs:domain c4dt:Project ;
+    rdfs:range c4dt:ProgrammingLanguage ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#programmingLanguage> .
+
+c4dt:projectType a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "project type"@en ;
+    skos:definition "The kind of artefact delivered. Multi-valued: the source field is documented as a single string but carries comma-separated combinations (\"Library, Application\") on 20 projects."@en ;
+    rdfs:domain c4dt:Project ;
+    rdfs:range c4dt:ProjectTypeEnumeration ;
+    rdfs:subPropertyOf dct:type ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#projectType> .
+
+c4dt:rater a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "rater"@en ;
+    skos:definition "The C4DT staff member who gave the interest score, by first name as recorded in the source. Kept as a literal rather than minted as a schema:Person: the source gives a bare first name with no identifier, and inventing person IRIs from it would assert an identity the data does not support."@en ;
+    rdfs:domain c4dt:InterestRating ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#rater> .
+
+c4dt:resourceType a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "resource type"@en ;
+    skos:definition "Resource type property in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Resource ;
+    rdfs:range c4dt:ResourceTypeEnumeration ;
+    rdfs:subPropertyOf dct:type ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#resourceType> .
+
+c4dt:slug a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "slug"@en ;
+    skos:definition "The project's URL path segment in the showcase site. NOT globally unique — `meditron` is used by two different projects, in labs MLO and NLP — so it identifies a project only together with its lab."@en ;
+    rdfs:domain c4dt:Project ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:identifier ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#slug> .
+
+c4dt:tag a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "tag"@en ;
+    skos:definition "Tag property in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Project ;
+    rdfs:range c4dt:Tag ;
+    rdfs:subPropertyOf dct:subject ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#tag> .
+
+c4dt:technicalDescription a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "technical description"@en ;
+    skos:definition "A 2-3 sentence description for a domain expert. Present on all projects."@en ;
+    rdfs:domain c4dt:Project ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description ;
+    skos:exactMatch <https://w3id.org/rete/c4dt#technicalDescription> .
+
+c4dt:conceptId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "concept id"@en ;
+    skos:definition "Column 'concept_id' on ConceptEntry in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:ConceptEntry ;
+    rdfs:range xsd:string .
+
+c4dt:scheme a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "scheme"@en ;
+    skos:definition "Column 'scheme' on ConceptEntry in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:ConceptEntry ;
+    rdfs:range xsd:string .
+
+c4dt:notation a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "notation"@en ;
+    skos:definition "Column 'notation' on ConceptEntry in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:ConceptEntry ;
+    rdfs:range xsd:string .
+
+c4dt:label a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "label"@en ;
+    skos:definition "Column 'label' on ConceptEntry in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:range xsd:string .
+
+c4dt:count a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "count"@en ;
+    skos:definition "Column 'count' on ConceptEntry in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:ConceptEntry ;
+    rdfs:range xsd:integer .
+
+c4dt:labId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "lab id"@en ;
+    skos:definition "Column 'lab_id' on Lab in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:range xsd:string .
+
+c4dt:name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "name"@en ;
+    skos:definition "Column 'name' on Lab in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Lab ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name .
+
+c4dt:url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "url"@en ;
+    skos:definition "Column 'url' on Lab in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url .
+
+c4dt:description a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "description"@en ;
+    skos:definition "Column 'description' on Lab in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description, dct:description .
+
+c4dt:notes a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "notes"@en ;
+    skos:definition "Column 'notes' on Lab in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:range xsd:string .
+
+c4dt:logo a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "logo"@en ;
+    skos:definition "Column 'logo' on Lab in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:range xsd:string .
+
+c4dt:profNameParts a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "prof name parts"@en ;
+    skos:definition "Column 'prof_name_parts' on Lab in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Lab ;
+    rdfs:range xsd:string .
+
+c4dt:profName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "prof name"@en ;
+    skos:definition "Column 'prof_name' on Lab in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Lab ;
+    rdfs:range xsd:string .
+
+c4dt:profFamilyName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "prof family name"@en ;
+    skos:definition "Column 'prof_family_name' on Lab in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Lab ;
+    rdfs:range xsd:string .
+
+c4dt:profGivenName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "prof given name"@en ;
+    skos:definition "Column 'prof_given_name' on Lab in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Lab ;
+    rdfs:range xsd:string .
+
+c4dt:profEmail a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "prof email"@en ;
+    skos:definition "Column 'prof_email' on Lab in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Lab ;
+    rdfs:range xsd:string .
+
+c4dt:profPicture a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "prof picture"@en ;
+    skos:definition "Column 'prof_picture' on Lab in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Lab ;
+    rdfs:range xsd:string .
+
+c4dt:informationCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "information count"@en ;
+    skos:definition "Column 'information_count' on Lab in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Lab ;
+    rdfs:range xsd:integer .
+
+c4dt:noteId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "note id"@en ;
+    skos:definition "Column 'note_id' on Note in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Note ;
+    rdfs:range xsd:string .
+
+c4dt:resourceId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "resource id"@en ;
+    skos:definition "Column 'resource_id' on Note in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:range xsd:string .
+
+c4dt:projectId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "project id"@en ;
+    skos:definition "Column 'project_id' on Note in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:range xsd:string .
+
+c4dt:text a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "text"@en ;
+    skos:definition "Column 'text' on Note in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Note ;
+    rdfs:range xsd:string .
+
+c4dt:productId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "product id"@en ;
+    skos:definition "Column 'product_id' on Product in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Product ;
+    rdfs:range xsd:string .
+
+c4dt:type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "type"@en ;
+    skos:definition "Column 'type' on Product in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:range xsd:string .
+
+c4dt:title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "title"@en ;
+    skos:definition "Column 'title' on Product in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:title, schema:name .
+
+c4dt:codeUrl a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "code url"@en ;
+    skos:definition "Column 'code_url' on Product in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:range xsd:string .
+
+c4dt:laymanDesc a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "layman desc"@en ;
+    skos:definition "Column 'layman_desc' on Project in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Project ;
+    rdfs:range xsd:string .
+
+c4dt:techDesc a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "tech desc"@en ;
+    skos:definition "Column 'tech_desc' on Project in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Project ;
+    rdfs:range xsd:string .
+
+c4dt:types a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "types"@en ;
+    skos:definition "Column 'types' on Project in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Project ;
+    rdfs:range xsd:string .
+
+c4dt:categories a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "categories"@en ;
+    skos:definition "Column 'categories' on Project in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Project ;
+    rdfs:range xsd:string .
+
+c4dt:applications a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "applications"@en ;
+    skos:definition "Column 'applications' on Project in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Project ;
+    rdfs:range xsd:string .
+
+c4dt:tags a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "tags"@en ;
+    skos:definition "Column 'tags' on Project in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Project ;
+    rdfs:range xsd:string .
+
+c4dt:languages a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "languages"@en ;
+    skos:definition "Column 'languages' on Project in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Project ;
+    rdfs:range xsd:string .
+
+c4dt:licenseValue a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "license"@en ;
+    skos:definition "Column 'license' on Project in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Project ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:license .
+
+c4dt:licenseIri a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "license iri"@en ;
+    skos:definition "Column 'license_iri' on Project in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Project ;
+    rdfs:range xsd:string .
+
+c4dt:docUrl a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "doc url"@en ;
+    skos:definition "Column 'doc_url' on Project in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Project ;
+    rdfs:range xsd:string .
+
+c4dt:codeTypeRaw a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "code type raw"@en ;
+    skos:definition "Column 'code_type_raw' on Project in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Project ;
+    rdfs:range xsd:string .
+
+c4dt:codePlatformValue a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "code platform"@en ;
+    skos:definition "Column 'code_platform' on Project in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Project ;
+    rdfs:range xsd:string .
+
+c4dt:codeOwnershipValue a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "code ownership"@en ;
+    skos:definition "Column 'code_ownership' on Project in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Project ;
+    rdfs:range xsd:string .
+
+c4dt:githubHandle a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "github handle"@en ;
+    skos:definition "Column 'github_handle' on Project in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Project ;
+    rdfs:range xsd:string .
+
+c4dt:maturityLabel a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "maturity label"@en ;
+    skos:definition "Column 'maturity_label' on Project in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Project ;
+    rdfs:range xsd:string .
+
+c4dt:incubated a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "incubated"@en ;
+    skos:definition "Column 'incubated' on Project in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Project ;
+    rdfs:range xsd:boolean .
+
+c4dt:incubatorStatus a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "incubator status"@en ;
+    skos:definition "Column 'incubator_status' on Project in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Project ;
+    rdfs:range xsd:string .
+
+c4dt:incubatorWork a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "incubator work"@en ;
+    skos:definition "Column 'incubator_work' on Project in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Project ;
+    rdfs:range xsd:string .
+
+c4dt:resourceCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "resource count"@en ;
+    skos:definition "Column 'resource_count' on Project in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Project ;
+    rdfs:range xsd:integer .
+
+c4dt:productCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "product count"@en ;
+    skos:definition "Column 'product_count' on Project in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Project ;
+    rdfs:range xsd:integer .
+
+c4dt:ratingId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "rating id"@en ;
+    skos:definition "Column 'rating_id' on InterestRating in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:InterestRating ;
+    rdfs:range xsd:string .
+
+c4dt:score a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "score"@en ;
+    skos:definition "Column 'score' on InterestRating in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:InterestRating ;
+    rdfs:range xsd:integer .
+
+c4dt:ownerKind a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "owner kind"@en ;
+    skos:definition "Column 'owner_kind' on Resource in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Resource ;
+    rdfs:range xsd:string .
+
+c4dt:ownerId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "owner id"@en ;
+    skos:definition "Column 'owner_id' on Resource in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Resource ;
+    rdfs:range xsd:string .
+
+c4dt:typeRaw a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "type raw"@en ;
+    skos:definition "Column 'type_raw' on Resource in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:domain c4dt:Resource ;
+    rdfs:range xsd:string .
+
+c4dt:platformRecordId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "platform record identifier"@en ;
+    skos:definition "Platform-scoped identifier or canonical URI key of a record in EPFL Center for Digital Trust (C4DT) Showcase."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:identifier .

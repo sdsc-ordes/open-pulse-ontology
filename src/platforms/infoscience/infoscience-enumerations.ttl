@@ -1,0 +1,35 @@
+@prefix infs: <https://openpulse.science/ontology/platforms/infoscience#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — EPFL Infoscience Institutional Repository
+# ---------------------------------------------------------
+
+schema:Enumeration a rdfs:Class ; skos:prefLabel "Enumeration"@en ; skos:definition "A type that defines a set of discrete values."@en .
+
+# Enumeration Classes
+infs:EpflOrgUnitLevelEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "EPFL Organizational Unit Level Enumeration"@en ;
+    skos:definition "Hierarchical unit tiers in EPFL's Infoscience DSpace-CRIS directory."@en .
+
+# Enumeration Instances
+infs:SchoolUnitLevel a infs:EpflOrgUnitLevelEnumeration ;
+    skos:prefLabel "FACULTY"@en ;
+    skos:definition "EPFL School / Faculty (e.g. IC, SB, STI, SV, ENAC, CDM, CDH)."@en .
+
+infs:InstituteUnitLevel a infs:EpflOrgUnitLevelEnumeration ;
+    skos:prefLabel "SECTION"@en ;
+    skos:definition "EPFL Institute or academic section."@en .
+
+infs:LaboratoryUnitLevel a infs:EpflOrgUnitLevelEnumeration ;
+    skos:prefLabel "LABO"@en ;
+    skos:definition "EPFL Research laboratory or chair."@en .
+
+infs:CenterUnitLevel a infs:EpflOrgUnitLevelEnumeration ;
+    skos:prefLabel "CENTER"@en ;
+    skos:definition "Cross-disciplinary EPFL research center."@en .

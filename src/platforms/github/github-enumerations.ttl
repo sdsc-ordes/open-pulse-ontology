@@ -1,0 +1,48 @@
+@prefix gh: <https://openpulse.science/ontology/platforms/github#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — GitHub Source Index (Repositories, Users & Organizations)
+# ---------------------------------------------------------
+
+schema:Enumeration a rdfs:Class ; skos:prefLabel "Enumeration"@en ; skos:definition "A type that defines a set of discrete values."@en .
+
+# Enumeration Classes
+gh:GithubAccountTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "GitHub Account Type Enumeration"@en ;
+    skos:definition "Account classification returned by the GitHub REST and GraphQL APIs."@en .
+
+gh:GithubChunkTargetEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "GitHub Chunk Entity Type Enumeration"@en ;
+    skos:definition "Discriminator identifying which GitHub table an embedded text chunk belongs to."@en .
+
+# Enumeration Instances
+gh:UserAccountType a gh:GithubAccountTypeEnumeration ;
+    skos:prefLabel "User"@en ;
+    skos:definition "Personal GitHub user account."@en .
+
+gh:OrganizationAccountType a gh:GithubAccountTypeEnumeration ;
+    skos:prefLabel "Organization"@en ;
+    skos:definition "Shared GitHub organization account."@en .
+
+gh:BotAccountType a gh:GithubAccountTypeEnumeration ;
+    skos:prefLabel "Bot"@en ;
+    skos:definition "Automated GitHub App or bot account."@en .
+
+gh:ReposChunkEntity a gh:GithubChunkTargetEnumeration ;
+    skos:prefLabel "repos"@en ;
+    skos:definition "Chunk derived from a repository README or metadata."@en .
+
+gh:UsersChunkEntity a gh:GithubChunkTargetEnumeration ;
+    skos:prefLabel "users"@en ;
+    skos:definition "Chunk derived from a GitHub user profile."@en .
+
+gh:OrganizationsChunkEntity a gh:GithubChunkTargetEnumeration ;
+    skos:prefLabel "organizations"@en ;
+    skos:definition "Chunk derived from a GitHub organization profile."@en .

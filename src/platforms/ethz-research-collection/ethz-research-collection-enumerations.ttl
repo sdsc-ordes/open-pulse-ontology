@@ -1,0 +1,27 @@
+@prefix ethz: <https://openpulse.science/ontology/platforms/ethz-research-collection#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — ETH Zurich Research Collection
+# ---------------------------------------------------------
+
+schema:Enumeration a rdfs:Class ; skos:prefLabel "Enumeration"@en ; skos:definition "A type that defines a set of discrete values."@en .
+
+# Enumeration Classes
+ethz:LinkExtractionSourceEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Artifact Link Extraction Source Enumeration"@en ;
+    skos:definition "Provenance of external artifact URLs extracted from ETH Research Collection items."@en .
+
+# Enumeration Instances
+ethz:PhraseMatchSource a ethz:LinkExtractionSourceEnumeration ;
+    skos:prefLabel "phrase_match"@en ;
+    skos:definition "Matched via metadata or discovery phrase search."@en .
+
+ethz:BodyTextSource a ethz:LinkExtractionSourceEnumeration ;
+    skos:prefLabel "body_text"@en ;
+    skos:definition "Extracted from full-text PDF/text bundle."@en .

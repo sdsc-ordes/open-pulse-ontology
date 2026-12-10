@@ -31,7 +31,8 @@ jobs:
           sed -i "s|owl:versionInfo \"v\?$CURRENT\"|owl:versionInfo \"$CLEAN\"|" \
             src/ontology/ontology-definitions-canonical.ttl \
             src/ontology/ontology-definitions-raw.ttl \
-            src/ontology/ontology-definitions-provenance.ttl
+            src/ontology/ontology-definitions-provenance.ttl \
+            src/platforms/*/*-definitions.ttl
           echo "clean_version=$CLEAN" >> $GITHUB_OUTPUT
 
       - name: Install uv

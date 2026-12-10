@@ -1,0 +1,35 @@
+@prefix epflg: <https://openpulse.science/ontology/platforms/epfl-graph#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — EPFL GraphOntology & Academic Disciplines Index
+# ---------------------------------------------------------
+
+schema:Enumeration a rdfs:Class ; skos:prefLabel "Enumeration"@en ; skos:definition "A type that defines a set of discrete values."@en .
+
+# Enumeration Classes
+epflg:GraphNodeKindEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "EPFL Graph Node Kind Enumeration"@en ;
+    skos:definition "Node classes in the EPFL GraphOntology knowledge graph."@en .
+
+# Enumeration Instances
+epflg:ConceptNodeKind a epflg:GraphNodeKindEnumeration ;
+    skos:prefLabel "Concept"@en ;
+    skos:definition "Wikipedia-derived atomic concept node."@en .
+
+epflg:CategoryNodeKind a epflg:GraphNodeKindEnumeration ;
+    skos:prefLabel "Category"@en ;
+    skos:definition "Academic discipline or taxonomy category node."@en .
+
+epflg:ClusterNodeKind a epflg:GraphNodeKindEnumeration ;
+    skos:prefLabel "ConceptsCluster"@en ;
+    skos:definition "Cluster of semantically related concepts."@en .
+
+epflg:CuratedAreaNodeKind a epflg:GraphNodeKindEnumeration ;
+    skos:prefLabel "CuratedArea"@en ;
+    skos:definition "Human-curated thematic area."@en .

@@ -1,0 +1,76 @@
+@prefix zen: <https://openpulse.science/ontology/platforms/zenodo#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — Zenodo Research Data & Software Archive
+# ---------------------------------------------------------
+
+schema:Enumeration a rdfs:Class ; skos:prefLabel "Enumeration"@en ; skos:definition "A type that defines a set of discrete values."@en .
+
+# Enumeration Classes
+zen:ZenodoAccessRightEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Zenodo Access Right Enumeration"@en ;
+    skos:definition "Access-control states of Zenodo record deposits."@en .
+
+zen:ZenodoResourceTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Zenodo Resource Type Enumeration"@en ;
+    skos:definition "Top-level upload resource types on Zenodo."@en .
+
+# Enumeration Instances
+zen:ZenodoOpenAccess a zen:ZenodoAccessRightEnumeration ;
+    skos:prefLabel "open"@en ;
+    skos:definition "Files are publicly downloadable without restriction."@en .
+
+zen:ZenodoEmbargoedAccess a zen:ZenodoAccessRightEnumeration ;
+    skos:prefLabel "embargoed"@en ;
+    skos:definition "Files become open automatically once the embargo date passes."@en .
+
+zen:ZenodoRestrictedAccess a zen:ZenodoAccessRightEnumeration ;
+    skos:prefLabel "restricted"@en ;
+    skos:definition "Access to files requires approval from the record owner."@en .
+
+zen:ZenodoClosedAccess a zen:ZenodoAccessRightEnumeration ;
+    skos:prefLabel "closed"@en ;
+    skos:definition "Files are private and not publicly requestable."@en .
+
+zen:ZenodoPublicationType a zen:ZenodoResourceTypeEnumeration ;
+    skos:prefLabel "publication"@en ;
+    skos:definition "Textual scholarly publication (article, preprint, report, thesis, book)."@en .
+
+zen:ZenodoDatasetType a zen:ZenodoResourceTypeEnumeration ;
+    skos:prefLabel "dataset"@en ;
+    skos:definition "Research dataset deposit."@en .
+
+zen:ZenodoSoftwareType a zen:ZenodoResourceTypeEnumeration ;
+    skos:prefLabel "software"@en ;
+    skos:definition "Archived software release (including GitHub-Zenodo webhook releases)."@en .
+
+zen:ZenodoPosterType a zen:ZenodoResourceTypeEnumeration ;
+    skos:prefLabel "poster"@en ;
+    skos:definition "Conference poster."@en .
+
+zen:ZenodoPresentationType a zen:ZenodoResourceTypeEnumeration ;
+    skos:prefLabel "presentation"@en ;
+    skos:definition "Slide presentation."@en .
+
+zen:ZenodoImageType a zen:ZenodoResourceTypeEnumeration ;
+    skos:prefLabel "image"@en ;
+    skos:definition "Figure, plot, drawing, diagram, or photo."@en .
+
+zen:ZenodoVideoType a zen:ZenodoResourceTypeEnumeration ;
+    skos:prefLabel "video"@en ;
+    skos:definition "Video or audio recording."@en .
+
+zen:ZenodoLessonType a zen:ZenodoResourceTypeEnumeration ;
+    skos:prefLabel "lesson"@en ;
+    skos:definition "Educational lesson or course material."@en .
+
+zen:ZenodoWorkflowType a zen:ZenodoResourceTypeEnumeration ;
+    skos:prefLabel "workflow"@en ;
+    skos:definition "Computational workflow."@en .

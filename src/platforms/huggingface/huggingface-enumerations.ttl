@@ -1,0 +1,81 @@
+@prefix hf: <https://openpulse.science/ontology/platforms/huggingface#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — Hugging Face Hub (Models, Datasets, Spaces, Papers & Accounts)
+# ---------------------------------------------------------
+
+schema:Enumeration a rdfs:Class ; skos:prefLabel "Enumeration"@en ; skos:definition "A type that defines a set of discrete values."@en .
+
+# Enumeration Classes
+hf:SpaceSdkEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Hugging Face Space SDK Enumeration"@en ;
+    skos:definition "Application SDK frameworks supported by Hugging Face Spaces."@en .
+
+hf:SpaceRuntimeStageEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Hugging Face Space Runtime Stage Enumeration"@en ;
+    skos:definition "Operational lifecycle stages reported by the Hugging Face Spaces runtime."@en .
+
+hf:ModelDerivationKindEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Model Derivation Kind Enumeration"@en ;
+    skos:definition "Lineage edges connecting derived Hugging Face models to their base models."@en .
+
+# Enumeration Instances
+hf:GradioSpaceSdk a hf:SpaceSdkEnumeration ;
+    skos:prefLabel "gradio"@en ;
+    skos:definition "Interactive Python web UI built with Gradio."@en .
+
+hf:StreamlitSpaceSdk a hf:SpaceSdkEnumeration ;
+    skos:prefLabel "streamlit"@en ;
+    skos:definition "Data app built with Streamlit."@en .
+
+hf:DockerSpaceSdk a hf:SpaceSdkEnumeration ;
+    skos:prefLabel "docker"@en ;
+    skos:definition "Custom containerized Space running from a Dockerfile."@en .
+
+hf:StaticSpaceSdk a hf:SpaceSdkEnumeration ;
+    skos:prefLabel "static"@en ;
+    skos:definition "Static HTML/JS/CSS frontend Space."@en .
+
+hf:RunningRuntimeStage a hf:SpaceRuntimeStageEnumeration ;
+    skos:prefLabel "RUNNING"@en ;
+    skos:definition "Space container is live and serving traffic."@en .
+
+hf:SleepingRuntimeStage a hf:SpaceRuntimeStageEnumeration ;
+    skos:prefLabel "SLEEPING"@en ;
+    skos:definition "Space is scaled to zero due to inactivity."@en .
+
+hf:BuildingRuntimeStage a hf:SpaceRuntimeStageEnumeration ;
+    skos:prefLabel "BUILDING"@en ;
+    skos:definition "Space container image is currently building."@en .
+
+hf:PausedRuntimeStage a hf:SpaceRuntimeStageEnumeration ;
+    skos:prefLabel "PAUSED"@en ;
+    skos:definition "Space has been paused by its owner or administrator."@en .
+
+hf:RuntimeErrorStage a hf:SpaceRuntimeStageEnumeration ;
+    skos:prefLabel "RUNTIME_ERROR"@en ;
+    skos:definition "Space failed during startup or execution."@en .
+
+hf:FinetunedDerivation a hf:ModelDerivationKindEnumeration ;
+    skos:prefLabel "finetune"@en ;
+    skos:definition "Model weights fine-tuned from a base model."@en .
+
+hf:AdapterDerivation a hf:ModelDerivationKindEnumeration ;
+    skos:prefLabel "adapter"@en ;
+    skos:definition "LoRA/PEFT adapter trained on top of a base model."@en .
+
+hf:QuantizedDerivation a hf:ModelDerivationKindEnumeration ;
+    skos:prefLabel "quantized"@en ;
+    skos:definition "Quantized (GGUF/AWQ/GPTQ/bnb) representation of a base model."@en .
+
+hf:MergeDerivation a hf:ModelDerivationKindEnumeration ;
+    skos:prefLabel "merge"@en ;
+    skos:definition "Model produced by merging weights of multiple base models."@en .

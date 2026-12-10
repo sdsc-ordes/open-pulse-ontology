@@ -1,0 +1,3447 @@
+@prefix ror: <https://openpulse.science/ontology/platforms/ror#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — Research Organization Registry (ROR)
+# ---------------------------------------------------------
+
+ror:ArchiveShape
+    a sh:NodeShape ;
+    sh:targetClass ror:Archive ;
+    sh:closed false ;
+    rdfs:label "Archive Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Archive nodes in Research Organization Registry (ROR)."@en ;
+    sh:property [
+        sh:path ror:countryCode ;
+        sh:name "country code" ;
+        sh:description "Country code property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:countryName ;
+        sh:name "country name" ;
+        sh:description "Country name property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:established ;
+        sh:name "established" ;
+        sh:description "Established property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:gYear ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:fundref ;
+        sh:name "Crossref Funder ID" ;
+        sh:description "Preferred Crossref Funder ID. Join key to DataCite funding references." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:geonamesId ;
+        sh:name "GeoNames id" ;
+        sh:description "Geonames id property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:grid ;
+        sh:name "GRID id" ;
+        sh:description "Preferred GRID id. Join key to legacy GRID org ids (e.g. ORCID/EPFL affiliations)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:hasChild ;
+        sh:name "has child organization" ;
+        sh:description "Has child organization property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:hasParent ;
+        sh:name "has parent organization" ;
+        sh:description "Has parent organization property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:isni ;
+        sh:name "ISNI" ;
+        sh:description "Isni property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:lat ;
+        sh:name "latitude" ;
+        sh:description "Latitude property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:double ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:locatedIn ;
+        sh:name "located in" ;
+        sh:description "A GeoNames place where the organization is located." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ror:locationName ;
+        sh:name "location name" ;
+        sh:description "Location name property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:long ;
+        sh:name "longitude" ;
+        sh:description "Longitude property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:double
+    ] ;
+    sh:property [
+        sh:path ror:name ;
+        sh:name "name" ;
+        sh:description "Name property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:predecessor ;
+        sh:name "predecessor" ;
+        sh:description "Predecessor property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:relatedOrganization ;
+        sh:name "related organization" ;
+        sh:description "Related organization property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:rorId ;
+        sh:name "ROR id" ;
+        sh:description "Bare ROR id (e.g. 04ttjf776). The organization authority key used across ORCID / DataCite / EPFL." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:status ;
+        sh:name "status" ;
+        sh:description "Status property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:successor ;
+        sh:name "successor" ;
+        sh:description "Successor property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:website ;
+        sh:name "website" ;
+        sh:description "Website property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:anyURI ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:wikidata ;
+        sh:name "Wikidata QID" ;
+        sh:description "Preferred Wikidata QID. Join key to Wikidata." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:wikipedia ;
+        sh:name "Wikipedia URL" ;
+        sh:description "Wikipedia url property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:anyURI ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:id ;
+        sh:name "id" ;
+        sh:description "ROR ID as a URL (https://ror.org/…). The organization's IRI." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:primaryType ;
+        sh:name "primary type" ;
+        sh:description "First ROR type: education, funder, healthcare, company, archive, nonprofit, government, facility, other." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:lng ;
+        sh:name "lng" ;
+        sh:description "Longitude of the primary location." ;
+        sh:datatype xsd:double ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:nRelationships ;
+        sh:name "n relationships" ;
+        sh:description "Number of related organizations." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:nNames ;
+        sh:name "n names" ;
+        sh:description "Number of name variants." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:createdDate ;
+        sh:name "created date" ;
+        sh:description "Registry creation date." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:lastModifiedDate ;
+        sh:name "last modified date" ;
+        sh:description "Registry last-modified date." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:typesJson ;
+        sh:name "types json" ;
+        sh:description "JSON array of all ROR types." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:namesJson ;
+        sh:name "names json" ;
+        sh:description "JSON array of names ({value, types, lang})." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:locationsJson ;
+        sh:name "locations json" ;
+        sh:description "JSON array of locations (geonames_id + details)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:linksJson ;
+        sh:name "links json" ;
+        sh:description "JSON array of links (website, wikipedia)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:externalIdsJson ;
+        sh:name "external ids json" ;
+        sh:description "JSON array of external ids ({type, all, preferred}: fundref/grid/isni/wikidata)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:relationshipsJson ;
+        sh:name "relationships json" ;
+        sh:description "JSON array of relationships ({type: parent/child/related/predecessor/successor, id, label})." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:domainsJson ;
+        sh:name "domains json" ;
+        sh:description "JSON array of associated domains." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:rorIdShort ;
+        sh:name "ror id short" ;
+        sh:description "Attribute mapped from DuckDB column 'records.ror_id_short' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:searchBlob ;
+        sh:name "search blob" ;
+        sh:description "Attribute mapped from DuckDB column 'records.search_blob' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:city ;
+        sh:name "city" ;
+        sh:description "Attribute mapped from DuckDB column 'records.city' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:region ;
+        sh:name "region" ;
+        sh:description "Attribute mapped from DuckDB column 'records.region' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:aliasesJson ;
+        sh:name "aliases json" ;
+        sh:description "Attribute mapped from DuckDB column 'records.aliases_json' (JSON) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:acronymsJson ;
+        sh:name "acronyms json" ;
+        sh:description "Attribute mapped from DuckDB column 'records.acronyms_json' (JSON) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:record ;
+        sh:name "record" ;
+        sh:description "Attribute mapped from DuckDB column 'records.record' (JSON) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:rorReleaseVersion ;
+        sh:name "ror release version" ;
+        sh:description "Attribute mapped from DuckDB column 'records.ror_release_version' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:ingestedAt ;
+        sh:name "ingested at" ;
+        sh:description "Attribute mapped from DuckDB column 'records.ingested_at' (TIMESTAMP) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:rorStatusKind ;
+        sh:name "ROR status kind" ;
+        sh:description "Enumerated operational status of the ROR organization." ;
+        sh:class ror:RorStatusEnumeration
+    ] ;
+    sh:property [
+        sh:path ror:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+ror:CompanyShape
+    a sh:NodeShape ;
+    sh:targetClass ror:Company ;
+    sh:closed false ;
+    rdfs:label "Company Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Company nodes in Research Organization Registry (ROR)."@en ;
+    sh:property [
+        sh:path ror:countryCode ;
+        sh:name "country code" ;
+        sh:description "Country code property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:countryName ;
+        sh:name "country name" ;
+        sh:description "Country name property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:established ;
+        sh:name "established" ;
+        sh:description "Established property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:gYear ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:fundref ;
+        sh:name "Crossref Funder ID" ;
+        sh:description "Preferred Crossref Funder ID. Join key to DataCite funding references." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:geonamesId ;
+        sh:name "GeoNames id" ;
+        sh:description "Geonames id property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:grid ;
+        sh:name "GRID id" ;
+        sh:description "Preferred GRID id. Join key to legacy GRID org ids (e.g. ORCID/EPFL affiliations)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:hasChild ;
+        sh:name "has child organization" ;
+        sh:description "Has child organization property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:hasParent ;
+        sh:name "has parent organization" ;
+        sh:description "Has parent organization property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:isni ;
+        sh:name "ISNI" ;
+        sh:description "Isni property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:lat ;
+        sh:name "latitude" ;
+        sh:description "Latitude property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:double ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:locatedIn ;
+        sh:name "located in" ;
+        sh:description "A GeoNames place where the organization is located." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ror:locationName ;
+        sh:name "location name" ;
+        sh:description "Location name property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:long ;
+        sh:name "longitude" ;
+        sh:description "Longitude property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:double
+    ] ;
+    sh:property [
+        sh:path ror:name ;
+        sh:name "name" ;
+        sh:description "Name property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:predecessor ;
+        sh:name "predecessor" ;
+        sh:description "Predecessor property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:relatedOrganization ;
+        sh:name "related organization" ;
+        sh:description "Related organization property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:rorId ;
+        sh:name "ROR id" ;
+        sh:description "Bare ROR id (e.g. 04ttjf776). The organization authority key used across ORCID / DataCite / EPFL." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:status ;
+        sh:name "status" ;
+        sh:description "Status property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:successor ;
+        sh:name "successor" ;
+        sh:description "Successor property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:website ;
+        sh:name "website" ;
+        sh:description "Website property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:anyURI ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:wikidata ;
+        sh:name "Wikidata QID" ;
+        sh:description "Preferred Wikidata QID. Join key to Wikidata." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:wikipedia ;
+        sh:name "Wikipedia URL" ;
+        sh:description "Wikipedia url property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:anyURI ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:id ;
+        sh:name "id" ;
+        sh:description "ROR ID as a URL (https://ror.org/…). The organization's IRI." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:primaryType ;
+        sh:name "primary type" ;
+        sh:description "First ROR type: education, funder, healthcare, company, archive, nonprofit, government, facility, other." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:lng ;
+        sh:name "lng" ;
+        sh:description "Longitude of the primary location." ;
+        sh:datatype xsd:double ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:nRelationships ;
+        sh:name "n relationships" ;
+        sh:description "Number of related organizations." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:nNames ;
+        sh:name "n names" ;
+        sh:description "Number of name variants." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:createdDate ;
+        sh:name "created date" ;
+        sh:description "Registry creation date." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:lastModifiedDate ;
+        sh:name "last modified date" ;
+        sh:description "Registry last-modified date." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:typesJson ;
+        sh:name "types json" ;
+        sh:description "JSON array of all ROR types." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:namesJson ;
+        sh:name "names json" ;
+        sh:description "JSON array of names ({value, types, lang})." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:locationsJson ;
+        sh:name "locations json" ;
+        sh:description "JSON array of locations (geonames_id + details)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:linksJson ;
+        sh:name "links json" ;
+        sh:description "JSON array of links (website, wikipedia)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:externalIdsJson ;
+        sh:name "external ids json" ;
+        sh:description "JSON array of external ids ({type, all, preferred}: fundref/grid/isni/wikidata)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:relationshipsJson ;
+        sh:name "relationships json" ;
+        sh:description "JSON array of relationships ({type: parent/child/related/predecessor/successor, id, label})." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:domainsJson ;
+        sh:name "domains json" ;
+        sh:description "JSON array of associated domains." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:rorIdShort ;
+        sh:name "ror id short" ;
+        sh:description "Attribute mapped from DuckDB column 'records.ror_id_short' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:searchBlob ;
+        sh:name "search blob" ;
+        sh:description "Attribute mapped from DuckDB column 'records.search_blob' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:city ;
+        sh:name "city" ;
+        sh:description "Attribute mapped from DuckDB column 'records.city' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:region ;
+        sh:name "region" ;
+        sh:description "Attribute mapped from DuckDB column 'records.region' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:aliasesJson ;
+        sh:name "aliases json" ;
+        sh:description "Attribute mapped from DuckDB column 'records.aliases_json' (JSON) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:acronymsJson ;
+        sh:name "acronyms json" ;
+        sh:description "Attribute mapped from DuckDB column 'records.acronyms_json' (JSON) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:record ;
+        sh:name "record" ;
+        sh:description "Attribute mapped from DuckDB column 'records.record' (JSON) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:rorReleaseVersion ;
+        sh:name "ror release version" ;
+        sh:description "Attribute mapped from DuckDB column 'records.ror_release_version' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:ingestedAt ;
+        sh:name "ingested at" ;
+        sh:description "Attribute mapped from DuckDB column 'records.ingested_at' (TIMESTAMP) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:rorStatusKind ;
+        sh:name "ROR status kind" ;
+        sh:description "Enumerated operational status of the ROR organization." ;
+        sh:class ror:RorStatusEnumeration
+    ] ;
+    sh:property [
+        sh:path ror:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+ror:EducationShape
+    a sh:NodeShape ;
+    sh:targetClass ror:Education ;
+    sh:closed false ;
+    rdfs:label "Education Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Education nodes in Research Organization Registry (ROR)."@en ;
+    sh:property [
+        sh:path ror:countryCode ;
+        sh:name "country code" ;
+        sh:description "Country code property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:countryName ;
+        sh:name "country name" ;
+        sh:description "Country name property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:established ;
+        sh:name "established" ;
+        sh:description "Established property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:gYear ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:fundref ;
+        sh:name "Crossref Funder ID" ;
+        sh:description "Preferred Crossref Funder ID. Join key to DataCite funding references." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:geonamesId ;
+        sh:name "GeoNames id" ;
+        sh:description "Geonames id property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:grid ;
+        sh:name "GRID id" ;
+        sh:description "Preferred GRID id. Join key to legacy GRID org ids (e.g. ORCID/EPFL affiliations)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:hasChild ;
+        sh:name "has child organization" ;
+        sh:description "Has child organization property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:hasParent ;
+        sh:name "has parent organization" ;
+        sh:description "Has parent organization property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:isni ;
+        sh:name "ISNI" ;
+        sh:description "Isni property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:lat ;
+        sh:name "latitude" ;
+        sh:description "Latitude property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:double ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:locatedIn ;
+        sh:name "located in" ;
+        sh:description "A GeoNames place where the organization is located." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ror:locationName ;
+        sh:name "location name" ;
+        sh:description "Location name property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:long ;
+        sh:name "longitude" ;
+        sh:description "Longitude property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:double
+    ] ;
+    sh:property [
+        sh:path ror:name ;
+        sh:name "name" ;
+        sh:description "Name property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:predecessor ;
+        sh:name "predecessor" ;
+        sh:description "Predecessor property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:relatedOrganization ;
+        sh:name "related organization" ;
+        sh:description "Related organization property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:rorId ;
+        sh:name "ROR id" ;
+        sh:description "Bare ROR id (e.g. 04ttjf776). The organization authority key used across ORCID / DataCite / EPFL." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:status ;
+        sh:name "status" ;
+        sh:description "Status property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:successor ;
+        sh:name "successor" ;
+        sh:description "Successor property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:website ;
+        sh:name "website" ;
+        sh:description "Website property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:anyURI ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:wikidata ;
+        sh:name "Wikidata QID" ;
+        sh:description "Preferred Wikidata QID. Join key to Wikidata." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:wikipedia ;
+        sh:name "Wikipedia URL" ;
+        sh:description "Wikipedia url property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:anyURI ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:id ;
+        sh:name "id" ;
+        sh:description "ROR ID as a URL (https://ror.org/…). The organization's IRI." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:primaryType ;
+        sh:name "primary type" ;
+        sh:description "First ROR type: education, funder, healthcare, company, archive, nonprofit, government, facility, other." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:lng ;
+        sh:name "lng" ;
+        sh:description "Longitude of the primary location." ;
+        sh:datatype xsd:double ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:nRelationships ;
+        sh:name "n relationships" ;
+        sh:description "Number of related organizations." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:nNames ;
+        sh:name "n names" ;
+        sh:description "Number of name variants." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:createdDate ;
+        sh:name "created date" ;
+        sh:description "Registry creation date." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:lastModifiedDate ;
+        sh:name "last modified date" ;
+        sh:description "Registry last-modified date." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:typesJson ;
+        sh:name "types json" ;
+        sh:description "JSON array of all ROR types." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:namesJson ;
+        sh:name "names json" ;
+        sh:description "JSON array of names ({value, types, lang})." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:locationsJson ;
+        sh:name "locations json" ;
+        sh:description "JSON array of locations (geonames_id + details)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:linksJson ;
+        sh:name "links json" ;
+        sh:description "JSON array of links (website, wikipedia)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:externalIdsJson ;
+        sh:name "external ids json" ;
+        sh:description "JSON array of external ids ({type, all, preferred}: fundref/grid/isni/wikidata)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:relationshipsJson ;
+        sh:name "relationships json" ;
+        sh:description "JSON array of relationships ({type: parent/child/related/predecessor/successor, id, label})." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:domainsJson ;
+        sh:name "domains json" ;
+        sh:description "JSON array of associated domains." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:rorIdShort ;
+        sh:name "ror id short" ;
+        sh:description "Attribute mapped from DuckDB column 'records.ror_id_short' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:searchBlob ;
+        sh:name "search blob" ;
+        sh:description "Attribute mapped from DuckDB column 'records.search_blob' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:city ;
+        sh:name "city" ;
+        sh:description "Attribute mapped from DuckDB column 'records.city' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:region ;
+        sh:name "region" ;
+        sh:description "Attribute mapped from DuckDB column 'records.region' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:aliasesJson ;
+        sh:name "aliases json" ;
+        sh:description "Attribute mapped from DuckDB column 'records.aliases_json' (JSON) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:acronymsJson ;
+        sh:name "acronyms json" ;
+        sh:description "Attribute mapped from DuckDB column 'records.acronyms_json' (JSON) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:record ;
+        sh:name "record" ;
+        sh:description "Attribute mapped from DuckDB column 'records.record' (JSON) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:rorReleaseVersion ;
+        sh:name "ror release version" ;
+        sh:description "Attribute mapped from DuckDB column 'records.ror_release_version' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:ingestedAt ;
+        sh:name "ingested at" ;
+        sh:description "Attribute mapped from DuckDB column 'records.ingested_at' (TIMESTAMP) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:rorStatusKind ;
+        sh:name "ROR status kind" ;
+        sh:description "Enumerated operational status of the ROR organization." ;
+        sh:class ror:RorStatusEnumeration
+    ] ;
+    sh:property [
+        sh:path ror:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+ror:FacilityShape
+    a sh:NodeShape ;
+    sh:targetClass ror:Facility ;
+    sh:closed false ;
+    rdfs:label "Facility Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Facility nodes in Research Organization Registry (ROR)."@en ;
+    sh:property [
+        sh:path ror:countryCode ;
+        sh:name "country code" ;
+        sh:description "Country code property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:countryName ;
+        sh:name "country name" ;
+        sh:description "Country name property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:established ;
+        sh:name "established" ;
+        sh:description "Established property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:gYear ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:fundref ;
+        sh:name "Crossref Funder ID" ;
+        sh:description "Preferred Crossref Funder ID. Join key to DataCite funding references." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:geonamesId ;
+        sh:name "GeoNames id" ;
+        sh:description "Geonames id property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:grid ;
+        sh:name "GRID id" ;
+        sh:description "Preferred GRID id. Join key to legacy GRID org ids (e.g. ORCID/EPFL affiliations)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:hasChild ;
+        sh:name "has child organization" ;
+        sh:description "Has child organization property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:hasParent ;
+        sh:name "has parent organization" ;
+        sh:description "Has parent organization property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:isni ;
+        sh:name "ISNI" ;
+        sh:description "Isni property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:lat ;
+        sh:name "latitude" ;
+        sh:description "Latitude property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:double ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:locatedIn ;
+        sh:name "located in" ;
+        sh:description "A GeoNames place where the organization is located." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ror:locationName ;
+        sh:name "location name" ;
+        sh:description "Location name property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:long ;
+        sh:name "longitude" ;
+        sh:description "Longitude property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:double
+    ] ;
+    sh:property [
+        sh:path ror:name ;
+        sh:name "name" ;
+        sh:description "Name property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:predecessor ;
+        sh:name "predecessor" ;
+        sh:description "Predecessor property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:relatedOrganization ;
+        sh:name "related organization" ;
+        sh:description "Related organization property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:rorId ;
+        sh:name "ROR id" ;
+        sh:description "Bare ROR id (e.g. 04ttjf776). The organization authority key used across ORCID / DataCite / EPFL." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:status ;
+        sh:name "status" ;
+        sh:description "Status property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:successor ;
+        sh:name "successor" ;
+        sh:description "Successor property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:website ;
+        sh:name "website" ;
+        sh:description "Website property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:anyURI ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:wikidata ;
+        sh:name "Wikidata QID" ;
+        sh:description "Preferred Wikidata QID. Join key to Wikidata." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:wikipedia ;
+        sh:name "Wikipedia URL" ;
+        sh:description "Wikipedia url property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:anyURI ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:id ;
+        sh:name "id" ;
+        sh:description "ROR ID as a URL (https://ror.org/…). The organization's IRI." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:primaryType ;
+        sh:name "primary type" ;
+        sh:description "First ROR type: education, funder, healthcare, company, archive, nonprofit, government, facility, other." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:lng ;
+        sh:name "lng" ;
+        sh:description "Longitude of the primary location." ;
+        sh:datatype xsd:double ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:nRelationships ;
+        sh:name "n relationships" ;
+        sh:description "Number of related organizations." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:nNames ;
+        sh:name "n names" ;
+        sh:description "Number of name variants." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:createdDate ;
+        sh:name "created date" ;
+        sh:description "Registry creation date." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:lastModifiedDate ;
+        sh:name "last modified date" ;
+        sh:description "Registry last-modified date." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:typesJson ;
+        sh:name "types json" ;
+        sh:description "JSON array of all ROR types." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:namesJson ;
+        sh:name "names json" ;
+        sh:description "JSON array of names ({value, types, lang})." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:locationsJson ;
+        sh:name "locations json" ;
+        sh:description "JSON array of locations (geonames_id + details)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:linksJson ;
+        sh:name "links json" ;
+        sh:description "JSON array of links (website, wikipedia)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:externalIdsJson ;
+        sh:name "external ids json" ;
+        sh:description "JSON array of external ids ({type, all, preferred}: fundref/grid/isni/wikidata)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:relationshipsJson ;
+        sh:name "relationships json" ;
+        sh:description "JSON array of relationships ({type: parent/child/related/predecessor/successor, id, label})." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:domainsJson ;
+        sh:name "domains json" ;
+        sh:description "JSON array of associated domains." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:rorIdShort ;
+        sh:name "ror id short" ;
+        sh:description "Attribute mapped from DuckDB column 'records.ror_id_short' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:searchBlob ;
+        sh:name "search blob" ;
+        sh:description "Attribute mapped from DuckDB column 'records.search_blob' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:city ;
+        sh:name "city" ;
+        sh:description "Attribute mapped from DuckDB column 'records.city' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:region ;
+        sh:name "region" ;
+        sh:description "Attribute mapped from DuckDB column 'records.region' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:aliasesJson ;
+        sh:name "aliases json" ;
+        sh:description "Attribute mapped from DuckDB column 'records.aliases_json' (JSON) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:acronymsJson ;
+        sh:name "acronyms json" ;
+        sh:description "Attribute mapped from DuckDB column 'records.acronyms_json' (JSON) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:record ;
+        sh:name "record" ;
+        sh:description "Attribute mapped from DuckDB column 'records.record' (JSON) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:rorReleaseVersion ;
+        sh:name "ror release version" ;
+        sh:description "Attribute mapped from DuckDB column 'records.ror_release_version' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:ingestedAt ;
+        sh:name "ingested at" ;
+        sh:description "Attribute mapped from DuckDB column 'records.ingested_at' (TIMESTAMP) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:rorStatusKind ;
+        sh:name "ROR status kind" ;
+        sh:description "Enumerated operational status of the ROR organization." ;
+        sh:class ror:RorStatusEnumeration
+    ] ;
+    sh:property [
+        sh:path ror:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+ror:FunderShape
+    a sh:NodeShape ;
+    sh:targetClass ror:Funder ;
+    sh:closed false ;
+    rdfs:label "Funder Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Funder nodes in Research Organization Registry (ROR)."@en ;
+    sh:property [
+        sh:path ror:countryCode ;
+        sh:name "country code" ;
+        sh:description "Country code property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:countryName ;
+        sh:name "country name" ;
+        sh:description "Country name property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:established ;
+        sh:name "established" ;
+        sh:description "Established property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:gYear ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:fundref ;
+        sh:name "Crossref Funder ID" ;
+        sh:description "Preferred Crossref Funder ID. Join key to DataCite funding references." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:geonamesId ;
+        sh:name "GeoNames id" ;
+        sh:description "Geonames id property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:grid ;
+        sh:name "GRID id" ;
+        sh:description "Preferred GRID id. Join key to legacy GRID org ids (e.g. ORCID/EPFL affiliations)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:hasChild ;
+        sh:name "has child organization" ;
+        sh:description "Has child organization property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:hasParent ;
+        sh:name "has parent organization" ;
+        sh:description "Has parent organization property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:isni ;
+        sh:name "ISNI" ;
+        sh:description "Isni property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:lat ;
+        sh:name "latitude" ;
+        sh:description "Latitude property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:double ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:locatedIn ;
+        sh:name "located in" ;
+        sh:description "A GeoNames place where the organization is located." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ror:locationName ;
+        sh:name "location name" ;
+        sh:description "Location name property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:long ;
+        sh:name "longitude" ;
+        sh:description "Longitude property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:double
+    ] ;
+    sh:property [
+        sh:path ror:name ;
+        sh:name "name" ;
+        sh:description "Name property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:predecessor ;
+        sh:name "predecessor" ;
+        sh:description "Predecessor property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:relatedOrganization ;
+        sh:name "related organization" ;
+        sh:description "Related organization property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:rorId ;
+        sh:name "ROR id" ;
+        sh:description "Bare ROR id (e.g. 04ttjf776). The organization authority key used across ORCID / DataCite / EPFL." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:status ;
+        sh:name "status" ;
+        sh:description "Status property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:successor ;
+        sh:name "successor" ;
+        sh:description "Successor property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:website ;
+        sh:name "website" ;
+        sh:description "Website property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:anyURI ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:wikidata ;
+        sh:name "Wikidata QID" ;
+        sh:description "Preferred Wikidata QID. Join key to Wikidata." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:wikipedia ;
+        sh:name "Wikipedia URL" ;
+        sh:description "Wikipedia url property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:anyURI ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:id ;
+        sh:name "id" ;
+        sh:description "ROR ID as a URL (https://ror.org/…). The organization's IRI." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:primaryType ;
+        sh:name "primary type" ;
+        sh:description "First ROR type: education, funder, healthcare, company, archive, nonprofit, government, facility, other." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:lng ;
+        sh:name "lng" ;
+        sh:description "Longitude of the primary location." ;
+        sh:datatype xsd:double ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:nRelationships ;
+        sh:name "n relationships" ;
+        sh:description "Number of related organizations." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:nNames ;
+        sh:name "n names" ;
+        sh:description "Number of name variants." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:createdDate ;
+        sh:name "created date" ;
+        sh:description "Registry creation date." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:lastModifiedDate ;
+        sh:name "last modified date" ;
+        sh:description "Registry last-modified date." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:typesJson ;
+        sh:name "types json" ;
+        sh:description "JSON array of all ROR types." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:namesJson ;
+        sh:name "names json" ;
+        sh:description "JSON array of names ({value, types, lang})." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:locationsJson ;
+        sh:name "locations json" ;
+        sh:description "JSON array of locations (geonames_id + details)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:linksJson ;
+        sh:name "links json" ;
+        sh:description "JSON array of links (website, wikipedia)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:externalIdsJson ;
+        sh:name "external ids json" ;
+        sh:description "JSON array of external ids ({type, all, preferred}: fundref/grid/isni/wikidata)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:relationshipsJson ;
+        sh:name "relationships json" ;
+        sh:description "JSON array of relationships ({type: parent/child/related/predecessor/successor, id, label})." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:domainsJson ;
+        sh:name "domains json" ;
+        sh:description "JSON array of associated domains." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:rorIdShort ;
+        sh:name "ror id short" ;
+        sh:description "Attribute mapped from DuckDB column 'records.ror_id_short' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:searchBlob ;
+        sh:name "search blob" ;
+        sh:description "Attribute mapped from DuckDB column 'records.search_blob' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:city ;
+        sh:name "city" ;
+        sh:description "Attribute mapped from DuckDB column 'records.city' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:region ;
+        sh:name "region" ;
+        sh:description "Attribute mapped from DuckDB column 'records.region' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:aliasesJson ;
+        sh:name "aliases json" ;
+        sh:description "Attribute mapped from DuckDB column 'records.aliases_json' (JSON) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:acronymsJson ;
+        sh:name "acronyms json" ;
+        sh:description "Attribute mapped from DuckDB column 'records.acronyms_json' (JSON) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:record ;
+        sh:name "record" ;
+        sh:description "Attribute mapped from DuckDB column 'records.record' (JSON) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:rorReleaseVersion ;
+        sh:name "ror release version" ;
+        sh:description "Attribute mapped from DuckDB column 'records.ror_release_version' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:ingestedAt ;
+        sh:name "ingested at" ;
+        sh:description "Attribute mapped from DuckDB column 'records.ingested_at' (TIMESTAMP) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:rorStatusKind ;
+        sh:name "ROR status kind" ;
+        sh:description "Enumerated operational status of the ROR organization." ;
+        sh:class ror:RorStatusEnumeration
+    ] ;
+    sh:property [
+        sh:path ror:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+ror:GovernmentShape
+    a sh:NodeShape ;
+    sh:targetClass ror:Government ;
+    sh:closed false ;
+    rdfs:label "Government Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Government nodes in Research Organization Registry (ROR)."@en ;
+    sh:property [
+        sh:path ror:countryCode ;
+        sh:name "country code" ;
+        sh:description "Country code property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:countryName ;
+        sh:name "country name" ;
+        sh:description "Country name property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:established ;
+        sh:name "established" ;
+        sh:description "Established property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:gYear ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:fundref ;
+        sh:name "Crossref Funder ID" ;
+        sh:description "Preferred Crossref Funder ID. Join key to DataCite funding references." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:geonamesId ;
+        sh:name "GeoNames id" ;
+        sh:description "Geonames id property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:grid ;
+        sh:name "GRID id" ;
+        sh:description "Preferred GRID id. Join key to legacy GRID org ids (e.g. ORCID/EPFL affiliations)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:hasChild ;
+        sh:name "has child organization" ;
+        sh:description "Has child organization property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:hasParent ;
+        sh:name "has parent organization" ;
+        sh:description "Has parent organization property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:isni ;
+        sh:name "ISNI" ;
+        sh:description "Isni property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:lat ;
+        sh:name "latitude" ;
+        sh:description "Latitude property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:double ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:locatedIn ;
+        sh:name "located in" ;
+        sh:description "A GeoNames place where the organization is located." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ror:locationName ;
+        sh:name "location name" ;
+        sh:description "Location name property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:long ;
+        sh:name "longitude" ;
+        sh:description "Longitude property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:double
+    ] ;
+    sh:property [
+        sh:path ror:name ;
+        sh:name "name" ;
+        sh:description "Name property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:predecessor ;
+        sh:name "predecessor" ;
+        sh:description "Predecessor property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:relatedOrganization ;
+        sh:name "related organization" ;
+        sh:description "Related organization property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:rorId ;
+        sh:name "ROR id" ;
+        sh:description "Bare ROR id (e.g. 04ttjf776). The organization authority key used across ORCID / DataCite / EPFL." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:status ;
+        sh:name "status" ;
+        sh:description "Status property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:successor ;
+        sh:name "successor" ;
+        sh:description "Successor property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:website ;
+        sh:name "website" ;
+        sh:description "Website property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:anyURI ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:wikidata ;
+        sh:name "Wikidata QID" ;
+        sh:description "Preferred Wikidata QID. Join key to Wikidata." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:wikipedia ;
+        sh:name "Wikipedia URL" ;
+        sh:description "Wikipedia url property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:anyURI ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:id ;
+        sh:name "id" ;
+        sh:description "ROR ID as a URL (https://ror.org/…). The organization's IRI." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:primaryType ;
+        sh:name "primary type" ;
+        sh:description "First ROR type: education, funder, healthcare, company, archive, nonprofit, government, facility, other." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:lng ;
+        sh:name "lng" ;
+        sh:description "Longitude of the primary location." ;
+        sh:datatype xsd:double ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:nRelationships ;
+        sh:name "n relationships" ;
+        sh:description "Number of related organizations." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:nNames ;
+        sh:name "n names" ;
+        sh:description "Number of name variants." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:createdDate ;
+        sh:name "created date" ;
+        sh:description "Registry creation date." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:lastModifiedDate ;
+        sh:name "last modified date" ;
+        sh:description "Registry last-modified date." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:typesJson ;
+        sh:name "types json" ;
+        sh:description "JSON array of all ROR types." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:namesJson ;
+        sh:name "names json" ;
+        sh:description "JSON array of names ({value, types, lang})." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:locationsJson ;
+        sh:name "locations json" ;
+        sh:description "JSON array of locations (geonames_id + details)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:linksJson ;
+        sh:name "links json" ;
+        sh:description "JSON array of links (website, wikipedia)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:externalIdsJson ;
+        sh:name "external ids json" ;
+        sh:description "JSON array of external ids ({type, all, preferred}: fundref/grid/isni/wikidata)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:relationshipsJson ;
+        sh:name "relationships json" ;
+        sh:description "JSON array of relationships ({type: parent/child/related/predecessor/successor, id, label})." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:domainsJson ;
+        sh:name "domains json" ;
+        sh:description "JSON array of associated domains." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:rorIdShort ;
+        sh:name "ror id short" ;
+        sh:description "Attribute mapped from DuckDB column 'records.ror_id_short' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:searchBlob ;
+        sh:name "search blob" ;
+        sh:description "Attribute mapped from DuckDB column 'records.search_blob' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:city ;
+        sh:name "city" ;
+        sh:description "Attribute mapped from DuckDB column 'records.city' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:region ;
+        sh:name "region" ;
+        sh:description "Attribute mapped from DuckDB column 'records.region' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:aliasesJson ;
+        sh:name "aliases json" ;
+        sh:description "Attribute mapped from DuckDB column 'records.aliases_json' (JSON) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:acronymsJson ;
+        sh:name "acronyms json" ;
+        sh:description "Attribute mapped from DuckDB column 'records.acronyms_json' (JSON) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:record ;
+        sh:name "record" ;
+        sh:description "Attribute mapped from DuckDB column 'records.record' (JSON) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:rorReleaseVersion ;
+        sh:name "ror release version" ;
+        sh:description "Attribute mapped from DuckDB column 'records.ror_release_version' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:ingestedAt ;
+        sh:name "ingested at" ;
+        sh:description "Attribute mapped from DuckDB column 'records.ingested_at' (TIMESTAMP) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:rorStatusKind ;
+        sh:name "ROR status kind" ;
+        sh:description "Enumerated operational status of the ROR organization." ;
+        sh:class ror:RorStatusEnumeration
+    ] ;
+    sh:property [
+        sh:path ror:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+ror:HealthcareShape
+    a sh:NodeShape ;
+    sh:targetClass ror:Healthcare ;
+    sh:closed false ;
+    rdfs:label "Healthcare Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Healthcare nodes in Research Organization Registry (ROR)."@en ;
+    sh:property [
+        sh:path ror:countryCode ;
+        sh:name "country code" ;
+        sh:description "Country code property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:countryName ;
+        sh:name "country name" ;
+        sh:description "Country name property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:established ;
+        sh:name "established" ;
+        sh:description "Established property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:gYear ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:fundref ;
+        sh:name "Crossref Funder ID" ;
+        sh:description "Preferred Crossref Funder ID. Join key to DataCite funding references." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:geonamesId ;
+        sh:name "GeoNames id" ;
+        sh:description "Geonames id property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:grid ;
+        sh:name "GRID id" ;
+        sh:description "Preferred GRID id. Join key to legacy GRID org ids (e.g. ORCID/EPFL affiliations)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:hasChild ;
+        sh:name "has child organization" ;
+        sh:description "Has child organization property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:hasParent ;
+        sh:name "has parent organization" ;
+        sh:description "Has parent organization property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:isni ;
+        sh:name "ISNI" ;
+        sh:description "Isni property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:lat ;
+        sh:name "latitude" ;
+        sh:description "Latitude property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:double ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:locatedIn ;
+        sh:name "located in" ;
+        sh:description "A GeoNames place where the organization is located." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ror:locationName ;
+        sh:name "location name" ;
+        sh:description "Location name property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:long ;
+        sh:name "longitude" ;
+        sh:description "Longitude property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:double
+    ] ;
+    sh:property [
+        sh:path ror:name ;
+        sh:name "name" ;
+        sh:description "Name property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:predecessor ;
+        sh:name "predecessor" ;
+        sh:description "Predecessor property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:relatedOrganization ;
+        sh:name "related organization" ;
+        sh:description "Related organization property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:rorId ;
+        sh:name "ROR id" ;
+        sh:description "Bare ROR id (e.g. 04ttjf776). The organization authority key used across ORCID / DataCite / EPFL." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:status ;
+        sh:name "status" ;
+        sh:description "Status property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:successor ;
+        sh:name "successor" ;
+        sh:description "Successor property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:website ;
+        sh:name "website" ;
+        sh:description "Website property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:anyURI ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:wikidata ;
+        sh:name "Wikidata QID" ;
+        sh:description "Preferred Wikidata QID. Join key to Wikidata." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:wikipedia ;
+        sh:name "Wikipedia URL" ;
+        sh:description "Wikipedia url property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:anyURI ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:id ;
+        sh:name "id" ;
+        sh:description "ROR ID as a URL (https://ror.org/…). The organization's IRI." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:primaryType ;
+        sh:name "primary type" ;
+        sh:description "First ROR type: education, funder, healthcare, company, archive, nonprofit, government, facility, other." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:lng ;
+        sh:name "lng" ;
+        sh:description "Longitude of the primary location." ;
+        sh:datatype xsd:double ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:nRelationships ;
+        sh:name "n relationships" ;
+        sh:description "Number of related organizations." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:nNames ;
+        sh:name "n names" ;
+        sh:description "Number of name variants." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:createdDate ;
+        sh:name "created date" ;
+        sh:description "Registry creation date." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:lastModifiedDate ;
+        sh:name "last modified date" ;
+        sh:description "Registry last-modified date." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:typesJson ;
+        sh:name "types json" ;
+        sh:description "JSON array of all ROR types." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:namesJson ;
+        sh:name "names json" ;
+        sh:description "JSON array of names ({value, types, lang})." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:locationsJson ;
+        sh:name "locations json" ;
+        sh:description "JSON array of locations (geonames_id + details)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:linksJson ;
+        sh:name "links json" ;
+        sh:description "JSON array of links (website, wikipedia)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:externalIdsJson ;
+        sh:name "external ids json" ;
+        sh:description "JSON array of external ids ({type, all, preferred}: fundref/grid/isni/wikidata)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:relationshipsJson ;
+        sh:name "relationships json" ;
+        sh:description "JSON array of relationships ({type: parent/child/related/predecessor/successor, id, label})." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:domainsJson ;
+        sh:name "domains json" ;
+        sh:description "JSON array of associated domains." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:rorIdShort ;
+        sh:name "ror id short" ;
+        sh:description "Attribute mapped from DuckDB column 'records.ror_id_short' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:searchBlob ;
+        sh:name "search blob" ;
+        sh:description "Attribute mapped from DuckDB column 'records.search_blob' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:city ;
+        sh:name "city" ;
+        sh:description "Attribute mapped from DuckDB column 'records.city' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:region ;
+        sh:name "region" ;
+        sh:description "Attribute mapped from DuckDB column 'records.region' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:aliasesJson ;
+        sh:name "aliases json" ;
+        sh:description "Attribute mapped from DuckDB column 'records.aliases_json' (JSON) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:acronymsJson ;
+        sh:name "acronyms json" ;
+        sh:description "Attribute mapped from DuckDB column 'records.acronyms_json' (JSON) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:record ;
+        sh:name "record" ;
+        sh:description "Attribute mapped from DuckDB column 'records.record' (JSON) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:rorReleaseVersion ;
+        sh:name "ror release version" ;
+        sh:description "Attribute mapped from DuckDB column 'records.ror_release_version' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:ingestedAt ;
+        sh:name "ingested at" ;
+        sh:description "Attribute mapped from DuckDB column 'records.ingested_at' (TIMESTAMP) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:rorStatusKind ;
+        sh:name "ROR status kind" ;
+        sh:description "Enumerated operational status of the ROR organization." ;
+        sh:class ror:RorStatusEnumeration
+    ] ;
+    sh:property [
+        sh:path ror:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+ror:NonprofitShape
+    a sh:NodeShape ;
+    sh:targetClass ror:Nonprofit ;
+    sh:closed false ;
+    rdfs:label "Nonprofit Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Nonprofit nodes in Research Organization Registry (ROR)."@en ;
+    sh:property [
+        sh:path ror:countryCode ;
+        sh:name "country code" ;
+        sh:description "Country code property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:countryName ;
+        sh:name "country name" ;
+        sh:description "Country name property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:established ;
+        sh:name "established" ;
+        sh:description "Established property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:gYear ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:fundref ;
+        sh:name "Crossref Funder ID" ;
+        sh:description "Preferred Crossref Funder ID. Join key to DataCite funding references." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:geonamesId ;
+        sh:name "GeoNames id" ;
+        sh:description "Geonames id property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:grid ;
+        sh:name "GRID id" ;
+        sh:description "Preferred GRID id. Join key to legacy GRID org ids (e.g. ORCID/EPFL affiliations)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:hasChild ;
+        sh:name "has child organization" ;
+        sh:description "Has child organization property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:hasParent ;
+        sh:name "has parent organization" ;
+        sh:description "Has parent organization property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:isni ;
+        sh:name "ISNI" ;
+        sh:description "Isni property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:lat ;
+        sh:name "latitude" ;
+        sh:description "Latitude property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:double ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:locatedIn ;
+        sh:name "located in" ;
+        sh:description "A GeoNames place where the organization is located." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ror:locationName ;
+        sh:name "location name" ;
+        sh:description "Location name property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:long ;
+        sh:name "longitude" ;
+        sh:description "Longitude property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:double
+    ] ;
+    sh:property [
+        sh:path ror:name ;
+        sh:name "name" ;
+        sh:description "Name property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:predecessor ;
+        sh:name "predecessor" ;
+        sh:description "Predecessor property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:relatedOrganization ;
+        sh:name "related organization" ;
+        sh:description "Related organization property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:rorId ;
+        sh:name "ROR id" ;
+        sh:description "Bare ROR id (e.g. 04ttjf776). The organization authority key used across ORCID / DataCite / EPFL." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:status ;
+        sh:name "status" ;
+        sh:description "Status property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:successor ;
+        sh:name "successor" ;
+        sh:description "Successor property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:website ;
+        sh:name "website" ;
+        sh:description "Website property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:anyURI ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:wikidata ;
+        sh:name "Wikidata QID" ;
+        sh:description "Preferred Wikidata QID. Join key to Wikidata." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:wikipedia ;
+        sh:name "Wikipedia URL" ;
+        sh:description "Wikipedia url property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:anyURI ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:id ;
+        sh:name "id" ;
+        sh:description "ROR ID as a URL (https://ror.org/…). The organization's IRI." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:primaryType ;
+        sh:name "primary type" ;
+        sh:description "First ROR type: education, funder, healthcare, company, archive, nonprofit, government, facility, other." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:lng ;
+        sh:name "lng" ;
+        sh:description "Longitude of the primary location." ;
+        sh:datatype xsd:double ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:nRelationships ;
+        sh:name "n relationships" ;
+        sh:description "Number of related organizations." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:nNames ;
+        sh:name "n names" ;
+        sh:description "Number of name variants." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:createdDate ;
+        sh:name "created date" ;
+        sh:description "Registry creation date." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:lastModifiedDate ;
+        sh:name "last modified date" ;
+        sh:description "Registry last-modified date." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:typesJson ;
+        sh:name "types json" ;
+        sh:description "JSON array of all ROR types." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:namesJson ;
+        sh:name "names json" ;
+        sh:description "JSON array of names ({value, types, lang})." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:locationsJson ;
+        sh:name "locations json" ;
+        sh:description "JSON array of locations (geonames_id + details)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:linksJson ;
+        sh:name "links json" ;
+        sh:description "JSON array of links (website, wikipedia)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:externalIdsJson ;
+        sh:name "external ids json" ;
+        sh:description "JSON array of external ids ({type, all, preferred}: fundref/grid/isni/wikidata)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:relationshipsJson ;
+        sh:name "relationships json" ;
+        sh:description "JSON array of relationships ({type: parent/child/related/predecessor/successor, id, label})." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:domainsJson ;
+        sh:name "domains json" ;
+        sh:description "JSON array of associated domains." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:rorIdShort ;
+        sh:name "ror id short" ;
+        sh:description "Attribute mapped from DuckDB column 'records.ror_id_short' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:searchBlob ;
+        sh:name "search blob" ;
+        sh:description "Attribute mapped from DuckDB column 'records.search_blob' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:city ;
+        sh:name "city" ;
+        sh:description "Attribute mapped from DuckDB column 'records.city' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:region ;
+        sh:name "region" ;
+        sh:description "Attribute mapped from DuckDB column 'records.region' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:aliasesJson ;
+        sh:name "aliases json" ;
+        sh:description "Attribute mapped from DuckDB column 'records.aliases_json' (JSON) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:acronymsJson ;
+        sh:name "acronyms json" ;
+        sh:description "Attribute mapped from DuckDB column 'records.acronyms_json' (JSON) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:record ;
+        sh:name "record" ;
+        sh:description "Attribute mapped from DuckDB column 'records.record' (JSON) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:rorReleaseVersion ;
+        sh:name "ror release version" ;
+        sh:description "Attribute mapped from DuckDB column 'records.ror_release_version' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:ingestedAt ;
+        sh:name "ingested at" ;
+        sh:description "Attribute mapped from DuckDB column 'records.ingested_at' (TIMESTAMP) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:rorStatusKind ;
+        sh:name "ROR status kind" ;
+        sh:description "Enumerated operational status of the ROR organization." ;
+        sh:class ror:RorStatusEnumeration
+    ] ;
+    sh:property [
+        sh:path ror:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+ror:OrganizationShape
+    a sh:NodeShape ;
+    sh:targetClass ror:Organization ;
+    sh:closed false ;
+    rdfs:label "Organization Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Organization nodes in Research Organization Registry (ROR)."@en ;
+    sh:property [
+        sh:path ror:countryCode ;
+        sh:name "country code" ;
+        sh:description "Country code property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:countryName ;
+        sh:name "country name" ;
+        sh:description "Country name property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:established ;
+        sh:name "established" ;
+        sh:description "Established property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:gYear ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:fundref ;
+        sh:name "Crossref Funder ID" ;
+        sh:description "Preferred Crossref Funder ID. Join key to DataCite funding references." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:geonamesId ;
+        sh:name "GeoNames id" ;
+        sh:description "Geonames id property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:grid ;
+        sh:name "GRID id" ;
+        sh:description "Preferred GRID id. Join key to legacy GRID org ids (e.g. ORCID/EPFL affiliations)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:hasChild ;
+        sh:name "has child organization" ;
+        sh:description "Has child organization property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:hasParent ;
+        sh:name "has parent organization" ;
+        sh:description "Has parent organization property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:isni ;
+        sh:name "ISNI" ;
+        sh:description "Isni property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:lat ;
+        sh:name "latitude" ;
+        sh:description "Latitude property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:double ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:locatedIn ;
+        sh:name "located in" ;
+        sh:description "A GeoNames place where the organization is located." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ror:locationName ;
+        sh:name "location name" ;
+        sh:description "Location name property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:long ;
+        sh:name "longitude" ;
+        sh:description "Longitude property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:double
+    ] ;
+    sh:property [
+        sh:path ror:name ;
+        sh:name "name" ;
+        sh:description "Name property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:predecessor ;
+        sh:name "predecessor" ;
+        sh:description "Predecessor property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:relatedOrganization ;
+        sh:name "related organization" ;
+        sh:description "Related organization property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:rorId ;
+        sh:name "ROR id" ;
+        sh:description "Bare ROR id (e.g. 04ttjf776). The organization authority key used across ORCID / DataCite / EPFL." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:status ;
+        sh:name "status" ;
+        sh:description "Status property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:successor ;
+        sh:name "successor" ;
+        sh:description "Successor property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:website ;
+        sh:name "website" ;
+        sh:description "Website property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:anyURI ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:wikidata ;
+        sh:name "Wikidata QID" ;
+        sh:description "Preferred Wikidata QID. Join key to Wikidata." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:wikipedia ;
+        sh:name "Wikipedia URL" ;
+        sh:description "Wikipedia url property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:anyURI ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:id ;
+        sh:name "id" ;
+        sh:description "ROR ID as a URL (https://ror.org/…). The organization's IRI." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:primaryType ;
+        sh:name "primary type" ;
+        sh:description "First ROR type: education, funder, healthcare, company, archive, nonprofit, government, facility, other." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:lng ;
+        sh:name "lng" ;
+        sh:description "Longitude of the primary location." ;
+        sh:datatype xsd:double ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:nRelationships ;
+        sh:name "n relationships" ;
+        sh:description "Number of related organizations." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:nNames ;
+        sh:name "n names" ;
+        sh:description "Number of name variants." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:createdDate ;
+        sh:name "created date" ;
+        sh:description "Registry creation date." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:lastModifiedDate ;
+        sh:name "last modified date" ;
+        sh:description "Registry last-modified date." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:typesJson ;
+        sh:name "types json" ;
+        sh:description "JSON array of all ROR types." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:namesJson ;
+        sh:name "names json" ;
+        sh:description "JSON array of names ({value, types, lang})." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:locationsJson ;
+        sh:name "locations json" ;
+        sh:description "JSON array of locations (geonames_id + details)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:linksJson ;
+        sh:name "links json" ;
+        sh:description "JSON array of links (website, wikipedia)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:externalIdsJson ;
+        sh:name "external ids json" ;
+        sh:description "JSON array of external ids ({type, all, preferred}: fundref/grid/isni/wikidata)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:relationshipsJson ;
+        sh:name "relationships json" ;
+        sh:description "JSON array of relationships ({type: parent/child/related/predecessor/successor, id, label})." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:domainsJson ;
+        sh:name "domains json" ;
+        sh:description "JSON array of associated domains." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:rorIdShort ;
+        sh:name "ror id short" ;
+        sh:description "Attribute mapped from DuckDB column 'records.ror_id_short' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:searchBlob ;
+        sh:name "search blob" ;
+        sh:description "Attribute mapped from DuckDB column 'records.search_blob' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:city ;
+        sh:name "city" ;
+        sh:description "Attribute mapped from DuckDB column 'records.city' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:region ;
+        sh:name "region" ;
+        sh:description "Attribute mapped from DuckDB column 'records.region' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:aliasesJson ;
+        sh:name "aliases json" ;
+        sh:description "Attribute mapped from DuckDB column 'records.aliases_json' (JSON) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:acronymsJson ;
+        sh:name "acronyms json" ;
+        sh:description "Attribute mapped from DuckDB column 'records.acronyms_json' (JSON) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:record ;
+        sh:name "record" ;
+        sh:description "Attribute mapped from DuckDB column 'records.record' (JSON) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:rorReleaseVersion ;
+        sh:name "ror release version" ;
+        sh:description "Attribute mapped from DuckDB column 'records.ror_release_version' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:ingestedAt ;
+        sh:name "ingested at" ;
+        sh:description "Attribute mapped from DuckDB column 'records.ingested_at' (TIMESTAMP) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:rorStatusKind ;
+        sh:name "ROR status kind" ;
+        sh:description "Enumerated operational status of the ROR organization." ;
+        sh:class ror:RorStatusEnumeration
+    ] ;
+    sh:property [
+        sh:path ror:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+ror:OtherOrganizationShape
+    a sh:NodeShape ;
+    sh:targetClass ror:OtherOrganization ;
+    sh:closed false ;
+    rdfs:label "Other Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Other nodes in Research Organization Registry (ROR)."@en ;
+    sh:property [
+        sh:path ror:countryCode ;
+        sh:name "country code" ;
+        sh:description "Country code property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:countryName ;
+        sh:name "country name" ;
+        sh:description "Country name property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:established ;
+        sh:name "established" ;
+        sh:description "Established property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:gYear ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:fundref ;
+        sh:name "Crossref Funder ID" ;
+        sh:description "Preferred Crossref Funder ID. Join key to DataCite funding references." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:geonamesId ;
+        sh:name "GeoNames id" ;
+        sh:description "Geonames id property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:grid ;
+        sh:name "GRID id" ;
+        sh:description "Preferred GRID id. Join key to legacy GRID org ids (e.g. ORCID/EPFL affiliations)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:hasChild ;
+        sh:name "has child organization" ;
+        sh:description "Has child organization property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:hasParent ;
+        sh:name "has parent organization" ;
+        sh:description "Has parent organization property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:isni ;
+        sh:name "ISNI" ;
+        sh:description "Isni property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:lat ;
+        sh:name "latitude" ;
+        sh:description "Latitude property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:double ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:locatedIn ;
+        sh:name "located in" ;
+        sh:description "A GeoNames place where the organization is located." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path ror:locationName ;
+        sh:name "location name" ;
+        sh:description "Location name property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:long ;
+        sh:name "longitude" ;
+        sh:description "Longitude property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:double
+    ] ;
+    sh:property [
+        sh:path ror:name ;
+        sh:name "name" ;
+        sh:description "Name property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:predecessor ;
+        sh:name "predecessor" ;
+        sh:description "Predecessor property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:relatedOrganization ;
+        sh:name "related organization" ;
+        sh:description "Related organization property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:rorId ;
+        sh:name "ROR id" ;
+        sh:description "Bare ROR id (e.g. 04ttjf776). The organization authority key used across ORCID / DataCite / EPFL." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:status ;
+        sh:name "status" ;
+        sh:description "Status property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:successor ;
+        sh:name "successor" ;
+        sh:description "Successor property in Research Organization Registry (ROR)." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:website ;
+        sh:name "website" ;
+        sh:description "Website property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:anyURI ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:wikidata ;
+        sh:name "Wikidata QID" ;
+        sh:description "Preferred Wikidata QID. Join key to Wikidata." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:wikipedia ;
+        sh:name "Wikipedia URL" ;
+        sh:description "Wikipedia url property in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:anyURI ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:id ;
+        sh:name "id" ;
+        sh:description "ROR ID as a URL (https://ror.org/…). The organization's IRI." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:primaryType ;
+        sh:name "primary type" ;
+        sh:description "First ROR type: education, funder, healthcare, company, archive, nonprofit, government, facility, other." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:lng ;
+        sh:name "lng" ;
+        sh:description "Longitude of the primary location." ;
+        sh:datatype xsd:double ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:nRelationships ;
+        sh:name "n relationships" ;
+        sh:description "Number of related organizations." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:nNames ;
+        sh:name "n names" ;
+        sh:description "Number of name variants." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:createdDate ;
+        sh:name "created date" ;
+        sh:description "Registry creation date." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:lastModifiedDate ;
+        sh:name "last modified date" ;
+        sh:description "Registry last-modified date." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:typesJson ;
+        sh:name "types json" ;
+        sh:description "JSON array of all ROR types." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:namesJson ;
+        sh:name "names json" ;
+        sh:description "JSON array of names ({value, types, lang})." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:locationsJson ;
+        sh:name "locations json" ;
+        sh:description "JSON array of locations (geonames_id + details)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:linksJson ;
+        sh:name "links json" ;
+        sh:description "JSON array of links (website, wikipedia)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:externalIdsJson ;
+        sh:name "external ids json" ;
+        sh:description "JSON array of external ids ({type, all, preferred}: fundref/grid/isni/wikidata)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:relationshipsJson ;
+        sh:name "relationships json" ;
+        sh:description "JSON array of relationships ({type: parent/child/related/predecessor/successor, id, label})." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:domainsJson ;
+        sh:name "domains json" ;
+        sh:description "JSON array of associated domains." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:rorIdShort ;
+        sh:name "ror id short" ;
+        sh:description "Attribute mapped from DuckDB column 'records.ror_id_short' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:searchBlob ;
+        sh:name "search blob" ;
+        sh:description "Attribute mapped from DuckDB column 'records.search_blob' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:city ;
+        sh:name "city" ;
+        sh:description "Attribute mapped from DuckDB column 'records.city' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:region ;
+        sh:name "region" ;
+        sh:description "Attribute mapped from DuckDB column 'records.region' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:aliasesJson ;
+        sh:name "aliases json" ;
+        sh:description "Attribute mapped from DuckDB column 'records.aliases_json' (JSON) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:acronymsJson ;
+        sh:name "acronyms json" ;
+        sh:description "Attribute mapped from DuckDB column 'records.acronyms_json' (JSON) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:record ;
+        sh:name "record" ;
+        sh:description "Attribute mapped from DuckDB column 'records.record' (JSON) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:rorReleaseVersion ;
+        sh:name "ror release version" ;
+        sh:description "Attribute mapped from DuckDB column 'records.ror_release_version' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:ingestedAt ;
+        sh:name "ingested at" ;
+        sh:description "Attribute mapped from DuckDB column 'records.ingested_at' (TIMESTAMP) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:rorStatusKind ;
+        sh:name "ROR status kind" ;
+        sh:description "Enumerated operational status of the ROR organization." ;
+        sh:class ror:RorStatusEnumeration
+    ] ;
+    sh:property [
+        sh:path ror:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+ror:ScopeRecordShape
+    a sh:NodeShape ;
+    sh:targetClass ror:ScopeRecord ;
+    sh:closed false ;
+    rdfs:label "Scope Record Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Scope Record nodes in Research Organization Registry (ROR)."@en ;
+    sh:property [
+        sh:path ror:rorId ;
+        sh:name "ROR id" ;
+        sh:description "Bare ROR id (e.g. 04ttjf776). The organization authority key used across ORCID / DataCite / EPFL." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:scopeMode ;
+        sh:name "scope mode" ;
+        sh:description "Attribute mapped from DuckDB column 'scope_records.scope_mode' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:text ;
+        sh:name "text" ;
+        sh:description "Attribute mapped from DuckDB column 'scope_records.text' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:vectorId ;
+        sh:name "vector id" ;
+        sh:description "Attribute mapped from DuckDB column 'scope_records.vector_id' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:embeddedAt ;
+        sh:name "embedded at" ;
+        sh:description "Attribute mapped from DuckDB column 'scope_records.embedded_at' (TIMESTAMP) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:scopedOrganization ;
+        sh:name "scoped organization" ;
+        sh:description "Links a geographic-scope embedding row to its ROR Organization." ;
+        sh:class ror:Organization
+    ] ;
+    sh:property [
+        sh:path ror:rorScopeMode ;
+        sh:name "ROR scope mode" ;
+        sh:description "Geographic scope slice to which this vector record belongs." ;
+        sh:class ror:RorScopeModeEnumeration
+    ] ;
+    sh:property [
+        sh:path ror:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+ror:ReleaseManifestShape
+    a sh:NodeShape ;
+    sh:targetClass ror:ReleaseManifest ;
+    sh:closed false ;
+    rdfs:label "Release Manifest Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Release Manifest nodes in Research Organization Registry (ROR)."@en ;
+    sh:property [
+        sh:path ror:rorReleaseVersion ;
+        sh:name "ror release version" ;
+        sh:description "Attribute mapped from DuckDB column 'records.ror_release_version' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:scopeMode ;
+        sh:name "scope mode" ;
+        sh:description "Attribute mapped from DuckDB column 'scope_records.scope_mode' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:recordCount ;
+        sh:name "record count" ;
+        sh:description "Attribute mapped from DuckDB column 'manifests.record_count' (INTEGER) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:embeddingModel ;
+        sh:name "embedding model" ;
+        sh:description "Attribute mapped from DuckDB column 'manifests.embedding_model' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:embeddingDim ;
+        sh:name "embedding dim" ;
+        sh:description "Attribute mapped from DuckDB column 'manifests.embedding_dim' (INTEGER) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:rerankerModel ;
+        sh:name "reranker model" ;
+        sh:description "Attribute mapped from DuckDB column 'manifests.reranker_model' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:rorReleaseDoi ;
+        sh:name "ror release doi" ;
+        sh:description "Attribute mapped from DuckDB column 'manifests.ror_release_doi' (TEXT) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:builtAtIso ;
+        sh:name "built at iso" ;
+        sh:description "Attribute mapped from DuckDB column 'manifests.built_at_iso' (TIMESTAMP) in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path ror:manifestScopeMode ;
+        sh:name "manifest scope mode" ;
+        sh:description "Geographic scope slice described by this build manifest." ;
+        sh:class ror:RorScopeModeEnumeration
+    ] ;
+    sh:property [
+        sh:path ror:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Research Organization Registry (ROR)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .

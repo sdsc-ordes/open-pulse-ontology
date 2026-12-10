@@ -1,0 +1,246 @@
+@prefix figs: <https://openpulse.science/ontology/platforms/figshare#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — figshare Public Research Corpus
+# ---------------------------------------------------------
+
+figs:ItemShape
+    a sh:NodeShape ;
+    sh:targetClass figs:Item ;
+    sh:closed false ;
+    rdfs:label "figshare Item Shape"@en ;
+    rdfs:comment "Open SHACL shape validating figshare Item nodes in figshare Public Research Corpus."@en ;
+    sh:property [
+        sh:path figs:doi ;
+        sh:name "DOI" ;
+        sh:description "Lowercased bare DataCite DOI of the figshare item." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path figs:doiPrefix ;
+        sh:name "DOI prefix" ;
+        sh:description "Registrant prefix of the item's DOI (e.g. 10.6084)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path figs:title ;
+        sh:name "title" ;
+        sh:description "Title of the figshare research output." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path figs:description ;
+        sh:name "description" ;
+        sh:description "Abstract or description of the figshare item." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path figs:publisher ;
+        sh:name "publisher" ;
+        sh:description "Publisher name recorded in the OAI-DataCite header (figshare or institutional portal)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path figs:publicationYear ;
+        sh:name "publication year" ;
+        sh:description "Four-digit publication year of the deposit." ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path figs:dateIssued ;
+        sh:name "date issued" ;
+        sh:description "ISO publication/issued date of the figshare item." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path figs:dateModified ;
+        sh:name "date modified" ;
+        sh:description "Last OAI-PMH datestamp or modification date of the item." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path figs:subject ;
+        sh:name "subject" ;
+        sh:description "Subject category or keyword tag attached to the item." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path figs:rights ;
+        sh:name "rights" ;
+        sh:description "License Text or rights statement governing the item." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path figs:rightsUri ;
+        sh:name "rights URI" ;
+        sh:description "SPDX or Creative Commons license URI." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path figs:landingPageUrl ;
+        sh:name "landing page URL" ;
+        sh:description "Public landing page URL of the deposit on figshare." ;
+        sh:datatype xsd:anyURI ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path figs:resourceTypeLabel ;
+        sh:name "resource type label" ;
+        sh:description "Granular figshare item-type label from OAI set membership." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path figs:hasCreator ;
+        sh:name "has creator" ;
+        sh:description "Links a figshare item to one of its creators." ;
+        sh:class figs:Creator
+    ] ;
+    sh:property [
+        sh:path figs:hasFilePart ;
+        sh:name "has file part" ;
+        sh:description "Links a figshare item to a downloadable file bitstream." ;
+        sh:class figs:FilePart
+    ] ;
+    sh:property [
+        sh:path figs:hostedByPortal ;
+        sh:name "hosted by portal" ;
+        sh:description "Links an item to its institutional figshare portal." ;
+        sh:class figs:InstitutionalPortal
+    ] ;
+    sh:property [
+        sh:path figs:figshareItemType ;
+        sh:name "figshare item type" ;
+        sh:description "Classifies the deposit into one of figshare's OAI item_type categories." ;
+        sh:class figs:FigshareItemTypeEnumeration
+    ] ;
+    sh:property [
+        sh:path figs:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in figshare Public Research Corpus." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+figs:CreatorShape
+    a sh:NodeShape ;
+    sh:targetClass figs:Creator ;
+    sh:closed false ;
+    rdfs:label "Creator Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Creator nodes in figshare Public Research Corpus."@en ;
+    sh:property [
+        sh:path figs:creatorName ;
+        sh:name "creator name" ;
+        sh:description "Full display name of the creator." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path figs:givenName ;
+        sh:name "given name" ;
+        sh:description "Given/first name of the creator." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path figs:familyName ;
+        sh:name "family name" ;
+        sh:description "Family/last name of the creator." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path figs:orcid ;
+        sh:name "ORCID iD" ;
+        sh:description "ORCID identifier of the creator." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path figs:affiliationName ;
+        sh:name "affiliation name" ;
+        sh:description "Free-text institutional affiliation of the creator." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path figs:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in figshare Public Research Corpus." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+figs:FilePartShape
+    a sh:NodeShape ;
+    sh:targetClass figs:FilePart ;
+    sh:closed false ;
+    rdfs:label "File Part Shape"@en ;
+    rdfs:comment "Open SHACL shape validating File Part nodes in figshare Public Research Corpus."@en ;
+    sh:property [
+        sh:path figs:downloadUrl ;
+        sh:name "download URL" ;
+        sh:description "Direct ndownloader.figshare.com URL of the file bitstream." ;
+        sh:datatype xsd:anyURI ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path figs:fileName ;
+        sh:name "file name" ;
+        sh:description "Name of the attached file." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path figs:sizeBytes ;
+        sh:name "size in bytes" ;
+        sh:description "Byte size of the attached file." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path figs:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in figshare Public Research Corpus." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+figs:InstitutionalPortalShape
+    a sh:NodeShape ;
+    sh:targetClass figs:InstitutionalPortal ;
+    sh:closed false ;
+    rdfs:label "Institutional Portal Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Institutional Portal nodes in figshare Public Research Corpus."@en ;
+    sh:property [
+        sh:path figs:portalName ;
+        sh:name "portal name" ;
+        sh:description "Display name of the institutional figshare portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path figs:portalDomain ;
+        sh:name "portal domain" ;
+        sh:description "Domain name of the institutional portal." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path figs:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in figshare Public Research Corpus." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .

@@ -1,0 +1,35 @@
+@prefix enac: <https://openpulse.science/ontology/platforms/enac-it4research#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — EPFL ENAC Open Science & ENAC-IT4Research
+# ---------------------------------------------------------
+
+schema:Enumeration a rdfs:Class ; skos:prefLabel "Enumeration"@en ; skos:definition "A type that defines a set of discrete values."@en .
+
+# Enumeration Classes
+enac:EnacInstituteEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "EPFL ENAC Institute Enumeration"@en ;
+    skos:definition "Institutes within EPFL's School of Architecture, Civil and Environmental Engineering (ENAC)."@en .
+
+# Enumeration Instances
+enac:IaarInstitute a enac:EnacInstituteEnumeration ;
+    skos:prefLabel "IA"@en ;
+    skos:definition "Institute of Architecture (IA)."@en .
+
+enac:IicInstitute a enac:EnacInstituteEnumeration ;
+    skos:prefLabel "IIC"@en ;
+    skos:definition "Institute of Civil Engineering (IIC)."@en .
+
+enac:IieInstitute a enac:EnacInstituteEnumeration ;
+    skos:prefLabel "IIE"@en ;
+    skos:definition "Institute of Environmental Engineering (IIE)."@en .
+
+enac:EnacIt4rUnit a enac:EnacInstituteEnumeration ;
+    skos:prefLabel "ENAC-IT4R"@en ;
+    skos:definition "ENAC IT4Research engineering support unit."@en .

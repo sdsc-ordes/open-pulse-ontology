@@ -1,0 +1,484 @@
+@prefix ror: <https://openpulse.science/ontology/platforms/ror#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix frapo: <http://purl.org/cerif/frapo/> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — Research Organization Registry (ROR)
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/ror#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - Research Organization Registry (ROR)" ;
+    dct:abstract "Platform ontology uniting the Rete ROR v2 ontology, ROR Parquet JSON Schema, and Open Pulse's ROR DuckDB store: research organizations, localized labels/aliases/acronyms, geopolitical locations, parent/child/predecessor/successor hierarchies, external authority IDs (GRID, ISNI, Crossref Funder ID, Wikidata), scoped vector records, and release manifests." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://ror.org/>, <https://w3id.org/rete/ror#>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# Classes
+ror:Archive a rdfs:Class, owl:Class ;
+    skos:prefLabel "Archive"@en ;
+    skos:definition "Archive entity in Research Organization Registry (ROR)."@en ;
+    rdfs:subClassOf ror:Organization ;
+    skos:exactMatch <https://w3id.org/rete/ror#Archive> .
+
+ror:Company a rdfs:Class, owl:Class ;
+    skos:prefLabel "Company"@en ;
+    skos:definition "Company entity in Research Organization Registry (ROR)."@en ;
+    rdfs:subClassOf ror:Organization ;
+    skos:exactMatch <https://w3id.org/rete/ror#Company> .
+
+ror:Education a rdfs:Class, owl:Class ;
+    skos:prefLabel "Education"@en ;
+    skos:definition "Education entity in Research Organization Registry (ROR)."@en ;
+    rdfs:subClassOf ror:Organization ;
+    skos:exactMatch <https://w3id.org/rete/ror#Education> .
+
+ror:Facility a rdfs:Class, owl:Class ;
+    skos:prefLabel "Facility"@en ;
+    skos:definition "Facility entity in Research Organization Registry (ROR)."@en ;
+    rdfs:subClassOf ror:Organization ;
+    skos:exactMatch <https://w3id.org/rete/ror#Facility> .
+
+ror:Funder a rdfs:Class, owl:Class ;
+    skos:prefLabel "Funder"@en ;
+    skos:definition "Funder entity in Research Organization Registry (ROR)."@en ;
+    rdfs:subClassOf frapo:FundingAgency, ror:Organization ;
+    skos:exactMatch <https://w3id.org/rete/ror#Funder> .
+
+ror:Government a rdfs:Class, owl:Class ;
+    skos:prefLabel "Government"@en ;
+    skos:definition "Government entity in Research Organization Registry (ROR)."@en ;
+    rdfs:subClassOf ror:Organization ;
+    skos:exactMatch <https://w3id.org/rete/ror#Government> .
+
+ror:Healthcare a rdfs:Class, owl:Class ;
+    skos:prefLabel "Healthcare"@en ;
+    skos:definition "Healthcare entity in Research Organization Registry (ROR)."@en ;
+    rdfs:subClassOf ror:Organization ;
+    skos:exactMatch <https://w3id.org/rete/ror#Healthcare> .
+
+ror:Nonprofit a rdfs:Class, owl:Class ;
+    skos:prefLabel "Nonprofit"@en ;
+    skos:definition "Nonprofit entity in Research Organization Registry (ROR)."@en ;
+    rdfs:subClassOf ror:Organization ;
+    skos:exactMatch <https://w3id.org/rete/ror#Nonprofit> .
+
+ror:Organization a rdfs:Class, owl:Class ;
+    skos:prefLabel "Organization"@en ;
+    skos:definition "A research organization registered in ROR (one row)."@en ;
+    rdfs:subClassOf org:Organization, foaf:Organization, schema:Organization ;
+    skos:exactMatch <https://w3id.org/rete/ror#Organization> .
+
+ror:OtherOrganization a rdfs:Class, owl:Class ;
+    skos:prefLabel "Other"@en ;
+    skos:definition "Other entity in Research Organization Registry (ROR)."@en ;
+    rdfs:subClassOf ror:Organization ;
+    skos:exactMatch <https://w3id.org/rete/ror#OtherOrganization> .
+
+ror:ScopeRecord a rdfs:Class, owl:Class ;
+    skos:prefLabel "Scope Record"@en ;
+    skos:definition "Entity class corresponding to the 'scope_records' relational store table in Research Organization Registry (ROR)."@en .
+
+ror:ReleaseManifest a rdfs:Class, owl:Class ;
+    skos:prefLabel "Release Manifest"@en ;
+    skos:definition "Entity class corresponding to the 'manifests' relational store table in Research Organization Registry (ROR)."@en .
+
+# Properties
+ror:countryCode a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "country code"@en ;
+    skos:definition "Country code property in Research Organization Registry (ROR)."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:addressCountry ;
+    skos:exactMatch <https://w3id.org/rete/ror#countryCode> .
+
+ror:countryName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "country name"@en ;
+    skos:definition "Country name property in Research Organization Registry (ROR)."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/ror#countryName> .
+
+ror:established a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "established"@en ;
+    skos:definition "Established property in Research Organization Registry (ROR)."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range xsd:gYear ;
+    rdfs:subPropertyOf schema:foundingDate ;
+    skos:exactMatch <https://w3id.org/rete/ror#established> .
+
+ror:fundref a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Crossref Funder ID"@en ;
+    skos:definition "Preferred Crossref Funder ID. Join key to DataCite funding references."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/ror#fundref> .
+
+ror:geonamesId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "GeoNames id"@en ;
+    skos:definition "Geonames id property in Research Organization Registry (ROR)."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch <https://w3id.org/rete/ror#geonamesId> .
+
+ror:grid a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "GRID id"@en ;
+    skos:definition "Preferred GRID id. Join key to legacy GRID org ids (e.g. ORCID/EPFL affiliations)."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/ror#grid> .
+
+ror:hasChild a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "has child organization"@en ;
+    skos:definition "Has child organization property in Research Organization Registry (ROR)."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range ror:Organization ;
+    rdfs:subPropertyOf org:hasSubOrganization ;
+    skos:exactMatch <https://w3id.org/rete/ror#hasChild> .
+
+ror:hasParent a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "has parent organization"@en ;
+    skos:definition "Has parent organization property in Research Organization Registry (ROR)."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range ror:Organization ;
+    rdfs:subPropertyOf org:subOrganizationOf ;
+    owl:inverseOf ror:hasChild ;
+    skos:exactMatch <https://w3id.org/rete/ror#hasParent> .
+
+ror:isni a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ISNI"@en ;
+    skos:definition "Isni property in Research Organization Registry (ROR)."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/ror#isni> .
+
+ror:lat a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "latitude"@en ;
+    skos:definition "Latitude property in Research Organization Registry (ROR)."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range xsd:double ;
+    skos:exactMatch <https://w3id.org/rete/ror#lat> .
+
+ror:locatedIn a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "located in"@en ;
+    skos:definition "A GeoNames place where the organization is located."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:subPropertyOf schema:location ;
+    skos:exactMatch <https://w3id.org/rete/ror#locatedIn> .
+
+ror:locationName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "location name"@en ;
+    skos:definition "Location name property in Research Organization Registry (ROR)."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/ror#locationName> .
+
+ror:long a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "longitude"@en ;
+    skos:definition "Longitude property in Research Organization Registry (ROR)."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range xsd:double ;
+    skos:exactMatch <https://w3id.org/rete/ror#long> .
+
+ror:name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "name"@en ;
+    skos:definition "Name property in Research Organization Registry (ROR)."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf skos:prefLabel, foaf:name, schema:name ;
+    skos:exactMatch <https://w3id.org/rete/ror#name> .
+
+ror:predecessor a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "predecessor"@en ;
+    skos:definition "Predecessor property in Research Organization Registry (ROR)."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range ror:Organization ;
+    rdfs:subPropertyOf dct:replaces ;
+    owl:inverseOf ror:successor ;
+    skos:exactMatch <https://w3id.org/rete/ror#predecessor> .
+
+ror:relatedOrganization a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "related organization"@en ;
+    skos:definition "Related organization property in Research Organization Registry (ROR)."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range ror:Organization ;
+    rdfs:subPropertyOf org:linkedTo ;
+    skos:exactMatch <https://w3id.org/rete/ror#relatedOrganization> .
+
+ror:rorId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ROR id"@en ;
+    skos:definition "Bare ROR id (e.g. 04ttjf776). The organization authority key used across ORCID / DataCite / EPFL."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf pulse:ror ;
+    skos:exactMatch <https://w3id.org/rete/ror#rorId> .
+
+ror:status a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "status"@en ;
+    skos:definition "Status property in Research Organization Registry (ROR)."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/ror#status> .
+
+ror:successor a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "successor"@en ;
+    skos:definition "Successor property in Research Organization Registry (ROR)."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range ror:Organization ;
+    rdfs:subPropertyOf dct:isReplacedBy ;
+    skos:exactMatch <https://w3id.org/rete/ror#successor> .
+
+ror:website a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "website"@en ;
+    skos:definition "Website property in Research Organization Registry (ROR)."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range xsd:anyURI ;
+    rdfs:subPropertyOf foaf:homepage, schema:url ;
+    skos:exactMatch <https://w3id.org/rete/ror#website> .
+
+ror:wikidata a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Wikidata QID"@en ;
+    skos:definition "Preferred Wikidata QID. Join key to Wikidata."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/ror#wikidata> .
+
+ror:wikipedia a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Wikipedia URL"@en ;
+    skos:definition "Wikipedia url property in Research Organization Registry (ROR)."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range xsd:anyURI ;
+    skos:exactMatch <https://w3id.org/rete/ror#wikipedia> .
+
+ror:id a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "id"@en ;
+    skos:definition "ROR ID as a URL (https://ror.org/…). The organization's IRI."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range xsd:string .
+
+ror:primaryType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "primary type"@en ;
+    skos:definition "First ROR type: education, funder, healthcare, company, archive, nonprofit, government, facility, other."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range xsd:string .
+
+ror:lng a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "lng"@en ;
+    skos:definition "Longitude of the primary location."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range xsd:double .
+
+ror:nRelationships a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "n relationships"@en ;
+    skos:definition "Number of related organizations."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range xsd:integer .
+
+ror:nNames a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "n names"@en ;
+    skos:definition "Number of name variants."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range xsd:integer .
+
+ror:createdDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "created date"@en ;
+    skos:definition "Registry creation date."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range xsd:string .
+
+ror:lastModifiedDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "last modified date"@en ;
+    skos:definition "Registry last-modified date."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range xsd:string .
+
+ror:typesJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "types json"@en ;
+    skos:definition "JSON array of all ROR types."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range xsd:string .
+
+ror:namesJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "names json"@en ;
+    skos:definition "JSON array of names ({value, types, lang})."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range xsd:string .
+
+ror:locationsJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "locations json"@en ;
+    skos:definition "JSON array of locations (geonames_id + details)."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range xsd:string .
+
+ror:linksJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "links json"@en ;
+    skos:definition "JSON array of links (website, wikipedia)."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range xsd:string .
+
+ror:externalIdsJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "external ids json"@en ;
+    skos:definition "JSON array of external ids ({type, all, preferred}: fundref/grid/isni/wikidata)."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range xsd:string .
+
+ror:relationshipsJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "relationships json"@en ;
+    skos:definition "JSON array of relationships ({type: parent/child/related/predecessor/successor, id, label})."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range xsd:string .
+
+ror:domainsJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "domains json"@en ;
+    skos:definition "JSON array of associated domains."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range xsd:string .
+
+ror:rorIdShort a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ror id short"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'records.ror_id_short' (TEXT) in Research Organization Registry (ROR)."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range xsd:string .
+
+ror:searchBlob a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "search blob"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'records.search_blob' (TEXT) in Research Organization Registry (ROR)."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range xsd:string .
+
+ror:city a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "city"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'records.city' (TEXT) in Research Organization Registry (ROR)."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range xsd:string .
+
+ror:region a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "region"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'records.region' (TEXT) in Research Organization Registry (ROR)."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range xsd:string .
+
+ror:aliasesJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "aliases json"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'records.aliases_json' (JSON) in Research Organization Registry (ROR)."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range xsd:string .
+
+ror:acronymsJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "acronyms json"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'records.acronyms_json' (JSON) in Research Organization Registry (ROR)."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range xsd:string .
+
+ror:record a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "record"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'records.record' (JSON) in Research Organization Registry (ROR)."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range xsd:string .
+
+ror:rorReleaseVersion a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ror release version"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'records.ror_release_version' (TEXT) in Research Organization Registry (ROR)."@en ;
+    rdfs:range xsd:string .
+
+ror:ingestedAt a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ingested at"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'records.ingested_at' (TIMESTAMP) in Research Organization Registry (ROR)."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range xsd:dateTime .
+
+ror:scopeMode a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "scope mode"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'scope_records.scope_mode' (TEXT) in Research Organization Registry (ROR)."@en ;
+    rdfs:range xsd:string .
+
+ror:text a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "text"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'scope_records.text' (TEXT) in Research Organization Registry (ROR)."@en ;
+    rdfs:domain ror:ScopeRecord ;
+    rdfs:range xsd:string .
+
+ror:vectorId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "vector id"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'scope_records.vector_id' (TEXT) in Research Organization Registry (ROR)."@en ;
+    rdfs:domain ror:ScopeRecord ;
+    rdfs:range xsd:string .
+
+ror:embeddedAt a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "embedded at"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'scope_records.embedded_at' (TIMESTAMP) in Research Organization Registry (ROR)."@en ;
+    rdfs:domain ror:ScopeRecord ;
+    rdfs:range xsd:dateTime .
+
+ror:recordCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "record count"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'manifests.record_count' (INTEGER) in Research Organization Registry (ROR)."@en ;
+    rdfs:domain ror:ReleaseManifest ;
+    rdfs:range xsd:integer .
+
+ror:embeddingModel a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "embedding model"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'manifests.embedding_model' (TEXT) in Research Organization Registry (ROR)."@en ;
+    rdfs:domain ror:ReleaseManifest ;
+    rdfs:range xsd:string .
+
+ror:embeddingDim a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "embedding dim"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'manifests.embedding_dim' (INTEGER) in Research Organization Registry (ROR)."@en ;
+    rdfs:domain ror:ReleaseManifest ;
+    rdfs:range xsd:integer .
+
+ror:rerankerModel a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "reranker model"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'manifests.reranker_model' (TEXT) in Research Organization Registry (ROR)."@en ;
+    rdfs:domain ror:ReleaseManifest ;
+    rdfs:range xsd:string .
+
+ror:rorReleaseDoi a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ror release doi"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'manifests.ror_release_doi' (TEXT) in Research Organization Registry (ROR)."@en ;
+    rdfs:domain ror:ReleaseManifest ;
+    rdfs:range xsd:string .
+
+ror:builtAtIso a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "built at iso"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'manifests.built_at_iso' (TIMESTAMP) in Research Organization Registry (ROR)."@en ;
+    rdfs:domain ror:ReleaseManifest ;
+    rdfs:range xsd:dateTime .
+
+ror:scopedOrganization a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "scoped organization"@en ;
+    skos:definition "Links a geographic-scope embedding row to its ROR Organization."@en ;
+    rdfs:domain ror:ScopeRecord ;
+    rdfs:range ror:Organization .
+
+ror:rorStatusKind a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "ROR status kind"@en ;
+    skos:definition "Enumerated operational status of the ROR organization."@en ;
+    rdfs:domain ror:Organization ;
+    rdfs:range ror:RorStatusEnumeration .
+
+ror:rorScopeMode a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "ROR scope mode"@en ;
+    skos:definition "Geographic scope slice to which this vector record belongs."@en ;
+    rdfs:domain ror:ScopeRecord ;
+    rdfs:range ror:RorScopeModeEnumeration .
+
+ror:manifestScopeMode a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "manifest scope mode"@en ;
+    skos:definition "Geographic scope slice described by this build manifest."@en ;
+    rdfs:domain ror:ReleaseManifest ;
+    rdfs:range ror:RorScopeModeEnumeration .
+
+ror:platformRecordId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "platform record identifier"@en ;
+    skos:definition "Platform-scoped identifier or canonical URI key of a record in Research Organization Registry (ROR)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:identifier .

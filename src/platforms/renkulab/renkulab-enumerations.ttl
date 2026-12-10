@@ -1,0 +1,69 @@
+@prefix renku: <https://openpulse.science/ontology/platforms/renkulab#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — SDSC RenkuLab Collaborative Data Science Platform
+# ---------------------------------------------------------
+
+schema:Enumeration a rdfs:Class ; skos:prefLabel "Enumeration"@en ; skos:definition "A type that defines a set of discrete values."@en .
+
+# Enumeration Classes
+renku:RenkuVisibilityEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "RenkuLab Visibility Enumeration"@en ;
+    skos:definition "Visibility levels for RenkuLab v2 projects and data connectors."@en .
+
+renku:RenkuMemberRoleEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "RenkuLab Member Role Enumeration"@en ;
+    skos:definition "Access-control roles assigned to group and project members in RenkuLab v2."@en .
+
+renku:ConnectorStorageTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "RenkuLab Data Connector Storage Type Enumeration"@en ;
+    skos:definition "Remote storage backends supported by RenkuLab v2 data connectors."@en .
+
+# Enumeration Instances
+renku:PublicRenkuVisibility a renku:RenkuVisibilityEnumeration ;
+    skos:prefLabel "public"@en ;
+    skos:definition "Publicly discoverable on RenkuLab."@en .
+
+renku:PrivateRenkuVisibility a renku:RenkuVisibilityEnumeration ;
+    skos:prefLabel "private"@en ;
+    skos:definition "Accessible only to explicit project/group members."@en .
+
+renku:OwnerMemberRole a renku:RenkuMemberRoleEnumeration ;
+    skos:prefLabel "owner"@en ;
+    skos:definition "Full administrative ownership of the project or group."@en .
+
+renku:EditorMemberRole a renku:RenkuMemberRoleEnumeration ;
+    skos:prefLabel "editor"@en ;
+    skos:definition "Read-write contributor permissions."@en .
+
+renku:ViewerMemberRole a renku:RenkuMemberRoleEnumeration ;
+    skos:prefLabel "viewer"@en ;
+    skos:definition "Read-only viewer permissions."@en .
+
+renku:S3StorageType a renku:ConnectorStorageTypeEnumeration ;
+    skos:prefLabel "s3"@en ;
+    skos:definition "S3-compatible object storage bucket."@en .
+
+renku:SwitchDriveStorageType a renku:ConnectorStorageTypeEnumeration ;
+    skos:prefLabel "switchDrive"@en ;
+    skos:definition "Swiss academic SWITCHdrive WebDAV cloud storage."@en .
+
+renku:PolyboxStorageType a renku:ConnectorStorageTypeEnumeration ;
+    skos:prefLabel "polybox"@en ;
+    skos:definition "ETH Zurich Polybox cloud storage."@en .
+
+renku:DoiStorageType a renku:ConnectorStorageTypeEnumeration ;
+    skos:prefLabel "doi"@en ;
+    skos:definition "DOI-backed research data repository (e.g. Zenodo, Dataverse)."@en .
+
+renku:WebdavStorageType a renku:ConnectorStorageTypeEnumeration ;
+    skos:prefLabel "webdav"@en ;
+    skos:definition "Generic WebDAV storage endpoint."@en .

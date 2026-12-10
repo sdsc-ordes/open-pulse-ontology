@@ -1,0 +1,35 @@
+@prefix oaire: <https://openpulse.science/ontology/platforms/openaire#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — OpenAIRE Research Graph
+# ---------------------------------------------------------
+
+schema:Enumeration a rdfs:Class ; skos:prefLabel "Enumeration"@en ; skos:definition "A type that defines a set of discrete values."@en .
+
+# Enumeration Classes
+oaire:OpenaireAccessRightEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "OpenAIRE Access Right Enumeration"@en ;
+    skos:definition "COAR-aligned access-right levels on OpenAIRE research products."@en .
+
+# Enumeration Instances
+oaire:OpenAccessRight a oaire:OpenaireAccessRightEnumeration ;
+    skos:prefLabel "OPEN"@en ;
+    skos:definition "Openly accessible research product."@en .
+
+oaire:EmbargoAccessRight a oaire:OpenaireAccessRightEnumeration ;
+    skos:prefLabel "EMBARGO"@en ;
+    skos:definition "Accessible after an embargo end date."@en .
+
+oaire:RestrictedAccessRight a oaire:OpenaireAccessRightEnumeration ;
+    skos:prefLabel "RESTRICTED"@en ;
+    skos:definition "Accessible subject to restricted conditions."@en .
+
+oaire:ClosedAccessRight a oaire:OpenaireAccessRightEnumeration ;
+    skos:prefLabel "CLOSED"@en ;
+    skos:definition "Metadata-only or closed-access product."@en .

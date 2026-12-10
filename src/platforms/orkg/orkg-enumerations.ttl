@@ -1,0 +1,64 @@
+@prefix orkg: <https://openpulse.science/ontology/platforms/orkg#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — Open Research Knowledge Graph (ORKG)
+# ---------------------------------------------------------
+
+schema:Enumeration a rdfs:Class ; skos:prefLabel "Enumeration"@en ; skos:definition "A type that defines a set of discrete values."@en .
+
+# Enumeration Classes
+orkg:RhetoricalSectionKindEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "ORKG Rhetorical Section Kind Enumeration"@en ;
+    skos:definition "Rhetorical section classes annotated on ORKG papers."@en .
+
+orkg:OrkgCurationStatusEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "ORKG Curation Status Enumeration"@en ;
+    skos:definition "Lifecycle and curation flags on ORKG papers and contributions."@en .
+
+# Enumeration Instances
+orkg:BackgroundSection a orkg:RhetoricalSectionKindEnumeration ;
+    skos:prefLabel "Background"@en ;
+    skos:definition "Background context and motivation section."@en .
+
+orkg:ProblemStatementSection a orkg:RhetoricalSectionKindEnumeration ;
+    skos:prefLabel "ProblemStatement"@en ;
+    skos:definition "Formal or informal statement of the research problem."@en .
+
+orkg:RelatedWorkSection a orkg:RhetoricalSectionKindEnumeration ;
+    skos:prefLabel "RelatedWork"@en ;
+    skos:definition "Prior literature and related work review."@en .
+
+orkg:ResultsSection a orkg:RhetoricalSectionKindEnumeration ;
+    skos:prefLabel "Results"@en ;
+    skos:definition "Experimental findings and results narrative."@en .
+
+orkg:DiscussionSection a orkg:RhetoricalSectionKindEnumeration ;
+    skos:prefLabel "Discussion"@en ;
+    skos:definition "Interpretation and implications of findings."@en .
+
+orkg:ConclusionSection a orkg:RhetoricalSectionKindEnumeration ;
+    skos:prefLabel "Conclusion"@en ;
+    skos:definition "Summary conclusions and future work."@en .
+
+orkg:ActiveRecordStatus a orkg:OrkgCurationStatusEnumeration ;
+    skos:prefLabel "active"@en ;
+    skos:definition "Live, publicly visible ORKG resource."@en .
+
+orkg:FeaturedRecordStatus a orkg:OrkgCurationStatusEnumeration ;
+    skos:prefLabel "featured"@en ;
+    skos:definition "Community- or editor-featured ORKG paper."@en .
+
+orkg:PublishedComparisonStatus a orkg:OrkgCurationStatusEnumeration ;
+    skos:prefLabel "published_comparison"@en ;
+    skos:definition "Versioned, DOI-minted ORKG comparison."@en .
+
+orkg:DeletedRecordStatus a orkg:OrkgCurationStatusEnumeration ;
+    skos:prefLabel "deleted"@en ;
+    skos:definition "Tombstoned PaperDeleted or ContributionDeleted node."@en .

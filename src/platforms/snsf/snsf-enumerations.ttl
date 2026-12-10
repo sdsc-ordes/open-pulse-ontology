@@ -1,0 +1,68 @@
+@prefix snsf: <https://openpulse.science/ontology/platforms/snsf#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — Swiss National Science Foundation (SNSF) Data Portal
+# ---------------------------------------------------------
+
+schema:Enumeration a rdfs:Class ; skos:prefLabel "Enumeration"@en ; skos:definition "A type that defines a set of discrete values."@en .
+
+# Enumeration Classes
+snsf:SnsfPersonRoleEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "SNSF Grant Person Role Enumeration"@en ;
+    skos:definition "Participation roles linking researchers and partners to SNSF grants."@en .
+
+snsf:SnsfScopeModeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "SNSF Institutional Scope Mode Enumeration"@en ;
+    skos:definition "Institutional filtering scopes supported by the Open Pulse SNSF index."@en .
+
+# Enumeration Instances
+snsf:ResponsibleApplicantRole a snsf:SnsfPersonRoleEnumeration ;
+    skos:prefLabel "responsible_applicant"@en ;
+    skos:definition "Lead principal investigator / responsible applicant of the grant."@en .
+
+snsf:CoApplicantRole a snsf:SnsfPersonRoleEnumeration ;
+    skos:prefLabel "co_applicant"@en ;
+    skos:definition "Co-applicant investigator on the grant."@en .
+
+snsf:ProjectPartnerRole a snsf:SnsfPersonRoleEnumeration ;
+    skos:prefLabel "project_partner"@en ;
+    skos:definition "Contributing academic project partner."@en .
+
+snsf:PracticePartnerRole a snsf:SnsfPersonRoleEnumeration ;
+    skos:prefLabel "practice_partner"@en ;
+    skos:definition "Industry, clinical, or public-sector practice partner."@en .
+
+snsf:EmployeeRole a snsf:SnsfPersonRoleEnumeration ;
+    skos:prefLabel "employee"@en ;
+    skos:definition "Grant-funded doctoral student, postdoc, or staff member."@en .
+
+snsf:ContactPersonRole a snsf:SnsfPersonRoleEnumeration ;
+    skos:prefLabel "contact_person"@en ;
+    skos:definition "Administrative or scientific contact person."@en .
+
+snsf:ApplicantAbroadRole a snsf:SnsfPersonRoleEnumeration ;
+    skos:prefLabel "applicant_abroad"@en ;
+    skos:definition "Fellowship applicant hosted at an institution abroad."@en .
+
+snsf:SnsfEpflScope a snsf:SnsfScopeModeEnumeration ;
+    skos:prefLabel "epfl"@en ;
+    skos:definition "Grants affiliated with EPFL."@en .
+
+snsf:SnsfEthzScope a snsf:SnsfScopeModeEnumeration ;
+    skos:prefLabel "ethz"@en ;
+    skos:definition "Grants affiliated with ETH Zurich."@en .
+
+snsf:SnsfEthDomainScope a snsf:SnsfScopeModeEnumeration ;
+    skos:prefLabel "eth_domain"@en ;
+    skos:definition "Grants across the ETH Domain (EPFL, ETHZ, PSI, WSL, Empa, Eawag)."@en .
+
+snsf:SnsfSwitzerlandScope a snsf:SnsfScopeModeEnumeration ;
+    skos:prefLabel "switzerland"@en ;
+    skos:definition "Complete national SNSF grant corpus."@en .

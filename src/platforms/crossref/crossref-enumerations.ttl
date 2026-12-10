@@ -1,0 +1,51 @@
+@prefix cx: <https://openpulse.science/ontology/platforms/crossref#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — Crossref Public Data File & Citation Graph
+# ---------------------------------------------------------
+
+schema:Enumeration a rdfs:Class ; skos:prefLabel "Enumeration"@en ; skos:definition "A type that defines a set of discrete values."@en .
+
+# Enumeration Classes
+cx:CrossrefWorkTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Crossref Work Type Enumeration"@en ;
+    skos:definition "Deposit work types in the Crossref metadata schema."@en .
+
+# Enumeration Instances
+cx:JournalArticleWork a cx:CrossrefWorkTypeEnumeration ;
+    skos:prefLabel "journal-article"@en ;
+    skos:definition "An article published in a serial journal."@en .
+
+cx:ProceedingsArticleWork a cx:CrossrefWorkTypeEnumeration ;
+    skos:prefLabel "proceedings-article"@en ;
+    skos:definition "A paper published in conference proceedings."@en .
+
+cx:BookChapterWork a cx:CrossrefWorkTypeEnumeration ;
+    skos:prefLabel "book-chapter"@en ;
+    skos:definition "A chapter within an edited or authored book."@en .
+
+cx:PostedContentWork a cx:CrossrefWorkTypeEnumeration ;
+    skos:prefLabel "posted-content"@en ;
+    skos:definition "A preprint or posted scholarly manuscript."@en .
+
+cx:DatasetWork a cx:CrossrefWorkTypeEnumeration ;
+    skos:prefLabel "dataset"@en ;
+    skos:definition "A registered dataset deposit."@en .
+
+cx:ReportWork a cx:CrossrefWorkTypeEnumeration ;
+    skos:prefLabel "report"@en ;
+    skos:definition "A technical or institutional report."@en .
+
+cx:MonographWork a cx:CrossrefWorkTypeEnumeration ;
+    skos:prefLabel "monograph"@en ;
+    skos:definition "A single-subject scholarly book or monograph."@en .
+
+cx:DissertationWork a cx:CrossrefWorkTypeEnumeration ;
+    skos:prefLabel "dissertation"@en ;
+    skos:definition "An academic thesis or dissertation."@en .

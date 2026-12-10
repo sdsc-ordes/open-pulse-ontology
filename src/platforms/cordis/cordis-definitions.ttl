@@ -1,0 +1,816 @@
+@prefix cordis: <https://openpulse.science/ontology/platforms/cordis#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix fabio: <http://purl.org/spar/fabio/> .
+@prefix frapo: <http://purl.org/cerif/frapo/> .
+@prefix geo: <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix s66: <http://data.europa.eu/s66#> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — EU CORDIS (EURIO Knowledge Graph)
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/cordis#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - EU CORDIS (EURIO Knowledge Graph)" ;
+    dct:abstract "Platform ontology for the European Commission CORDIS research-funding graph modeled on EURIO (EUropean Research Information Ontology): EU framework-programme projects, grants, grant payments, participating organizations, deliverables, publications, and geographic sites." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://cordis.europa.eu/>, <http://data.europa.eu/s66#>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# Classes
+cordis:Acronym a rdfs:Class, owl:Class ;
+    skos:prefLabel "Acronym"@en ;
+    skos:definition "132,241 instances in the CORDIS EURIO KG."@en ;
+    skos:exactMatch s66:Acronym .
+
+cordis:AdministrativeArea a rdfs:Class, owl:Class ;
+    skos:prefLabel "AdministrativeArea"@en ;
+    skos:definition "2,070 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf schema:AdministrativeArea ;
+    skos:exactMatch s66:AdministrativeArea .
+
+cordis:Book a rdfs:Class, owl:Class ;
+    skos:prefLabel "Book"@en ;
+    skos:definition "3,728 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf cordis:ProjectPublication, fabio:Book ;
+    skos:exactMatch s66:Book .
+
+cordis:BookChapter a rdfs:Class, owl:Class ;
+    skos:prefLabel "BookChapter"@en ;
+    skos:definition "161 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf cordis:ProjectPublication, fabio:BookChapter ;
+    skos:exactMatch s66:BookChapter .
+
+cordis:Concept a rdfs:Class, owl:Class ;
+    skos:prefLabel "Concept"@en ;
+    skos:definition "A EuroSciVoc / classification concept (range of hasResultType, hasFundingSchemeCategory)."@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:exactMatch s66:Concept .
+
+cordis:Coordinates a rdfs:Class, owl:Class ;
+    skos:prefLabel "Coordinates"@en ;
+    skos:definition "54,540 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf schema:GeoCoordinates ;
+    skos:exactMatch s66:Coordinates .
+
+cordis:Country a rdfs:Class, owl:Class ;
+    skos:prefLabel "Country"@en ;
+    skos:definition "227 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf schema:Country ;
+    skos:exactMatch s66:Country .
+
+cordis:ForProfitOrganisation a rdfs:Class, owl:Class ;
+    skos:prefLabel "ForProfitOrganisation"@en ;
+    skos:definition "48,244 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf cordis:Organisation, schema:Corporation ;
+    skos:exactMatch s66:ForProfitOrganisation .
+
+cordis:FundingAgency a rdfs:Class, owl:Class ;
+    skos:prefLabel "FundingAgency"@en ;
+    skos:definition "1 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf frapo:FundingAgency ;
+    skos:exactMatch s66:FundingAgency .
+
+cordis:FundingScheme a rdfs:Class, owl:Class ;
+    skos:prefLabel "FundingScheme"@en ;
+    skos:definition "13,278 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf frapo:Funding ;
+    skos:exactMatch s66:FundingScheme .
+
+cordis:Grant a rdfs:Class, owl:Class ;
+    skos:prefLabel "Grant"@en ;
+    skos:definition "80,222 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf frapo:Grant, pulse:Funding ;
+    skos:exactMatch s66:Grant .
+
+cordis:GrantPayment a rdfs:Class, owl:Class ;
+    skos:prefLabel "GrantPayment"@en ;
+    skos:definition "422,007 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf frapo:Payment ;
+    skos:exactMatch s66:GrantPayment .
+
+cordis:HigherOrSecondaryEducation a rdfs:Class, owl:Class ;
+    skos:prefLabel "HigherOrSecondaryEducation"@en ;
+    skos:definition "3,868 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf cordis:Organisation, schema:EducationalOrganization ;
+    skos:exactMatch s66:HigherOrSecondaryEducation .
+
+cordis:JournalPaper a rdfs:Class, owl:Class ;
+    skos:prefLabel "JournalPaper"@en ;
+    skos:definition "283,136 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf cordis:ProjectPublication, fabio:JournalArticle ;
+    skos:exactMatch s66:JournalPaper .
+
+cordis:MonetaryAmount a rdfs:Class, owl:Class ;
+    skos:prefLabel "MonetaryAmount"@en ;
+    skos:definition "580,939 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf schema:MonetaryAmount ;
+    skos:exactMatch s66:MonetaryAmount .
+
+cordis:Organisation a rdfs:Class, owl:Class ;
+    skos:prefLabel "Organisation"@en ;
+    skos:definition "72,534 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf org:Organization, foaf:Organization ;
+    skos:exactMatch s66:Organisation .
+
+cordis:OrganisationRole a rdfs:Class, owl:Class ;
+    skos:prefLabel "OrganisationRole"@en ;
+    skos:definition "398,584 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf org:Membership ;
+    skos:exactMatch s66:OrganisationRole .
+
+cordis:PostalAddress a rdfs:Class, owl:Class ;
+    skos:prefLabel "PostalAddress"@en ;
+    skos:definition "72,769 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf schema:PostalAddress ;
+    skos:exactMatch s66:PostalAddress .
+
+cordis:ProceedingsPaper a rdfs:Class, owl:Class ;
+    skos:prefLabel "ProceedingsPaper"@en ;
+    skos:definition "92,480 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf cordis:ProjectPublication, fabio:ConferencePaper ;
+    skos:exactMatch s66:ProceedingsPaper .
+
+cordis:Project a rdfs:Class, owl:Class ;
+    skos:prefLabel "Project"@en ;
+    skos:definition "80,208 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf foaf:Project, schema:Project ;
+    skos:exactMatch s66:Project .
+
+cordis:ProjectDeliverable a rdfs:Class, owl:Class ;
+    skos:prefLabel "ProjectDeliverable"@en ;
+    skos:definition "211,188 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf cordis:Result ;
+    skos:exactMatch s66:ProjectDeliverable .
+
+cordis:ProjectPublication a rdfs:Class, owl:Class ;
+    skos:prefLabel "ProjectPublication"@en ;
+    skos:definition "419,740 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf cordis:Result, fabio:Work, schema:ScholarlyArticle ;
+    skos:exactMatch s66:ProjectPublication .
+
+cordis:ProjectReportSummary a rdfs:Class, owl:Class ;
+    skos:prefLabel "ProjectReportSummary"@en ;
+    skos:definition "59,393 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf cordis:Result ;
+    skos:exactMatch s66:ProjectReportSummary .
+
+cordis:PublicBody a rdfs:Class, owl:Class ;
+    skos:prefLabel "PublicBody"@en ;
+    skos:definition "4,803 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf cordis:Organisation, schema:GovernmentOrganization ;
+    skos:exactMatch s66:PublicBody .
+
+cordis:ResearchOrganisation a rdfs:Class, owl:Class ;
+    skos:prefLabel "ResearchOrganisation"@en ;
+    skos:definition "5,785 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf cordis:Organisation ;
+    skos:exactMatch s66:ResearchOrganisation .
+
+cordis:Result a rdfs:Class, owl:Class ;
+    skos:prefLabel "Result"@en ;
+    skos:definition "696,156 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf fabio:Work ;
+    skos:exactMatch s66:Result .
+
+cordis:SME a rdfs:Class, owl:Class ;
+    skos:prefLabel "SME"@en ;
+    skos:definition "22,499 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf cordis:ForProfitOrganisation ;
+    skos:exactMatch s66:SME .
+
+cordis:Site a rdfs:Class, owl:Class ;
+    skos:prefLabel "Site"@en ;
+    skos:definition "72,644 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf schema:Place ;
+    skos:exactMatch s66:Site .
+
+cordis:ThesisDissertation a rdfs:Class, owl:Class ;
+    skos:prefLabel "ThesisDissertation"@en ;
+    skos:definition "5,701 instances in the CORDIS EURIO KG."@en ;
+    rdfs:subClassOf cordis:ProjectPublication, fabio:Thesis ;
+    skos:exactMatch s66:ThesisDissertation .
+
+# Properties
+cordis:abstract a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "abstract"@en ;
+    skos:definition "138,662 uses."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:abstract ;
+    skos:exactMatch s66:abstract .
+
+cordis:addressCountry a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "addressCountry"@en ;
+    skos:definition "72,767 uses."@en ;
+    rdfs:domain cordis:PostalAddress ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:addressCountry .
+
+cordis:addressLocality a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "addressLocality"@en ;
+    skos:definition "72,070 uses."@en ;
+    rdfs:domain cordis:PostalAddress ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:addressLocality .
+
+cordis:author a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "author"@en ;
+    skos:definition "419,663 uses."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:author .
+
+cordis:code a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "code"@en ;
+    skos:definition "11,709 uses."@en ;
+    rdfs:domain cordis:FundingScheme ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:code .
+
+cordis:currency a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "currency"@en ;
+    skos:definition "580,939 uses."@en ;
+    rdfs:domain cordis:MonetaryAmount ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:currency .
+
+cordis:definition a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "definition"@en ;
+    skos:definition "132,286 uses."@en ;
+    rdfs:domain cordis:Acronym ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:definition .
+
+cordis:description a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "description"@en ;
+    skos:definition "262,024 uses."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:description .
+
+cordis:disburses a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "disburses"@en ;
+    skos:definition "78,726 uses."@en ;
+    rdfs:domain cordis:FundingAgency ;
+    rdfs:range cordis:Grant ;
+    skos:exactMatch s66:disburses .
+
+cordis:doi a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "doi"@en ;
+    skos:definition "390,839 uses."@en ;
+    rdfs:range xsd:anyURI ;
+    skos:exactMatch s66:doi .
+
+cordis:duration a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "duration"@en ;
+    skos:definition "160,094 uses."@en ;
+    rdfs:range xsd:nonNegativeInteger ;
+    skos:exactMatch s66:duration .
+
+cordis:endDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "endDate"@en ;
+    skos:definition "557,130 uses."@en ;
+    rdfs:range xsd:date ;
+    rdfs:subPropertyOf schema:endDate ;
+    skos:exactMatch s66:endDate .
+
+cordis:finalResults a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "finalResults"@en ;
+    skos:definition "35,857 uses."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:finalResults .
+
+cordis:fullAddress a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "fullAddress"@en ;
+    skos:definition "72,795 uses."@en ;
+    rdfs:domain cordis:PostalAddress ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:fullAddress .
+
+cordis:funds a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "funds"@en ;
+    skos:definition "78,727 uses."@en ;
+    rdfs:domain cordis:Grant ;
+    rdfs:range cordis:Project ;
+    skos:exactMatch s66:funds .
+
+cordis:hasAcronym a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasAcronym"@en ;
+    skos:definition "132,682 uses."@en ;
+    rdfs:range cordis:Acronym ;
+    skos:exactMatch s66:hasAcronym .
+
+cordis:hasAddress a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasAddress"@en ;
+    skos:definition "72,769 uses."@en ;
+    rdfs:domain cordis:Site ;
+    rdfs:range cordis:PostalAddress ;
+    skos:exactMatch s66:hasAddress .
+
+cordis:hasBeneficiary a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasBeneficiary"@en ;
+    skos:definition "399,382 uses."@en ;
+    rdfs:domain cordis:Grant ;
+    rdfs:range cordis:OrganisationRole ;
+    skos:exactMatch s66:hasBeneficiary .
+
+cordis:hasCoordinates a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasCoordinates"@en ;
+    skos:definition "54,541 uses."@en ;
+    rdfs:domain cordis:Site ;
+    rdfs:range cordis:Coordinates ;
+    rdfs:subPropertyOf geo:location ;
+    skos:exactMatch s66:hasCoordinates .
+
+cordis:hasEUCountryCode a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasEUCountryCode"@en ;
+    skos:definition "404 uses."@en ;
+    skos:exactMatch s66:hasEUCountryCode .
+
+cordis:hasEuroSciVocClassification a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasEuroSciVocClassification"@en ;
+    skos:definition "214,596 uses."@en ;
+    rdfs:domain cordis:Project ;
+    skos:exactMatch s66:hasEuroSciVocClassification .
+
+cordis:hasFundingAmount a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasFundingAmount"@en ;
+    skos:definition "78,728 uses."@en ;
+    rdfs:domain cordis:Grant ;
+    rdfs:range cordis:MonetaryAmount ;
+    skos:exactMatch s66:hasFundingAmount .
+
+cordis:hasFundingSchemeCall a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasFundingSchemeCall"@en ;
+    skos:definition "91,949 uses."@en ;
+    rdfs:domain cordis:Grant ;
+    rdfs:range cordis:FundingScheme ;
+    skos:exactMatch s66:hasFundingSchemeCall .
+
+cordis:hasFundingSchemeCategory a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasFundingSchemeCategory"@en ;
+    skos:definition "13,811 uses."@en ;
+    rdfs:domain cordis:FundingScheme ;
+    rdfs:range cordis:Concept ;
+    skos:exactMatch s66:hasFundingSchemeCategory .
+
+cordis:hasFundingSchemeProgramme a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasFundingSchemeProgramme"@en ;
+    skos:definition "114,530 uses."@en ;
+    rdfs:domain cordis:Grant ;
+    rdfs:range cordis:FundingScheme ;
+    skos:exactMatch s66:hasFundingSchemeProgramme .
+
+cordis:hasFundingSchemeTopic a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasFundingSchemeTopic"@en ;
+    skos:definition "78,722 uses."@en ;
+    rdfs:domain cordis:Grant ;
+    rdfs:range cordis:FundingScheme ;
+    skos:exactMatch s66:hasFundingSchemeTopic .
+
+cordis:hasFundingSchemeType a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasFundingSchemeType"@en ;
+    skos:definition "78,725 uses."@en ;
+    rdfs:domain cordis:Grant ;
+    rdfs:range cordis:FundingScheme ;
+    skos:exactMatch s66:hasFundingSchemeType .
+
+cordis:hasGeographicalLocation a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasGeographicalLocation"@en ;
+    skos:definition "206,043 uses."@en ;
+    rdfs:domain cordis:Site ;
+    skos:exactMatch s66:hasGeographicalLocation .
+
+cordis:hasGrant a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasGrant"@en ;
+    skos:definition "217,211 uses."@en ;
+    rdfs:domain cordis:FundingScheme ;
+    rdfs:range cordis:Grant ;
+    skos:exactMatch s66:hasGrant .
+
+cordis:hasISOCountryCode a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasISOCountryCode"@en ;
+    skos:definition "225 uses."@en ;
+    skos:exactMatch s66:hasISOCountryCode .
+
+cordis:hasInvolvedParty a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasInvolvedParty"@en ;
+    skos:definition "399,227 uses."@en ;
+    rdfs:domain cordis:Project ;
+    rdfs:range cordis:OrganisationRole ;
+    skos:exactMatch s66:hasInvolvedParty .
+
+cordis:hasNUTS2code a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasNUTS-2code"@en ;
+    skos:definition "1 uses."@en ;
+    rdfs:domain cordis:AdministrativeArea ;
+    skos:exactMatch s66:hasNUTS-2code, s66:hasNUTS2code .
+
+cordis:hasNUTS0code a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasNUTS0code"@en ;
+    skos:definition "404 uses."@en ;
+    skos:exactMatch s66:hasNUTS0code .
+
+cordis:hasNUTS1code a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasNUTS1code"@en ;
+    skos:definition "125 uses."@en ;
+    rdfs:domain cordis:AdministrativeArea ;
+    skos:exactMatch s66:hasNUTS1code .
+
+cordis:hasNUTS3code a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasNUTS3code"@en ;
+    skos:definition "2,645 uses."@en ;
+    skos:exactMatch s66:hasNUTS3code .
+
+cordis:hasPayment a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasPayment"@en ;
+    skos:definition "422,007 uses."@en ;
+    rdfs:domain cordis:Grant ;
+    rdfs:range cordis:GrantPayment ;
+    skos:exactMatch s66:hasPayment .
+
+cordis:hasPaymentAmount a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasPaymentAmount"@en ;
+    skos:definition "422,006 uses."@en ;
+    rdfs:domain cordis:GrantPayment ;
+    rdfs:range cordis:MonetaryAmount ;
+    skos:exactMatch s66:hasPaymentAmount .
+
+cordis:hasRecipient a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasRecipient"@en ;
+    skos:definition "393,063 uses."@en ;
+    rdfs:domain cordis:GrantPayment ;
+    rdfs:range cordis:OrganisationRole ;
+    skos:exactMatch s66:hasRecipient .
+
+cordis:hasRelatedScheme a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasRelatedScheme"@en ;
+    skos:definition "8,496 uses."@en ;
+    rdfs:domain cordis:FundingScheme ;
+    rdfs:range cordis:FundingScheme ;
+    skos:exactMatch s66:hasRelatedScheme .
+
+cordis:hasResult a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasResult"@en ;
+    skos:definition "757,443 uses."@en ;
+    rdfs:domain cordis:Project ;
+    skos:exactMatch s66:hasResult .
+
+cordis:hasResultType a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasResultType"@en ;
+    skos:definition "206,547 uses."@en ;
+    rdfs:range cordis:Concept ;
+    skos:exactMatch s66:hasResultType .
+
+cordis:hasRole a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasRole"@en ;
+    skos:definition "382,630 uses."@en ;
+    rdfs:range cordis:OrganisationRole ;
+    skos:exactMatch s66:hasRole .
+
+cordis:hasSite a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasSite"@en ;
+    skos:definition "72,726 uses."@en ;
+    rdfs:range cordis:Site ;
+    skos:exactMatch s66:hasSite .
+
+cordis:hasSubScheme a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasSubScheme"@en ;
+    skos:definition "152 uses."@en ;
+    rdfs:domain cordis:FundingScheme ;
+    rdfs:range cordis:FundingScheme ;
+    skos:exactMatch s66:hasSubScheme .
+
+cordis:hasTotalCost a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "hasTotalCost"@en ;
+    skos:definition "80,208 uses."@en ;
+    rdfs:domain cordis:Project ;
+    rdfs:range cordis:MonetaryAmount ;
+    skos:exactMatch s66:hasTotalCost .
+
+cordis:identifier a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "identifier"@en ;
+    skos:definition "861,731 uses."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:identifier .
+
+cordis:implements a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "implements"@en ;
+    skos:definition "11,043 uses."@en ;
+    rdfs:domain cordis:FundingAgency ;
+    rdfs:range cordis:FundingScheme ;
+    skos:exactMatch s66:implements .
+
+cordis:isAcronymOf a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "isAcronymOf"@en ;
+    skos:definition "132,097 uses."@en ;
+    rdfs:domain cordis:Acronym ;
+    skos:exactMatch s66:isAcronymOf .
+
+cordis:isBeneficiaryOf a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "isBeneficiaryOf"@en ;
+    skos:definition "398,599 uses."@en ;
+    rdfs:domain cordis:OrganisationRole ;
+    rdfs:range cordis:Grant ;
+    skos:exactMatch s66:isBeneficiaryOf .
+
+cordis:isDisbursedBy a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "isDisbursedBy"@en ;
+    skos:definition "78,727 uses."@en ;
+    rdfs:domain cordis:Grant ;
+    rdfs:range cordis:FundingAgency ;
+    skos:exactMatch s66:isDisbursedBy .
+
+cordis:isFundedBy a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "isFundedBy"@en ;
+    skos:definition "80,208 uses."@en ;
+    rdfs:domain cordis:Project ;
+    rdfs:range cordis:Grant ;
+    skos:exactMatch s66:isFundedBy .
+
+cordis:isImplementedBy a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "isImplementedBy"@en ;
+    skos:definition "13,278 uses."@en ;
+    rdfs:domain cordis:FundingScheme ;
+    rdfs:range cordis:FundingAgency ;
+    skos:exactMatch s66:isImplementedBy .
+
+cordis:isInvolvedIn a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "isInvolvedIn"@en ;
+    skos:definition "398,587 uses."@en ;
+    rdfs:domain cordis:OrganisationRole ;
+    rdfs:range cordis:Project ;
+    skos:exactMatch s66:isInvolvedIn .
+
+cordis:isPaymentOf a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "isPaymentOf"@en ;
+    skos:definition "422,006 uses."@en ;
+    rdfs:domain cordis:GrantPayment ;
+    rdfs:range cordis:Grant ;
+    skos:exactMatch s66:isPaymentOf .
+
+cordis:isRecipientOf a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "isRecipientOf"@en ;
+    skos:definition "395,546 uses."@en ;
+    rdfs:domain cordis:OrganisationRole ;
+    rdfs:range cordis:GrantPayment ;
+    skos:exactMatch s66:isRecipientOf .
+
+cordis:isResultOf a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "isResultOf"@en ;
+    skos:definition "671,655 uses."@en ;
+    rdfs:range cordis:Project ;
+    skos:exactMatch s66:isResultOf .
+
+cordis:isRoleOf a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "isRoleOf"@en ;
+    skos:definition "398,792 uses."@en ;
+    rdfs:domain cordis:OrganisationRole ;
+    skos:exactMatch s66:isRoleOf .
+
+cordis:isSiteOf a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "isSiteOf"@en ;
+    skos:definition "72,644 uses."@en ;
+    rdfs:domain cordis:Site ;
+    skos:exactMatch s66:isSiteOf .
+
+cordis:isSubSchemeOf a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "isSubSchemeOf"@en ;
+    skos:definition "9,306 uses."@en ;
+    rdfs:domain cordis:FundingScheme ;
+    rdfs:range cordis:FundingScheme ;
+    skos:exactMatch s66:isSubSchemeOf .
+
+cordis:isbn a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "isbn"@en ;
+    skos:definition "40,761 uses."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:isbn .
+
+cordis:issn a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "issn"@en ;
+    skos:definition "273,537 uses."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:issn .
+
+cordis:journalNumber a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "journalNumber"@en ;
+    skos:definition "250,059 uses."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:journalNumber .
+
+cordis:journalTitle a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "journalTitle"@en ;
+    skos:definition "386,537 uses."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:journalTitle .
+
+cordis:keyword a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "keyword"@en ;
+    skos:definition "257,666 uses."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:keyword .
+
+cordis:language a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "language"@en ;
+    skos:definition "671,655 uses."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:language .
+
+cordis:latitude a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "latitude"@en ;
+    skos:definition "54,540 uses."@en ;
+    rdfs:domain cordis:Coordinates ;
+    rdfs:range xsd:decimal ;
+    rdfs:subPropertyOf geo:lat ;
+    skos:exactMatch s66:latitude .
+
+cordis:legalName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "legalName"@en ;
+    skos:definition "73,079 uses."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:legalName .
+
+cordis:longitude a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "longitude"@en ;
+    skos:definition "54,540 uses."@en ;
+    rdfs:domain cordis:Coordinates ;
+    rdfs:range xsd:decimal ;
+    rdfs:subPropertyOf geo:long ;
+    skos:exactMatch s66:longitude .
+
+cordis:name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "name"@en ;
+    skos:definition "75,161 uses."@en ;
+    rdfs:domain cordis:Site ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:name .
+
+cordis:order a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "order"@en ;
+    skos:definition "398,780 uses."@en ;
+    rdfs:domain cordis:OrganisationRole ;
+    rdfs:range xsd:nonNegativeInteger ;
+    skos:exactMatch s66:order .
+
+cordis:periodFrom a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "periodFrom"@en ;
+    skos:definition "37,018 uses."@en ;
+    rdfs:range xsd:date ;
+    skos:exactMatch s66:periodFrom .
+
+cordis:periodNumber a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "periodNumber"@en ;
+    skos:definition "37,018 uses."@en ;
+    rdfs:range xsd:nonNegativeInteger ;
+    skos:exactMatch s66:periodNumber .
+
+cordis:periodTo a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "periodTo"@en ;
+    skos:definition "37,018 uses."@en ;
+    rdfs:range xsd:date ;
+    skos:exactMatch s66:periodTo .
+
+cordis:postOfficeBoxNumber a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "postOfficeBoxNumber"@en ;
+    skos:definition "4,899 uses."@en ;
+    rdfs:domain cordis:PostalAddress ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:postOfficeBoxNumber .
+
+cordis:postalCode a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "postalCode"@en ;
+    skos:definition "70,034 uses."@en ;
+    rdfs:domain cordis:PostalAddress ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:postalCode .
+
+cordis:projectStatus a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "projectStatus"@en ;
+    skos:definition "80,191 uses."@en ;
+    rdfs:domain cordis:Project ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:projectStatus .
+
+cordis:publishedPages a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publishedPages"@en ;
+    skos:definition "197,666 uses."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:publishedPages .
+
+cordis:publishedYear a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publishedYear"@en ;
+    skos:definition "419,687 uses."@en ;
+    rdfs:range xsd:nonNegativeInteger ;
+    skos:exactMatch s66:publishedYear .
+
+cordis:publisher a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publisher"@en ;
+    skos:definition "419,305 uses."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:publisher .
+
+cordis:rcn a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "rcn"@en ;
+    skos:definition "861,990 uses."@en ;
+    rdfs:range xsd:nonNegativeInteger ;
+    skos:exactMatch s66:rcn .
+
+cordis:roleLabel a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "roleLabel"@en ;
+    skos:definition "398,584 uses."@en ;
+    rdfs:domain cordis:OrganisationRole ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:roleLabel .
+
+cordis:shortForm a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "shortForm"@en ;
+    skos:definition "132,308 uses."@en ;
+    rdfs:domain cordis:Acronym ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:shortForm .
+
+cordis:signatureDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "signatureDate"@en ;
+    skos:definition "53,572 uses."@en ;
+    rdfs:domain cordis:Project ;
+    rdfs:range xsd:date ;
+    skos:exactMatch s66:signatureDate .
+
+cordis:startDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "startDate"@en ;
+    skos:definition "557,089 uses."@en ;
+    rdfs:range xsd:date ;
+    rdfs:subPropertyOf schema:startDate ;
+    skos:exactMatch s66:startDate .
+
+cordis:streetAddress a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "streetAddress"@en ;
+    skos:definition "71,359 uses."@en ;
+    rdfs:domain cordis:PostalAddress ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:streetAddress .
+
+cordis:terminationDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "terminationDate"@en ;
+    skos:definition "1,760 uses."@en ;
+    rdfs:domain cordis:Project ;
+    rdfs:range xsd:dateTime ;
+    skos:exactMatch s66:terminationDate .
+
+cordis:title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "title"@en ;
+    skos:definition "789,267 uses."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:title ;
+    skos:exactMatch s66:title .
+
+cordis:url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "url"@en ;
+    skos:definition "239,265 uses."@en ;
+    rdfs:range xsd:anyURI ;
+    rdfs:subPropertyOf schema:url ;
+    skos:exactMatch s66:url .
+
+cordis:value a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "value"@en ;
+    skos:definition "575,839 uses."@en ;
+    rdfs:domain cordis:MonetaryAmount ;
+    rdfs:range xsd:decimal ;
+    skos:exactMatch s66:value .
+
+cordis:vatNumber a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "vatNumber"@en ;
+    skos:definition "42,912 uses."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:vatNumber .
+
+cordis:workPerformed a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "workPerformed"@en ;
+    skos:definition "35,886 uses."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch s66:workPerformed .
+
+cordis:frameworkProgramme a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "framework programme"@en ;
+    skos:definition "The EU framework programme under which the grant was awarded."@en ;
+    rdfs:domain cordis:Grant ;
+    rdfs:range cordis:FrameworkProgrammeEnumeration .
+
+cordis:participantRoleKind a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "participant role kind"@en ;
+    skos:definition "Normalized consortium participation role of the organization."@en ;
+    rdfs:domain cordis:OrganisationRole ;
+    rdfs:range cordis:ParticipantRoleEnumeration .
+
+cordis:platformRecordId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "platform record identifier"@en ;
+    skos:definition "Platform-scoped identifier or canonical URI key of a record in EU CORDIS (EURIO Knowledge Graph)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:identifier .

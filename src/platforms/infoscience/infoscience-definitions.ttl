@@ -1,0 +1,863 @@
+@prefix infs: <https://openpulse.science/ontology/platforms/infoscience#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix scholar: <https://w3id.org/rete/scholar#> .
+@prefix fabio: <http://purl.org/spar/fabio/> .
+@prefix frapo: <http://purl.org/cerif/frapo/> .
+@prefix prism: <http://prismstandard.org/namespaces/basic/2.1/> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — EPFL Infoscience Institutional Repository
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/infoscience#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - EPFL Infoscience Institutional Repository" ;
+    dct:abstract "Platform ontology uniting the EPFL Infoscience DSpace-CRIS ontology and Open Pulse's Infoscience DuckDB store: publications, theses, patents, datasets/products, researcher profiles (with SCIPER and ORCID), EPFL organizational units (schools, institutes, labs), journals, events, funding awards, bipartite authorship/unit links, and extracted artifact URLs." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://infoscience.epfl.ch/>, <https://w3id.org/rete/infoscience#>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# Classes
+infs:Event a rdfs:Class, owl:Class ;
+    skos:prefLabel "Event"@en ;
+    skos:definition "A conference or event (entityType=Event)."@en ;
+    rdfs:subClassOf schema:Event ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#Event> .
+
+infs:Funding a rdfs:Class, owl:Class ;
+    skos:prefLabel "Funding"@en ;
+    skos:definition "Funding entity in EPFL Infoscience Institutional Repository."@en ;
+    rdfs:subClassOf frapo:Funding, scholar:Grant, pulse:Funding ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#Funding> .
+
+infs:Journal a rdfs:Class, owl:Class ;
+    skos:prefLabel "Journal"@en ;
+    skos:definition "A journal/serial (entityType=Journal). DSpace `periodical` schema = schema.org."@en ;
+    rdfs:subClassOf fabio:Journal, schema:Periodical ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#Journal> .
+
+infs:OrgUnit a rdfs:Class, owl:Class ;
+    skos:prefLabel "Organizational unit"@en ;
+    skos:definition "An EPFL unit — lab/institute/section/school (entityType=OrgUnit). DSpace `organization` schema = schema.org."@en ;
+    rdfs:subClassOf org:OrganizationalUnit, schema:Organization, scholar:Organization, org:Organization ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#OrgUnit> .
+
+infs:Patent a rdfs:Class, owl:Class ;
+    skos:prefLabel "Patent"@en ;
+    skos:definition "Patent entity in EPFL Infoscience Institutional Repository."@en ;
+    rdfs:subClassOf fabio:Patent, scholar:Work ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#Patent> .
+
+infs:Person a rdfs:Class, owl:Class ;
+    skos:prefLabel "Person"@en ;
+    skos:definition "A researcher profile (entityType=Person). DSpace `person` schema = schema.org."@en ;
+    rdfs:subClassOf foaf:Person, schema:Person, scholar:Person ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#Person> .
+
+infs:Product a rdfs:Class, owl:Class ;
+    skos:prefLabel "Product"@en ;
+    skos:definition "A research product/output (entityType=Product)."@en ;
+    rdfs:subClassOf scholar:Work ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#Product> .
+
+infs:Publication a rdfs:Class, owl:Class ;
+    skos:prefLabel "Publication"@en ;
+    skos:definition "A scholarly work (entityType=Publication)."@en ;
+    rdfs:subClassOf fabio:Work, schema:CreativeWork, scholar:Work, schema:ScholarlyArticle, pulse:Deposit ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#Publication> .
+
+infs:Thesis a rdfs:Class, owl:Class ;
+    skos:prefLabel "Thesis"@en ;
+    skos:definition "A thesis/dissertation (dc.type thesis::…)."@en ;
+    rdfs:subClassOf fabio:Thesis, schema:Thesis, infs:Publication ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#Thesis> .
+
+infs:CrisItem a rdfs:Class, owl:Class ;
+    skos:prefLabel "Cris Item"@en ;
+    skos:definition "One DSpace-CRIS item. Shared by the tables publication (192,451), person (22,663), orgunit (1,422), journal (14,735), event (29,262), patent (1,896), product (812), funding (43)."@en .
+
+infs:FulltextExtract a rdfs:Class, owl:Class ;
+    skos:prefLabel "Fulltext Extract"@en ;
+    skos:definition "Extracted full text of open-access publications (DSpace TEXT bundle). ~81,268 of 192,451 publications (~42%). Table parquet-fulltext/."@en .
+
+infs:PublicationPerson a rdfs:Class, owl:Class ;
+    skos:prefLabel "Publication Person"@en ;
+    skos:definition "Entity class corresponding to the 'article_persons' relational store table in EPFL Infoscience Institutional Repository."@en .
+
+infs:PublicationOrgUnit a rdfs:Class, owl:Class ;
+    skos:prefLabel "Publication Org Unit"@en ;
+    skos:definition "Entity class corresponding to the 'article_orgs' relational store table in EPFL Infoscience Institutional Repository."@en .
+
+infs:PublicationArtifactLink a rdfs:Class, owl:Class ;
+    skos:prefLabel "Publication Artifact Link"@en ;
+    skos:definition "Entity class corresponding to the 'article_links' relational store table in EPFL Infoscience Institutional Repository."@en .
+
+# Properties
+infs:abstract a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "abstract / biography"@en ;
+    skos:definition "dc.description.abstract (publication abstract or person bio)."@en ;
+    rdfs:domain infs:Publication ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:abstract, schema:description, dct:description ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#abstract> .
+
+infs:acronym a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "acronym"@en ;
+    skos:definition "oairecerif.acronym"@en ;
+    rdfs:domain infs:OrgUnit ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf skos:altLabel ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#acronym> .
+
+infs:affiliatedWith a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "affiliated with"@en ;
+    skos:definition "person→OrgUnit (oairecerif.person.affiliation / cris.virtual.parent-organization)."@en ;
+    rdfs:range infs:OrgUnit ;
+    rdfs:subPropertyOf schema:affiliation ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#affiliatedWith> .
+
+infs:affiliationEndDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "affiliation end date"@en ;
+    skos:definition "oairecerif.affiliation.endDate"@en ;
+    rdfs:domain infs:Person ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#affiliationEndDate> .
+
+infs:affiliationName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "affiliation name"@en ;
+    skos:definition "person.affiliation.name / oairecerif.person.affiliation"@en ;
+    rdfs:domain infs:Person ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#affiliationName> .
+
+infs:affiliationRole a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "affiliation role"@en ;
+    skos:definition "oairecerif.affiliation.role"@en ;
+    rdfs:domain infs:Person ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#affiliationRole> .
+
+infs:affiliationStartDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "affiliation start date"@en ;
+    skos:definition "oairecerif.affiliation.startDate"@en ;
+    rdfs:domain infs:Person ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#affiliationStartDate> .
+
+infs:awardNumber a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "award number"@en ;
+    skos:definition "Award number property in EPFL Infoscience Institutional Repository."@en ;
+    rdfs:domain infs:Funding ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf frapo:hasGrantNumber ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#awardNumber> .
+
+infs:conferenceDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "conference date"@en ;
+    skos:definition "oaire.citation.conferenceDate"@en ;
+    rdfs:domain infs:Event ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#conferenceDate> .
+
+infs:dateAccepted a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "date accepted"@en ;
+    skos:definition "dc.date.accepted"@en ;
+    rdfs:domain infs:Publication ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:dateAccepted ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#dateAccepted> .
+
+infs:dateAccessioned a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "date accessioned"@en ;
+    skos:definition "dc.date.accessioned"@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:dateSubmitted ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#dateAccessioned> .
+
+infs:dateAvailable a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "date available"@en ;
+    skos:definition "dc.date.available"@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:available ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#dateAvailable> .
+
+infs:dateCreated a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "date created"@en ;
+    skos:definition "dc.date.created"@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:created ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#dateCreated> .
+
+infs:dateIssued a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "date issued"@en ;
+    skos:definition "dc.date.issued"@en ;
+    rdfs:domain infs:Publication ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:issued ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#dateIssued> .
+
+infs:dateModified a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "date modified"@en ;
+    skos:definition "dc.date.modified"@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:modified ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#dateModified> .
+
+infs:director a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "director"@en ;
+    skos:definition "crisou.director → a Person."@en ;
+    rdfs:domain infs:OrgUnit ;
+    rdfs:range infs:Person ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#director> .
+
+infs:doctoralSchool a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "doctoral school"@en ;
+    skos:definition "epfl.thesis.doctoralSchool"@en ;
+    rdfs:domain infs:Thesis ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#doctoralSchool> .
+
+infs:doi a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "DOI"@en ;
+    skos:definition "dc.identifier.doi (lowercased, bare). IRI form https://doi.org/{doi}."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf scholar:doi, pulse:doi ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#doi> .
+
+infs:eissn a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "e-ISSN"@en ;
+    skos:definition "dc.identifier.eissn"@en ;
+    rdfs:domain infs:Journal ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#eissn> .
+
+infs:email a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "email"@en ;
+    skos:definition "person.email"@en ;
+    rdfs:domain infs:Person ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:email ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#email> .
+
+infs:eventAcronym a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "event acronym"@en ;
+    skos:definition "oairecerif.acronym"@en ;
+    rdfs:domain infs:Event ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf skos:altLabel ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#eventAcronym> .
+
+infs:eventPlace a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "event place"@en ;
+    skos:definition "oairecerif.event.place"@en ;
+    rdfs:domain infs:Event ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#eventPlace> .
+
+infs:faculty a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "faculty"@en ;
+    skos:definition "epfl.thesis.faculty"@en ;
+    rdfs:domain infs:Thesis ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#faculty> .
+
+infs:familyName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "family name"@en ;
+    skos:definition "person.familyName"@en ;
+    rdfs:domain infs:Person ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:familyName ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#familyName> .
+
+infs:foundingDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "founding date"@en ;
+    skos:definition "organization.foundingDate"@en ;
+    rdfs:domain infs:OrgUnit ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:foundingDate ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#foundingDate> .
+
+infs:fullName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "full name"@en ;
+    skos:definition "dc.title of a Person."@en ;
+    rdfs:domain infs:Person ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#fullName> .
+
+infs:fullText a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "full text"@en ;
+    skos:definition "Extracted full text of an OA publication (DSpace TEXT bundle; ~100k chars/file cap; ~42%)."@en ;
+    rdfs:domain infs:Publication ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:text ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#fullText> .
+
+infs:funderName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "funder name"@en ;
+    skos:definition "Funder name property in EPFL Infoscience Institutional Repository."@en ;
+    rdfs:domain infs:Funding ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#funderName> .
+
+infs:givenName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "given name"@en ;
+    skos:definition "person.givenName"@en ;
+    rdfs:domain infs:Person ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:givenName ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#givenName> .
+
+infs:handle a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "handle"@en ;
+    skos:definition "Infoscience handle 20.500.14299/{n} (native id / IRI base)."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#handle> .
+
+infs:hasAdvisor a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "has advisor"@en ;
+    skos:definition "dc.contributor.advisor authority → a Person (thesis supervisor)."@en ;
+    rdfs:domain infs:Publication ;
+    rdfs:range infs:Person ;
+    rdfs:subPropertyOf dct:contributor ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#hasAdvisor> .
+
+infs:hasAuthor a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "has author"@en ;
+    skos:definition "dc.contributor.author authority → a Person."@en ;
+    rdfs:domain infs:Publication ;
+    rdfs:range infs:Person ;
+    rdfs:subPropertyOf dct:creator ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#hasAuthor> .
+
+infs:homepage a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "homepage"@en ;
+    skos:definition "oairecerif.identifier.url / crisrp.site.title"@en ;
+    rdfs:domain infs:Person ;
+    rdfs:range xsd:anyURI ;
+    rdfs:subPropertyOf schema:url ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#homepage> .
+
+infs:inJournal a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "in journal"@en ;
+    skos:definition "In journal property in EPFL Infoscience Institutional Repository."@en ;
+    rdfs:domain infs:Publication ;
+    rdfs:range infs:Journal ;
+    rdfs:subPropertyOf dct:isPartOf ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#inJournal> .
+
+infs:institute a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "institute"@en ;
+    skos:definition "epfl.thesis.institute"@en ;
+    rdfs:domain infs:Thesis ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#institute> .
+
+infs:issn a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ISSN"@en ;
+    skos:definition "dc.identifier.issn"@en ;
+    rdfs:domain infs:Journal ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf prism:issn ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#issn> .
+
+infs:jobTitle a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "job title"@en ;
+    skos:definition "person.jobTitle"@en ;
+    rdfs:domain infs:Person ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:jobTitle ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#jobTitle> .
+
+infs:jury a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "thesis jury"@en ;
+    skos:definition "epfl.thesis.jury"@en ;
+    rdfs:domain infs:Thesis ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#jury> .
+
+infs:language a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "language"@en ;
+    skos:definition "dc.language.iso"@en ;
+    rdfs:domain infs:Publication ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:language ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#language> .
+
+infs:nameVariant a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "name variant"@en ;
+    skos:definition "crisrp.name.variant"@en ;
+    rdfs:domain infs:Person ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf skos:altLabel ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#nameVariant> .
+
+infs:openalexAuthorId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "OpenAlex Author ID"@en ;
+    skos:definition "person.identifier.openalex"@en ;
+    rdfs:domain infs:Person ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#openalexAuthorId> .
+
+infs:orcid a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ORCID iD"@en ;
+    skos:definition "person.identifier.orcid. IRI form https://orcid.org/{orcid}."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf scholar:orcid, pulse:orcidIdentifier ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#orcid> .
+
+infs:orgUnitActive a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "org unit active"@en ;
+    skos:definition "epfl.orgUnit.active"@en ;
+    rdfs:domain infs:OrgUnit ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#orgUnitActive> .
+
+infs:orgUnitLevel a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "org unit level"@en ;
+    skos:definition "epfl.orgUnit.level (School/Institute/Laboratory)."@en ;
+    rdfs:domain infs:OrgUnit ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#orgUnitLevel> .
+
+infs:parentOrg a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "parent organization"@en ;
+    skos:definition "organization.parentOrganization."@en ;
+    rdfs:domain infs:OrgUnit ;
+    rdfs:range infs:OrgUnit ;
+    rdfs:subPropertyOf org:subOrganizationOf ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#parentOrg> .
+
+infs:patentCountry a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "patent country"@en ;
+    skos:definition "oairecerif.patent.country"@en ;
+    rdfs:domain infs:Patent ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#patentCountry> .
+
+infs:patentDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "patent date"@en ;
+    skos:definition "epfl.patent.date"@en ;
+    rdfs:domain infs:Patent ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#patentDate> .
+
+infs:patentKindCode a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "patent kind code"@en ;
+    skos:definition "epfl.patent.kindcode"@en ;
+    rdfs:domain infs:Patent ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#patentKindCode> .
+
+infs:patentNumber a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "patent number"@en ;
+    skos:definition "dc.identifier.patentno"@en ;
+    rdfs:domain infs:Patent ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#patentNumber> .
+
+infs:presentedAt a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "presented at"@en ;
+    skos:definition "Presented at property in EPFL Infoscience Institutional Repository."@en ;
+    rdfs:domain infs:Publication ;
+    rdfs:range infs:Event ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#presentedAt> .
+
+infs:publicDefenseYear a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "public defense date"@en ;
+    skos:definition "epfl.thesis.publicDefenseYear"@en ;
+    rdfs:domain infs:Thesis ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#publicDefenseYear> .
+
+infs:publisher a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publisher"@en ;
+    skos:definition "dc.publisher (publications & journals)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:publisher ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#publisher> .
+
+infs:publisherPlace a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publisher place"@en ;
+    skos:definition "dc.publisher.place"@en ;
+    rdfs:domain infs:Publication ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#publisherPlace> .
+
+infs:researcherId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ResearcherID (WoS)"@en ;
+    skos:definition "person.identifier.rid"@en ;
+    rdfs:domain infs:Person ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#researcherId> .
+
+infs:rights a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "rights"@en ;
+    skos:definition "datacite.rights (access-rights code)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:rights ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#rights> .
+
+infs:sciper a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "SCIPER"@en ;
+    skos:definition "epfl.sciperId — EPFL person id. Join key to the epfl-graph dataset."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#sciper> .
+
+infs:sciperActive a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "sciper active"@en ;
+    skos:definition "epfl.sciper.active"@en ;
+    rdfs:domain infs:Person ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#sciperActive> .
+
+infs:scopusAuthorId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "Scopus Author ID"@en ;
+    skos:definition "person.identifier.scopus-author-id"@en ;
+    rdfs:domain infs:Person ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#scopusAuthorId> .
+
+infs:size a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "size"@en ;
+    skos:definition "dc.size"@en ;
+    rdfs:domain infs:Publication ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:extent ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#size> .
+
+infs:source a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "source"@en ;
+    skos:definition "dc.source"@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:source ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#source> .
+
+infs:sponsorship a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "sponsorship"@en ;
+    skos:definition "dc.description.sponsorship (funding acknowledgement)."@en ;
+    rdfs:domain infs:Publication ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#sponsorship> .
+
+infs:subject a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "subject"@en ;
+    skos:definition "dc.subject"@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:subject ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#subject> .
+
+infs:synchronizationDate a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "synchronization date"@en ;
+    skos:definition "epfl.synchronization.date"@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#synchronizationDate> .
+
+infs:thesisNumber a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "thesis number"@en ;
+    skos:definition "epfl.thesis.number"@en ;
+    rdfs:domain infs:Thesis ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#thesisNumber> .
+
+infs:title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "title"@en ;
+    skos:definition "dc.title"@en ;
+    rdfs:domain infs:Publication ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:title, schema:name ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#title> .
+
+infs:type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "type"@en ;
+    skos:definition "dc.type"@en ;
+    rdfs:domain infs:Publication ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:type ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#type> .
+
+infs:unitCode a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "unit code"@en ;
+    skos:definition "epfl.unit.code"@en ;
+    rdfs:domain infs:OrgUnit ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#unitCode> .
+
+infs:unitInfoscienceCode a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "unit Infoscience code"@en ;
+    skos:definition "epfl.unit.infoscienceCode"@en ;
+    rdfs:domain infs:OrgUnit ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#unitInfoscienceCode> .
+
+infs:uri a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "URI"@en ;
+    skos:definition "dc.identifier.uri"@en ;
+    rdfs:range xsd:anyURI ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#uri> .
+
+infs:uuid a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "DSpace UUID"@en ;
+    skos:definition "Dspace uuid property in EPFL Infoscience Institutional Repository."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#uuid> .
+
+infs:writtenAt a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "written at"@en ;
+    skos:definition "epfl.writtenAt"@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/infoscience#writtenAt> .
+
+infs:name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "name"@en ;
+    skos:definition "Item name / title (dc.title)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name .
+
+infs:entityType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "entity type"@en ;
+    skos:definition "DSpace-CRIS entityType: Publication | Person | OrgUnit | Journal | Event | Patent | Product | Funding."@en ;
+    rdfs:domain infs:CrisItem ;
+    rdfs:range xsd:string .
+
+infs:lastModified a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "last modified"@en ;
+    skos:definition "Last modification timestamp (ISO 8601)."@en ;
+    rdfs:domain infs:CrisItem ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:dateModified .
+
+infs:inArchive a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "in archive"@en ;
+    skos:definition "Column 'in_archive' on CrisItem in EPFL Infoscience Institutional Repository."@en ;
+    rdfs:domain infs:CrisItem ;
+    rdfs:range xsd:boolean .
+
+infs:discoverable a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "discoverable"@en ;
+    skos:definition "Column 'discoverable' on CrisItem in EPFL Infoscience Institutional Repository."@en ;
+    rdfs:domain infs:CrisItem ;
+    rdfs:range xsd:boolean .
+
+infs:withdrawn a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "withdrawn"@en ;
+    skos:definition "Column 'withdrawn' on CrisItem in EPFL Infoscience Institutional Repository."@en ;
+    rdfs:domain infs:CrisItem ;
+    rdfs:range xsd:boolean .
+
+infs:metadataJson a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "metadata json"@en ;
+    skos:definition "The full DSpace-CRIS metadata map as JSON: {field: [{value, language, authority, place, confidence}]}. Holds all dc.*, epfl.*, cris.*, oairecerif.* fields, and the `authority` links to related entities (author→Person, publication→Journal, orgunit→parent, …)."@en ;
+    rdfs:domain infs:CrisItem ;
+    rdfs:range xsd:string .
+
+infs:nTextBitstreams a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "n text bitstreams"@en ;
+    skos:definition "Number of TEXT bitstreams concatenated."@en ;
+    rdfs:domain infs:FulltextExtract ;
+    rdfs:range xsd:integer .
+
+infs:nChars a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "n chars"@en ;
+    skos:definition "Character count of the concatenated text."@en ;
+    rdfs:domain infs:FulltextExtract ;
+    rdfs:range xsd:integer .
+
+infs:text a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "text"@en ;
+    skos:definition "Extracted full text (DSpace caps extraction ~100,000 chars per file)."@en ;
+    rdfs:domain infs:FulltextExtract ;
+    rdfs:range xsd:string .
+
+infs:articleUuid a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "article uuid"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'articles.article_uuid' (TEXT) in EPFL Infoscience Institutional Repository."@en ;
+    rdfs:range xsd:string .
+
+infs:publicationYear a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publication year"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'articles.publication_year' (INTEGER) in EPFL Infoscience Institutional Repository."@en ;
+    rdfs:domain infs:Publication ;
+    rdfs:range xsd:integer .
+
+infs:publicationType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publication type"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'articles.publication_type' (TEXT) in EPFL Infoscience Institutional Repository."@en ;
+    rdfs:domain infs:Publication ;
+    rdfs:range xsd:string .
+
+infs:journal a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "journal"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'articles.journal' (TEXT) in EPFL Infoscience Institutional Repository."@en ;
+    rdfs:domain infs:Publication ;
+    rdfs:range xsd:string .
+
+infs:infoscienceUrl a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "infoscience url"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'articles.infoscience_url' (TEXT) in EPFL Infoscience Institutional Repository."@en ;
+    rdfs:range xsd:string .
+
+infs:raw a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "raw"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'articles.raw' (JSON) in EPFL Infoscience Institutional Repository."@en ;
+    rdfs:range xsd:string .
+
+infs:ingestedAt a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ingested at"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'articles.ingested_at' (TIMESTAMP) in EPFL Infoscience Institutional Repository."@en ;
+    rdfs:range xsd:dateTime .
+
+infs:personUuid a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "person uuid"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'persons.person_uuid' (TEXT) in EPFL Infoscience Institutional Repository."@en ;
+    rdfs:range xsd:string .
+
+infs:displayName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "display name"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'persons.display_name' (TEXT) in EPFL Infoscience Institutional Repository."@en ;
+    rdfs:domain infs:Person ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name .
+
+infs:sciperId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "sciper id"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'persons.sciper_id' (TEXT) in EPFL Infoscience Institutional Repository."@en ;
+    rdfs:domain infs:Person ;
+    rdfs:range xsd:string .
+
+infs:primaryAffiliation a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "primary affiliation"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'persons.primary_affiliation' (TEXT) in EPFL Infoscience Institutional Repository."@en ;
+    rdfs:domain infs:Person ;
+    rdfs:range xsd:string .
+
+infs:primaryAffiliationUuid a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "primary affiliation uuid"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'persons.primary_affiliation_uuid' (TEXT) in EPFL Infoscience Institutional Repository."@en ;
+    rdfs:domain infs:Person ;
+    rdfs:range xsd:string .
+
+infs:orgUuid a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "org uuid"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'organizations.org_uuid' (TEXT) in EPFL Infoscience Institutional Repository."@en ;
+    rdfs:range xsd:string .
+
+infs:infoscienceCode a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "infoscience code"@en ;
+    skos:definition "Alternative EPFL-internal codes that complement `acronym`. `infoscience_code` is the U-prefixed form (`U13780`); some EPFL systems reference units by this. `unit_code` is the bare numeric (`13780`) for joins with HR / EPFL Graph data. (DuckDB column 'organizations.infoscience_code', type TEXT)."@en ;
+    rdfs:domain infs:OrgUnit ;
+    rdfs:range xsd:string .
+
+infs:parentOrgUuid a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "parent org uuid"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'organizations.parent_org_uuid' (TEXT) in EPFL Infoscience Institutional Repository."@en ;
+    rdfs:domain infs:OrgUnit ;
+    rdfs:range xsd:string .
+
+infs:parentAcronym a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "parent acronym"@en ;
+    skos:definition "Parent acronym mirrored from `organization.parentOrganization` (`BMI`, `SV`, ...). Useful when querying \"all units under X\" without a UUID join. (DuckDB column 'organizations.parent_acronym', type TEXT)."@en ;
+    rdfs:domain infs:OrgUnit ;
+    rdfs:range xsd:string .
+
+infs:directorName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "director name"@en ;
+    skos:definition "Director / unit-manager name (`crisou.director`). (DuckDB column 'organizations.director_name', type TEXT)."@en ;
+    rdfs:domain infs:OrgUnit ;
+    rdfs:range xsd:string .
+
+infs:orgTypeDspace a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "org type dspace"@en ;
+    skos:definition "DSpace entity sub-type (`LABO`, `FACULTY`, `SECTION`, ...). (DuckDB column 'organizations.org_type_dspace', type TEXT)."@en ;
+    rdfs:domain infs:OrgUnit ;
+    rdfs:range xsd:string .
+
+infs:sciperUnitId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "sciper unit id"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'organizations.sciper_unit_id' (TEXT) in EPFL Infoscience Institutional Repository."@en ;
+    rdfs:domain infs:OrgUnit ;
+    rdfs:range xsd:string .
+
+infs:rorId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ror id"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'organizations.ror_id' (TEXT) in EPFL Infoscience Institutional Repository."@en ;
+    rdfs:domain infs:OrgUnit ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf pulse:ror .
+
+infs:position a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "position"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'article_persons.position' (INTEGER) in EPFL Infoscience Institutional Repository."@en ;
+    rdfs:domain infs:PublicationPerson ;
+    rdfs:range xsd:integer .
+
+infs:field a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "field"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'article_orgs.field' (TEXT) in EPFL Infoscience Institutional Repository."@en ;
+    rdfs:domain infs:PublicationOrgUnit ;
+    rdfs:range xsd:string .
+
+infs:hostLabel a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "host label"@en ;
+    skos:definition "'github' | 'arxiv' | 'orcid' | ... (DuckDB column 'article_links.host_label', type TEXT)."@en ;
+    rdfs:domain infs:PublicationArtifactLink ;
+    rdfs:range xsd:string .
+
+infs:url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "url"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'article_links.url' (TEXT) in EPFL Infoscience Institutional Repository."@en ;
+    rdfs:domain infs:PublicationArtifactLink ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url .
+
+infs:linkedPublication a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "linked publication"@en ;
+    skos:definition "Publication in an ordered Infoscience author link."@en ;
+    rdfs:domain infs:PublicationPerson ;
+    rdfs:range infs:Publication .
+
+infs:linkedPerson a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "linked person"@en ;
+    skos:definition "Infoscience researcher profile in an ordered author link."@en ;
+    rdfs:domain infs:PublicationPerson ;
+    rdfs:range infs:Person .
+
+infs:attributedPublication a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "attributed publication"@en ;
+    skos:definition "Publication attributed to an EPFL organizational unit."@en ;
+    rdfs:domain infs:PublicationOrgUnit ;
+    rdfs:range infs:Publication .
+
+infs:attributedOrgUnit a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "attributed org unit"@en ;
+    skos:definition "EPFL organizational unit associated with the publication."@en ;
+    rdfs:domain infs:PublicationOrgUnit ;
+    rdfs:range infs:OrgUnit .
+
+infs:sourcePublication a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "source publication"@en ;
+    skos:definition "Publication from which an external code/data URL was extracted."@en ;
+    rdfs:domain infs:PublicationArtifactLink ;
+    rdfs:range infs:Publication .
+
+infs:unitHierarchyLevel a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "unit hierarchy level"@en ;
+    skos:definition "Enumerated DSpace-CRIS level of the EPFL organizational unit."@en ;
+    rdfs:domain infs:OrgUnit ;
+    rdfs:range infs:EpflOrgUnitLevelEnumeration .
+
+infs:platformRecordId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "platform record identifier"@en ;
+    skos:definition "Platform-scoped identifier or canonical URI key of a record in EPFL Infoscience Institutional Repository."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:identifier .

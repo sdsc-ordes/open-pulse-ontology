@@ -1,0 +1,823 @@
+@prefix epflg: <https://openpulse.science/ontology/platforms/epfl-graph#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — EPFL GraphOntology & Academic Disciplines Index
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/epfl-graph#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - EPFL GraphOntology & Academic Disciplines Index" ;
+    dct:abstract "Platform ontology for the EPFL GraphOntology (v1.0.1) and Open Pulse's EPFL Graph disciplines store: SKOS-aligned Wikipedia concepts, academic discipline categories, concept clusters, curated areas, category-concept anchor rankings, and Wikidata QID bridges." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://graphsearch.epfl.ch/>, <https://zenodo.org/records/20306788>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# Classes
+epflg:Category a rdfs:Class, owl:Class ;
+    skos:prefLabel "Category"@en ;
+    skos:definition "A Wikipedia-style category grouping concepts."@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:exactMatch <https://w3id.org/rete/epflgraph#Category> .
+
+epflg:Concept a rdfs:Class, owl:Class ;
+    skos:prefLabel "Concept"@en ;
+    skos:definition "A concept node (a Wikipedia page / topic). 6.2M nodes."@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:exactMatch <https://w3id.org/rete/epflgraph#Concept> .
+
+epflg:ConceptsCluster a rdfs:Class, owl:Class ;
+    skos:prefLabel "Concepts cluster"@en ;
+    skos:definition "A cluster grouping related concepts."@en ;
+    rdfs:subClassOf skos:Collection ;
+    skos:exactMatch <https://w3id.org/rete/epflgraph#ConceptsCluster> .
+
+epflg:CuratedArea a rdfs:Class, owl:Class ;
+    skos:prefLabel "Curated area"@en ;
+    skos:definition "A human-curated area of the graph."@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:exactMatch <https://w3id.org/rete/epflgraph#CuratedArea> .
+
+epflg:CategoryConcept a rdfs:Class, owl:Class ;
+    skos:prefLabel "Category Concept"@en ;
+    skos:definition "Entity class corresponding to the 'category_concepts' relational store table in EPFL GraphOntology & Academic Disciplines Index."@en .
+
+# Properties
+epflg:alignedTopic a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "aligned OpenAlex topic"@en ;
+    skos:definition "Cross-scheme alignment from a category to an OpenAlex topic (with embedding/wikipedia scores on the edge)."@en ;
+    rdfs:domain epflg:Category ;
+    rdfs:subPropertyOf skos:relatedMatch ;
+    skos:exactMatch <https://w3id.org/rete/epflgraph#alignedTopic> .
+
+epflg:anchorPage a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "anchor page"@en ;
+    skos:definition "The representative concept (page) of a category."@en ;
+    rdfs:domain epflg:Category ;
+    rdfs:range epflg:Concept ;
+    rdfs:subPropertyOf skos:related ;
+    skos:exactMatch <https://w3id.org/rete/epflgraph#anchorPage> .
+
+epflg:broader a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "has broader"@en ;
+    skos:definition "Points to a parent in the hierarchy (Category→Category, CuratedArea→CuratedArea child-to-parent edges)."@en ;
+    rdfs:subPropertyOf skos:broader ;
+    owl:inverseOf epflg:narrower ;
+    skos:exactMatch <https://w3id.org/rete/epflgraph#broader> .
+
+epflg:depth a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "depth"@en ;
+    skos:definition "Depth property in EPFL GraphOntology & Academic Disciplines Index."@en ;
+    rdfs:domain epflg:Category ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch <https://w3id.org/rete/epflgraph#depth> .
+
+epflg:embedding a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "embedding"@en ;
+    skos:definition "Serialized vector embedding of the node."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/epflgraph#embedding> .
+
+epflg:fullContent a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "full content"@en ;
+    skos:definition "Full page text of a concept (multilingual; the language is the literal's language tag)."@en ;
+    rdfs:domain epflg:Concept ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:text ;
+    skos:exactMatch <https://w3id.org/rete/epflgraph#fullContent> .
+
+epflg:hasMember a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "has member"@en ;
+    skos:definition "Has member property in EPFL GraphOntology & Academic Disciplines Index."@en ;
+    rdfs:domain epflg:ConceptsCluster ;
+    rdfs:range epflg:Concept ;
+    rdfs:subPropertyOf skos:member ;
+    skos:exactMatch <https://w3id.org/rete/epflgraph#hasMember> .
+
+epflg:inScheme a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "in scheme"@en ;
+    skos:definition "In scheme property in EPFL GraphOntology & Academic Disciplines Index."@en ;
+    rdfs:range skos:ConceptScheme ;
+    skos:exactMatch <https://w3id.org/rete/epflgraph#inScheme> .
+
+epflg:isNoise a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "is noise"@en ;
+    skos:definition "Is noise property in EPFL GraphOntology & Academic Disciplines Index."@en ;
+    rdfs:domain epflg:Concept ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch <https://w3id.org/rete/epflgraph#isNoise> .
+
+epflg:isOntologyCategory a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "is ontology category"@en ;
+    skos:definition "Is ontology category property in EPFL GraphOntology & Academic Disciplines Index."@en ;
+    rdfs:domain epflg:Concept ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch <https://w3id.org/rete/epflgraph#isOntologyCategory> .
+
+epflg:isOntologyConcept a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "is ontology concept"@en ;
+    skos:definition "Is ontology concept property in EPFL GraphOntology & Academic Disciplines Index."@en ;
+    rdfs:domain epflg:Concept ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch <https://w3id.org/rete/epflgraph#isOntologyConcept> .
+
+epflg:memberOfCluster a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "member of cluster"@en ;
+    skos:definition "A concept belongs to a concepts cluster."@en ;
+    rdfs:domain epflg:Concept ;
+    rdfs:range epflg:ConceptsCluster ;
+    rdfs:subPropertyOf skos:member ;
+    owl:inverseOf epflg:hasMember ;
+    skos:exactMatch <https://w3id.org/rete/epflgraph#memberOfCluster> .
+
+epflg:name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "name"@en ;
+    skos:definition "Display name / preferred label of the node."@en ;
+    rdfs:domain epflg:Category ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf skos:prefLabel, schema:name ;
+    skos:exactMatch <https://w3id.org/rete/epflgraph#name> .
+
+epflg:narrower a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "has narrower"@en ;
+    skos:definition "Points to a child in the hierarchy (Category/ConceptsCluster parent-to-child edges)."@en ;
+    rdfs:subPropertyOf skos:narrower ;
+    skos:exactMatch <https://w3id.org/rete/epflgraph#narrower> .
+
+epflg:nodeId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "node id"@en ;
+    skos:definition "Identifier of the node within the graph."@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/epflgraph#nodeId> .
+
+epflg:referencePageUrl a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "reference page URL"@en ;
+    skos:definition "Reference page url property in EPFL GraphOntology & Academic Disciplines Index."@en ;
+    rdfs:domain epflg:Category ;
+    rdfs:range xsd:anyURI ;
+    rdfs:subPropertyOf foaf:page ;
+    skos:exactMatch <https://w3id.org/rete/epflgraph#referencePageUrl> .
+
+epflg:related a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "related"@en ;
+    skos:definition "Undirected / symmetric concept-concept association."@en ;
+    rdfs:domain epflg:Concept ;
+    rdfs:range epflg:Concept ;
+    rdfs:subPropertyOf skos:related ;
+    skos:exactMatch <https://w3id.org/rete/epflgraph#related> .
+
+epflg:relatedDirected a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "related (directed)"@en ;
+    skos:definition "Directed concept-concept semantic link."@en ;
+    rdfs:domain epflg:Concept ;
+    rdfs:range epflg:Concept ;
+    rdfs:subPropertyOf skos:semanticRelation ;
+    skos:exactMatch <https://w3id.org/rete/epflgraph#relatedDirected> .
+
+epflg:score a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "score"@en ;
+    skos:definition "Edge weight / similarity score (an attribute of a similarity/relation edge; use with RDF-star qualification)."@en ;
+    rdfs:range xsd:double ;
+    skos:exactMatch <https://w3id.org/rete/epflgraph#score> .
+
+epflg:similarTo a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "similar to"@en ;
+    skos:definition "Concept-concept embedding similarity (the 192.6M-edge similarity graph). The similarity score is an edge attribute in the Parquet (attach with RDF-star)."@en ;
+    rdfs:domain epflg:Concept ;
+    rdfs:range epflg:Concept ;
+    rdfs:subPropertyOf skos:related ;
+    skos:exactMatch <https://w3id.org/rete/epflgraph#similarTo> .
+
+epflg:categoryId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "category id"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'categories.category_id' (VARCHAR) in EPFL GraphOntology & Academic Disciplines Index."@en ;
+    rdfs:range xsd:string .
+
+epflg:parentId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "parent id"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'categories.parent_id' (VARCHAR) in EPFL GraphOntology & Academic Disciplines Index."@en ;
+    rdfs:domain epflg:Category ;
+    rdfs:range xsd:string .
+
+epflg:wikipediaPageId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "wikipedia page id"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'categories.wikipedia_page_id' (VARCHAR) in EPFL GraphOntology & Academic Disciplines Index."@en ;
+    rdfs:domain epflg:Category ;
+    rdfs:range xsd:string .
+
+epflg:wikipediaUrl a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "wikipedia url"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'categories.wikipedia_url' (VARCHAR) in EPFL GraphOntology & Academic Disciplines Index."@en ;
+    rdfs:domain epflg:Category ;
+    rdfs:range xsd:string .
+
+epflg:wikipediaExtract a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "wikipedia extract"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'categories.wikipedia_extract' (VARCHAR) in EPFL GraphOntology & Academic Disciplines Index."@en ;
+    rdfs:domain epflg:Category ;
+    rdfs:range xsd:string .
+
+epflg:wikidataQid a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "wikidata qid"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'categories.wikidata_qid' (VARCHAR) in EPFL GraphOntology & Academic Disciplines Index."@en ;
+    rdfs:domain epflg:Category ;
+    rdfs:range xsd:string .
+
+epflg:graphsearchUrl a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "graphsearch url"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'categories.graphsearch_url' (VARCHAR) in EPFL GraphOntology & Academic Disciplines Index."@en ;
+    rdfs:domain epflg:Category ;
+    rdfs:range xsd:string .
+
+epflg:nConcepts a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "n concepts"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'categories.n_concepts' (INTEGER) in EPFL GraphOntology & Academic Disciplines Index."@en ;
+    rdfs:domain epflg:Category ;
+    rdfs:range xsd:integer .
+
+epflg:nChildren a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "n children"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'categories.n_children' (INTEGER) in EPFL GraphOntology & Academic Disciplines Index."@en ;
+    rdfs:domain epflg:Category ;
+    rdfs:range xsd:integer .
+
+epflg:embeddingText a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "embedding text"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'categories.embedding_text' (VARCHAR) in EPFL GraphOntology & Academic Disciplines Index."@en ;
+    rdfs:domain epflg:Category ;
+    rdfs:range xsd:string .
+
+epflg:raw a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "raw"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'categories.raw' (JSON) in EPFL GraphOntology & Academic Disciplines Index."@en ;
+    rdfs:domain epflg:Category ;
+    rdfs:range xsd:string .
+
+epflg:fetchedAt a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "fetched at"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'categories.fetched_at' (TIMESTAMP) in EPFL GraphOntology & Academic Disciplines Index."@en ;
+    rdfs:domain epflg:Category ;
+    rdfs:range xsd:dateTime .
+
+epflg:conceptId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "concept id"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'category_concepts.concept_id' (VARCHAR) in EPFL GraphOntology & Academic Disciplines Index."@en ;
+    rdfs:domain epflg:CategoryConcept ;
+    rdfs:range xsd:string .
+
+epflg:conceptName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "concept name"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'category_concepts.concept_name' (VARCHAR) in EPFL GraphOntology & Academic Disciplines Index."@en ;
+    rdfs:domain epflg:CategoryConcept ;
+    rdfs:range xsd:string .
+
+epflg:rank a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "rank"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'category_concepts.rank' (INTEGER) in EPFL GraphOntology & Academic Disciplines Index."@en ;
+    rdfs:domain epflg:CategoryConcept ;
+    rdfs:range xsd:integer .
+
+epflg:parentCategory a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "parent category"@en ;
+    skos:definition "Links a discipline category to its parent category in the 6-level EPFL Graph tree."@en ;
+    rdfs:domain epflg:Category ;
+    rdfs:range epflg:Category ;
+    rdfs:subPropertyOf skos:broader .
+
+epflg:inCategory a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "in category"@en ;
+    skos:definition "Links a ranked anchor-concept association row to its Category."@en ;
+    rdfs:domain epflg:CategoryConcept ;
+    rdfs:range epflg:Category .
+
+epflg:hasAnchorConcept a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "has anchor concept"@en ;
+    skos:definition "Links a ranked anchor-concept association row to its Wikipedia Concept node."@en ;
+    rdfs:domain epflg:CategoryConcept ;
+    rdfs:range epflg:Concept .
+
+epflg:nodeKindType a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "node kind type"@en ;
+    skos:definition "Identifies the EPFL Graph node classification."@en ;
+    rdfs:domain epflg:Category ;
+    rdfs:range epflg:GraphNodeKindEnumeration .
+
+epflg:platformRecordId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "platform record identifier"@en ;
+    skos:definition "Platform-scoped identifier or canonical URI key of a record in EPFL GraphOntology & Academic Disciplines Index."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:identifier .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — EPFL GraphOntology & Academic Disciplines Index
+# ---------------------------------------------------------
+
+schema:Enumeration a rdfs:Class ; skos:prefLabel "Enumeration"@en ; skos:definition "A type that defines a set of discrete values."@en .
+
+# Enumeration Classes
+epflg:GraphNodeKindEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "EPFL Graph Node Kind Enumeration"@en ;
+    skos:definition "Node classes in the EPFL GraphOntology knowledge graph."@en .
+
+# Enumeration Instances
+epflg:ConceptNodeKind a epflg:GraphNodeKindEnumeration ;
+    skos:prefLabel "Concept"@en ;
+    skos:definition "Wikipedia-derived atomic concept node."@en .
+
+epflg:CategoryNodeKind a epflg:GraphNodeKindEnumeration ;
+    skos:prefLabel "Category"@en ;
+    skos:definition "Academic discipline or taxonomy category node."@en .
+
+epflg:ClusterNodeKind a epflg:GraphNodeKindEnumeration ;
+    skos:prefLabel "ConceptsCluster"@en ;
+    skos:definition "Cluster of semantically related concepts."@en .
+
+epflg:CuratedAreaNodeKind a epflg:GraphNodeKindEnumeration ;
+    skos:prefLabel "CuratedArea"@en ;
+    skos:definition "Human-curated thematic area."@en .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — EPFL GraphOntology & Academic Disciplines Index
+# ---------------------------------------------------------
+
+epflg:CategoryShape
+    a sh:NodeShape ;
+    sh:targetClass epflg:Category ;
+    sh:closed false ;
+    rdfs:label "Category Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Category nodes in EPFL GraphOntology & Academic Disciplines Index."@en ;
+    sh:property [
+        sh:path epflg:alignedTopic ;
+        sh:name "aligned OpenAlex topic" ;
+        sh:description "Cross-scheme alignment from a category to an OpenAlex topic (with embedding/wikipedia scores on the edge)." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path epflg:anchorPage ;
+        sh:name "anchor page" ;
+        sh:description "The representative concept (page) of a category." ;
+        sh:class epflg:Concept
+    ] ;
+    sh:property [
+        sh:path epflg:depth ;
+        sh:name "depth" ;
+        sh:description "Depth property in EPFL GraphOntology & Academic Disciplines Index." ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path epflg:name ;
+        sh:name "name" ;
+        sh:description "Display name / preferred label of the node." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path epflg:referencePageUrl ;
+        sh:name "reference page URL" ;
+        sh:description "Reference page url property in EPFL GraphOntology & Academic Disciplines Index." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path epflg:categoryId ;
+        sh:name "category id" ;
+        sh:description "Attribute mapped from DuckDB column 'categories.category_id' (VARCHAR) in EPFL GraphOntology & Academic Disciplines Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path epflg:parentId ;
+        sh:name "parent id" ;
+        sh:description "Attribute mapped from DuckDB column 'categories.parent_id' (VARCHAR) in EPFL GraphOntology & Academic Disciplines Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path epflg:wikipediaPageId ;
+        sh:name "wikipedia page id" ;
+        sh:description "Attribute mapped from DuckDB column 'categories.wikipedia_page_id' (VARCHAR) in EPFL GraphOntology & Academic Disciplines Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path epflg:wikipediaUrl ;
+        sh:name "wikipedia url" ;
+        sh:description "Attribute mapped from DuckDB column 'categories.wikipedia_url' (VARCHAR) in EPFL GraphOntology & Academic Disciplines Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path epflg:wikipediaExtract ;
+        sh:name "wikipedia extract" ;
+        sh:description "Attribute mapped from DuckDB column 'categories.wikipedia_extract' (VARCHAR) in EPFL GraphOntology & Academic Disciplines Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path epflg:wikidataQid ;
+        sh:name "wikidata qid" ;
+        sh:description "Attribute mapped from DuckDB column 'categories.wikidata_qid' (VARCHAR) in EPFL GraphOntology & Academic Disciplines Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path epflg:graphsearchUrl ;
+        sh:name "graphsearch url" ;
+        sh:description "Attribute mapped from DuckDB column 'categories.graphsearch_url' (VARCHAR) in EPFL GraphOntology & Academic Disciplines Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path epflg:nConcepts ;
+        sh:name "n concepts" ;
+        sh:description "Attribute mapped from DuckDB column 'categories.n_concepts' (INTEGER) in EPFL GraphOntology & Academic Disciplines Index." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path epflg:nChildren ;
+        sh:name "n children" ;
+        sh:description "Attribute mapped from DuckDB column 'categories.n_children' (INTEGER) in EPFL GraphOntology & Academic Disciplines Index." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path epflg:embeddingText ;
+        sh:name "embedding text" ;
+        sh:description "Attribute mapped from DuckDB column 'categories.embedding_text' (VARCHAR) in EPFL GraphOntology & Academic Disciplines Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path epflg:raw ;
+        sh:name "raw" ;
+        sh:description "Attribute mapped from DuckDB column 'categories.raw' (JSON) in EPFL GraphOntology & Academic Disciplines Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path epflg:fetchedAt ;
+        sh:name "fetched at" ;
+        sh:description "Attribute mapped from DuckDB column 'categories.fetched_at' (TIMESTAMP) in EPFL GraphOntology & Academic Disciplines Index." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path epflg:parentCategory ;
+        sh:name "parent category" ;
+        sh:description "Links a discipline category to its parent category in the 6-level EPFL Graph tree." ;
+        sh:class epflg:Category
+    ] ;
+    sh:property [
+        sh:path epflg:nodeKindType ;
+        sh:name "node kind type" ;
+        sh:description "Identifies the EPFL Graph node classification." ;
+        sh:class epflg:GraphNodeKindEnumeration
+    ] ;
+    sh:property [
+        sh:path epflg:broader ;
+        sh:name "has broader" ;
+        sh:description "Points to a parent in the hierarchy (Category→Category, CuratedArea→CuratedArea child-to-parent edges)." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path epflg:embedding ;
+        sh:name "embedding" ;
+        sh:description "Serialized vector embedding of the node." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path epflg:inScheme ;
+        sh:name "in scheme" ;
+        sh:description "In scheme property in EPFL GraphOntology & Academic Disciplines Index." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path epflg:narrower ;
+        sh:name "has narrower" ;
+        sh:description "Points to a child in the hierarchy (Category/ConceptsCluster parent-to-child edges)." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path epflg:nodeId ;
+        sh:name "node id" ;
+        sh:description "Identifier of the node within the graph." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path epflg:score ;
+        sh:name "score" ;
+        sh:description "Edge weight / similarity score (an attribute of a similarity/relation edge; use with RDF-star qualification)." ;
+        sh:datatype xsd:double
+    ] ;
+    sh:property [
+        sh:path epflg:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in EPFL GraphOntology & Academic Disciplines Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+epflg:ConceptShape
+    a sh:NodeShape ;
+    sh:targetClass epflg:Concept ;
+    sh:closed false ;
+    rdfs:label "Concept Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Concept nodes in EPFL GraphOntology & Academic Disciplines Index."@en ;
+    sh:property [
+        sh:path epflg:fullContent ;
+        sh:name "full content" ;
+        sh:description "Full page text of a concept (multilingual; the language is the literal's language tag)." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path epflg:isNoise ;
+        sh:name "is noise" ;
+        sh:description "Is noise property in EPFL GraphOntology & Academic Disciplines Index." ;
+        sh:datatype xsd:boolean
+    ] ;
+    sh:property [
+        sh:path epflg:isOntologyCategory ;
+        sh:name "is ontology category" ;
+        sh:description "Is ontology category property in EPFL GraphOntology & Academic Disciplines Index." ;
+        sh:datatype xsd:boolean
+    ] ;
+    sh:property [
+        sh:path epflg:isOntologyConcept ;
+        sh:name "is ontology concept" ;
+        sh:description "Is ontology concept property in EPFL GraphOntology & Academic Disciplines Index." ;
+        sh:datatype xsd:boolean
+    ] ;
+    sh:property [
+        sh:path epflg:memberOfCluster ;
+        sh:name "member of cluster" ;
+        sh:description "A concept belongs to a concepts cluster." ;
+        sh:class epflg:ConceptsCluster
+    ] ;
+    sh:property [
+        sh:path epflg:related ;
+        sh:name "related" ;
+        sh:description "Undirected / symmetric concept-concept association." ;
+        sh:class epflg:Concept
+    ] ;
+    sh:property [
+        sh:path epflg:relatedDirected ;
+        sh:name "related (directed)" ;
+        sh:description "Directed concept-concept semantic link." ;
+        sh:class epflg:Concept
+    ] ;
+    sh:property [
+        sh:path epflg:similarTo ;
+        sh:name "similar to" ;
+        sh:description "Concept-concept embedding similarity (the 192.6M-edge similarity graph). The similarity score is an edge attribute in the Parquet (attach with RDF-star)." ;
+        sh:class epflg:Concept
+    ] ;
+    sh:property [
+        sh:path epflg:broader ;
+        sh:name "has broader" ;
+        sh:description "Points to a parent in the hierarchy (Category→Category, CuratedArea→CuratedArea child-to-parent edges)." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path epflg:embedding ;
+        sh:name "embedding" ;
+        sh:description "Serialized vector embedding of the node." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path epflg:inScheme ;
+        sh:name "in scheme" ;
+        sh:description "In scheme property in EPFL GraphOntology & Academic Disciplines Index." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path epflg:narrower ;
+        sh:name "has narrower" ;
+        sh:description "Points to a child in the hierarchy (Category/ConceptsCluster parent-to-child edges)." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path epflg:nodeId ;
+        sh:name "node id" ;
+        sh:description "Identifier of the node within the graph." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path epflg:score ;
+        sh:name "score" ;
+        sh:description "Edge weight / similarity score (an attribute of a similarity/relation edge; use with RDF-star qualification)." ;
+        sh:datatype xsd:double
+    ] ;
+    sh:property [
+        sh:path epflg:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in EPFL GraphOntology & Academic Disciplines Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+epflg:ConceptsClusterShape
+    a sh:NodeShape ;
+    sh:targetClass epflg:ConceptsCluster ;
+    sh:closed false ;
+    rdfs:label "Concepts cluster Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Concepts cluster nodes in EPFL GraphOntology & Academic Disciplines Index."@en ;
+    sh:property [
+        sh:path epflg:hasMember ;
+        sh:name "has member" ;
+        sh:description "Has member property in EPFL GraphOntology & Academic Disciplines Index." ;
+        sh:class epflg:Concept
+    ] ;
+    sh:property [
+        sh:path epflg:broader ;
+        sh:name "has broader" ;
+        sh:description "Points to a parent in the hierarchy (Category→Category, CuratedArea→CuratedArea child-to-parent edges)." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path epflg:embedding ;
+        sh:name "embedding" ;
+        sh:description "Serialized vector embedding of the node." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path epflg:inScheme ;
+        sh:name "in scheme" ;
+        sh:description "In scheme property in EPFL GraphOntology & Academic Disciplines Index." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path epflg:narrower ;
+        sh:name "has narrower" ;
+        sh:description "Points to a child in the hierarchy (Category/ConceptsCluster parent-to-child edges)." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path epflg:nodeId ;
+        sh:name "node id" ;
+        sh:description "Identifier of the node within the graph." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path epflg:score ;
+        sh:name "score" ;
+        sh:description "Edge weight / similarity score (an attribute of a similarity/relation edge; use with RDF-star qualification)." ;
+        sh:datatype xsd:double
+    ] ;
+    sh:property [
+        sh:path epflg:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in EPFL GraphOntology & Academic Disciplines Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+epflg:CuratedAreaShape
+    a sh:NodeShape ;
+    sh:targetClass epflg:CuratedArea ;
+    sh:closed false ;
+    rdfs:label "Curated area Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Curated area nodes in EPFL GraphOntology & Academic Disciplines Index."@en ;
+    sh:property [
+        sh:path epflg:broader ;
+        sh:name "has broader" ;
+        sh:description "Points to a parent in the hierarchy (Category→Category, CuratedArea→CuratedArea child-to-parent edges)." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path epflg:embedding ;
+        sh:name "embedding" ;
+        sh:description "Serialized vector embedding of the node." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path epflg:inScheme ;
+        sh:name "in scheme" ;
+        sh:description "In scheme property in EPFL GraphOntology & Academic Disciplines Index." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path epflg:narrower ;
+        sh:name "has narrower" ;
+        sh:description "Points to a child in the hierarchy (Category/ConceptsCluster parent-to-child edges)." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path epflg:nodeId ;
+        sh:name "node id" ;
+        sh:description "Identifier of the node within the graph." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path epflg:score ;
+        sh:name "score" ;
+        sh:description "Edge weight / similarity score (an attribute of a similarity/relation edge; use with RDF-star qualification)." ;
+        sh:datatype xsd:double
+    ] ;
+    sh:property [
+        sh:path epflg:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in EPFL GraphOntology & Academic Disciplines Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+epflg:CategoryConceptShape
+    a sh:NodeShape ;
+    sh:targetClass epflg:CategoryConcept ;
+    sh:closed false ;
+    rdfs:label "Category Concept Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Category Concept nodes in EPFL GraphOntology & Academic Disciplines Index."@en ;
+    sh:property [
+        sh:path epflg:categoryId ;
+        sh:name "category id" ;
+        sh:description "Attribute mapped from DuckDB column 'categories.category_id' (VARCHAR) in EPFL GraphOntology & Academic Disciplines Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path epflg:conceptId ;
+        sh:name "concept id" ;
+        sh:description "Attribute mapped from DuckDB column 'category_concepts.concept_id' (VARCHAR) in EPFL GraphOntology & Academic Disciplines Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path epflg:conceptName ;
+        sh:name "concept name" ;
+        sh:description "Attribute mapped from DuckDB column 'category_concepts.concept_name' (VARCHAR) in EPFL GraphOntology & Academic Disciplines Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path epflg:rank ;
+        sh:name "rank" ;
+        sh:description "Attribute mapped from DuckDB column 'category_concepts.rank' (INTEGER) in EPFL GraphOntology & Academic Disciplines Index." ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path epflg:inCategory ;
+        sh:name "in category" ;
+        sh:description "Links a ranked anchor-concept association row to its Category." ;
+        sh:class epflg:Category
+    ] ;
+    sh:property [
+        sh:path epflg:hasAnchorConcept ;
+        sh:name "has anchor concept" ;
+        sh:description "Links a ranked anchor-concept association row to its Wikipedia Concept node." ;
+        sh:class epflg:Concept
+    ] ;
+    sh:property [
+        sh:path epflg:broader ;
+        sh:name "has broader" ;
+        sh:description "Points to a parent in the hierarchy (Category→Category, CuratedArea→CuratedArea child-to-parent edges)." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path epflg:embedding ;
+        sh:name "embedding" ;
+        sh:description "Serialized vector embedding of the node." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path epflg:inScheme ;
+        sh:name "in scheme" ;
+        sh:description "In scheme property in EPFL GraphOntology & Academic Disciplines Index." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path epflg:narrower ;
+        sh:name "has narrower" ;
+        sh:description "Points to a child in the hierarchy (Category/ConceptsCluster parent-to-child edges)." ;
+        sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path epflg:nodeId ;
+        sh:name "node id" ;
+        sh:description "Identifier of the node within the graph." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path epflg:score ;
+        sh:name "score" ;
+        sh:description "Edge weight / similarity score (an attribute of a similarity/relation edge; use with RDF-star qualification)." ;
+        sh:datatype xsd:double
+    ] ;
+    sh:property [
+        sh:path epflg:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in EPFL GraphOntology & Academic Disciplines Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .

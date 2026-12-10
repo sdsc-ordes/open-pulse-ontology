@@ -1,0 +1,48 @@
+@prefix ecos: <https://openpulse.science/ontology/platforms/ecosyste-ms#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — Ecosyste.ms Open Source & Scientific Software Graph
+# ---------------------------------------------------------
+
+schema:Enumeration a rdfs:Class ; skos:prefLabel "Enumeration"@en ; skos:definition "A type that defines a set of discrete values."@en .
+
+# Enumeration Classes
+ecos:EcosystemAgentKindEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Ecosystem Agent Kind Enumeration"@en ;
+    skos:definition "Account kinds owning or contributing to projects in ecosyste.ms."@en .
+
+ecos:AdvisorySeverityEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Security Advisory Severity Enumeration"@en ;
+    skos:definition "Normalized severity tiers reported on open-source package security advisories."@en .
+
+# Enumeration Instances
+ecos:UserAgentKind a ecos:EcosystemAgentKindEnumeration ;
+    skos:prefLabel "user"@en ;
+    skos:definition "Individual developer account."@en .
+
+ecos:OrganizationAgentKind a ecos:EcosystemAgentKindEnumeration ;
+    skos:prefLabel "organization"@en ;
+    skos:definition "Organization or institutional account."@en .
+
+ecos:CriticalSeverity a ecos:AdvisorySeverityEnumeration ;
+    skos:prefLabel "CRITICAL"@en ;
+    skos:definition "Critical severity vulnerability."@en .
+
+ecos:HighSeverity a ecos:AdvisorySeverityEnumeration ;
+    skos:prefLabel "HIGH"@en ;
+    skos:definition "High severity vulnerability."@en .
+
+ecos:ModerateSeverity a ecos:AdvisorySeverityEnumeration ;
+    skos:prefLabel "MODERATE"@en ;
+    skos:definition "Moderate/medium severity vulnerability."@en .
+
+ecos:LowSeverity a ecos:AdvisorySeverityEnumeration ;
+    skos:prefLabel "LOW"@en ;
+    skos:definition "Low severity vulnerability."@en .

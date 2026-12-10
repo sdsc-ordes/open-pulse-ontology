@@ -1,0 +1,400 @@
+@prefix oam: <https://openpulse.science/ontology/platforms/oamonitor#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — Swiss Open Access Monitor (OAM-CH)
+# ---------------------------------------------------------
+
+oam:JournalShape
+    a sh:NodeShape ;
+    sh:targetClass oam:Journal ;
+    sh:closed false ;
+    rdfs:label "Journal Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Journal nodes in Swiss Open Access Monitor (OAM-CH)."@en ;
+    sh:property [
+        sh:path oam:id ;
+        sh:name "id" ;
+        sh:description "Attribute mapped from DuckDB column 'journals._id' (VARCHAR) in Swiss Open Access Monitor (OAM-CH)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oam:title ;
+        sh:name "title" ;
+        sh:description "Attribute mapped from DuckDB column 'journals.title' (VARCHAR) in Swiss Open Access Monitor (OAM-CH)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oam:oaColor ;
+        sh:name "oa color" ;
+        sh:description "Attribute mapped from DuckDB column 'journals.oa_color' (INTEGER) in Swiss Open Access Monitor (OAM-CH)." ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oam:issns ;
+        sh:name "issns" ;
+        sh:description "Attribute mapped from DuckDB column 'journals.issns' (VARCHAR[]) in Swiss Open Access Monitor (OAM-CH)." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path oam:updated ;
+        sh:name "updated" ;
+        sh:description "Attribute mapped from DuckDB column 'journals.updated' (TIMESTAMP) in Swiss Open Access Monitor (OAM-CH)." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oam:embeddingText ;
+        sh:name "embedding text" ;
+        sh:description "Attribute mapped from DuckDB column 'journals.embedding_text' (VARCHAR) in Swiss Open Access Monitor (OAM-CH)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oam:raw ;
+        sh:name "raw" ;
+        sh:description "Attribute mapped from DuckDB column 'journals.raw' (JSON) in Swiss Open Access Monitor (OAM-CH)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oam:fetchedAt ;
+        sh:name "fetched at" ;
+        sh:description "Attribute mapped from DuckDB column 'journals.fetched_at' (TIMESTAMP) in Swiss Open Access Monitor (OAM-CH)." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oam:embeddedAt ;
+        sh:name "embedded at" ;
+        sh:description "Attribute mapped from DuckDB column 'journals.embedded_at' (TIMESTAMP) in Swiss Open Access Monitor (OAM-CH)." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oam:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Swiss Open Access Monitor (OAM-CH)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+oam:PublicationShape
+    a sh:NodeShape ;
+    sh:targetClass oam:Publication ;
+    sh:closed false ;
+    rdfs:label "Publication Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Publication nodes in Swiss Open Access Monitor (OAM-CH)."@en ;
+    sh:property [
+        sh:path oam:id ;
+        sh:name "id" ;
+        sh:description "Attribute mapped from DuckDB column 'journals._id' (VARCHAR) in Swiss Open Access Monitor (OAM-CH)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oam:oaColor ;
+        sh:name "oa color" ;
+        sh:description "Attribute mapped from DuckDB column 'journals.oa_color' (INTEGER) in Swiss Open Access Monitor (OAM-CH)." ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oam:updated ;
+        sh:name "updated" ;
+        sh:description "Attribute mapped from DuckDB column 'journals.updated' (TIMESTAMP) in Swiss Open Access Monitor (OAM-CH)." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oam:embeddingText ;
+        sh:name "embedding text" ;
+        sh:description "Attribute mapped from DuckDB column 'journals.embedding_text' (VARCHAR) in Swiss Open Access Monitor (OAM-CH)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oam:raw ;
+        sh:name "raw" ;
+        sh:description "Attribute mapped from DuckDB column 'journals.raw' (JSON) in Swiss Open Access Monitor (OAM-CH)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oam:fetchedAt ;
+        sh:name "fetched at" ;
+        sh:description "Attribute mapped from DuckDB column 'journals.fetched_at' (TIMESTAMP) in Swiss Open Access Monitor (OAM-CH)." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oam:embeddedAt ;
+        sh:name "embedded at" ;
+        sh:description "Attribute mapped from DuckDB column 'journals.embedded_at' (TIMESTAMP) in Swiss Open Access Monitor (OAM-CH)." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oam:doi ;
+        sh:name "doi" ;
+        sh:description "Attribute mapped from DuckDB column 'publications.doi' (VARCHAR) in Swiss Open Access Monitor (OAM-CH)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oam:url ;
+        sh:name "url" ;
+        sh:description "Attribute mapped from DuckDB column 'publications.url' (VARCHAR) in Swiss Open Access Monitor (OAM-CH)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oam:license ;
+        sh:name "license" ;
+        sh:description "Attribute mapped from DuckDB column 'publications.license' (VARCHAR) in Swiss Open Access Monitor (OAM-CH)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oam:publishedYear ;
+        sh:name "published year" ;
+        sh:description "Attribute mapped from DuckDB column 'publications.published_year' (INTEGER) in Swiss Open Access Monitor (OAM-CH)." ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oam:publisherId ;
+        sh:name "publisher id" ;
+        sh:description "Attribute mapped from DuckDB column 'publications.publisher_id' (VARCHAR) in Swiss Open Access Monitor (OAM-CH)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oam:publisherName ;
+        sh:name "publisher name" ;
+        sh:description "Attribute mapped from DuckDB column 'publications.publisher_name' (VARCHAR) in Swiss Open Access Monitor (OAM-CH)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oam:sourceId ;
+        sh:name "source id" ;
+        sh:description "Attribute mapped from DuckDB column 'publications.source_id' (VARCHAR) in Swiss Open Access Monitor (OAM-CH)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oam:sourceTitle ;
+        sh:name "source title" ;
+        sh:description "Attribute mapped from DuckDB column 'publications.source_title' (VARCHAR) in Swiss Open Access Monitor (OAM-CH)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oam:organisationIds ;
+        sh:name "organisation ids" ;
+        sh:description "Attribute mapped from DuckDB column 'publications.organisation_ids' (VARCHAR[]) in Swiss Open Access Monitor (OAM-CH)." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path oam:publishedInJournal ;
+        sh:name "published in journal" ;
+        sh:description "Links a publication to its source Journal record in OAM-CH." ;
+        sh:class oam:Journal
+    ] ;
+    sh:property [
+        sh:path oam:publishedByPublisher ;
+        sh:name "published by publisher" ;
+        sh:description "Links a publication to its Publisher record in OAM-CH." ;
+        sh:class oam:Publisher
+    ] ;
+    sh:property [
+        sh:path oam:affiliatedOrganisation ;
+        sh:name "affiliated organisation" ;
+        sh:description "Links a publication to an affiliated Swiss institution in OAM-CH." ;
+        sh:class oam:Organisation
+    ] ;
+    sh:property [
+        sh:path oam:oaColorCategory ;
+        sh:name "OA color category" ;
+        sh:description "Semantic Open Access color classification of the publication." ;
+        sh:class oam:OaColorTierEnumeration
+    ] ;
+    sh:property [
+        sh:path oam:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Swiss Open Access Monitor (OAM-CH)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+oam:PublisherShape
+    a sh:NodeShape ;
+    sh:targetClass oam:Publisher ;
+    sh:closed false ;
+    rdfs:label "Publisher Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Publisher nodes in Swiss Open Access Monitor (OAM-CH)."@en ;
+    sh:property [
+        sh:path oam:id ;
+        sh:name "id" ;
+        sh:description "Attribute mapped from DuckDB column 'journals._id' (VARCHAR) in Swiss Open Access Monitor (OAM-CH)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oam:oaColor ;
+        sh:name "oa color" ;
+        sh:description "Attribute mapped from DuckDB column 'journals.oa_color' (INTEGER) in Swiss Open Access Monitor (OAM-CH)." ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oam:updated ;
+        sh:name "updated" ;
+        sh:description "Attribute mapped from DuckDB column 'journals.updated' (TIMESTAMP) in Swiss Open Access Monitor (OAM-CH)." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oam:embeddingText ;
+        sh:name "embedding text" ;
+        sh:description "Attribute mapped from DuckDB column 'journals.embedding_text' (VARCHAR) in Swiss Open Access Monitor (OAM-CH)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oam:raw ;
+        sh:name "raw" ;
+        sh:description "Attribute mapped from DuckDB column 'journals.raw' (JSON) in Swiss Open Access Monitor (OAM-CH)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oam:fetchedAt ;
+        sh:name "fetched at" ;
+        sh:description "Attribute mapped from DuckDB column 'journals.fetched_at' (TIMESTAMP) in Swiss Open Access Monitor (OAM-CH)." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oam:embeddedAt ;
+        sh:name "embedded at" ;
+        sh:description "Attribute mapped from DuckDB column 'journals.embedded_at' (TIMESTAMP) in Swiss Open Access Monitor (OAM-CH)." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oam:name ;
+        sh:name "name" ;
+        sh:description "Attribute mapped from DuckDB column 'publishers.name' (VARCHAR) in Swiss Open Access Monitor (OAM-CH)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oam:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Swiss Open Access Monitor (OAM-CH)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+oam:OrganisationShape
+    a sh:NodeShape ;
+    sh:targetClass oam:Organisation ;
+    sh:closed false ;
+    rdfs:label "Organisation Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Organisation nodes in Swiss Open Access Monitor (OAM-CH)."@en ;
+    sh:property [
+        sh:path oam:id ;
+        sh:name "id" ;
+        sh:description "Attribute mapped from DuckDB column 'journals._id' (VARCHAR) in Swiss Open Access Monitor (OAM-CH)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oam:updated ;
+        sh:name "updated" ;
+        sh:description "Attribute mapped from DuckDB column 'journals.updated' (TIMESTAMP) in Swiss Open Access Monitor (OAM-CH)." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oam:embeddingText ;
+        sh:name "embedding text" ;
+        sh:description "Attribute mapped from DuckDB column 'journals.embedding_text' (VARCHAR) in Swiss Open Access Monitor (OAM-CH)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oam:raw ;
+        sh:name "raw" ;
+        sh:description "Attribute mapped from DuckDB column 'journals.raw' (JSON) in Swiss Open Access Monitor (OAM-CH)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oam:fetchedAt ;
+        sh:name "fetched at" ;
+        sh:description "Attribute mapped from DuckDB column 'journals.fetched_at' (TIMESTAMP) in Swiss Open Access Monitor (OAM-CH)." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oam:embeddedAt ;
+        sh:name "embedded at" ;
+        sh:description "Attribute mapped from DuckDB column 'journals.embedded_at' (TIMESTAMP) in Swiss Open Access Monitor (OAM-CH)." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oam:name ;
+        sh:name "name" ;
+        sh:description "Attribute mapped from DuckDB column 'publishers.name' (VARCHAR) in Swiss Open Access Monitor (OAM-CH)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oam:type ;
+        sh:name "type" ;
+        sh:description "Attribute mapped from DuckDB column 'organisations.type' (VARCHAR) in Swiss Open Access Monitor (OAM-CH)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oam:gridId ;
+        sh:name "grid id" ;
+        sh:description "Attribute mapped from DuckDB column 'organisations.grid_id' (VARCHAR) in Swiss Open Access Monitor (OAM-CH)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oam:countryCode ;
+        sh:name "country code" ;
+        sh:description "Attribute mapped from DuckDB column 'organisations.country_code' (VARCHAR) in Swiss Open Access Monitor (OAM-CH)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oam:acronyms ;
+        sh:name "acronyms" ;
+        sh:description "Attribute mapped from DuckDB column 'organisations.acronyms' (VARCHAR[]) in Swiss Open Access Monitor (OAM-CH)." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path oam:aliases ;
+        sh:name "aliases" ;
+        sh:description "Attribute mapped from DuckDB column 'organisations.aliases' (VARCHAR[]) in Swiss Open Access Monitor (OAM-CH)." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path oam:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Swiss Open Access Monitor (OAM-CH)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .

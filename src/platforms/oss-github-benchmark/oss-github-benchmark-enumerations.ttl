@@ -1,0 +1,75 @@
+@prefix ossb: <https://openpulse.science/ontology/platforms/oss-github-benchmark#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — Digital Sustainability OSS GitHub Benchmark
+# ---------------------------------------------------------
+
+schema:Enumeration a rdfs:Class ; skos:prefLabel "Enumeration"@en ; skos:definition "A type that defines a set of discrete values."@en .
+
+# Enumeration Classes
+ossb:BenchmarkSectorEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "OSS Benchmark Economic Sector Enumeration"@en ;
+    skos:definition "The 14 closed economic and public-sector categories of the Swiss Digital Sustainability OSS GitHub Benchmark."@en .
+
+# Enumeration Instances
+ossb:ItSector a ossb:BenchmarkSectorEnumeration ;
+    skos:prefLabel "IT"@en ;
+    skos:definition "Information technology and software engineering companies."@en .
+
+ossb:CommunitiesSector a ossb:BenchmarkSectorEnumeration ;
+    skos:prefLabel "Communities"@en ;
+    skos:definition "Open-source foundations, user groups, and tech communities."@en .
+
+ossb:InsurancesSector a ossb:BenchmarkSectorEnumeration ;
+    skos:prefLabel "Insurances"@en ;
+    skos:definition "Insurance and reinsurance providers."@en .
+
+ossb:BankingSector a ossb:BenchmarkSectorEnumeration ;
+    skos:prefLabel "Banking"@en ;
+    skos:definition "Banks and financial-services institutions."@en .
+
+ossb:MediaSector a ossb:BenchmarkSectorEnumeration ;
+    skos:prefLabel "Media"@en ;
+    skos:definition "Media, broadcasting, and publishing houses."@en .
+
+ossb:GovCompaniesSector a ossb:BenchmarkSectorEnumeration ;
+    skos:prefLabel "Gov_Companies"@en ;
+    skos:definition "State-owned and parastatal enterprises (e.g. SBB, Swiss Post, Swisscom)."@en .
+
+ossb:GovFederalSector a ossb:BenchmarkSectorEnumeration ;
+    skos:prefLabel "Gov_Federal"@en ;
+    skos:definition "Swiss federal offices and departments."@en .
+
+ossb:GovCantonsSector a ossb:BenchmarkSectorEnumeration ;
+    skos:prefLabel "Gov_Cantons"@en ;
+    skos:definition "Swiss cantonal administrations."@en .
+
+ossb:GovCitiesSector a ossb:BenchmarkSectorEnumeration ;
+    skos:prefLabel "Gov_Cities"@en ;
+    skos:definition "Swiss municipal and city administrations."@en .
+
+ossb:ResearchAndEducationSector a ossb:BenchmarkSectorEnumeration ;
+    skos:prefLabel "ResearchAndEducation"@en ;
+    skos:definition "Universities, ETH Domain institutions, and universities of applied sciences."@en .
+
+ossb:NgosSector a ossb:BenchmarkSectorEnumeration ;
+    skos:prefLabel "NGOs"@en ;
+    skos:definition "Non-governmental and non-profit organizations."@en .
+
+ossb:PharmaSector a ossb:BenchmarkSectorEnumeration ;
+    skos:prefLabel "Pharma"@en ;
+    skos:definition "Pharmaceutical, biotech, and life-sciences enterprises."@en .
+
+ossb:FoodBeverageSector a ossb:BenchmarkSectorEnumeration ;
+    skos:prefLabel "FoodBeverage"@en ;
+    skos:definition "Food and beverage manufacturers."@en .
+
+ossb:OthersSector a ossb:BenchmarkSectorEnumeration ;
+    skos:prefLabel "Others"@en ;
+    skos:definition "Organizations in other economic sectors."@en .

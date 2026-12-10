@@ -1,0 +1,51 @@
+@prefix oc: <https://openpulse.science/ontology/platforms/opencitations#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — OpenCitations Meta & Index (OCDM)
+# ---------------------------------------------------------
+
+schema:Enumeration a rdfs:Class ; skos:prefLabel "Enumeration"@en ; skos:definition "A type that defines a set of discrete values."@en .
+
+# Enumeration Classes
+oc:OcdmIdentifierSchemeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "OCDM Identifier Scheme Enumeration"@en ;
+    skos:definition "External persistent identifier schemes cross-walked by OpenCitations Meta."@en .
+
+# Enumeration Instances
+oc:DoiScheme a oc:OcdmIdentifierSchemeEnumeration ;
+    skos:prefLabel "doi"@en ;
+    skos:definition "Digital Object Identifier."@en .
+
+oc:PmidScheme a oc:OcdmIdentifierSchemeEnumeration ;
+    skos:prefLabel "pmid"@en ;
+    skos:definition "PubMed Identifier."@en .
+
+oc:PmcidScheme a oc:OcdmIdentifierSchemeEnumeration ;
+    skos:prefLabel "pmcid"@en ;
+    skos:definition "PubMed Central Identifier."@en .
+
+oc:OpenAlexScheme a oc:OcdmIdentifierSchemeEnumeration ;
+    skos:prefLabel "openalex"@en ;
+    skos:definition "OpenAlex Work/Source Identifier."@en .
+
+oc:IssnScheme a oc:OcdmIdentifierSchemeEnumeration ;
+    skos:prefLabel "issn"@en ;
+    skos:definition "International Standard Serial Number."@en .
+
+oc:IsbnScheme a oc:OcdmIdentifierSchemeEnumeration ;
+    skos:prefLabel "isbn"@en ;
+    skos:definition "International Standard Book Number."@en .
+
+oc:OrcidScheme a oc:OcdmIdentifierSchemeEnumeration ;
+    skos:prefLabel "orcid"@en ;
+    skos:definition "ORCID Researcher Identifier."@en .
+
+oc:WikidataScheme a oc:OcdmIdentifierSchemeEnumeration ;
+    skos:prefLabel "wikidata"@en ;
+    skos:definition "Wikidata QID."@en .

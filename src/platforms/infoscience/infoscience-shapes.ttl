@@ -1,0 +1,2063 @@
+@prefix infs: <https://openpulse.science/ontology/platforms/infoscience#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — EPFL Infoscience Institutional Repository
+# ---------------------------------------------------------
+
+infs:EventShape
+    a sh:NodeShape ;
+    sh:targetClass infs:Event ;
+    sh:closed false ;
+    rdfs:label "Event Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Event nodes in EPFL Infoscience Institutional Repository."@en ;
+    sh:property [
+        sh:path infs:conferenceDate ;
+        sh:name "conference date" ;
+        sh:description "oaire.citation.conferenceDate" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:eventAcronym ;
+        sh:name "event acronym" ;
+        sh:description "oairecerif.acronym" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:eventPlace ;
+        sh:name "event place" ;
+        sh:description "oairecerif.event.place" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:affiliatedWith ;
+        sh:name "affiliated with" ;
+        sh:description "person→OrgUnit (oairecerif.person.affiliation / cris.virtual.parent-organization)." ;
+        sh:class infs:OrgUnit
+    ] ;
+    sh:property [
+        sh:path infs:dateAccessioned ;
+        sh:name "date accessioned" ;
+        sh:description "dc.date.accessioned" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:dateAvailable ;
+        sh:name "date available" ;
+        sh:description "dc.date.available" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:dateCreated ;
+        sh:name "date created" ;
+        sh:description "dc.date.created" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:dateModified ;
+        sh:name "date modified" ;
+        sh:description "dc.date.modified" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:publisher ;
+        sh:name "publisher" ;
+        sh:description "dc.publisher (publications & journals)." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:rights ;
+        sh:name "rights" ;
+        sh:description "datacite.rights (access-rights code)." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:subject ;
+        sh:name "subject" ;
+        sh:description "dc.subject" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:synchronizationDate ;
+        sh:name "synchronization date" ;
+        sh:description "epfl.synchronization.date" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:uri ;
+        sh:name "URI" ;
+        sh:description "dc.identifier.uri" ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path infs:writtenAt ;
+        sh:name "written at" ;
+        sh:description "epfl.writtenAt" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+infs:FundingShape
+    a sh:NodeShape ;
+    sh:targetClass infs:Funding ;
+    sh:closed false ;
+    rdfs:label "Funding Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Funding nodes in EPFL Infoscience Institutional Repository."@en ;
+    sh:property [
+        sh:path infs:awardNumber ;
+        sh:name "award number" ;
+        sh:description "Award number property in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:funderName ;
+        sh:name "funder name" ;
+        sh:description "Funder name property in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:affiliatedWith ;
+        sh:name "affiliated with" ;
+        sh:description "person→OrgUnit (oairecerif.person.affiliation / cris.virtual.parent-organization)." ;
+        sh:class infs:OrgUnit
+    ] ;
+    sh:property [
+        sh:path infs:dateAccessioned ;
+        sh:name "date accessioned" ;
+        sh:description "dc.date.accessioned" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:dateAvailable ;
+        sh:name "date available" ;
+        sh:description "dc.date.available" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:dateCreated ;
+        sh:name "date created" ;
+        sh:description "dc.date.created" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:dateModified ;
+        sh:name "date modified" ;
+        sh:description "dc.date.modified" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:publisher ;
+        sh:name "publisher" ;
+        sh:description "dc.publisher (publications & journals)." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:rights ;
+        sh:name "rights" ;
+        sh:description "datacite.rights (access-rights code)." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:subject ;
+        sh:name "subject" ;
+        sh:description "dc.subject" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:synchronizationDate ;
+        sh:name "synchronization date" ;
+        sh:description "epfl.synchronization.date" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:uri ;
+        sh:name "URI" ;
+        sh:description "dc.identifier.uri" ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path infs:writtenAt ;
+        sh:name "written at" ;
+        sh:description "epfl.writtenAt" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+infs:JournalShape
+    a sh:NodeShape ;
+    sh:targetClass infs:Journal ;
+    sh:closed false ;
+    rdfs:label "Journal Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Journal nodes in EPFL Infoscience Institutional Repository."@en ;
+    sh:property [
+        sh:path infs:eissn ;
+        sh:name "e-ISSN" ;
+        sh:description "dc.identifier.eissn" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:issn ;
+        sh:name "ISSN" ;
+        sh:description "dc.identifier.issn" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:affiliatedWith ;
+        sh:name "affiliated with" ;
+        sh:description "person→OrgUnit (oairecerif.person.affiliation / cris.virtual.parent-organization)." ;
+        sh:class infs:OrgUnit
+    ] ;
+    sh:property [
+        sh:path infs:dateAccessioned ;
+        sh:name "date accessioned" ;
+        sh:description "dc.date.accessioned" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:dateAvailable ;
+        sh:name "date available" ;
+        sh:description "dc.date.available" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:dateCreated ;
+        sh:name "date created" ;
+        sh:description "dc.date.created" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:dateModified ;
+        sh:name "date modified" ;
+        sh:description "dc.date.modified" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:publisher ;
+        sh:name "publisher" ;
+        sh:description "dc.publisher (publications & journals)." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:rights ;
+        sh:name "rights" ;
+        sh:description "datacite.rights (access-rights code)." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:subject ;
+        sh:name "subject" ;
+        sh:description "dc.subject" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:synchronizationDate ;
+        sh:name "synchronization date" ;
+        sh:description "epfl.synchronization.date" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:uri ;
+        sh:name "URI" ;
+        sh:description "dc.identifier.uri" ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path infs:writtenAt ;
+        sh:name "written at" ;
+        sh:description "epfl.writtenAt" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+infs:OrgUnitShape
+    a sh:NodeShape ;
+    sh:targetClass infs:OrgUnit ;
+    sh:closed false ;
+    rdfs:label "Organizational unit Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Organizational unit nodes in EPFL Infoscience Institutional Repository."@en ;
+    sh:property [
+        sh:path infs:acronym ;
+        sh:name "acronym" ;
+        sh:description "oairecerif.acronym" ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:director ;
+        sh:name "director" ;
+        sh:description "crisou.director → a Person." ;
+        sh:class infs:Person
+    ] ;
+    sh:property [
+        sh:path infs:foundingDate ;
+        sh:name "founding date" ;
+        sh:description "organization.foundingDate" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:orgUnitActive ;
+        sh:name "org unit active" ;
+        sh:description "epfl.orgUnit.active" ;
+        sh:datatype xsd:boolean
+    ] ;
+    sh:property [
+        sh:path infs:orgUnitLevel ;
+        sh:name "org unit level" ;
+        sh:description "epfl.orgUnit.level (School/Institute/Laboratory)." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:parentOrg ;
+        sh:name "parent organization" ;
+        sh:description "organization.parentOrganization." ;
+        sh:class infs:OrgUnit
+    ] ;
+    sh:property [
+        sh:path infs:unitCode ;
+        sh:name "unit code" ;
+        sh:description "epfl.unit.code" ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:unitInfoscienceCode ;
+        sh:name "unit Infoscience code" ;
+        sh:description "epfl.unit.infoscienceCode" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:name ;
+        sh:name "name" ;
+        sh:description "Item name / title (dc.title)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:infoscienceUrl ;
+        sh:name "infoscience url" ;
+        sh:description "Attribute mapped from DuckDB column 'articles.infoscience_url' (TEXT) in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:raw ;
+        sh:name "raw" ;
+        sh:description "Attribute mapped from DuckDB column 'articles.raw' (JSON) in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:ingestedAt ;
+        sh:name "ingested at" ;
+        sh:description "Attribute mapped from DuckDB column 'articles.ingested_at' (TIMESTAMP) in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:orgUuid ;
+        sh:name "org uuid" ;
+        sh:description "Attribute mapped from DuckDB column 'organizations.org_uuid' (TEXT) in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:infoscienceCode ;
+        sh:name "infoscience code" ;
+        sh:description "Alternative EPFL-internal codes that complement `acronym`. `infoscience_code` is the U-prefixed form (`U13780`); some EPFL systems reference units by this. `unit_code` is the bare numeric (`13780`) for joins with HR / EPFL Graph data. (DuckDB column 'organizations.infoscience_code', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:parentOrgUuid ;
+        sh:name "parent org uuid" ;
+        sh:description "Attribute mapped from DuckDB column 'organizations.parent_org_uuid' (TEXT) in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:parentAcronym ;
+        sh:name "parent acronym" ;
+        sh:description "Parent acronym mirrored from `organization.parentOrganization` (`BMI`, `SV`, ...). Useful when querying \"all units under X\" without a UUID join. (DuckDB column 'organizations.parent_acronym', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:directorName ;
+        sh:name "director name" ;
+        sh:description "Director / unit-manager name (`crisou.director`). (DuckDB column 'organizations.director_name', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:orgTypeDspace ;
+        sh:name "org type dspace" ;
+        sh:description "DSpace entity sub-type (`LABO`, `FACULTY`, `SECTION`, ...). (DuckDB column 'organizations.org_type_dspace', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:sciperUnitId ;
+        sh:name "sciper unit id" ;
+        sh:description "Attribute mapped from DuckDB column 'organizations.sciper_unit_id' (TEXT) in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:rorId ;
+        sh:name "ror id" ;
+        sh:description "Attribute mapped from DuckDB column 'organizations.ror_id' (TEXT) in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:unitHierarchyLevel ;
+        sh:name "unit hierarchy level" ;
+        sh:description "Enumerated DSpace-CRIS level of the EPFL organizational unit." ;
+        sh:class infs:EpflOrgUnitLevelEnumeration
+    ] ;
+    sh:property [
+        sh:path infs:affiliatedWith ;
+        sh:name "affiliated with" ;
+        sh:description "person→OrgUnit (oairecerif.person.affiliation / cris.virtual.parent-organization)." ;
+        sh:class infs:OrgUnit
+    ] ;
+    sh:property [
+        sh:path infs:dateAccessioned ;
+        sh:name "date accessioned" ;
+        sh:description "dc.date.accessioned" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:dateAvailable ;
+        sh:name "date available" ;
+        sh:description "dc.date.available" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:dateCreated ;
+        sh:name "date created" ;
+        sh:description "dc.date.created" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:dateModified ;
+        sh:name "date modified" ;
+        sh:description "dc.date.modified" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:publisher ;
+        sh:name "publisher" ;
+        sh:description "dc.publisher (publications & journals)." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:rights ;
+        sh:name "rights" ;
+        sh:description "datacite.rights (access-rights code)." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:subject ;
+        sh:name "subject" ;
+        sh:description "dc.subject" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:synchronizationDate ;
+        sh:name "synchronization date" ;
+        sh:description "epfl.synchronization.date" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:uri ;
+        sh:name "URI" ;
+        sh:description "dc.identifier.uri" ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path infs:writtenAt ;
+        sh:name "written at" ;
+        sh:description "epfl.writtenAt" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+infs:PatentShape
+    a sh:NodeShape ;
+    sh:targetClass infs:Patent ;
+    sh:closed false ;
+    rdfs:label "Patent Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Patent nodes in EPFL Infoscience Institutional Repository."@en ;
+    sh:property [
+        sh:path infs:patentCountry ;
+        sh:name "patent country" ;
+        sh:description "oairecerif.patent.country" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:patentDate ;
+        sh:name "patent date" ;
+        sh:description "epfl.patent.date" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:patentKindCode ;
+        sh:name "patent kind code" ;
+        sh:description "epfl.patent.kindcode" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:patentNumber ;
+        sh:name "patent number" ;
+        sh:description "dc.identifier.patentno" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:affiliatedWith ;
+        sh:name "affiliated with" ;
+        sh:description "person→OrgUnit (oairecerif.person.affiliation / cris.virtual.parent-organization)." ;
+        sh:class infs:OrgUnit
+    ] ;
+    sh:property [
+        sh:path infs:dateAccessioned ;
+        sh:name "date accessioned" ;
+        sh:description "dc.date.accessioned" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:dateAvailable ;
+        sh:name "date available" ;
+        sh:description "dc.date.available" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:dateCreated ;
+        sh:name "date created" ;
+        sh:description "dc.date.created" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:dateModified ;
+        sh:name "date modified" ;
+        sh:description "dc.date.modified" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:publisher ;
+        sh:name "publisher" ;
+        sh:description "dc.publisher (publications & journals)." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:rights ;
+        sh:name "rights" ;
+        sh:description "datacite.rights (access-rights code)." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:subject ;
+        sh:name "subject" ;
+        sh:description "dc.subject" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:synchronizationDate ;
+        sh:name "synchronization date" ;
+        sh:description "epfl.synchronization.date" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:uri ;
+        sh:name "URI" ;
+        sh:description "dc.identifier.uri" ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path infs:writtenAt ;
+        sh:name "written at" ;
+        sh:description "epfl.writtenAt" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+infs:PersonShape
+    a sh:NodeShape ;
+    sh:targetClass infs:Person ;
+    sh:closed false ;
+    rdfs:label "Person Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Person nodes in EPFL Infoscience Institutional Repository."@en ;
+    sh:property [
+        sh:path infs:affiliationEndDate ;
+        sh:name "affiliation end date" ;
+        sh:description "oairecerif.affiliation.endDate" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:affiliationName ;
+        sh:name "affiliation name" ;
+        sh:description "person.affiliation.name / oairecerif.person.affiliation" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:affiliationRole ;
+        sh:name "affiliation role" ;
+        sh:description "oairecerif.affiliation.role" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:affiliationStartDate ;
+        sh:name "affiliation start date" ;
+        sh:description "oairecerif.affiliation.startDate" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:email ;
+        sh:name "email" ;
+        sh:description "person.email" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:familyName ;
+        sh:name "family name" ;
+        sh:description "person.familyName" ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:fullName ;
+        sh:name "full name" ;
+        sh:description "dc.title of a Person." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:givenName ;
+        sh:name "given name" ;
+        sh:description "person.givenName" ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:homepage ;
+        sh:name "homepage" ;
+        sh:description "oairecerif.identifier.url / crisrp.site.title" ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path infs:jobTitle ;
+        sh:name "job title" ;
+        sh:description "person.jobTitle" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:nameVariant ;
+        sh:name "name variant" ;
+        sh:description "crisrp.name.variant" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:openalexAuthorId ;
+        sh:name "OpenAlex Author ID" ;
+        sh:description "person.identifier.openalex" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:orcid ;
+        sh:name "ORCID iD" ;
+        sh:description "person.identifier.orcid. IRI form https://orcid.org/{orcid}." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:researcherId ;
+        sh:name "ResearcherID (WoS)" ;
+        sh:description "person.identifier.rid" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:sciper ;
+        sh:name "SCIPER" ;
+        sh:description "epfl.sciperId — EPFL person id. Join key to the epfl-graph dataset." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:sciperActive ;
+        sh:name "sciper active" ;
+        sh:description "epfl.sciper.active" ;
+        sh:datatype xsd:boolean
+    ] ;
+    sh:property [
+        sh:path infs:scopusAuthorId ;
+        sh:name "Scopus Author ID" ;
+        sh:description "person.identifier.scopus-author-id" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:raw ;
+        sh:name "raw" ;
+        sh:description "Attribute mapped from DuckDB column 'articles.raw' (JSON) in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:ingestedAt ;
+        sh:name "ingested at" ;
+        sh:description "Attribute mapped from DuckDB column 'articles.ingested_at' (TIMESTAMP) in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:personUuid ;
+        sh:name "person uuid" ;
+        sh:description "Attribute mapped from DuckDB column 'persons.person_uuid' (TEXT) in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:displayName ;
+        sh:name "display name" ;
+        sh:description "Attribute mapped from DuckDB column 'persons.display_name' (TEXT) in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:sciperId ;
+        sh:name "sciper id" ;
+        sh:description "Attribute mapped from DuckDB column 'persons.sciper_id' (TEXT) in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:primaryAffiliation ;
+        sh:name "primary affiliation" ;
+        sh:description "Attribute mapped from DuckDB column 'persons.primary_affiliation' (TEXT) in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:primaryAffiliationUuid ;
+        sh:name "primary affiliation uuid" ;
+        sh:description "Attribute mapped from DuckDB column 'persons.primary_affiliation_uuid' (TEXT) in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:affiliatedWith ;
+        sh:name "affiliated with" ;
+        sh:description "person→OrgUnit (oairecerif.person.affiliation / cris.virtual.parent-organization)." ;
+        sh:class infs:OrgUnit
+    ] ;
+    sh:property [
+        sh:path infs:dateAccessioned ;
+        sh:name "date accessioned" ;
+        sh:description "dc.date.accessioned" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:dateAvailable ;
+        sh:name "date available" ;
+        sh:description "dc.date.available" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:dateCreated ;
+        sh:name "date created" ;
+        sh:description "dc.date.created" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:dateModified ;
+        sh:name "date modified" ;
+        sh:description "dc.date.modified" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:publisher ;
+        sh:name "publisher" ;
+        sh:description "dc.publisher (publications & journals)." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:rights ;
+        sh:name "rights" ;
+        sh:description "datacite.rights (access-rights code)." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:subject ;
+        sh:name "subject" ;
+        sh:description "dc.subject" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:synchronizationDate ;
+        sh:name "synchronization date" ;
+        sh:description "epfl.synchronization.date" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:uri ;
+        sh:name "URI" ;
+        sh:description "dc.identifier.uri" ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path infs:writtenAt ;
+        sh:name "written at" ;
+        sh:description "epfl.writtenAt" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+infs:ProductShape
+    a sh:NodeShape ;
+    sh:targetClass infs:Product ;
+    sh:closed false ;
+    rdfs:label "Product Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Product nodes in EPFL Infoscience Institutional Repository."@en ;
+    sh:property [
+        sh:path infs:affiliatedWith ;
+        sh:name "affiliated with" ;
+        sh:description "person→OrgUnit (oairecerif.person.affiliation / cris.virtual.parent-organization)." ;
+        sh:class infs:OrgUnit
+    ] ;
+    sh:property [
+        sh:path infs:dateAccessioned ;
+        sh:name "date accessioned" ;
+        sh:description "dc.date.accessioned" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:dateAvailable ;
+        sh:name "date available" ;
+        sh:description "dc.date.available" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:dateCreated ;
+        sh:name "date created" ;
+        sh:description "dc.date.created" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:dateModified ;
+        sh:name "date modified" ;
+        sh:description "dc.date.modified" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:publisher ;
+        sh:name "publisher" ;
+        sh:description "dc.publisher (publications & journals)." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:rights ;
+        sh:name "rights" ;
+        sh:description "datacite.rights (access-rights code)." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:subject ;
+        sh:name "subject" ;
+        sh:description "dc.subject" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:synchronizationDate ;
+        sh:name "synchronization date" ;
+        sh:description "epfl.synchronization.date" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:uri ;
+        sh:name "URI" ;
+        sh:description "dc.identifier.uri" ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path infs:writtenAt ;
+        sh:name "written at" ;
+        sh:description "epfl.writtenAt" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+infs:PublicationShape
+    a sh:NodeShape ;
+    sh:targetClass infs:Publication ;
+    sh:closed false ;
+    rdfs:label "Publication Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Publication nodes in EPFL Infoscience Institutional Repository."@en ;
+    sh:property [
+        sh:path infs:abstract ;
+        sh:name "abstract / biography" ;
+        sh:description "dc.description.abstract (publication abstract or person bio)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:dateAccepted ;
+        sh:name "date accepted" ;
+        sh:description "dc.date.accepted" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:dateIssued ;
+        sh:name "date issued" ;
+        sh:description "dc.date.issued" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:doi ;
+        sh:name "DOI" ;
+        sh:description "dc.identifier.doi (lowercased, bare). IRI form https://doi.org/{doi}." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:fullText ;
+        sh:name "full text" ;
+        sh:description "Extracted full text of an OA publication (DSpace TEXT bundle; ~100k chars/file cap; ~42%)." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:hasAdvisor ;
+        sh:name "has advisor" ;
+        sh:description "dc.contributor.advisor authority → a Person (thesis supervisor)." ;
+        sh:class infs:Person
+    ] ;
+    sh:property [
+        sh:path infs:hasAuthor ;
+        sh:name "has author" ;
+        sh:description "dc.contributor.author authority → a Person." ;
+        sh:class infs:Person
+    ] ;
+    sh:property [
+        sh:path infs:inJournal ;
+        sh:name "in journal" ;
+        sh:description "In journal property in EPFL Infoscience Institutional Repository." ;
+        sh:class infs:Journal
+    ] ;
+    sh:property [
+        sh:path infs:language ;
+        sh:name "language" ;
+        sh:description "dc.language.iso" ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:presentedAt ;
+        sh:name "presented at" ;
+        sh:description "Presented at property in EPFL Infoscience Institutional Repository." ;
+        sh:class infs:Event
+    ] ;
+    sh:property [
+        sh:path infs:publisherPlace ;
+        sh:name "publisher place" ;
+        sh:description "dc.publisher.place" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:size ;
+        sh:name "size" ;
+        sh:description "dc.size" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:source ;
+        sh:name "source" ;
+        sh:description "dc.source" ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:sponsorship ;
+        sh:name "sponsorship" ;
+        sh:description "dc.description.sponsorship (funding acknowledgement)." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:title ;
+        sh:name "title" ;
+        sh:description "dc.title" ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:type ;
+        sh:name "type" ;
+        sh:description "dc.type" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:articleUuid ;
+        sh:name "article uuid" ;
+        sh:description "Attribute mapped from DuckDB column 'articles.article_uuid' (TEXT) in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:publicationYear ;
+        sh:name "publication year" ;
+        sh:description "Attribute mapped from DuckDB column 'articles.publication_year' (INTEGER) in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:publicationType ;
+        sh:name "publication type" ;
+        sh:description "Attribute mapped from DuckDB column 'articles.publication_type' (TEXT) in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:journal ;
+        sh:name "journal" ;
+        sh:description "Attribute mapped from DuckDB column 'articles.journal' (TEXT) in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:infoscienceUrl ;
+        sh:name "infoscience url" ;
+        sh:description "Attribute mapped from DuckDB column 'articles.infoscience_url' (TEXT) in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:raw ;
+        sh:name "raw" ;
+        sh:description "Attribute mapped from DuckDB column 'articles.raw' (JSON) in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:ingestedAt ;
+        sh:name "ingested at" ;
+        sh:description "Attribute mapped from DuckDB column 'articles.ingested_at' (TIMESTAMP) in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:affiliatedWith ;
+        sh:name "affiliated with" ;
+        sh:description "person→OrgUnit (oairecerif.person.affiliation / cris.virtual.parent-organization)." ;
+        sh:class infs:OrgUnit
+    ] ;
+    sh:property [
+        sh:path infs:dateAccessioned ;
+        sh:name "date accessioned" ;
+        sh:description "dc.date.accessioned" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:dateAvailable ;
+        sh:name "date available" ;
+        sh:description "dc.date.available" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:dateCreated ;
+        sh:name "date created" ;
+        sh:description "dc.date.created" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:dateModified ;
+        sh:name "date modified" ;
+        sh:description "dc.date.modified" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:publisher ;
+        sh:name "publisher" ;
+        sh:description "dc.publisher (publications & journals)." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:rights ;
+        sh:name "rights" ;
+        sh:description "datacite.rights (access-rights code)." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:subject ;
+        sh:name "subject" ;
+        sh:description "dc.subject" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:synchronizationDate ;
+        sh:name "synchronization date" ;
+        sh:description "epfl.synchronization.date" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:uri ;
+        sh:name "URI" ;
+        sh:description "dc.identifier.uri" ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path infs:writtenAt ;
+        sh:name "written at" ;
+        sh:description "epfl.writtenAt" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+infs:ThesisShape
+    a sh:NodeShape ;
+    sh:targetClass infs:Thesis ;
+    sh:closed false ;
+    rdfs:label "Thesis Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Thesis nodes in EPFL Infoscience Institutional Repository."@en ;
+    sh:property [
+        sh:path infs:doctoralSchool ;
+        sh:name "doctoral school" ;
+        sh:description "epfl.thesis.doctoralSchool" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:faculty ;
+        sh:name "faculty" ;
+        sh:description "epfl.thesis.faculty" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:institute ;
+        sh:name "institute" ;
+        sh:description "epfl.thesis.institute" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:jury ;
+        sh:name "thesis jury" ;
+        sh:description "epfl.thesis.jury" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:publicDefenseYear ;
+        sh:name "public defense date" ;
+        sh:description "epfl.thesis.publicDefenseYear" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:thesisNumber ;
+        sh:name "thesis number" ;
+        sh:description "epfl.thesis.number" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:abstract ;
+        sh:name "abstract / biography" ;
+        sh:description "dc.description.abstract (publication abstract or person bio)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:dateAccepted ;
+        sh:name "date accepted" ;
+        sh:description "dc.date.accepted" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:dateIssued ;
+        sh:name "date issued" ;
+        sh:description "dc.date.issued" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:doi ;
+        sh:name "DOI" ;
+        sh:description "dc.identifier.doi (lowercased, bare). IRI form https://doi.org/{doi}." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:fullText ;
+        sh:name "full text" ;
+        sh:description "Extracted full text of an OA publication (DSpace TEXT bundle; ~100k chars/file cap; ~42%)." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:hasAdvisor ;
+        sh:name "has advisor" ;
+        sh:description "dc.contributor.advisor authority → a Person (thesis supervisor)." ;
+        sh:class infs:Person
+    ] ;
+    sh:property [
+        sh:path infs:hasAuthor ;
+        sh:name "has author" ;
+        sh:description "dc.contributor.author authority → a Person." ;
+        sh:class infs:Person
+    ] ;
+    sh:property [
+        sh:path infs:inJournal ;
+        sh:name "in journal" ;
+        sh:description "In journal property in EPFL Infoscience Institutional Repository." ;
+        sh:class infs:Journal
+    ] ;
+    sh:property [
+        sh:path infs:language ;
+        sh:name "language" ;
+        sh:description "dc.language.iso" ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:presentedAt ;
+        sh:name "presented at" ;
+        sh:description "Presented at property in EPFL Infoscience Institutional Repository." ;
+        sh:class infs:Event
+    ] ;
+    sh:property [
+        sh:path infs:publisherPlace ;
+        sh:name "publisher place" ;
+        sh:description "dc.publisher.place" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:size ;
+        sh:name "size" ;
+        sh:description "dc.size" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:source ;
+        sh:name "source" ;
+        sh:description "dc.source" ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:sponsorship ;
+        sh:name "sponsorship" ;
+        sh:description "dc.description.sponsorship (funding acknowledgement)." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:title ;
+        sh:name "title" ;
+        sh:description "dc.title" ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:type ;
+        sh:name "type" ;
+        sh:description "dc.type" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:articleUuid ;
+        sh:name "article uuid" ;
+        sh:description "Attribute mapped from DuckDB column 'articles.article_uuid' (TEXT) in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:publicationYear ;
+        sh:name "publication year" ;
+        sh:description "Attribute mapped from DuckDB column 'articles.publication_year' (INTEGER) in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:publicationType ;
+        sh:name "publication type" ;
+        sh:description "Attribute mapped from DuckDB column 'articles.publication_type' (TEXT) in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:journal ;
+        sh:name "journal" ;
+        sh:description "Attribute mapped from DuckDB column 'articles.journal' (TEXT) in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:infoscienceUrl ;
+        sh:name "infoscience url" ;
+        sh:description "Attribute mapped from DuckDB column 'articles.infoscience_url' (TEXT) in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:raw ;
+        sh:name "raw" ;
+        sh:description "Attribute mapped from DuckDB column 'articles.raw' (JSON) in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:ingestedAt ;
+        sh:name "ingested at" ;
+        sh:description "Attribute mapped from DuckDB column 'articles.ingested_at' (TIMESTAMP) in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:affiliatedWith ;
+        sh:name "affiliated with" ;
+        sh:description "person→OrgUnit (oairecerif.person.affiliation / cris.virtual.parent-organization)." ;
+        sh:class infs:OrgUnit
+    ] ;
+    sh:property [
+        sh:path infs:dateAccessioned ;
+        sh:name "date accessioned" ;
+        sh:description "dc.date.accessioned" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:dateAvailable ;
+        sh:name "date available" ;
+        sh:description "dc.date.available" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:dateCreated ;
+        sh:name "date created" ;
+        sh:description "dc.date.created" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:dateModified ;
+        sh:name "date modified" ;
+        sh:description "dc.date.modified" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:publisher ;
+        sh:name "publisher" ;
+        sh:description "dc.publisher (publications & journals)." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:rights ;
+        sh:name "rights" ;
+        sh:description "datacite.rights (access-rights code)." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:subject ;
+        sh:name "subject" ;
+        sh:description "dc.subject" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:synchronizationDate ;
+        sh:name "synchronization date" ;
+        sh:description "epfl.synchronization.date" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:uri ;
+        sh:name "URI" ;
+        sh:description "dc.identifier.uri" ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path infs:writtenAt ;
+        sh:name "written at" ;
+        sh:description "epfl.writtenAt" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+infs:CrisItemShape
+    a sh:NodeShape ;
+    sh:targetClass infs:CrisItem ;
+    sh:closed false ;
+    rdfs:label "Cris Item Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Cris Item nodes in EPFL Infoscience Institutional Repository."@en ;
+    sh:property [
+        sh:path infs:doi ;
+        sh:name "DOI" ;
+        sh:description "dc.identifier.doi (lowercased, bare). IRI form https://doi.org/{doi}." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:handle ;
+        sh:name "handle" ;
+        sh:description "Infoscience handle 20.500.14299/{n} (native id / IRI base)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:orcid ;
+        sh:name "ORCID iD" ;
+        sh:description "person.identifier.orcid. IRI form https://orcid.org/{orcid}." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:sciper ;
+        sh:name "SCIPER" ;
+        sh:description "epfl.sciperId — EPFL person id. Join key to the epfl-graph dataset." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:uuid ;
+        sh:name "DSpace UUID" ;
+        sh:description "Dspace uuid property in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:name ;
+        sh:name "name" ;
+        sh:description "Item name / title (dc.title)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:entityType ;
+        sh:name "entity type" ;
+        sh:description "DSpace-CRIS entityType: Publication | Person | OrgUnit | Journal | Event | Patent | Product | Funding." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:lastModified ;
+        sh:name "last modified" ;
+        sh:description "Last modification timestamp (ISO 8601)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:inArchive ;
+        sh:name "in archive" ;
+        sh:description "Column 'in_archive' on CrisItem in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:boolean ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:discoverable ;
+        sh:name "discoverable" ;
+        sh:description "Column 'discoverable' on CrisItem in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:boolean ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:withdrawn ;
+        sh:name "withdrawn" ;
+        sh:description "Column 'withdrawn' on CrisItem in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:boolean ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:metadataJson ;
+        sh:name "metadata json" ;
+        sh:description "The full DSpace-CRIS metadata map as JSON: {field: [{value, language, authority, place, confidence}]}. Holds all dc.*, epfl.*, cris.*, oairecerif.* fields, and the `authority` links to related entities (author→Person, publication→Journal, orgunit→parent, …)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:affiliatedWith ;
+        sh:name "affiliated with" ;
+        sh:description "person→OrgUnit (oairecerif.person.affiliation / cris.virtual.parent-organization)." ;
+        sh:class infs:OrgUnit
+    ] ;
+    sh:property [
+        sh:path infs:dateAccessioned ;
+        sh:name "date accessioned" ;
+        sh:description "dc.date.accessioned" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:dateAvailable ;
+        sh:name "date available" ;
+        sh:description "dc.date.available" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:dateCreated ;
+        sh:name "date created" ;
+        sh:description "dc.date.created" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:dateModified ;
+        sh:name "date modified" ;
+        sh:description "dc.date.modified" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:publisher ;
+        sh:name "publisher" ;
+        sh:description "dc.publisher (publications & journals)." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:rights ;
+        sh:name "rights" ;
+        sh:description "datacite.rights (access-rights code)." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:subject ;
+        sh:name "subject" ;
+        sh:description "dc.subject" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:synchronizationDate ;
+        sh:name "synchronization date" ;
+        sh:description "epfl.synchronization.date" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:uri ;
+        sh:name "URI" ;
+        sh:description "dc.identifier.uri" ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path infs:writtenAt ;
+        sh:name "written at" ;
+        sh:description "epfl.writtenAt" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+infs:FulltextExtractShape
+    a sh:NodeShape ;
+    sh:targetClass infs:FulltextExtract ;
+    sh:closed false ;
+    rdfs:label "Fulltext Extract Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Fulltext Extract nodes in EPFL Infoscience Institutional Repository."@en ;
+    sh:property [
+        sh:path infs:doi ;
+        sh:name "DOI" ;
+        sh:description "dc.identifier.doi (lowercased, bare). IRI form https://doi.org/{doi}." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:handle ;
+        sh:name "handle" ;
+        sh:description "Infoscience handle 20.500.14299/{n} (native id / IRI base)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:uuid ;
+        sh:name "DSpace UUID" ;
+        sh:description "Dspace uuid property in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:name ;
+        sh:name "name" ;
+        sh:description "Item name / title (dc.title)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:nTextBitstreams ;
+        sh:name "n text bitstreams" ;
+        sh:description "Number of TEXT bitstreams concatenated." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:nChars ;
+        sh:name "n chars" ;
+        sh:description "Character count of the concatenated text." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:text ;
+        sh:name "text" ;
+        sh:description "Extracted full text (DSpace caps extraction ~100,000 chars per file)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:affiliatedWith ;
+        sh:name "affiliated with" ;
+        sh:description "person→OrgUnit (oairecerif.person.affiliation / cris.virtual.parent-organization)." ;
+        sh:class infs:OrgUnit
+    ] ;
+    sh:property [
+        sh:path infs:dateAccessioned ;
+        sh:name "date accessioned" ;
+        sh:description "dc.date.accessioned" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:dateAvailable ;
+        sh:name "date available" ;
+        sh:description "dc.date.available" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:dateCreated ;
+        sh:name "date created" ;
+        sh:description "dc.date.created" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:dateModified ;
+        sh:name "date modified" ;
+        sh:description "dc.date.modified" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:publisher ;
+        sh:name "publisher" ;
+        sh:description "dc.publisher (publications & journals)." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:rights ;
+        sh:name "rights" ;
+        sh:description "datacite.rights (access-rights code)." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:subject ;
+        sh:name "subject" ;
+        sh:description "dc.subject" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:synchronizationDate ;
+        sh:name "synchronization date" ;
+        sh:description "epfl.synchronization.date" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:uri ;
+        sh:name "URI" ;
+        sh:description "dc.identifier.uri" ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path infs:writtenAt ;
+        sh:name "written at" ;
+        sh:description "epfl.writtenAt" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+infs:PublicationPersonShape
+    a sh:NodeShape ;
+    sh:targetClass infs:PublicationPerson ;
+    sh:closed false ;
+    rdfs:label "Publication Person Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Publication Person nodes in EPFL Infoscience Institutional Repository."@en ;
+    sh:property [
+        sh:path infs:articleUuid ;
+        sh:name "article uuid" ;
+        sh:description "Attribute mapped from DuckDB column 'articles.article_uuid' (TEXT) in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:personUuid ;
+        sh:name "person uuid" ;
+        sh:description "Attribute mapped from DuckDB column 'persons.person_uuid' (TEXT) in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:position ;
+        sh:name "position" ;
+        sh:description "Attribute mapped from DuckDB column 'article_persons.position' (INTEGER) in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:linkedPublication ;
+        sh:name "linked publication" ;
+        sh:description "Publication in an ordered Infoscience author link." ;
+        sh:class infs:Publication
+    ] ;
+    sh:property [
+        sh:path infs:linkedPerson ;
+        sh:name "linked person" ;
+        sh:description "Infoscience researcher profile in an ordered author link." ;
+        sh:class infs:Person
+    ] ;
+    sh:property [
+        sh:path infs:affiliatedWith ;
+        sh:name "affiliated with" ;
+        sh:description "person→OrgUnit (oairecerif.person.affiliation / cris.virtual.parent-organization)." ;
+        sh:class infs:OrgUnit
+    ] ;
+    sh:property [
+        sh:path infs:dateAccessioned ;
+        sh:name "date accessioned" ;
+        sh:description "dc.date.accessioned" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:dateAvailable ;
+        sh:name "date available" ;
+        sh:description "dc.date.available" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:dateCreated ;
+        sh:name "date created" ;
+        sh:description "dc.date.created" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:dateModified ;
+        sh:name "date modified" ;
+        sh:description "dc.date.modified" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:publisher ;
+        sh:name "publisher" ;
+        sh:description "dc.publisher (publications & journals)." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:rights ;
+        sh:name "rights" ;
+        sh:description "datacite.rights (access-rights code)." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:subject ;
+        sh:name "subject" ;
+        sh:description "dc.subject" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:synchronizationDate ;
+        sh:name "synchronization date" ;
+        sh:description "epfl.synchronization.date" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:uri ;
+        sh:name "URI" ;
+        sh:description "dc.identifier.uri" ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path infs:writtenAt ;
+        sh:name "written at" ;
+        sh:description "epfl.writtenAt" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+infs:PublicationOrgUnitShape
+    a sh:NodeShape ;
+    sh:targetClass infs:PublicationOrgUnit ;
+    sh:closed false ;
+    rdfs:label "Publication Org Unit Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Publication Org Unit nodes in EPFL Infoscience Institutional Repository."@en ;
+    sh:property [
+        sh:path infs:articleUuid ;
+        sh:name "article uuid" ;
+        sh:description "Attribute mapped from DuckDB column 'articles.article_uuid' (TEXT) in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:orgUuid ;
+        sh:name "org uuid" ;
+        sh:description "Attribute mapped from DuckDB column 'organizations.org_uuid' (TEXT) in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:field ;
+        sh:name "field" ;
+        sh:description "Attribute mapped from DuckDB column 'article_orgs.field' (TEXT) in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:attributedPublication ;
+        sh:name "attributed publication" ;
+        sh:description "Publication attributed to an EPFL organizational unit." ;
+        sh:class infs:Publication
+    ] ;
+    sh:property [
+        sh:path infs:attributedOrgUnit ;
+        sh:name "attributed org unit" ;
+        sh:description "EPFL organizational unit associated with the publication." ;
+        sh:class infs:OrgUnit
+    ] ;
+    sh:property [
+        sh:path infs:affiliatedWith ;
+        sh:name "affiliated with" ;
+        sh:description "person→OrgUnit (oairecerif.person.affiliation / cris.virtual.parent-organization)." ;
+        sh:class infs:OrgUnit
+    ] ;
+    sh:property [
+        sh:path infs:dateAccessioned ;
+        sh:name "date accessioned" ;
+        sh:description "dc.date.accessioned" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:dateAvailable ;
+        sh:name "date available" ;
+        sh:description "dc.date.available" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:dateCreated ;
+        sh:name "date created" ;
+        sh:description "dc.date.created" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:dateModified ;
+        sh:name "date modified" ;
+        sh:description "dc.date.modified" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:publisher ;
+        sh:name "publisher" ;
+        sh:description "dc.publisher (publications & journals)." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:rights ;
+        sh:name "rights" ;
+        sh:description "datacite.rights (access-rights code)." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:subject ;
+        sh:name "subject" ;
+        sh:description "dc.subject" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:synchronizationDate ;
+        sh:name "synchronization date" ;
+        sh:description "epfl.synchronization.date" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:uri ;
+        sh:name "URI" ;
+        sh:description "dc.identifier.uri" ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path infs:writtenAt ;
+        sh:name "written at" ;
+        sh:description "epfl.writtenAt" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+infs:PublicationArtifactLinkShape
+    a sh:NodeShape ;
+    sh:targetClass infs:PublicationArtifactLink ;
+    sh:closed false ;
+    rdfs:label "Publication Artifact Link Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Publication Artifact Link nodes in EPFL Infoscience Institutional Repository."@en ;
+    sh:property [
+        sh:path infs:source ;
+        sh:name "source" ;
+        sh:description "dc.source" ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:articleUuid ;
+        sh:name "article uuid" ;
+        sh:description "Attribute mapped from DuckDB column 'articles.article_uuid' (TEXT) in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:hostLabel ;
+        sh:name "host label" ;
+        sh:description "'github' | 'arxiv' | 'orcid' | ... (DuckDB column 'article_links.host_label', type TEXT)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:url ;
+        sh:name "url" ;
+        sh:description "Attribute mapped from DuckDB column 'article_links.url' (TEXT) in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path infs:sourcePublication ;
+        sh:name "source publication" ;
+        sh:description "Publication from which an external code/data URL was extracted." ;
+        sh:class infs:Publication
+    ] ;
+    sh:property [
+        sh:path infs:affiliatedWith ;
+        sh:name "affiliated with" ;
+        sh:description "person→OrgUnit (oairecerif.person.affiliation / cris.virtual.parent-organization)." ;
+        sh:class infs:OrgUnit
+    ] ;
+    sh:property [
+        sh:path infs:dateAccessioned ;
+        sh:name "date accessioned" ;
+        sh:description "dc.date.accessioned" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:dateAvailable ;
+        sh:name "date available" ;
+        sh:description "dc.date.available" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:dateCreated ;
+        sh:name "date created" ;
+        sh:description "dc.date.created" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:dateModified ;
+        sh:name "date modified" ;
+        sh:description "dc.date.modified" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:publisher ;
+        sh:name "publisher" ;
+        sh:description "dc.publisher (publications & journals)." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:rights ;
+        sh:name "rights" ;
+        sh:description "datacite.rights (access-rights code)." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:subject ;
+        sh:name "subject" ;
+        sh:description "dc.subject" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:synchronizationDate ;
+        sh:name "synchronization date" ;
+        sh:description "epfl.synchronization.date" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:uri ;
+        sh:name "URI" ;
+        sh:description "dc.identifier.uri" ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path infs:writtenAt ;
+        sh:name "written at" ;
+        sh:description "epfl.writtenAt" ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path infs:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in EPFL Infoscience Institutional Repository." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .

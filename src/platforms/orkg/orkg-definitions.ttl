@@ -1,0 +1,293 @@
+@prefix orkg: <https://openpulse.science/ontology/platforms/orkg#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix fabio: <http://purl.org/spar/fabio/> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — Open Research Knowledge Graph (ORKG)
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/orkg#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - Open Research Knowledge Graph (ORKG)" ;
+    dct:abstract "Platform ontology for the Open Research Knowledge Graph (ORKG): papers, structured research contributions, published comparisons, research fields, research problems, methods, benchmark datasets, models, evaluation metrics, software, materials, venues, and rhetorical sections." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://orkg.org/>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# Classes
+orkg:Paper a rdfs:Class, owl:Class ;
+    skos:prefLabel "Research Paper"@en ;
+    skos:definition "A scholarly article registered in the Open Research Knowledge Graph."@en ;
+    rdfs:subClassOf schema:ScholarlyArticle, fabio:Work ;
+    skos:exactMatch <https://orkg.org/class/Paper> .
+
+orkg:FeaturedPaper a rdfs:Class, owl:Class ;
+    skos:prefLabel "Featured Paper"@en ;
+    skos:definition "A curated or featured research paper in ORKG."@en ;
+    rdfs:subClassOf orkg:Paper ;
+    skos:exactMatch <https://orkg.org/class/FeaturedPaper> .
+
+orkg:Contribution a rdfs:Class, owl:Class ;
+    skos:prefLabel "Research Contribution"@en ;
+    skos:definition "A structured machine-actionable description of a paper's scientific contribution (problem, method, dataset, results)."@en ;
+    rdfs:subClassOf schema:CreativeWork ;
+    skos:exactMatch <https://orkg.org/class/Contribution> .
+
+orkg:Comparison a rdfs:Class, owl:Class ;
+    skos:prefLabel "Published Comparison"@en ;
+    skos:definition "A tabular literature comparison synthesizing multiple ORKG research contributions across shared properties."@en ;
+    rdfs:subClassOf schema:CreativeWork ;
+    skos:exactMatch <https://orkg.org/class/ComparisonPublished> .
+
+orkg:Author a rdfs:Class, owl:Class ;
+    skos:prefLabel "Author"@en ;
+    skos:definition "A researcher authoring an ORKG paper or comparison."@en ;
+    rdfs:subClassOf schema:Person ;
+    skos:exactMatch <https://orkg.org/class/Author> .
+
+orkg:ResearchField a rdfs:Class, owl:Class ;
+    skos:prefLabel "Research Field"@en ;
+    skos:definition "A node in ORKG's hierarchical taxonomy of scientific research fields."@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:exactMatch <https://orkg.org/class/ResearchField> .
+
+orkg:Problem a rdfs:Class, owl:Class ;
+    skos:prefLabel "Research Problem"@en ;
+    skos:definition "A scientific or engineering problem addressed by a research contribution."@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:exactMatch <https://orkg.org/class/Problem> .
+
+orkg:Method a rdfs:Class, owl:Class ;
+    skos:prefLabel "Method"@en ;
+    skos:definition "An algorithm, experimental protocol, or methodology applied in a contribution."@en ;
+    rdfs:subClassOf schema:CreativeWork ;
+    skos:exactMatch <https://orkg.org/class/Method> .
+
+orkg:Dataset a rdfs:Class, owl:Class ;
+    skos:prefLabel "Dataset"@en ;
+    skos:definition "A dataset evaluated or introduced in an ORKG contribution."@en ;
+    rdfs:subClassOf schema:Dataset ;
+    skos:exactMatch <https://orkg.org/class/Dataset> .
+
+orkg:BenchmarkDataset a rdfs:Class, owl:Class ;
+    skos:prefLabel "Benchmark Dataset"@en ;
+    skos:definition "A standardized benchmark dataset used for quantitative model evaluation in ORKG."@en ;
+    rdfs:subClassOf orkg:Dataset ;
+    skos:exactMatch <https://orkg.org/class/BENCHMARK_DATASET> .
+
+orkg:Model a rdfs:Class, owl:Class ;
+    skos:prefLabel "Model"@en ;
+    skos:definition "A computational, statistical, or machine-learning model described in a contribution."@en ;
+    rdfs:subClassOf schema:SoftwareSourceCode ;
+    skos:exactMatch <https://orkg.org/class/Model> .
+
+orkg:Metric a rdfs:Class, owl:Class ;
+    skos:prefLabel "Evaluation Metric"@en ;
+    skos:definition "A quantitative metric (e.g. F1, accuracy, BLEU) reported in an evaluation result."@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:exactMatch <https://orkg.org/class/Metric> .
+
+orkg:Result a rdfs:Class, owl:Class ;
+    skos:prefLabel "Evaluation Result"@en ;
+    skos:definition "A measured experimental outcome pairing a model/method, dataset, metric, and score."@en ;
+    rdfs:subClassOf schema:CreativeWork ;
+    skos:exactMatch <https://orkg.org/class/Result> .
+
+orkg:Software a rdfs:Class, owl:Class ;
+    skos:prefLabel "Research Software"@en ;
+    skos:definition "A software tool or library referenced or produced by an ORKG contribution."@en ;
+    rdfs:subClassOf schema:SoftwareSourceCode ;
+    skos:exactMatch <https://orkg.org/class/Software> .
+
+orkg:Material a rdfs:Class, owl:Class ;
+    skos:prefLabel "Material"@en ;
+    skos:definition "A physical, chemical, or biological material studied in a contribution."@en ;
+    rdfs:subClassOf schema:Thing ;
+    skos:exactMatch <https://orkg.org/class/Material> .
+
+orkg:Venue a rdfs:Class, owl:Class ;
+    skos:prefLabel "Publication Venue"@en ;
+    skos:definition "A journal, conference, or publisher hosting an ORKG paper."@en ;
+    rdfs:subClassOf schema:Organization ;
+    skos:exactMatch <https://orkg.org/class/Venue> .
+
+orkg:Section a rdfs:Class, owl:Class ;
+    skos:prefLabel "Document Section"@en ;
+    skos:definition "A rhetorical or structural section of a paper or contribution (Background, RelatedWork, Discussion, Conclusion)."@en ;
+    rdfs:subClassOf schema:CreativeWork ;
+    skos:exactMatch <https://orkg.org/class/Section> .
+
+# Properties
+orkg:orkgId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ORKG resource ID"@en ;
+    skos:definition "Alphanumeric ORKG identifier (e.g. R12345) of the resource."@en ;
+    rdfs:range xsd:string .
+
+orkg:label a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "label"@en ;
+    skos:definition "Human-readable title or label of the ORKG resource."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf rdfs:label, schema:name .
+
+orkg:doi a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "DOI"@en ;
+    skos:definition "Digital Object Identifier of the paper or published comparison."@en ;
+    rdfs:domain orkg:Paper ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf pulse:doi ;
+    skos:exactMatch <https://orkg.org/property/P26> .
+
+orkg:publicationYear a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publication year"@en ;
+    skos:definition "Year in which the paper was published."@en ;
+    rdfs:domain orkg:Paper ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch <https://orkg.org/property/P29> .
+
+orkg:publicationMonth a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publication month"@en ;
+    skos:definition "Month (1-12) in which the paper was published."@en ;
+    rdfs:domain orkg:Paper ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch <https://orkg.org/property/P28> .
+
+orkg:url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "URL"@en ;
+    skos:definition "External landing page or repository URL."@en ;
+    rdfs:range xsd:anyURI ;
+    rdfs:subPropertyOf schema:url .
+
+orkg:hasContribution a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "has contribution"@en ;
+    skos:definition "Links a paper to one of its structured ORKG Contribution nodes."@en ;
+    rdfs:domain orkg:Paper ;
+    rdfs:range orkg:Contribution ;
+    skos:exactMatch <https://orkg.org/property/P31> .
+
+orkg:hasAuthor a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "has author"@en ;
+    skos:definition "Links an ORKG paper or comparison to an Author."@en ;
+    rdfs:domain orkg:Paper ;
+    rdfs:range orkg:Author ;
+    rdfs:subPropertyOf schema:author ;
+    skos:exactMatch <https://orkg.org/property/P27> .
+
+orkg:hasResearchField a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "has research field"@en ;
+    skos:definition "Assigns a paper to its scientific field in the ORKG taxonomy."@en ;
+    rdfs:domain orkg:Paper ;
+    rdfs:range orkg:ResearchField ;
+    rdfs:subPropertyOf dct:subject ;
+    skos:exactMatch <https://orkg.org/property/P30> .
+
+orkg:publishedInVenue a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "published in venue"@en ;
+    skos:definition "Links a paper to its journal or conference Venue."@en ;
+    rdfs:domain orkg:Paper ;
+    rdfs:range orkg:Venue ;
+    skos:exactMatch <https://orkg.org/property/HAS_VENUE> .
+
+orkg:hasSection a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "has section"@en ;
+    skos:definition "Links a paper to a rhetorical Section."@en ;
+    rdfs:domain orkg:Paper ;
+    rdfs:range orkg:Section .
+
+orkg:comparesContribution a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "compares contribution"@en ;
+    skos:definition "Links a published Comparison to each Contribution it synthesizes."@en ;
+    rdfs:domain orkg:Comparison ;
+    rdfs:range orkg:Contribution .
+
+orkg:addressesProblem a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "addresses problem"@en ;
+    skos:definition "Links a contribution to the Research Problem it investigates."@en ;
+    rdfs:domain orkg:Contribution ;
+    rdfs:range orkg:Problem ;
+    skos:exactMatch <https://orkg.org/property/P32> .
+
+orkg:usesMethod a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "uses method"@en ;
+    skos:definition "Links a contribution to a Method it employs."@en ;
+    rdfs:domain orkg:Contribution ;
+    rdfs:range orkg:Method .
+
+orkg:usesDataset a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "uses dataset"@en ;
+    skos:definition "Links a contribution to a Dataset or BenchmarkDataset."@en ;
+    rdfs:domain orkg:Contribution ;
+    rdfs:range orkg:Dataset .
+
+orkg:evaluatesModel a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "evaluates model"@en ;
+    skos:definition "Links a contribution to a Model."@en ;
+    rdfs:domain orkg:Contribution ;
+    rdfs:range orkg:Model .
+
+orkg:usesSoftware a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "uses software"@en ;
+    skos:definition "Links a contribution to a Software artifact."@en ;
+    rdfs:domain orkg:Contribution ;
+    rdfs:range orkg:Software .
+
+orkg:usesMaterial a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "uses material"@en ;
+    skos:definition "Links a contribution to a studied Material."@en ;
+    rdfs:domain orkg:Contribution ;
+    rdfs:range orkg:Material .
+
+orkg:yieldsResult a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "yields result"@en ;
+    skos:definition "Links a contribution to a quantitative or qualitative Result."@en ;
+    rdfs:domain orkg:Contribution ;
+    rdfs:range orkg:Result .
+
+orkg:measuredMetric a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "measured metric"@en ;
+    skos:definition "Metric evaluated in a Result."@en ;
+    rdfs:domain orkg:Result ;
+    rdfs:range orkg:Metric .
+
+orkg:resultValue a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "result value"@en ;
+    skos:definition "Reported numeric or textual score of an evaluation Result."@en ;
+    rdfs:domain orkg:Result ;
+    rdfs:range xsd:string .
+
+orkg:orcid a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ORCID iD"@en ;
+    skos:definition "ORCID identifier of an ORKG author."@en ;
+    rdfs:domain orkg:Author ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf pulse:orcidIdentifier .
+
+orkg:broaderField a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "broader research field"@en ;
+    skos:definition "Parent research field in the ORKG taxonomy."@en ;
+    rdfs:domain orkg:ResearchField ;
+    rdfs:range orkg:ResearchField ;
+    rdfs:subPropertyOf skos:broader .
+
+orkg:sectionKind a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "section kind"@en ;
+    skos:definition "Rhetorical category of the paper section."@en ;
+    rdfs:domain orkg:Section ;
+    rdfs:range orkg:RhetoricalSectionKindEnumeration .
+
+orkg:curationStatus a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "curation status"@en ;
+    skos:definition "Curation lifecycle status of the ORKG record."@en ;
+    rdfs:domain orkg:Paper ;
+    rdfs:range orkg:OrkgCurationStatusEnumeration .
+
+orkg:platformRecordId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "platform record identifier"@en ;
+    skos:definition "Platform-scoped identifier or canonical URI key of a record in Open Research Knowledge Graph (ORKG)."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:identifier .

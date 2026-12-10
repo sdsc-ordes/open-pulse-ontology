@@ -1,0 +1,48 @@
+@prefix gl: <https://openpulse.science/ontology/platforms/gitlab#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — GitLab Multi-Instance Index (EPFL, ETHZ & DataScience)
+# ---------------------------------------------------------
+
+schema:Enumeration a rdfs:Class ; skos:prefLabel "Enumeration"@en ; skos:definition "A type that defines a set of discrete values."@en .
+
+# Enumeration Classes
+gl:GitlabVisibilityEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "GitLab Visibility Enumeration"@en ;
+    skos:definition "Access visibility levels supported by GitLab projects and groups."@en .
+
+gl:GitlabInstanceEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Indexed GitLab Instance Enumeration"@en ;
+    skos:definition "Self-hosted Swiss academic GitLab instances indexed by open-pulse-sources."@en .
+
+# Enumeration Instances
+gl:PublicGitlabVisibility a gl:GitlabVisibilityEnumeration ;
+    skos:prefLabel "public"@en ;
+    skos:definition "Visible without authentication."@en .
+
+gl:InternalGitlabVisibility a gl:GitlabVisibilityEnumeration ;
+    skos:prefLabel "internal"@en ;
+    skos:definition "Visible to any authenticated user on the GitLab instance."@en .
+
+gl:PrivateGitlabVisibility a gl:GitlabVisibilityEnumeration ;
+    skos:prefLabel "private"@en ;
+    skos:definition "Visible only to explicit project or group members."@en .
+
+gl:EpflGitlabInstance a gl:GitlabInstanceEnumeration ;
+    skos:prefLabel "gitlab.epfl.ch"@en ;
+    skos:definition "EPFL institutional GitLab instance."@en .
+
+gl:EthzGitlabInstance a gl:GitlabInstanceEnumeration ;
+    skos:prefLabel "gitlab.ethz.ch"@en ;
+    skos:definition "ETH Zurich institutional GitLab instance."@en .
+
+gl:DataScienceGitlabInstance a gl:GitlabInstanceEnumeration ;
+    skos:prefLabel "gitlab.datascience.ch"@en ;
+    skos:definition "Swiss Data Science Center (SDSC) GitLab instance."@en .

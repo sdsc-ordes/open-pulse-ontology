@@ -1,0 +1,374 @@
+@prefix c4dt: <https://openpulse.science/ontology/platforms/c4dt#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — EPFL Center for Digital Trust (C4DT) Showcase
+# ---------------------------------------------------------
+
+schema:Enumeration a rdfs:Class ; skos:prefLabel "Enumeration"@en ; skos:definition "A type that defines a set of discrete values."@en .
+
+# Enumeration Classes
+c4dt:ApplicationDomainEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Application Domain"@en ;
+    skos:definition "An application vertical the project targets: Finance, Health, Gov, Infra, Info, Other."@en .
+
+c4dt:CategoryEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Research Category"@en ;
+    skos:definition "A C4DT research pillar: Privacy, Blockchain, Verification, Security, Learning, Other."@en .
+
+c4dt:CodeOwnershipEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Code Ownership"@en ;
+    skos:definition "Whose account hosts the code: the lab, a personal account, a dedicated project org, C4DT itself, or a third party. Derived by splitting the source `code.type` field, which conflates this with the platform across 17 inconsistent spellings."@en .
+
+c4dt:CodePlatformEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Code Hosting Platform"@en ;
+    skos:definition "Where a project's code lives: GitHub, GitLab, Zenodo or a plain download."@en .
+
+c4dt:IncubationStatusEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Incubation Status"@en ;
+    skos:definition "The lifecycle state of a C4DT incubation."@en .
+
+c4dt:MaturityLevelEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Maturity Level"@en ;
+    skos:definition "How production-ready a project's code is, on a 0-3 scale."@en .
+
+c4dt:ProductTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Product Type"@en ;
+    skos:definition "The kind of deliverable produced by a C4DT incubation."@en .
+
+c4dt:ProjectTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Project Type"@en ;
+    skos:definition "The kind of artefact a project delivers."@en .
+
+c4dt:ResourceTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Resource Type"@en ;
+    skos:definition "The kind of a related resource (paper, video, blog post, ...)."@en .
+
+# Enumeration Instances
+c4dt:Finance a c4dt:ApplicationDomainEnumeration ;
+    skos:prefLabel "Finance"@en ;
+    skos:definition "'Finance' value in Application Domain."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/application/Finance> .
+
+c4dt:Gov a c4dt:ApplicationDomainEnumeration ;
+    skos:prefLabel "Government"@en ;
+    skos:definition "'Government' value in Application Domain."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/application/Gov> .
+
+c4dt:Health a c4dt:ApplicationDomainEnumeration ;
+    skos:prefLabel "Health"@en ;
+    skos:definition "'Health' value in Application Domain."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/application/Health> .
+
+c4dt:Info a c4dt:ApplicationDomainEnumeration ;
+    skos:prefLabel "Information"@en ;
+    skos:definition "'Information' value in Application Domain."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/application/Info> .
+
+c4dt:Infra a c4dt:ApplicationDomainEnumeration ;
+    skos:prefLabel "Infrastructure"@en ;
+    skos:definition "'Infrastructure' value in Application Domain."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/application/Infra> .
+
+c4dt:Other a c4dt:ApplicationDomainEnumeration ;
+    skos:prefLabel "Other"@en ;
+    skos:definition "'Other' value in Application Domain."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/application/Other> .
+
+c4dt:Blockchain a c4dt:CategoryEnumeration ;
+    skos:prefLabel "Blockchain"@en ;
+    skos:definition "'Blockchain' value in Research Category."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/category/Blockchain> .
+
+c4dt:Learning a c4dt:CategoryEnumeration ;
+    skos:prefLabel "Learning"@en ;
+    skos:definition "'Learning' value in Research Category."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/category/Learning> .
+
+c4dt:Other a c4dt:CategoryEnumeration ;
+    skos:prefLabel "Other"@en ;
+    skos:definition "'Other' value in Research Category."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/category/Other> .
+
+c4dt:Privacy a c4dt:CategoryEnumeration ;
+    skos:prefLabel "Privacy"@en ;
+    skos:definition "'Privacy' value in Research Category."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/category/Privacy> .
+
+c4dt:Security a c4dt:CategoryEnumeration ;
+    skos:prefLabel "Security"@en ;
+    skos:definition "'Security' value in Research Category."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/category/Security> .
+
+c4dt:Verification a c4dt:CategoryEnumeration ;
+    skos:prefLabel "Verification"@en ;
+    skos:definition "'Verification' value in Research Category."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/category/Verification> .
+
+c4dt:C4DT a c4dt:CodeOwnershipEnumeration ;
+    skos:prefLabel "C4DT account"@en ;
+    skos:definition "'C4DT account' value in Code Ownership."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/codeOwnership/C4DT> .
+
+c4dt:LabCodeOwnership a c4dt:CodeOwnershipEnumeration ;
+    skos:prefLabel "Lab account"@en ;
+    skos:definition "'Lab account' value in Code Ownership."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/codeOwnership/Lab> .
+
+c4dt:NonLab a c4dt:CodeOwnershipEnumeration ;
+    skos:prefLabel "Third-party account"@en ;
+    skos:definition "'Third-party account' value in Code Ownership."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/codeOwnership/NonLab> .
+
+c4dt:Personal a c4dt:CodeOwnershipEnumeration ;
+    skos:prefLabel "Personal account"@en ;
+    skos:definition "'Personal account' value in Code Ownership."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/codeOwnership/Personal> .
+
+c4dt:Private a c4dt:CodeOwnershipEnumeration ;
+    skos:prefLabel "Private repository"@en ;
+    skos:definition "'Private repository' value in Code Ownership."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/codeOwnership/Private> .
+
+c4dt:ProjectCodeOwnership a c4dt:CodeOwnershipEnumeration ;
+    skos:prefLabel "Dedicated project org"@en ;
+    skos:definition "'Dedicated project org' value in Code Ownership."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/codeOwnership/Project> .
+
+c4dt:Public a c4dt:CodeOwnershipEnumeration ;
+    skos:prefLabel "Public account"@en ;
+    skos:definition "'Public account' value in Code Ownership."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/codeOwnership/Public> .
+
+c4dt:Download a c4dt:CodePlatformEnumeration ;
+    skos:prefLabel "Direct download"@en ;
+    skos:definition "'Direct download' value in Code Hosting Platform."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/codePlatform/Download> .
+
+c4dt:GitHub a c4dt:CodePlatformEnumeration ;
+    skos:prefLabel "GitHub"@en ;
+    skos:definition "'GitHub' value in Code Hosting Platform."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/codePlatform/GitHub> .
+
+c4dt:GitLab a c4dt:CodePlatformEnumeration ;
+    skos:prefLabel "GitLab"@en ;
+    skos:definition "'GitLab' value in Code Hosting Platform."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/codePlatform/GitLab> .
+
+c4dt:Zenodo a c4dt:CodePlatformEnumeration ;
+    skos:prefLabel "Zenodo"@en ;
+    skos:definition "'Zenodo' value in Code Hosting Platform."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/codePlatform/Zenodo> .
+
+c4dt:Incubated a c4dt:IncubationStatusEnumeration ;
+    skos:prefLabel "Incubated"@en ;
+    skos:definition "Currently being incubated by C4DT."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/incubationStatus/incubated> .
+
+c4dt:IncubatedMarket a c4dt:IncubationStatusEnumeration ;
+    skos:prefLabel "Incubated, on the market"@en ;
+    skos:definition "Incubated and since brought to market."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/incubationStatus/incubated_market> .
+
+c4dt:Retired a c4dt:IncubationStatusEnumeration ;
+    skos:prefLabel "Retired"@en ;
+    skos:definition "Incubation ended; the project is no longer active."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/incubationStatus/retired> .
+
+c4dt:RetiredArchived a c4dt:IncubationStatusEnumeration ;
+    skos:prefLabel "Retired and archived"@en ;
+    skos:definition "Incubation ended and the artefacts have been archived."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/incubationStatus/retired_archived> .
+
+c4dt:C0 a c4dt:MaturityLevelEnumeration ;
+    skos:prefLabel "Prototype"@en ;
+    skos:definition "Undocumented in the source schema; used by 2 projects."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/maturity/0> .
+
+c4dt:C1 a c4dt:MaturityLevelEnumeration ;
+    skos:prefLabel "Research code"@en ;
+    skos:definition "'Research code' value in Maturity Level."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/maturity/1> .
+
+c4dt:C2 a c4dt:MaturityLevelEnumeration ;
+    skos:prefLabel "Usable"@en ;
+    skos:definition "'Usable' value in Maturity Level."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/maturity/2> .
+
+c4dt:C3 a c4dt:MaturityLevelEnumeration ;
+    skos:prefLabel "Production-ready"@en ;
+    skos:definition "'Production-ready' value in Maturity Level."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/maturity/3> .
+
+c4dt:App a c4dt:ProductTypeEnumeration ;
+    skos:prefLabel "App"@en ;
+    skos:definition "'App' value in Product Type."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/productType/App> .
+
+c4dt:Archive a c4dt:ProductTypeEnumeration ;
+    skos:prefLabel "Archive"@en ;
+    skos:definition "'Archive' value in Product Type."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/productType/Archive> .
+
+c4dt:Blog a c4dt:ProductTypeEnumeration ;
+    skos:prefLabel "Blog"@en ;
+    skos:definition "'Blog' value in Product Type."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/productType/Blog> .
+
+c4dt:Demo a c4dt:ProductTypeEnumeration ;
+    skos:prefLabel "Demo"@en ;
+    skos:definition "'Demo' value in Product Type."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/productType/Demo> .
+
+c4dt:HandsOn a c4dt:ProductTypeEnumeration ;
+    skos:prefLabel "Hands-on"@en ;
+    skos:definition "'Hands-on' value in Product Type."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/productType/Hands-on> .
+
+c4dt:Library a c4dt:ProductTypeEnumeration ;
+    skos:prefLabel "Library"@en ;
+    skos:definition "'Library' value in Product Type."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/productType/Library> .
+
+c4dt:OSSParticipation a c4dt:ProductTypeEnumeration ;
+    skos:prefLabel "OSS participation"@en ;
+    skos:definition "'OSS participation' value in Product Type."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/productType/OSS-participation> .
+
+c4dt:Pilot a c4dt:ProductTypeEnumeration ;
+    skos:prefLabel "Pilot"@en ;
+    skos:definition "'Pilot' value in Product Type."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/productType/Pilot> .
+
+c4dt:ProjectProductType a c4dt:ProductTypeEnumeration ;
+    skos:prefLabel "Project"@en ;
+    skos:definition "'Project' value in Product Type."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/productType/Project> .
+
+c4dt:Report a c4dt:ProductTypeEnumeration ;
+    skos:prefLabel "Report"@en ;
+    skos:definition "'Report' value in Product Type."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/productType/Report> .
+
+c4dt:WhitePaper a c4dt:ProductTypeEnumeration ;
+    skos:prefLabel "White paper"@en ;
+    skos:definition "'White paper' value in Product Type."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/productType/White-paper> .
+
+c4dt:Application a c4dt:ProjectTypeEnumeration ;
+    skos:prefLabel "Application"@en ;
+    skos:definition "'Application' value in Project Type."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/projectType/Application> .
+
+c4dt:Experiments a c4dt:ProjectTypeEnumeration ;
+    skos:prefLabel "Experiments"@en ;
+    skos:definition "'Experiments' value in Project Type."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/projectType/Experiments> .
+
+c4dt:Framework a c4dt:ProjectTypeEnumeration ;
+    skos:prefLabel "Framework"@en ;
+    skos:definition "'Framework' value in Project Type."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/projectType/Framework> .
+
+c4dt:Grant a c4dt:ProjectTypeEnumeration ;
+    skos:prefLabel "Grant"@en ;
+    skos:definition "Not in the source template's documented enum, but used by 3 projects."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/projectType/Grant> .
+
+c4dt:HandsOn a c4dt:ProjectTypeEnumeration ;
+    skos:prefLabel "Hands-on"@en ;
+    skos:definition "Not in the source template's documented enum, but used by 2 projects."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/projectType/Hands-on> .
+
+c4dt:Library a c4dt:ProjectTypeEnumeration ;
+    skos:prefLabel "Library"@en ;
+    skos:definition "'Library' value in Project Type."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/projectType/Library> .
+
+c4dt:Simulation a c4dt:ProjectTypeEnumeration ;
+    skos:prefLabel "Simulation"@en ;
+    skos:definition "'Simulation' value in Project Type."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/projectType/Simulation> .
+
+c4dt:Toolset a c4dt:ProjectTypeEnumeration ;
+    skos:prefLabel "Toolset"@en ;
+    skos:definition "'Toolset' value in Project Type."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/projectType/Toolset> .
+
+c4dt:Application a c4dt:ResourceTypeEnumeration ;
+    skos:prefLabel "Application"@en ;
+    skos:definition "'Application' value in Resource Type."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/resourceType/Application> .
+
+c4dt:Article a c4dt:ResourceTypeEnumeration ;
+    skos:prefLabel "Article"@en ;
+    skos:definition "'Article' value in Resource Type."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/resourceType/Article> .
+
+c4dt:BlogPost a c4dt:ResourceTypeEnumeration ;
+    skos:prefLabel "Blog post"@en ;
+    skos:definition "'Blog post' value in Resource Type."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/resourceType/BlogPost> .
+
+c4dt:Demo a c4dt:ResourceTypeEnumeration ;
+    skos:prefLabel "Demo"@en ;
+    skos:definition "'Demo' value in Resource Type."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/resourceType/Demo> .
+
+c4dt:Documentation a c4dt:ResourceTypeEnumeration ;
+    skos:prefLabel "Documentation"@en ;
+    skos:definition "'Documentation' value in Resource Type."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/resourceType/Documentation> .
+
+c4dt:Library a c4dt:ResourceTypeEnumeration ;
+    skos:prefLabel "Library"@en ;
+    skos:definition "'Library' value in Resource Type."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/resourceType/Library> .
+
+c4dt:Paper a c4dt:ResourceTypeEnumeration ;
+    skos:prefLabel "Paper"@en ;
+    skos:definition "'Paper' value in Resource Type."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/resourceType/Paper> .
+
+c4dt:Presentation a c4dt:ResourceTypeEnumeration ;
+    skos:prefLabel "Presentation"@en ;
+    skos:definition "'Presentation' value in Resource Type."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/resourceType/Presentation> .
+
+c4dt:Report a c4dt:ResourceTypeEnumeration ;
+    skos:prefLabel "Report"@en ;
+    skos:definition "'Report' value in Resource Type."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/resourceType/Report> .
+
+c4dt:SourceCode a c4dt:ResourceTypeEnumeration ;
+    skos:prefLabel "Source code"@en ;
+    skos:definition "'Source code' value in Resource Type."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/resourceType/SourceCode> .
+
+c4dt:Tutorial a c4dt:ResourceTypeEnumeration ;
+    skos:prefLabel "Tutorial"@en ;
+    skos:definition "'Tutorial' value in Resource Type."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/resourceType/Tutorial> .
+
+c4dt:Video a c4dt:ResourceTypeEnumeration ;
+    skos:prefLabel "Video"@en ;
+    skos:definition "'Video' value in Resource Type."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/resourceType/Video> .
+
+c4dt:WebPage a c4dt:ResourceTypeEnumeration ;
+    skos:prefLabel "Web page"@en ;
+    skos:definition "'Web page' value in Resource Type."@en ;
+    skos:exactMatch <https://w3id.org/rete/c4dt/resourceType/WebPage> .

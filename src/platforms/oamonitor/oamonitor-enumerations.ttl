@@ -1,0 +1,43 @@
+@prefix oam: <https://openpulse.science/ontology/platforms/oamonitor#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — Swiss Open Access Monitor (OAM-CH)
+# ---------------------------------------------------------
+
+schema:Enumeration a rdfs:Class ; skos:prefLabel "Enumeration"@en ; skos:definition "A type that defines a set of discrete values."@en .
+
+# Enumeration Classes
+oam:OaColorTierEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Open Access Color Tier Enumeration"@en ;
+    skos:definition "Open Access publishing route classification used by the Swiss Open Access Monitor."@en .
+
+# Enumeration Instances
+oam:DiamondOaTier a oam:OaColorTierEnumeration ;
+    skos:prefLabel "Diamond"@en ;
+    skos:definition "Open Access journal or work with no article processing charges (APCs) for authors or readers."@en .
+
+oam:GoldOaTier a oam:OaColorTierEnumeration ;
+    skos:prefLabel "Gold"@en ;
+    skos:definition "Immediate Open Access published by the journal/publisher (often APC-funded)."@en .
+
+oam:HybridOaTier a oam:OaColorTierEnumeration ;
+    skos:prefLabel "Hybrid"@en ;
+    skos:definition "Open Access article published in a subscription journal under a transformative agreement or APC."@en .
+
+oam:GreenOaTier a oam:OaColorTierEnumeration ;
+    skos:prefLabel "Green"@en ;
+    skos:definition "Self-archived version deposited in an institutional or disciplinary repository."@en .
+
+oam:BronzeOaTier a oam:OaColorTierEnumeration ;
+    skos:prefLabel "Bronze"@en ;
+    skos:definition "Free-to-read on publisher website without an explicit open license."@en .
+
+oam:ClosedOaTier a oam:OaColorTierEnumeration ;
+    skos:prefLabel "Closed"@en ;
+    skos:definition "Toll-access publication without open availability."@en .

@@ -1,0 +1,1025 @@
+@prefix oa: <https://openpulse.science/ontology/platforms/openalex#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix fabio: <http://purl.org/spar/fabio/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — OpenAlex Scholarly Knowledge Graph Index
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/openalex#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - OpenAlex Scholarly Knowledge Graph Index" ;
+    dct:abstract "Platform ontology for the Open Pulse OpenAlex relational store: scholarly works, disambiguated authors, ROR-linked institutions, publishing sources/venues, hierarchical topics (domain/field/subfield/topic), legacy concepts, authorship and institution junctions, extracted GitHub repository links, and vector chunks." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://openalex.org/>, <https://docs.openalex.org/>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# Classes
+oa:Work a rdfs:Class, owl:Class ;
+    skos:prefLabel "Work"@en ;
+    skos:definition "Entity class corresponding to the 'works' relational store table in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    rdfs:subClassOf schema:ScholarlyArticle, fabio:Work .
+
+oa:Author a rdfs:Class, owl:Class ;
+    skos:prefLabel "Author"@en ;
+    skos:definition "Entity class corresponding to the 'authors' relational store table in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    rdfs:subClassOf schema:Person .
+
+oa:Institution a rdfs:Class, owl:Class ;
+    skos:prefLabel "Institution"@en ;
+    skos:definition "Entity class corresponding to the 'institutions' relational store table in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    rdfs:subClassOf org:Organization .
+
+oa:Source a rdfs:Class, owl:Class ;
+    skos:prefLabel "Source"@en ;
+    skos:definition "Entity class corresponding to the 'sources' relational store table in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    rdfs:subClassOf schema:Periodical .
+
+oa:Topic a rdfs:Class, owl:Class ;
+    skos:prefLabel "Topic"@en ;
+    skos:definition "Entity class corresponding to the 'topics' relational store table in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    rdfs:subClassOf skos:Concept .
+
+oa:Concept a rdfs:Class, owl:Class ;
+    skos:prefLabel "Concept"@en ;
+    skos:definition "Entity class corresponding to the 'concepts' relational store table in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    rdfs:subClassOf skos:Concept .
+
+oa:WorkAuthor a rdfs:Class, owl:Class ;
+    skos:prefLabel "Work Author"@en ;
+    skos:definition "Entity class corresponding to the 'work_authors' relational store table in OpenAlex Scholarly Knowledge Graph Index."@en .
+
+oa:WorkInstitution a rdfs:Class, owl:Class ;
+    skos:prefLabel "Work Institution"@en ;
+    skos:definition "Entity class corresponding to the 'work_institutions' relational store table in OpenAlex Scholarly Knowledge Graph Index."@en .
+
+oa:WorkGithubUrl a rdfs:Class, owl:Class ;
+    skos:prefLabel "Work Github Url"@en ;
+    skos:definition "Entity class corresponding to the 'work_github_urls' relational store table in OpenAlex Scholarly Knowledge Graph Index."@en .
+
+oa:Chunk a rdfs:Class, owl:Class ;
+    skos:prefLabel "Chunk"@en ;
+    skos:definition "Entity class corresponding to the 'chunks' relational store table in OpenAlex Scholarly Knowledge Graph Index."@en .
+
+# Properties
+oa:openalexId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "openalex id"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'works.openalex_id' (TEXT) in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    rdfs:range xsd:string .
+
+oa:doi a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "doi"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'works.doi' (TEXT) in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    rdfs:domain oa:Work ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf pulse:doi .
+
+oa:title a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "title"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'works.title' (TEXT) in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    rdfs:domain oa:Work ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:title, schema:name .
+
+oa:abstract a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "abstract"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'works.abstract' (TEXT) in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    rdfs:domain oa:Work ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description, dct:description .
+
+oa:publicationYear a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "publication year"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'works.publication_year' (INTEGER) in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    rdfs:domain oa:Work ;
+    rdfs:range xsd:integer .
+
+oa:primaryTopicId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "primary topic id"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'works.primary_topic_id' (TEXT) in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    rdfs:domain oa:Work ;
+    rdfs:range xsd:string .
+
+oa:primarySourceId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "primary source id"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'works.primary_source_id' (TEXT) in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    rdfs:domain oa:Work ;
+    rdfs:range xsd:string .
+
+oa:raw a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "raw"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'works.raw' (JSON) in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    rdfs:range xsd:string .
+
+oa:ingestedAt a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ingested at"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'works.ingested_at' (TIMESTAMP) in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    rdfs:range xsd:dateTime .
+
+oa:displayName a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "display name"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'authors.display_name' (TEXT) in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name .
+
+oa:orcid a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "orcid"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'authors.orcid' (TEXT) in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    rdfs:domain oa:Author ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf pulse:orcidIdentifier .
+
+oa:lastKnownInstitutionId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "last known institution id"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'authors.last_known_institution_id' (TEXT) in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    rdfs:domain oa:Author ;
+    rdfs:range xsd:string .
+
+oa:ror a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ror"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'institutions.ror' (TEXT) in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    rdfs:domain oa:Institution ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf pulse:ror .
+
+oa:countryCode a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "country code"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'institutions.country_code' (TEXT) in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    rdfs:domain oa:Institution ;
+    rdfs:range xsd:string .
+
+oa:issnL a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "issn l"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'sources.issn_l' (TEXT) in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    rdfs:domain oa:Source ;
+    rdfs:range xsd:string .
+
+oa:type a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "type"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'sources.type' (TEXT) in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    rdfs:domain oa:Source ;
+    rdfs:range xsd:string .
+
+oa:domainId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "domain id"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'topics.domain_id' (TEXT) in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    rdfs:domain oa:Topic ;
+    rdfs:range xsd:string .
+
+oa:fieldId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "field id"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'topics.field_id' (TEXT) in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    rdfs:domain oa:Topic ;
+    rdfs:range xsd:string .
+
+oa:level a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "level"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'concepts.level' (INTEGER) in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    rdfs:domain oa:Concept ;
+    rdfs:range xsd:integer .
+
+oa:workId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "work id"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'work_authors.work_id' (TEXT) in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    rdfs:range xsd:string .
+
+oa:authorId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "author id"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'work_authors.author_id' (TEXT) in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    rdfs:domain oa:WorkAuthor ;
+    rdfs:range xsd:string .
+
+oa:position a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "position"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'work_authors.position' (INTEGER) in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    rdfs:domain oa:WorkAuthor ;
+    rdfs:range xsd:integer .
+
+oa:institutionId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "institution id"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'work_institutions.institution_id' (TEXT) in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    rdfs:domain oa:WorkInstitution ;
+    rdfs:range xsd:string .
+
+oa:url a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "url"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'work_github_urls.url' (TEXT) in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    rdfs:domain oa:WorkGithubUrl ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:url .
+
+oa:normalizedUrl a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "normalized url"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'work_github_urls.normalized_url' (TEXT) in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    rdfs:domain oa:WorkGithubUrl ;
+    rdfs:range xsd:string .
+
+oa:owner a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "owner"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'work_github_urls.owner' (TEXT) in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    rdfs:domain oa:WorkGithubUrl ;
+    rdfs:range xsd:string .
+
+oa:repo a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "repo"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'work_github_urls.repo' (TEXT) in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    rdfs:domain oa:WorkGithubUrl ;
+    rdfs:range xsd:string .
+
+oa:source a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "source"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'work_github_urls.source' (TEXT) in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    rdfs:domain oa:WorkGithubUrl ;
+    rdfs:range xsd:string .
+
+oa:foundAt a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "found at"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'work_github_urls.found_at' (TIMESTAMP) in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    rdfs:domain oa:WorkGithubUrl ;
+    rdfs:range xsd:dateTime .
+
+oa:chunkId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "chunk id"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.chunk_id' (TEXT) in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    rdfs:domain oa:Chunk ;
+    rdfs:range xsd:string .
+
+oa:entityType a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "entity type"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.entity_type' (TEXT) in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    rdfs:domain oa:Chunk ;
+    rdfs:range xsd:string .
+
+oa:entityId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "entity id"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.entity_id' (TEXT) in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    rdfs:domain oa:Chunk ;
+    rdfs:range xsd:string .
+
+oa:chunkIndex a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "chunk index"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.chunk_index' (INTEGER) in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    rdfs:domain oa:Chunk ;
+    rdfs:range xsd:integer .
+
+oa:text a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "text"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.text' (TEXT) in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    rdfs:domain oa:Chunk ;
+    rdfs:range xsd:string .
+
+oa:tokenCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "token count"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.token_count' (INTEGER) in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    rdfs:domain oa:Chunk ;
+    rdfs:range xsd:integer .
+
+oa:vectorId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "vector id"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.vector_id' (TEXT) in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    rdfs:domain oa:Chunk ;
+    rdfs:range xsd:string .
+
+oa:embeddedAt a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "embedded at"@en ;
+    skos:definition "Attribute mapped from DuckDB column 'chunks.embedded_at' (TIMESTAMP) in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    rdfs:domain oa:Chunk ;
+    rdfs:range xsd:dateTime .
+
+oa:primaryTopic a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "primary topic"@en ;
+    skos:definition "Primary OpenAlex topic assigned to the work."@en ;
+    rdfs:domain oa:Work ;
+    rdfs:range oa:Topic .
+
+oa:primarySource a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "primary source"@en ;
+    skos:definition "Primary publishing venue/source of the work."@en ;
+    rdfs:domain oa:Work ;
+    rdfs:range oa:Source .
+
+oa:lastKnownInstitution a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "last known institution"@en ;
+    skos:definition "Most recent affiliated institution recorded on the OpenAlex author profile."@en ;
+    rdfs:domain oa:Author ;
+    rdfs:range oa:Institution .
+
+oa:work a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "work"@en ;
+    skos:definition "Work in an ordered authorship association."@en ;
+    rdfs:domain oa:WorkAuthor ;
+    rdfs:range oa:Work .
+
+oa:author a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "author"@en ;
+    skos:definition "OpenAlex author in an ordered authorship association."@en ;
+    rdfs:domain oa:WorkAuthor ;
+    rdfs:range oa:Author ;
+    rdfs:subPropertyOf schema:author .
+
+oa:affiliatedWork a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "affiliated work"@en ;
+    skos:definition "Work in a work-institution affiliation junction."@en ;
+    rdfs:domain oa:WorkInstitution ;
+    rdfs:range oa:Work .
+
+oa:affiliatedInstitution a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "affiliated institution"@en ;
+    skos:definition "Institution affiliated with the work."@en ;
+    rdfs:domain oa:WorkInstitution ;
+    rdfs:range oa:Institution ;
+    rdfs:subPropertyOf schema:sourceOrganization .
+
+oa:citingWork a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "citing work"@en ;
+    skos:definition "OpenAlex work whose abstract or fulltext mentions a GitHub URL."@en ;
+    rdfs:domain oa:WorkGithubUrl ;
+    rdfs:range oa:Work .
+
+oa:sourceVenueType a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "source venue type"@en ;
+    skos:definition "Enumerated OpenAlex venue classification."@en ;
+    rdfs:domain oa:Source ;
+    rdfs:range oa:OpenAlexSourceTypeEnumeration .
+
+oa:mentionSourceSection a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "mention source section"@en ;
+    skos:definition "Enumerated text section where the GitHub URL was found."@en ;
+    rdfs:domain oa:WorkGithubUrl ;
+    rdfs:range oa:GithubUrlMentionSourceEnumeration .
+
+oa:platformRecordId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "platform record identifier"@en ;
+    skos:definition "Platform-scoped identifier or canonical URI key of a record in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:identifier .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — OpenAlex Scholarly Knowledge Graph Index
+# ---------------------------------------------------------
+
+schema:Enumeration a rdfs:Class ; skos:prefLabel "Enumeration"@en ; skos:definition "A type that defines a set of discrete values."@en .
+
+# Enumeration Classes
+oa:OpenAlexSourceTypeEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "OpenAlex Source Type Enumeration"@en ;
+    skos:definition "Venue types classified by OpenAlex Sources."@en .
+
+oa:GithubUrlMentionSourceEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "GitHub URL Mention Source Enumeration"@en ;
+    skos:definition "Text section of an OpenAlex work from which a GitHub repository URL was extracted."@en .
+
+# Enumeration Instances
+oa:JournalVenueType a oa:OpenAlexSourceTypeEnumeration ;
+    skos:prefLabel "journal"@en ;
+    skos:definition "Peer-reviewed or serial academic journal."@en .
+
+oa:RepositoryVenueType a oa:OpenAlexSourceTypeEnumeration ;
+    skos:prefLabel "repository"@en ;
+    skos:definition "Preprint server or institutional/disciplinary repository."@en .
+
+oa:ConferenceVenueType a oa:OpenAlexSourceTypeEnumeration ;
+    skos:prefLabel "conference"@en ;
+    skos:definition "Conference proceedings series."@en .
+
+oa:EbookPlatformVenueType a oa:OpenAlexSourceTypeEnumeration ;
+    skos:prefLabel "ebook platform"@en ;
+    skos:definition "Online book hosting platform."@en .
+
+oa:BookSeriesVenueType a oa:OpenAlexSourceTypeEnumeration ;
+    skos:prefLabel "book series"@en ;
+    skos:definition "Multi-volume book series."@en .
+
+oa:MetadataVenueType a oa:OpenAlexSourceTypeEnumeration ;
+    skos:prefLabel "metadata"@en ;
+    skos:definition "Metadata aggregator source."@en .
+
+oa:AbstractMentionSource a oa:GithubUrlMentionSourceEnumeration ;
+    skos:prefLabel "abstract"@en ;
+    skos:definition "URL extracted from the work's abstract."@en .
+
+oa:FulltextMentionSource a oa:GithubUrlMentionSourceEnumeration ;
+    skos:prefLabel "fulltext"@en ;
+    skos:definition "URL extracted from the work's open-access full text."@en .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — OpenAlex Scholarly Knowledge Graph Index
+# ---------------------------------------------------------
+
+oa:WorkShape
+    a sh:NodeShape ;
+    sh:targetClass oa:Work ;
+    sh:closed false ;
+    rdfs:label "Work Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Work nodes in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    sh:property [
+        sh:path oa:openalexId ;
+        sh:name "openalex id" ;
+        sh:description "Attribute mapped from DuckDB column 'works.openalex_id' (TEXT) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:doi ;
+        sh:name "doi" ;
+        sh:description "Attribute mapped from DuckDB column 'works.doi' (TEXT) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:title ;
+        sh:name "title" ;
+        sh:description "Attribute mapped from DuckDB column 'works.title' (TEXT) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:abstract ;
+        sh:name "abstract" ;
+        sh:description "Attribute mapped from DuckDB column 'works.abstract' (TEXT) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:publicationYear ;
+        sh:name "publication year" ;
+        sh:description "Attribute mapped from DuckDB column 'works.publication_year' (INTEGER) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:primaryTopicId ;
+        sh:name "primary topic id" ;
+        sh:description "Attribute mapped from DuckDB column 'works.primary_topic_id' (TEXT) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:primarySourceId ;
+        sh:name "primary source id" ;
+        sh:description "Attribute mapped from DuckDB column 'works.primary_source_id' (TEXT) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:raw ;
+        sh:name "raw" ;
+        sh:description "Attribute mapped from DuckDB column 'works.raw' (JSON) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:ingestedAt ;
+        sh:name "ingested at" ;
+        sh:description "Attribute mapped from DuckDB column 'works.ingested_at' (TIMESTAMP) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:primaryTopic ;
+        sh:name "primary topic" ;
+        sh:description "Primary OpenAlex topic assigned to the work." ;
+        sh:class oa:Topic
+    ] ;
+    sh:property [
+        sh:path oa:primarySource ;
+        sh:name "primary source" ;
+        sh:description "Primary publishing venue/source of the work." ;
+        sh:class oa:Source
+    ] ;
+    sh:property [
+        sh:path oa:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+oa:AuthorShape
+    a sh:NodeShape ;
+    sh:targetClass oa:Author ;
+    sh:closed false ;
+    rdfs:label "Author Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Author nodes in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    sh:property [
+        sh:path oa:openalexId ;
+        sh:name "openalex id" ;
+        sh:description "Attribute mapped from DuckDB column 'works.openalex_id' (TEXT) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:raw ;
+        sh:name "raw" ;
+        sh:description "Attribute mapped from DuckDB column 'works.raw' (JSON) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:ingestedAt ;
+        sh:name "ingested at" ;
+        sh:description "Attribute mapped from DuckDB column 'works.ingested_at' (TIMESTAMP) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:displayName ;
+        sh:name "display name" ;
+        sh:description "Attribute mapped from DuckDB column 'authors.display_name' (TEXT) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:orcid ;
+        sh:name "orcid" ;
+        sh:description "Attribute mapped from DuckDB column 'authors.orcid' (TEXT) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:lastKnownInstitutionId ;
+        sh:name "last known institution id" ;
+        sh:description "Attribute mapped from DuckDB column 'authors.last_known_institution_id' (TEXT) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:lastKnownInstitution ;
+        sh:name "last known institution" ;
+        sh:description "Most recent affiliated institution recorded on the OpenAlex author profile." ;
+        sh:class oa:Institution
+    ] ;
+    sh:property [
+        sh:path oa:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+oa:InstitutionShape
+    a sh:NodeShape ;
+    sh:targetClass oa:Institution ;
+    sh:closed false ;
+    rdfs:label "Institution Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Institution nodes in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    sh:property [
+        sh:path oa:openalexId ;
+        sh:name "openalex id" ;
+        sh:description "Attribute mapped from DuckDB column 'works.openalex_id' (TEXT) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:raw ;
+        sh:name "raw" ;
+        sh:description "Attribute mapped from DuckDB column 'works.raw' (JSON) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:ingestedAt ;
+        sh:name "ingested at" ;
+        sh:description "Attribute mapped from DuckDB column 'works.ingested_at' (TIMESTAMP) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:displayName ;
+        sh:name "display name" ;
+        sh:description "Attribute mapped from DuckDB column 'authors.display_name' (TEXT) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:ror ;
+        sh:name "ror" ;
+        sh:description "Attribute mapped from DuckDB column 'institutions.ror' (TEXT) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:countryCode ;
+        sh:name "country code" ;
+        sh:description "Attribute mapped from DuckDB column 'institutions.country_code' (TEXT) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+oa:SourceShape
+    a sh:NodeShape ;
+    sh:targetClass oa:Source ;
+    sh:closed false ;
+    rdfs:label "Source Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Source nodes in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    sh:property [
+        sh:path oa:openalexId ;
+        sh:name "openalex id" ;
+        sh:description "Attribute mapped from DuckDB column 'works.openalex_id' (TEXT) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:raw ;
+        sh:name "raw" ;
+        sh:description "Attribute mapped from DuckDB column 'works.raw' (JSON) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:ingestedAt ;
+        sh:name "ingested at" ;
+        sh:description "Attribute mapped from DuckDB column 'works.ingested_at' (TIMESTAMP) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:displayName ;
+        sh:name "display name" ;
+        sh:description "Attribute mapped from DuckDB column 'authors.display_name' (TEXT) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:issnL ;
+        sh:name "issn l" ;
+        sh:description "Attribute mapped from DuckDB column 'sources.issn_l' (TEXT) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:type ;
+        sh:name "type" ;
+        sh:description "Attribute mapped from DuckDB column 'sources.type' (TEXT) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:sourceVenueType ;
+        sh:name "source venue type" ;
+        sh:description "Enumerated OpenAlex venue classification." ;
+        sh:class oa:OpenAlexSourceTypeEnumeration
+    ] ;
+    sh:property [
+        sh:path oa:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+oa:TopicShape
+    a sh:NodeShape ;
+    sh:targetClass oa:Topic ;
+    sh:closed false ;
+    rdfs:label "Topic Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Topic nodes in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    sh:property [
+        sh:path oa:openalexId ;
+        sh:name "openalex id" ;
+        sh:description "Attribute mapped from DuckDB column 'works.openalex_id' (TEXT) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:raw ;
+        sh:name "raw" ;
+        sh:description "Attribute mapped from DuckDB column 'works.raw' (JSON) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:ingestedAt ;
+        sh:name "ingested at" ;
+        sh:description "Attribute mapped from DuckDB column 'works.ingested_at' (TIMESTAMP) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:displayName ;
+        sh:name "display name" ;
+        sh:description "Attribute mapped from DuckDB column 'authors.display_name' (TEXT) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:domainId ;
+        sh:name "domain id" ;
+        sh:description "Attribute mapped from DuckDB column 'topics.domain_id' (TEXT) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:fieldId ;
+        sh:name "field id" ;
+        sh:description "Attribute mapped from DuckDB column 'topics.field_id' (TEXT) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+oa:ConceptShape
+    a sh:NodeShape ;
+    sh:targetClass oa:Concept ;
+    sh:closed false ;
+    rdfs:label "Concept Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Concept nodes in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    sh:property [
+        sh:path oa:openalexId ;
+        sh:name "openalex id" ;
+        sh:description "Attribute mapped from DuckDB column 'works.openalex_id' (TEXT) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:raw ;
+        sh:name "raw" ;
+        sh:description "Attribute mapped from DuckDB column 'works.raw' (JSON) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:ingestedAt ;
+        sh:name "ingested at" ;
+        sh:description "Attribute mapped from DuckDB column 'works.ingested_at' (TIMESTAMP) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:displayName ;
+        sh:name "display name" ;
+        sh:description "Attribute mapped from DuckDB column 'authors.display_name' (TEXT) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:level ;
+        sh:name "level" ;
+        sh:description "Attribute mapped from DuckDB column 'concepts.level' (INTEGER) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+oa:WorkAuthorShape
+    a sh:NodeShape ;
+    sh:targetClass oa:WorkAuthor ;
+    sh:closed false ;
+    rdfs:label "Work Author Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Work Author nodes in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    sh:property [
+        sh:path oa:workId ;
+        sh:name "work id" ;
+        sh:description "Attribute mapped from DuckDB column 'work_authors.work_id' (TEXT) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:authorId ;
+        sh:name "author id" ;
+        sh:description "Attribute mapped from DuckDB column 'work_authors.author_id' (TEXT) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:position ;
+        sh:name "position" ;
+        sh:description "Attribute mapped from DuckDB column 'work_authors.position' (INTEGER) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:work ;
+        sh:name "work" ;
+        sh:description "Work in an ordered authorship association." ;
+        sh:class oa:Work
+    ] ;
+    sh:property [
+        sh:path oa:author ;
+        sh:name "author" ;
+        sh:description "OpenAlex author in an ordered authorship association." ;
+        sh:class oa:Author
+    ] ;
+    sh:property [
+        sh:path oa:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+oa:WorkInstitutionShape
+    a sh:NodeShape ;
+    sh:targetClass oa:WorkInstitution ;
+    sh:closed false ;
+    rdfs:label "Work Institution Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Work Institution nodes in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    sh:property [
+        sh:path oa:workId ;
+        sh:name "work id" ;
+        sh:description "Attribute mapped from DuckDB column 'work_authors.work_id' (TEXT) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:institutionId ;
+        sh:name "institution id" ;
+        sh:description "Attribute mapped from DuckDB column 'work_institutions.institution_id' (TEXT) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:affiliatedWork ;
+        sh:name "affiliated work" ;
+        sh:description "Work in a work-institution affiliation junction." ;
+        sh:class oa:Work
+    ] ;
+    sh:property [
+        sh:path oa:affiliatedInstitution ;
+        sh:name "affiliated institution" ;
+        sh:description "Institution affiliated with the work." ;
+        sh:class oa:Institution
+    ] ;
+    sh:property [
+        sh:path oa:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+oa:WorkGithubUrlShape
+    a sh:NodeShape ;
+    sh:targetClass oa:WorkGithubUrl ;
+    sh:closed false ;
+    rdfs:label "Work Github Url Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Work Github Url nodes in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    sh:property [
+        sh:path oa:workId ;
+        sh:name "work id" ;
+        sh:description "Attribute mapped from DuckDB column 'work_authors.work_id' (TEXT) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:url ;
+        sh:name "url" ;
+        sh:description "Attribute mapped from DuckDB column 'work_github_urls.url' (TEXT) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:normalizedUrl ;
+        sh:name "normalized url" ;
+        sh:description "Attribute mapped from DuckDB column 'work_github_urls.normalized_url' (TEXT) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:owner ;
+        sh:name "owner" ;
+        sh:description "Attribute mapped from DuckDB column 'work_github_urls.owner' (TEXT) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:repo ;
+        sh:name "repo" ;
+        sh:description "Attribute mapped from DuckDB column 'work_github_urls.repo' (TEXT) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:source ;
+        sh:name "source" ;
+        sh:description "Attribute mapped from DuckDB column 'work_github_urls.source' (TEXT) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:foundAt ;
+        sh:name "found at" ;
+        sh:description "Attribute mapped from DuckDB column 'work_github_urls.found_at' (TIMESTAMP) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:citingWork ;
+        sh:name "citing work" ;
+        sh:description "OpenAlex work whose abstract or fulltext mentions a GitHub URL." ;
+        sh:class oa:Work
+    ] ;
+    sh:property [
+        sh:path oa:mentionSourceSection ;
+        sh:name "mention source section" ;
+        sh:description "Enumerated text section where the GitHub URL was found." ;
+        sh:class oa:GithubUrlMentionSourceEnumeration
+    ] ;
+    sh:property [
+        sh:path oa:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+oa:ChunkShape
+    a sh:NodeShape ;
+    sh:targetClass oa:Chunk ;
+    sh:closed false ;
+    rdfs:label "Chunk Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Chunk nodes in OpenAlex Scholarly Knowledge Graph Index."@en ;
+    sh:property [
+        sh:path oa:chunkId ;
+        sh:name "chunk id" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.chunk_id' (TEXT) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:entityType ;
+        sh:name "entity type" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.entity_type' (TEXT) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:entityId ;
+        sh:name "entity id" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.entity_id' (TEXT) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:chunkIndex ;
+        sh:name "chunk index" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.chunk_index' (INTEGER) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:text ;
+        sh:name "text" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.text' (TEXT) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:tokenCount ;
+        sh:name "token count" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.token_count' (INTEGER) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:vectorId ;
+        sh:name "vector id" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.vector_id' (TEXT) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:embeddedAt ;
+        sh:name "embedded at" ;
+        sh:description "Attribute mapped from DuckDB column 'chunks.embedded_at' (TIMESTAMP) in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path oa:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in OpenAlex Scholarly Knowledge Graph Index." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .

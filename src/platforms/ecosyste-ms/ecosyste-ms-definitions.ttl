@@ -1,0 +1,532 @@
+@prefix ecos: <https://openpulse.science/ontology/platforms/ecosyste-ms#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+
+# ---------------------------------------------------------
+# PLATFORM ONTOLOGY DEFINITIONS — Ecosyste.ms Open Source & Scientific Software Graph
+# ---------------------------------------------------------
+
+<https://openpulse.science/ontology/platforms/ecosyste-ms#> a owl:Ontology ;
+    dct:title "Open Pulse Platform Ontology - Ecosyste.ms Open Source & Scientific Software Graph" ;
+    dct:abstract "Platform ontology for the ecosyste.ms open-source ecosystem datasets (ecosyste-ms-science, ecosyste-ms-papers, ecosyste-ms-services): scientific software projects, packages, releases, paper software mentions, security advisories, Open Collective/GitHub Sponsors funding, and curated awesome lists." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    rdfs:seeAlso <https://ecosyste.ms/>, <https://w3id.org/rete/ecosystems#>, <https://open-pulse.epfl.ch/ontology#> ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# Classes
+ecos:Advisory a rdfs:Class, owl:Class ;
+    skos:prefLabel "Security advisory"@en ;
+    skos:definition "Security advisory entity in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:subClassOf schema:CreativeWork ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#Advisory> .
+
+ecos:Agent a rdfs:Class, owl:Class ;
+    skos:prefLabel "Ecosystem agent"@en ;
+    skos:definition "A person or organization acting in an open-source ecosystem. Deliberately NOT disjoint from its subclasses' siblings: the same login appears as a repository owner, a contributor and a sponsor account, and the source does not always say which kind it is."@en ;
+    rdfs:subClassOf foaf:Agent ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#Agent> .
+
+ecos:AwesomeList a rdfs:Class, owl:Class ;
+    skos:prefLabel "Awesome list"@en ;
+    skos:definition "Awesome list entity in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:subClassOf schema:CreativeWork ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#AwesomeList> .
+
+ecos:Collective a rdfs:Class, owl:Class ;
+    skos:prefLabel "Open Collective collective"@en ;
+    skos:definition "Open Collective collective entity in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:subClassOf org:Organization, ecos:Agent ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#Collective> .
+
+ecos:Contributor a rdfs:Class, owl:Class ;
+    skos:prefLabel "Contributor"@en ;
+    skos:definition "Contributor entity in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:subClassOf ecos:Agent ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#Contributor> .
+
+ecos:Field a rdfs:Class, owl:Class ;
+    skos:prefLabel "Research field"@en ;
+    skos:definition "Research field entity in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#Field> .
+
+ecos:Issue a rdfs:Class, owl:Class ;
+    skos:prefLabel "Issue or pull request"@en ;
+    skos:definition "Issue or pull request entity in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:subClassOf schema:CreativeWork ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#Issue> .
+
+ecos:Owner a rdfs:Class, owl:Class ;
+    skos:prefLabel "Repository owner"@en ;
+    skos:definition "The account that owns a repository — a GitHub user or organization. `eco:agentKind` carries which, when known."@en ;
+    rdfs:subClassOf ecos:Agent ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#Owner> .
+
+ecos:Package a rdfs:Class, owl:Class ;
+    skos:prefLabel "Package"@en ;
+    skos:definition "A distributable release artifact in a registry (pypi, cran, npm, …)."@en ;
+    rdfs:subClassOf schema:SoftwareApplication ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#Package> .
+
+ecos:Paper a rdfs:Class, owl:Class ;
+    skos:prefLabel "Paper"@en ;
+    skos:definition "A scientific paper. Minted at https://doi.org/{doi} so it merges with any other DOI-keyed dataset."@en ;
+    rdfs:subClassOf schema:ScholarlyArticle ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#Paper> .
+
+ecos:Project a rdfs:Class, owl:Class ;
+    skos:prefLabel "Software project"@en ;
+    skos:definition "An open-source project as tracked by an ecosyste.ms service. Minted at the project's own source-code URL, so the same project in the science and ost corpora is the same IRI."@en ;
+    rdfs:subClassOf schema:SoftwareSourceCode, doap:Project ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#Project> .
+
+ecos:Release a rdfs:Class, owl:Class ;
+    skos:prefLabel "Release"@en ;
+    skos:definition "Release entity in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:subClassOf schema:CreativeWork ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#Release> .
+
+ecos:Repository a rdfs:Class, owl:Class ;
+    skos:prefLabel "Code repository"@en ;
+    skos:definition "Code repository entity in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:subClassOf schema:SoftwareSourceCode ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#Repository> .
+
+ecos:ScientificProject a rdfs:Class, owl:Class ;
+    skos:prefLabel "Scientific software project"@en ;
+    skos:definition "A project the ecosyste.ms science service has scored as science-related."@en ;
+    rdfs:subClassOf ecos:Project, schema:SoftwareSourceCode ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#ScientificProject> .
+
+ecos:ScoreIndicator a rdfs:Class, owl:Class ;
+    skos:prefLabel "Science-score indicator"@en ;
+    skos:definition "One criterion of the science-score rubric, e.g. presence of a CITATION.cff file."@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#ScoreIndicator> .
+
+ecos:SponsorAccount a rdfs:Class, owl:Class ;
+    skos:prefLabel "Sponsorable account"@en ;
+    skos:definition "An account with a GitHub Sponsors listing."@en ;
+    rdfs:subClassOf ecos:Agent ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#SponsorAccount> .
+
+ecos:Topic a rdfs:Class, owl:Class ;
+    skos:prefLabel "Topic"@en ;
+    skos:definition "Topic entity in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#Topic> .
+
+# Properties
+ecos:activeSponsorsCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "active sponsors count"@en ;
+    skos:definition "Active sponsors count property in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:domain ecos:SponsorAccount ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#activeSponsorsCount> .
+
+ecos:affectsPackage a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "affects package"@en ;
+    skos:definition "Affects package property in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:domain ecos:Advisory ;
+    rdfs:range ecos:Package ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#affectsPackage> .
+
+ecos:agentKind a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "agent kind"@en ;
+    skos:definition "Verbatim upstream discriminator, typically \"user\" or \"organization\"."@en ;
+    rdfs:domain ecos:Agent ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#agentKind> .
+
+ecos:apiUrl a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "ecosyste.ms API URL"@en ;
+    skos:definition "Ecosyste.ms api url property in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:subPropertyOf rdfs:seeAlso ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#apiUrl> .
+
+ecos:archived a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "archived"@en ;
+    skos:definition "Archived property in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:domain ecos:Repository ;
+    rdfs:range xsd:boolean ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#archived> .
+
+ecos:blastRadius a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "blast radius"@en ;
+    skos:definition "ecosyste.ms measure of how far the advisory propagates through the dependency graph."@en ;
+    rdfs:domain ecos:Advisory ;
+    rdfs:range xsd:decimal ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#blastRadius> .
+
+ecos:citationFile a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "citation file"@en ;
+    skos:definition "Verbatim contents of the repository's CITATION.cff / .bib / .md, as rendered upstream."@en ;
+    rdfs:domain ecos:Project ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#citationFile> .
+
+ecos:company a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "company"@en ;
+    skos:definition "Company property in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:domain ecos:Agent ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:affiliation ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#company> .
+
+ecos:contributedTo a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "contributed to"@en ;
+    skos:definition "Contributed to property in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:domain ecos:Contributor ;
+    rdfs:range ecos:Project ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#contributedTo> .
+
+ecos:createdAt a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "created at"@en ;
+    skos:definition "Created at property in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf dct:created ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#createdAt> .
+
+ecos:currency a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "currency"@en ;
+    skos:definition "Currency property in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:domain ecos:Collective ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#currency> .
+
+ecos:currentBalance a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "current balance"@en ;
+    skos:definition "Current balance property in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:domain ecos:Collective ;
+    rdfs:range xsd:decimal ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#currentBalance> .
+
+ecos:cvssScore a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "CVSS score"@en ;
+    skos:definition "Cvss score property in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:domain ecos:Advisory ;
+    rdfs:range xsd:decimal ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#cvssScore> .
+
+ecos:cvssVector a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "CVSS vector"@en ;
+    skos:definition "Cvss vector property in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:domain ecos:Advisory ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#cvssVector> .
+
+ecos:dependentPackages a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "dependent packages"@en ;
+    skos:definition "Dependent packages property in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#dependentPackages> .
+
+ecos:dependentRepositories a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "dependent repositories"@en ;
+    skos:definition "Dependent repositories property in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#dependentRepositories> .
+
+ecos:dependsOn a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "depends on"@en ;
+    skos:definition "Declared dependency of a project on a package. NOT transitive: OWL 2 QL forbids transitivity, and the harvested data is a single manifest level anyway."@en ;
+    rdfs:domain ecos:Project ;
+    rdfs:range ecos:Package ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#dependsOn> .
+
+ecos:description a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "description"@en ;
+    skos:definition "Description property in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:description ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#description> .
+
+ecos:doi a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "DOI"@en ;
+    skos:definition "Doi property in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:domain ecos:Paper ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#doi> .
+
+ecos:ecosystem a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "registry ecosystem"@en ;
+    skos:definition "Package registry name: pypi, cran, bioconductor, npm, …"@en ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#ecosystem> .
+
+ecos:epssPercentage a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "EPSS probability"@en ;
+    skos:definition "Epss probability property in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:domain ecos:Advisory ;
+    rdfs:range xsd:decimal ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#epssPercentage> .
+
+ecos:followers a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "followers"@en ;
+    skos:definition "Followers property in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:domain ecos:Agent ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#followers> .
+
+ecos:forks a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "forks"@en ;
+    skos:definition "Forks property in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:domain ecos:Repository ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#forks> .
+
+ecos:fundsProject a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "funds project"@en ;
+    skos:definition "Funds project property in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:domain ecos:Collective ;
+    rdfs:range ecos:Project ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#fundsProject> .
+
+ecos:hasIndicator a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "satisfies indicator"@en ;
+    skos:definition "Links a project to a rubric indicator it SATISFIES. An indicator that upstream does not render at all is absent rather than false — a missing link means 'not stated', not 'absent'."@en ;
+    rdfs:domain ecos:Project ;
+    rdfs:range ecos:ScoreIndicator ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#hasIndicator> .
+
+ecos:hasIssue a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "has issue"@en ;
+    skos:definition "Has issue property in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:domain ecos:Project ;
+    rdfs:range ecos:Issue ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#hasIssue> .
+
+ecos:hasPackage a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "has package"@en ;
+    skos:definition "Has package property in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:domain ecos:Project ;
+    rdfs:range ecos:Package ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#hasPackage> .
+
+ecos:hasRelease a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "has release"@en ;
+    skos:definition "Has release property in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:domain ecos:Project ;
+    rdfs:range ecos:Release ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#hasRelease> .
+
+ecos:hasRepository a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "has repository"@en ;
+    skos:definition "Has repository property in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:domain ecos:Project ;
+    rdfs:range ecos:Repository ;
+    rdfs:subPropertyOf doap:repository ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#hasRepository> .
+
+ecos:hasTopic a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "has topic"@en ;
+    skos:definition "Has topic property in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:range ecos:Topic ;
+    rdfs:subPropertyOf dct:subject ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#hasTopic> .
+
+ecos:homepage a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "homepage"@en ;
+    skos:definition "Homepage property in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:subPropertyOf schema:url ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#homepage> .
+
+ecos:htmlUrl a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "ecosyste.ms HTML URL"@en ;
+    skos:definition "Ecosyste.ms html url property in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:subPropertyOf rdfs:seeAlso ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#htmlUrl> .
+
+ecos:inField a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "in research field"@en ;
+    skos:definition "In research field property in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:domain ecos:Project ;
+    rdfs:range ecos:Field ;
+    rdfs:subPropertyOf dct:subject ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#inField> .
+
+ecos:keyword a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "keyword"@en ;
+    skos:definition "Keyword property in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:keywords ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#keyword> .
+
+ecos:lastSyncedAt a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "last synced at"@en ;
+    skos:definition "When ecosyste.ms last refreshed this record — provenance of the snapshot, not of the entity."@en ;
+    rdfs:range xsd:dateTime ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#lastSyncedAt> .
+
+ecos:listsProject a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "lists project"@en ;
+    skos:definition "Lists project property in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:domain ecos:AwesomeList ;
+    rdfs:range ecos:Project ;
+    rdfs:subPropertyOf dct:hasPart ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#listsProject> .
+
+ecos:location a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "location"@en ;
+    skos:definition "Location property in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:domain ecos:Agent ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#location> .
+
+ecos:login a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "login"@en ;
+    skos:definition "Login property in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:domain ecos:Agent ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:alternateName ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#login> .
+
+ecos:mentionedBy a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "mentioned by"@en ;
+    skos:definition "Mentioned by property in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#mentionedBy> .
+
+ecos:mentions a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "mentions software"@en ;
+    skos:definition "A paper mentions a package. Uses dcterms:references, NOT cito:references — CiTO does not define that term. Range is eco:Package rather than eco:Project because the upstream corpus keys mentions on (ecosystem, name)."@en ;
+    rdfs:domain ecos:Paper ;
+    rdfs:range ecos:Package ;
+    rdfs:subPropertyOf dct:references ;
+    owl:inverseOf ecos:mentionedBy ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#mentions> .
+
+ecos:mentionsCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "mentions count"@en ;
+    skos:definition "Mentions count property in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#mentionsCount> .
+
+ecos:minimumSponsorshipAmount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "minimum sponsorship amount"@en ;
+    skos:definition "Minimum sponsorship amount property in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:domain ecos:SponsorAccount ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#minimumSponsorshipAmount> .
+
+ecos:monthlyDownloads a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "monthly downloads"@en ;
+    skos:definition "Monthly downloads property in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#monthlyDownloads> .
+
+ecos:name a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "name"@en ;
+    skos:definition "Name property in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:name ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#name> .
+
+ecos:openAlexId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "OpenAlex id"@en ;
+    skos:definition "Openalex id property in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#openAlexId> .
+
+ecos:ownedBy a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "owned by"@en ;
+    skos:definition "Owned by property in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:domain ecos:Repository ;
+    rdfs:range ecos:Owner ;
+    owl:inverseOf ecos:owns ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#ownedBy> .
+
+ecos:owns a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "owns"@en ;
+    skos:definition "Owns property in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#owns> .
+
+ecos:programmingLanguage a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "programming language"@en ;
+    skos:definition "Programming language property in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:programmingLanguage ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#programmingLanguage> .
+
+ecos:purl a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "package URL (purl)"@en ;
+    skos:definition "Package url (purl) property in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dct:identifier ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#purl> .
+
+ecos:rank a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "ranking score"@en ;
+    skos:definition "The ecosyste.ms `score` field: a popularity/impact ranking, distinct from eco:scienceScore."@en ;
+    rdfs:domain ecos:Project ;
+    rdfs:range xsd:decimal ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#rank> .
+
+ecos:scienceScore a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "science score"@en ;
+    skos:definition "Percentage 0-100 expressing how likely the project is science-related. Rendered only in HTML upstream; NOT the API's `score`, which is a separate popularity ranking (see eco:rank)."@en ;
+    rdfs:domain ecos:Project ;
+    rdfs:range xsd:decimal ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#scienceScore> .
+
+ecos:severity a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "severity"@en ;
+    skos:definition "Severity property in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:domain ecos:Advisory ;
+    rdfs:range xsd:string ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#severity> .
+
+ecos:sourceUrl a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "source URL"@en ;
+    skos:definition "Source url property in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:subPropertyOf schema:codeRepository ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#sourceUrl> .
+
+ecos:sponsorsCount a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "sponsors count"@en ;
+    skos:definition "Sponsors count property in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:domain ecos:SponsorAccount ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#sponsorsCount> .
+
+ecos:stars a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "stargazers"@en ;
+    skos:definition "Stargazers property in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:domain ecos:Repository ;
+    rdfs:range xsd:integer ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#stars> .
+
+ecos:totalDonations a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "total donations"@en ;
+    skos:definition "Total donations property in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:domain ecos:Collective ;
+    rdfs:range xsd:decimal ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#totalDonations> .
+
+ecos:updatedAt a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "updated at"@en ;
+    skos:definition "Updated at property in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf dct:modified ;
+    skos:exactMatch <https://w3id.org/rete/ecosystems#updatedAt> .
+
+ecos:ecosystemAgentKind a rdf:Property, owl:ObjectProperty ;
+    skos:prefLabel "ecosystem agent kind"@en ;
+    skos:definition "Enumerated discriminator for whether an ecosystem agent is a user or organization."@en ;
+    rdfs:domain ecos:Agent ;
+    rdfs:range ecos:EcosystemAgentKindEnumeration .
+
+ecos:platformRecordId a rdf:Property, owl:DatatypeProperty ;
+    skos:prefLabel "platform record identifier"@en ;
+    skos:definition "Platform-scoped identifier or canonical URI key of a record in Ecosyste.ms Open Source & Scientific Software Graph."@en ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema:identifier .

@@ -1,0 +1,766 @@
+@prefix orkg: <https://openpulse.science/ontology/platforms/orkg#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — Open Research Knowledge Graph (ORKG)
+# ---------------------------------------------------------
+
+orkg:PaperShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Paper ;
+    sh:closed false ;
+    rdfs:label "Research Paper Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Research Paper nodes in Open Research Knowledge Graph (ORKG)."@en ;
+    sh:property [
+        sh:path orkg:doi ;
+        sh:name "DOI" ;
+        sh:description "Digital Object Identifier of the paper or published comparison." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orkg:publicationYear ;
+        sh:name "publication year" ;
+        sh:description "Year in which the paper was published." ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orkg:publicationMonth ;
+        sh:name "publication month" ;
+        sh:description "Month (1-12) in which the paper was published." ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orkg:hasContribution ;
+        sh:name "has contribution" ;
+        sh:description "Links a paper to one of its structured ORKG Contribution nodes." ;
+        sh:class orkg:Contribution
+    ] ;
+    sh:property [
+        sh:path orkg:hasAuthor ;
+        sh:name "has author" ;
+        sh:description "Links an ORKG paper or comparison to an Author." ;
+        sh:class orkg:Author
+    ] ;
+    sh:property [
+        sh:path orkg:hasResearchField ;
+        sh:name "has research field" ;
+        sh:description "Assigns a paper to its scientific field in the ORKG taxonomy." ;
+        sh:class orkg:ResearchField
+    ] ;
+    sh:property [
+        sh:path orkg:publishedInVenue ;
+        sh:name "published in venue" ;
+        sh:description "Links a paper to its journal or conference Venue." ;
+        sh:class orkg:Venue ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orkg:hasSection ;
+        sh:name "has section" ;
+        sh:description "Links a paper to a rhetorical Section." ;
+        sh:class orkg:Section
+    ] ;
+    sh:property [
+        sh:path orkg:curationStatus ;
+        sh:name "curation status" ;
+        sh:description "Curation lifecycle status of the ORKG record." ;
+        sh:class orkg:OrkgCurationStatusEnumeration
+    ] ;
+    sh:property [
+        sh:path orkg:orkgId ;
+        sh:name "ORKG resource ID" ;
+        sh:description "Alphanumeric ORKG identifier (e.g. R12345) of the resource." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orkg:label ;
+        sh:name "label" ;
+        sh:description "Human-readable title or label of the ORKG resource." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orkg:url ;
+        sh:name "URL" ;
+        sh:description "External landing page or repository URL." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orkg:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Open Research Knowledge Graph (ORKG)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+orkg:FeaturedPaperShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:FeaturedPaper ;
+    sh:closed false ;
+    rdfs:label "Featured Paper Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Featured Paper nodes in Open Research Knowledge Graph (ORKG)."@en ;
+    sh:property [
+        sh:path orkg:doi ;
+        sh:name "DOI" ;
+        sh:description "Digital Object Identifier of the paper or published comparison." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orkg:publicationYear ;
+        sh:name "publication year" ;
+        sh:description "Year in which the paper was published." ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orkg:publicationMonth ;
+        sh:name "publication month" ;
+        sh:description "Month (1-12) in which the paper was published." ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orkg:hasContribution ;
+        sh:name "has contribution" ;
+        sh:description "Links a paper to one of its structured ORKG Contribution nodes." ;
+        sh:class orkg:Contribution
+    ] ;
+    sh:property [
+        sh:path orkg:hasAuthor ;
+        sh:name "has author" ;
+        sh:description "Links an ORKG paper or comparison to an Author." ;
+        sh:class orkg:Author
+    ] ;
+    sh:property [
+        sh:path orkg:hasResearchField ;
+        sh:name "has research field" ;
+        sh:description "Assigns a paper to its scientific field in the ORKG taxonomy." ;
+        sh:class orkg:ResearchField
+    ] ;
+    sh:property [
+        sh:path orkg:publishedInVenue ;
+        sh:name "published in venue" ;
+        sh:description "Links a paper to its journal or conference Venue." ;
+        sh:class orkg:Venue ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orkg:hasSection ;
+        sh:name "has section" ;
+        sh:description "Links a paper to a rhetorical Section." ;
+        sh:class orkg:Section
+    ] ;
+    sh:property [
+        sh:path orkg:curationStatus ;
+        sh:name "curation status" ;
+        sh:description "Curation lifecycle status of the ORKG record." ;
+        sh:class orkg:OrkgCurationStatusEnumeration
+    ] ;
+    sh:property [
+        sh:path orkg:orkgId ;
+        sh:name "ORKG resource ID" ;
+        sh:description "Alphanumeric ORKG identifier (e.g. R12345) of the resource." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orkg:label ;
+        sh:name "label" ;
+        sh:description "Human-readable title or label of the ORKG resource." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orkg:url ;
+        sh:name "URL" ;
+        sh:description "External landing page or repository URL." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orkg:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Open Research Knowledge Graph (ORKG)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+orkg:ContributionShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Contribution ;
+    sh:closed false ;
+    rdfs:label "Research Contribution Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Research Contribution nodes in Open Research Knowledge Graph (ORKG)."@en ;
+    sh:property [
+        sh:path orkg:addressesProblem ;
+        sh:name "addresses problem" ;
+        sh:description "Links a contribution to the Research Problem it investigates." ;
+        sh:class orkg:Problem
+    ] ;
+    sh:property [
+        sh:path orkg:usesMethod ;
+        sh:name "uses method" ;
+        sh:description "Links a contribution to a Method it employs." ;
+        sh:class orkg:Method
+    ] ;
+    sh:property [
+        sh:path orkg:usesDataset ;
+        sh:name "uses dataset" ;
+        sh:description "Links a contribution to a Dataset or BenchmarkDataset." ;
+        sh:class orkg:Dataset
+    ] ;
+    sh:property [
+        sh:path orkg:evaluatesModel ;
+        sh:name "evaluates model" ;
+        sh:description "Links a contribution to a Model." ;
+        sh:class orkg:Model
+    ] ;
+    sh:property [
+        sh:path orkg:usesSoftware ;
+        sh:name "uses software" ;
+        sh:description "Links a contribution to a Software artifact." ;
+        sh:class orkg:Software
+    ] ;
+    sh:property [
+        sh:path orkg:usesMaterial ;
+        sh:name "uses material" ;
+        sh:description "Links a contribution to a studied Material." ;
+        sh:class orkg:Material
+    ] ;
+    sh:property [
+        sh:path orkg:yieldsResult ;
+        sh:name "yields result" ;
+        sh:description "Links a contribution to a quantitative or qualitative Result." ;
+        sh:class orkg:Result
+    ] ;
+    sh:property [
+        sh:path orkg:orkgId ;
+        sh:name "ORKG resource ID" ;
+        sh:description "Alphanumeric ORKG identifier (e.g. R12345) of the resource." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orkg:label ;
+        sh:name "label" ;
+        sh:description "Human-readable title or label of the ORKG resource." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orkg:url ;
+        sh:name "URL" ;
+        sh:description "External landing page or repository URL." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orkg:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Open Research Knowledge Graph (ORKG)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+orkg:ComparisonShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Comparison ;
+    sh:closed false ;
+    rdfs:label "Published Comparison Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Published Comparison nodes in Open Research Knowledge Graph (ORKG)."@en ;
+    sh:property [
+        sh:path orkg:comparesContribution ;
+        sh:name "compares contribution" ;
+        sh:description "Links a published Comparison to each Contribution it synthesizes." ;
+        sh:class orkg:Contribution
+    ] ;
+    sh:property [
+        sh:path orkg:orkgId ;
+        sh:name "ORKG resource ID" ;
+        sh:description "Alphanumeric ORKG identifier (e.g. R12345) of the resource." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orkg:label ;
+        sh:name "label" ;
+        sh:description "Human-readable title or label of the ORKG resource." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orkg:url ;
+        sh:name "URL" ;
+        sh:description "External landing page or repository URL." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orkg:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Open Research Knowledge Graph (ORKG)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+orkg:AuthorShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Author ;
+    sh:closed false ;
+    rdfs:label "Author Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Author nodes in Open Research Knowledge Graph (ORKG)."@en ;
+    sh:property [
+        sh:path orkg:orcid ;
+        sh:name "ORCID iD" ;
+        sh:description "ORCID identifier of an ORKG author." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orkg:orkgId ;
+        sh:name "ORKG resource ID" ;
+        sh:description "Alphanumeric ORKG identifier (e.g. R12345) of the resource." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orkg:label ;
+        sh:name "label" ;
+        sh:description "Human-readable title or label of the ORKG resource." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orkg:url ;
+        sh:name "URL" ;
+        sh:description "External landing page or repository URL." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orkg:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Open Research Knowledge Graph (ORKG)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+orkg:ResearchFieldShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:ResearchField ;
+    sh:closed false ;
+    rdfs:label "Research Field Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Research Field nodes in Open Research Knowledge Graph (ORKG)."@en ;
+    sh:property [
+        sh:path orkg:broaderField ;
+        sh:name "broader research field" ;
+        sh:description "Parent research field in the ORKG taxonomy." ;
+        sh:class orkg:ResearchField
+    ] ;
+    sh:property [
+        sh:path orkg:orkgId ;
+        sh:name "ORKG resource ID" ;
+        sh:description "Alphanumeric ORKG identifier (e.g. R12345) of the resource." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orkg:label ;
+        sh:name "label" ;
+        sh:description "Human-readable title or label of the ORKG resource." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orkg:url ;
+        sh:name "URL" ;
+        sh:description "External landing page or repository URL." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orkg:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Open Research Knowledge Graph (ORKG)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+orkg:ProblemShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Problem ;
+    sh:closed false ;
+    rdfs:label "Research Problem Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Research Problem nodes in Open Research Knowledge Graph (ORKG)."@en ;
+    sh:property [
+        sh:path orkg:orkgId ;
+        sh:name "ORKG resource ID" ;
+        sh:description "Alphanumeric ORKG identifier (e.g. R12345) of the resource." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orkg:label ;
+        sh:name "label" ;
+        sh:description "Human-readable title or label of the ORKG resource." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orkg:url ;
+        sh:name "URL" ;
+        sh:description "External landing page or repository URL." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orkg:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Open Research Knowledge Graph (ORKG)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+orkg:MethodShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Method ;
+    sh:closed false ;
+    rdfs:label "Method Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Method nodes in Open Research Knowledge Graph (ORKG)."@en ;
+    sh:property [
+        sh:path orkg:orkgId ;
+        sh:name "ORKG resource ID" ;
+        sh:description "Alphanumeric ORKG identifier (e.g. R12345) of the resource." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orkg:label ;
+        sh:name "label" ;
+        sh:description "Human-readable title or label of the ORKG resource." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orkg:url ;
+        sh:name "URL" ;
+        sh:description "External landing page or repository URL." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orkg:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Open Research Knowledge Graph (ORKG)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+orkg:DatasetShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Dataset ;
+    sh:closed false ;
+    rdfs:label "Dataset Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Dataset nodes in Open Research Knowledge Graph (ORKG)."@en ;
+    sh:property [
+        sh:path orkg:orkgId ;
+        sh:name "ORKG resource ID" ;
+        sh:description "Alphanumeric ORKG identifier (e.g. R12345) of the resource." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orkg:label ;
+        sh:name "label" ;
+        sh:description "Human-readable title or label of the ORKG resource." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orkg:url ;
+        sh:name "URL" ;
+        sh:description "External landing page or repository URL." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orkg:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Open Research Knowledge Graph (ORKG)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+orkg:BenchmarkDatasetShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:BenchmarkDataset ;
+    sh:closed false ;
+    rdfs:label "Benchmark Dataset Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Benchmark Dataset nodes in Open Research Knowledge Graph (ORKG)."@en ;
+    sh:property [
+        sh:path orkg:orkgId ;
+        sh:name "ORKG resource ID" ;
+        sh:description "Alphanumeric ORKG identifier (e.g. R12345) of the resource." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orkg:label ;
+        sh:name "label" ;
+        sh:description "Human-readable title or label of the ORKG resource." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orkg:url ;
+        sh:name "URL" ;
+        sh:description "External landing page or repository URL." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orkg:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Open Research Knowledge Graph (ORKG)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+orkg:ModelShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Model ;
+    sh:closed false ;
+    rdfs:label "Model Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Model nodes in Open Research Knowledge Graph (ORKG)."@en ;
+    sh:property [
+        sh:path orkg:orkgId ;
+        sh:name "ORKG resource ID" ;
+        sh:description "Alphanumeric ORKG identifier (e.g. R12345) of the resource." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orkg:label ;
+        sh:name "label" ;
+        sh:description "Human-readable title or label of the ORKG resource." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orkg:url ;
+        sh:name "URL" ;
+        sh:description "External landing page or repository URL." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orkg:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Open Research Knowledge Graph (ORKG)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+orkg:MetricShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Metric ;
+    sh:closed false ;
+    rdfs:label "Evaluation Metric Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Evaluation Metric nodes in Open Research Knowledge Graph (ORKG)."@en ;
+    sh:property [
+        sh:path orkg:orkgId ;
+        sh:name "ORKG resource ID" ;
+        sh:description "Alphanumeric ORKG identifier (e.g. R12345) of the resource." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orkg:label ;
+        sh:name "label" ;
+        sh:description "Human-readable title or label of the ORKG resource." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orkg:url ;
+        sh:name "URL" ;
+        sh:description "External landing page or repository URL." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orkg:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Open Research Knowledge Graph (ORKG)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+orkg:ResultShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Result ;
+    sh:closed false ;
+    rdfs:label "Evaluation Result Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Evaluation Result nodes in Open Research Knowledge Graph (ORKG)."@en ;
+    sh:property [
+        sh:path orkg:measuredMetric ;
+        sh:name "measured metric" ;
+        sh:description "Metric evaluated in a Result." ;
+        sh:class orkg:Metric
+    ] ;
+    sh:property [
+        sh:path orkg:resultValue ;
+        sh:name "result value" ;
+        sh:description "Reported numeric or textual score of an evaluation Result." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orkg:orkgId ;
+        sh:name "ORKG resource ID" ;
+        sh:description "Alphanumeric ORKG identifier (e.g. R12345) of the resource." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orkg:label ;
+        sh:name "label" ;
+        sh:description "Human-readable title or label of the ORKG resource." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orkg:url ;
+        sh:name "URL" ;
+        sh:description "External landing page or repository URL." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orkg:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Open Research Knowledge Graph (ORKG)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+orkg:SoftwareShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Software ;
+    sh:closed false ;
+    rdfs:label "Research Software Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Research Software nodes in Open Research Knowledge Graph (ORKG)."@en ;
+    sh:property [
+        sh:path orkg:orkgId ;
+        sh:name "ORKG resource ID" ;
+        sh:description "Alphanumeric ORKG identifier (e.g. R12345) of the resource." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orkg:label ;
+        sh:name "label" ;
+        sh:description "Human-readable title or label of the ORKG resource." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orkg:url ;
+        sh:name "URL" ;
+        sh:description "External landing page or repository URL." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orkg:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Open Research Knowledge Graph (ORKG)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+orkg:MaterialShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Material ;
+    sh:closed false ;
+    rdfs:label "Material Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Material nodes in Open Research Knowledge Graph (ORKG)."@en ;
+    sh:property [
+        sh:path orkg:orkgId ;
+        sh:name "ORKG resource ID" ;
+        sh:description "Alphanumeric ORKG identifier (e.g. R12345) of the resource." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orkg:label ;
+        sh:name "label" ;
+        sh:description "Human-readable title or label of the ORKG resource." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orkg:url ;
+        sh:name "URL" ;
+        sh:description "External landing page or repository URL." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orkg:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Open Research Knowledge Graph (ORKG)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+orkg:VenueShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Venue ;
+    sh:closed false ;
+    rdfs:label "Publication Venue Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Publication Venue nodes in Open Research Knowledge Graph (ORKG)."@en ;
+    sh:property [
+        sh:path orkg:orkgId ;
+        sh:name "ORKG resource ID" ;
+        sh:description "Alphanumeric ORKG identifier (e.g. R12345) of the resource." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orkg:label ;
+        sh:name "label" ;
+        sh:description "Human-readable title or label of the ORKG resource." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orkg:url ;
+        sh:name "URL" ;
+        sh:description "External landing page or repository URL." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orkg:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Open Research Knowledge Graph (ORKG)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+orkg:SectionShape
+    a sh:NodeShape ;
+    sh:targetClass orkg:Section ;
+    sh:closed false ;
+    rdfs:label "Document Section Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Document Section nodes in Open Research Knowledge Graph (ORKG)."@en ;
+    sh:property [
+        sh:path orkg:sectionKind ;
+        sh:name "section kind" ;
+        sh:description "Rhetorical category of the paper section." ;
+        sh:class orkg:RhetoricalSectionKindEnumeration
+    ] ;
+    sh:property [
+        sh:path orkg:orkgId ;
+        sh:name "ORKG resource ID" ;
+        sh:description "Alphanumeric ORKG identifier (e.g. R12345) of the resource." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path orkg:label ;
+        sh:name "label" ;
+        sh:description "Human-readable title or label of the ORKG resource." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path orkg:url ;
+        sh:name "URL" ;
+        sh:description "External landing page or repository URL." ;
+        sh:datatype xsd:anyURI
+    ] ;
+    sh:property [
+        sh:path orkg:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in Open Research Knowledge Graph (ORKG)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .

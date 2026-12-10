@@ -1,0 +1,48 @@
+@prefix dh: <https://openpulse.science/ontology/platforms/dockerhub#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+
+# ---------------------------------------------------------
+# PLATFORM ENUMERATIONS — Docker Hub Container Registry Index
+# ---------------------------------------------------------
+
+schema:Enumeration a rdfs:Class ; skos:prefLabel "Enumeration"@en ; skos:definition "A type that defines a set of discrete values."@en .
+
+# Enumeration Classes
+dh:ImageRepositoryTierEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Docker Hub Repository Tier Enumeration"@en ;
+    skos:definition "Classification of container image repositories on Docker Hub."@en .
+
+dh:ImageVisibilityEnumeration a rdfs:Class, owl:Class ;
+    rdfs:subClassOf schema:Enumeration ;
+    skos:prefLabel "Docker Hub Image Visibility Enumeration"@en ;
+    skos:definition "Visibility states of a Docker Hub container repository."@en .
+
+# Enumeration Instances
+dh:OfficialImageTier a dh:ImageRepositoryTierEnumeration ;
+    skos:prefLabel "Official Image"@en ;
+    skos:definition "Docker Official Image curated under the library/ namespace."@en .
+
+dh:VerifiedPublisherTier a dh:ImageRepositoryTierEnumeration ;
+    skos:prefLabel "Verified Publisher"@en ;
+    skos:definition "Image published by a Docker Verified Publisher organization."@en .
+
+dh:SponsoredOssTier a dh:ImageRepositoryTierEnumeration ;
+    skos:prefLabel "Sponsored OSS"@en ;
+    skos:definition "Image published by a Docker-sponsored open-source project."@en .
+
+dh:CommunityImageTier a dh:ImageRepositoryTierEnumeration ;
+    skos:prefLabel "Community Image"@en ;
+    skos:definition "Standard user- or organization-maintained public container image."@en .
+
+dh:PublicImage a dh:ImageVisibilityEnumeration ;
+    skos:prefLabel "public"@en ;
+    skos:definition "Publicly pullable container image repository."@en .
+
+dh:PrivateImage a dh:ImageVisibilityEnumeration ;
+    skos:prefLabel "private"@en ;
+    skos:definition "Private container image repository requiring authentication."@en .

@@ -1,0 +1,2238 @@
+@prefix gha: <https://openpulse.science/ontology/platforms/gharchive#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ---------------------------------------------------------
+# PLATFORM SHACL SHAPES — GH Archive Public GitHub Event Stream
+# ---------------------------------------------------------
+
+gha:EventShape
+    a sh:NodeShape ;
+    sh:targetClass gha:Event ;
+    sh:closed false ;
+    rdfs:label "GitHub Timeline Event Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GitHub Timeline Event nodes in GH Archive Public GitHub Event Stream."@en ;
+    sh:property [
+        sh:path gha:eventId ;
+        sh:name "event ID" ;
+        sh:description "Unique numeric identifier of the GH Archive event." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:atTime ;
+        sh:name "at time" ;
+        sh:description "UTC timestamp when the GitHub event occurred." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:actor ;
+        sh:name "actor" ;
+        sh:description "GitHub user or bot that triggered the event." ;
+        sh:class gha:User ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:repo ;
+        sh:name "repository" ;
+        sh:description "Repository in which the event occurred." ;
+        sh:class gha:Repository ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:action ;
+        sh:name "payload action" ;
+        sh:description "Action verb carried in the event payload (opened, closed, published, created, started)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:ref ;
+        sh:name "git ref" ;
+        sh:description "Git ref name affected by a push, create, or delete event." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:pullRequest ;
+        sh:name "pull request" ;
+        sh:description "Pull request targeted by the event." ;
+        sh:class gha:PullRequest ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:issue ;
+        sh:name "issue" ;
+        sh:description "Issue targeted by the event." ;
+        sh:class gha:Issue ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:release ;
+        sh:name "release" ;
+        sh:description "Release targeted by the event." ;
+        sh:class gha:Release ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:refType ;
+        sh:name "ref type" ;
+        sh:description "Kind of Git reference created or deleted in the event." ;
+        sh:class gha:GitRefTypeEnumeration
+    ] ;
+    sh:property [
+        sh:path gha:login ;
+        sh:name "GitHub login" ;
+        sh:description "GitHub account handle of the user or organization." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:inRepo ;
+        sh:name "in repository" ;
+        sh:description "Repository to which a PR, issue, commit, or release belongs." ;
+        sh:class gha:Repository ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:author ;
+        sh:name "authored by" ;
+        sh:description "User who authored the pull request, issue, or release." ;
+        sh:class gha:User ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in GH Archive Public GitHub Event Stream." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+gha:PushEventShape
+    a sh:NodeShape ;
+    sh:targetClass gha:PushEvent ;
+    sh:closed false ;
+    rdfs:label "Push Event Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Push Event nodes in GH Archive Public GitHub Event Stream."@en ;
+    sh:property [
+        sh:path gha:commit ;
+        sh:name "contains commit" ;
+        sh:description "Links a push event to a commit included in the push." ;
+        sh:class gha:Commit
+    ] ;
+    sh:property [
+        sh:path gha:eventId ;
+        sh:name "event ID" ;
+        sh:description "Unique numeric identifier of the GH Archive event." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:atTime ;
+        sh:name "at time" ;
+        sh:description "UTC timestamp when the GitHub event occurred." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:actor ;
+        sh:name "actor" ;
+        sh:description "GitHub user or bot that triggered the event." ;
+        sh:class gha:User ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:repo ;
+        sh:name "repository" ;
+        sh:description "Repository in which the event occurred." ;
+        sh:class gha:Repository ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:action ;
+        sh:name "payload action" ;
+        sh:description "Action verb carried in the event payload (opened, closed, published, created, started)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:ref ;
+        sh:name "git ref" ;
+        sh:description "Git ref name affected by a push, create, or delete event." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:pullRequest ;
+        sh:name "pull request" ;
+        sh:description "Pull request targeted by the event." ;
+        sh:class gha:PullRequest ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:issue ;
+        sh:name "issue" ;
+        sh:description "Issue targeted by the event." ;
+        sh:class gha:Issue ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:release ;
+        sh:name "release" ;
+        sh:description "Release targeted by the event." ;
+        sh:class gha:Release ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:refType ;
+        sh:name "ref type" ;
+        sh:description "Kind of Git reference created or deleted in the event." ;
+        sh:class gha:GitRefTypeEnumeration
+    ] ;
+    sh:property [
+        sh:path gha:login ;
+        sh:name "GitHub login" ;
+        sh:description "GitHub account handle of the user or organization." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:inRepo ;
+        sh:name "in repository" ;
+        sh:description "Repository to which a PR, issue, commit, or release belongs." ;
+        sh:class gha:Repository ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:author ;
+        sh:name "authored by" ;
+        sh:description "User who authored the pull request, issue, or release." ;
+        sh:class gha:User ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in GH Archive Public GitHub Event Stream." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+gha:PullRequestEventShape
+    a sh:NodeShape ;
+    sh:targetClass gha:PullRequestEvent ;
+    sh:closed false ;
+    rdfs:label "Pull Request Event Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Pull Request Event nodes in GH Archive Public GitHub Event Stream."@en ;
+    sh:property [
+        sh:path gha:eventId ;
+        sh:name "event ID" ;
+        sh:description "Unique numeric identifier of the GH Archive event." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:atTime ;
+        sh:name "at time" ;
+        sh:description "UTC timestamp when the GitHub event occurred." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:actor ;
+        sh:name "actor" ;
+        sh:description "GitHub user or bot that triggered the event." ;
+        sh:class gha:User ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:repo ;
+        sh:name "repository" ;
+        sh:description "Repository in which the event occurred." ;
+        sh:class gha:Repository ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:action ;
+        sh:name "payload action" ;
+        sh:description "Action verb carried in the event payload (opened, closed, published, created, started)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:ref ;
+        sh:name "git ref" ;
+        sh:description "Git ref name affected by a push, create, or delete event." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:pullRequest ;
+        sh:name "pull request" ;
+        sh:description "Pull request targeted by the event." ;
+        sh:class gha:PullRequest ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:issue ;
+        sh:name "issue" ;
+        sh:description "Issue targeted by the event." ;
+        sh:class gha:Issue ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:release ;
+        sh:name "release" ;
+        sh:description "Release targeted by the event." ;
+        sh:class gha:Release ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:refType ;
+        sh:name "ref type" ;
+        sh:description "Kind of Git reference created or deleted in the event." ;
+        sh:class gha:GitRefTypeEnumeration
+    ] ;
+    sh:property [
+        sh:path gha:login ;
+        sh:name "GitHub login" ;
+        sh:description "GitHub account handle of the user or organization." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:inRepo ;
+        sh:name "in repository" ;
+        sh:description "Repository to which a PR, issue, commit, or release belongs." ;
+        sh:class gha:Repository ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:author ;
+        sh:name "authored by" ;
+        sh:description "User who authored the pull request, issue, or release." ;
+        sh:class gha:User ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in GH Archive Public GitHub Event Stream." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+gha:IssuesEventShape
+    a sh:NodeShape ;
+    sh:targetClass gha:IssuesEvent ;
+    sh:closed false ;
+    rdfs:label "Issues Event Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Issues Event nodes in GH Archive Public GitHub Event Stream."@en ;
+    sh:property [
+        sh:path gha:eventId ;
+        sh:name "event ID" ;
+        sh:description "Unique numeric identifier of the GH Archive event." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:atTime ;
+        sh:name "at time" ;
+        sh:description "UTC timestamp when the GitHub event occurred." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:actor ;
+        sh:name "actor" ;
+        sh:description "GitHub user or bot that triggered the event." ;
+        sh:class gha:User ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:repo ;
+        sh:name "repository" ;
+        sh:description "Repository in which the event occurred." ;
+        sh:class gha:Repository ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:action ;
+        sh:name "payload action" ;
+        sh:description "Action verb carried in the event payload (opened, closed, published, created, started)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:ref ;
+        sh:name "git ref" ;
+        sh:description "Git ref name affected by a push, create, or delete event." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:pullRequest ;
+        sh:name "pull request" ;
+        sh:description "Pull request targeted by the event." ;
+        sh:class gha:PullRequest ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:issue ;
+        sh:name "issue" ;
+        sh:description "Issue targeted by the event." ;
+        sh:class gha:Issue ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:release ;
+        sh:name "release" ;
+        sh:description "Release targeted by the event." ;
+        sh:class gha:Release ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:refType ;
+        sh:name "ref type" ;
+        sh:description "Kind of Git reference created or deleted in the event." ;
+        sh:class gha:GitRefTypeEnumeration
+    ] ;
+    sh:property [
+        sh:path gha:login ;
+        sh:name "GitHub login" ;
+        sh:description "GitHub account handle of the user or organization." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:inRepo ;
+        sh:name "in repository" ;
+        sh:description "Repository to which a PR, issue, commit, or release belongs." ;
+        sh:class gha:Repository ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:author ;
+        sh:name "authored by" ;
+        sh:description "User who authored the pull request, issue, or release." ;
+        sh:class gha:User ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in GH Archive Public GitHub Event Stream." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+gha:IssueCommentEventShape
+    a sh:NodeShape ;
+    sh:targetClass gha:IssueCommentEvent ;
+    sh:closed false ;
+    rdfs:label "Issue Comment Event Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Issue Comment Event nodes in GH Archive Public GitHub Event Stream."@en ;
+    sh:property [
+        sh:path gha:eventId ;
+        sh:name "event ID" ;
+        sh:description "Unique numeric identifier of the GH Archive event." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:atTime ;
+        sh:name "at time" ;
+        sh:description "UTC timestamp when the GitHub event occurred." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:actor ;
+        sh:name "actor" ;
+        sh:description "GitHub user or bot that triggered the event." ;
+        sh:class gha:User ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:repo ;
+        sh:name "repository" ;
+        sh:description "Repository in which the event occurred." ;
+        sh:class gha:Repository ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:action ;
+        sh:name "payload action" ;
+        sh:description "Action verb carried in the event payload (opened, closed, published, created, started)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:ref ;
+        sh:name "git ref" ;
+        sh:description "Git ref name affected by a push, create, or delete event." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:pullRequest ;
+        sh:name "pull request" ;
+        sh:description "Pull request targeted by the event." ;
+        sh:class gha:PullRequest ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:issue ;
+        sh:name "issue" ;
+        sh:description "Issue targeted by the event." ;
+        sh:class gha:Issue ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:release ;
+        sh:name "release" ;
+        sh:description "Release targeted by the event." ;
+        sh:class gha:Release ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:refType ;
+        sh:name "ref type" ;
+        sh:description "Kind of Git reference created or deleted in the event." ;
+        sh:class gha:GitRefTypeEnumeration
+    ] ;
+    sh:property [
+        sh:path gha:login ;
+        sh:name "GitHub login" ;
+        sh:description "GitHub account handle of the user or organization." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:inRepo ;
+        sh:name "in repository" ;
+        sh:description "Repository to which a PR, issue, commit, or release belongs." ;
+        sh:class gha:Repository ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:author ;
+        sh:name "authored by" ;
+        sh:description "User who authored the pull request, issue, or release." ;
+        sh:class gha:User ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in GH Archive Public GitHub Event Stream." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+gha:WatchEventShape
+    a sh:NodeShape ;
+    sh:targetClass gha:WatchEvent ;
+    sh:closed false ;
+    rdfs:label "Watch / Star Event Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Watch / Star Event nodes in GH Archive Public GitHub Event Stream."@en ;
+    sh:property [
+        sh:path gha:eventId ;
+        sh:name "event ID" ;
+        sh:description "Unique numeric identifier of the GH Archive event." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:atTime ;
+        sh:name "at time" ;
+        sh:description "UTC timestamp when the GitHub event occurred." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:actor ;
+        sh:name "actor" ;
+        sh:description "GitHub user or bot that triggered the event." ;
+        sh:class gha:User ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:repo ;
+        sh:name "repository" ;
+        sh:description "Repository in which the event occurred." ;
+        sh:class gha:Repository ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:action ;
+        sh:name "payload action" ;
+        sh:description "Action verb carried in the event payload (opened, closed, published, created, started)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:ref ;
+        sh:name "git ref" ;
+        sh:description "Git ref name affected by a push, create, or delete event." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:pullRequest ;
+        sh:name "pull request" ;
+        sh:description "Pull request targeted by the event." ;
+        sh:class gha:PullRequest ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:issue ;
+        sh:name "issue" ;
+        sh:description "Issue targeted by the event." ;
+        sh:class gha:Issue ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:release ;
+        sh:name "release" ;
+        sh:description "Release targeted by the event." ;
+        sh:class gha:Release ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:refType ;
+        sh:name "ref type" ;
+        sh:description "Kind of Git reference created or deleted in the event." ;
+        sh:class gha:GitRefTypeEnumeration
+    ] ;
+    sh:property [
+        sh:path gha:login ;
+        sh:name "GitHub login" ;
+        sh:description "GitHub account handle of the user or organization." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:inRepo ;
+        sh:name "in repository" ;
+        sh:description "Repository to which a PR, issue, commit, or release belongs." ;
+        sh:class gha:Repository ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:author ;
+        sh:name "authored by" ;
+        sh:description "User who authored the pull request, issue, or release." ;
+        sh:class gha:User ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in GH Archive Public GitHub Event Stream." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+gha:ForkEventShape
+    a sh:NodeShape ;
+    sh:targetClass gha:ForkEvent ;
+    sh:closed false ;
+    rdfs:label "Fork Event Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Fork Event nodes in GH Archive Public GitHub Event Stream."@en ;
+    sh:property [
+        sh:path gha:eventId ;
+        sh:name "event ID" ;
+        sh:description "Unique numeric identifier of the GH Archive event." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:atTime ;
+        sh:name "at time" ;
+        sh:description "UTC timestamp when the GitHub event occurred." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:actor ;
+        sh:name "actor" ;
+        sh:description "GitHub user or bot that triggered the event." ;
+        sh:class gha:User ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:repo ;
+        sh:name "repository" ;
+        sh:description "Repository in which the event occurred." ;
+        sh:class gha:Repository ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:action ;
+        sh:name "payload action" ;
+        sh:description "Action verb carried in the event payload (opened, closed, published, created, started)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:ref ;
+        sh:name "git ref" ;
+        sh:description "Git ref name affected by a push, create, or delete event." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:pullRequest ;
+        sh:name "pull request" ;
+        sh:description "Pull request targeted by the event." ;
+        sh:class gha:PullRequest ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:issue ;
+        sh:name "issue" ;
+        sh:description "Issue targeted by the event." ;
+        sh:class gha:Issue ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:release ;
+        sh:name "release" ;
+        sh:description "Release targeted by the event." ;
+        sh:class gha:Release ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:refType ;
+        sh:name "ref type" ;
+        sh:description "Kind of Git reference created or deleted in the event." ;
+        sh:class gha:GitRefTypeEnumeration
+    ] ;
+    sh:property [
+        sh:path gha:login ;
+        sh:name "GitHub login" ;
+        sh:description "GitHub account handle of the user or organization." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:inRepo ;
+        sh:name "in repository" ;
+        sh:description "Repository to which a PR, issue, commit, or release belongs." ;
+        sh:class gha:Repository ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:author ;
+        sh:name "authored by" ;
+        sh:description "User who authored the pull request, issue, or release." ;
+        sh:class gha:User ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in GH Archive Public GitHub Event Stream." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+gha:CreateEventShape
+    a sh:NodeShape ;
+    sh:targetClass gha:CreateEvent ;
+    sh:closed false ;
+    rdfs:label "Create Event Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Create Event nodes in GH Archive Public GitHub Event Stream."@en ;
+    sh:property [
+        sh:path gha:eventId ;
+        sh:name "event ID" ;
+        sh:description "Unique numeric identifier of the GH Archive event." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:atTime ;
+        sh:name "at time" ;
+        sh:description "UTC timestamp when the GitHub event occurred." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:actor ;
+        sh:name "actor" ;
+        sh:description "GitHub user or bot that triggered the event." ;
+        sh:class gha:User ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:repo ;
+        sh:name "repository" ;
+        sh:description "Repository in which the event occurred." ;
+        sh:class gha:Repository ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:action ;
+        sh:name "payload action" ;
+        sh:description "Action verb carried in the event payload (opened, closed, published, created, started)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:ref ;
+        sh:name "git ref" ;
+        sh:description "Git ref name affected by a push, create, or delete event." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:pullRequest ;
+        sh:name "pull request" ;
+        sh:description "Pull request targeted by the event." ;
+        sh:class gha:PullRequest ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:issue ;
+        sh:name "issue" ;
+        sh:description "Issue targeted by the event." ;
+        sh:class gha:Issue ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:release ;
+        sh:name "release" ;
+        sh:description "Release targeted by the event." ;
+        sh:class gha:Release ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:refType ;
+        sh:name "ref type" ;
+        sh:description "Kind of Git reference created or deleted in the event." ;
+        sh:class gha:GitRefTypeEnumeration
+    ] ;
+    sh:property [
+        sh:path gha:login ;
+        sh:name "GitHub login" ;
+        sh:description "GitHub account handle of the user or organization." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:inRepo ;
+        sh:name "in repository" ;
+        sh:description "Repository to which a PR, issue, commit, or release belongs." ;
+        sh:class gha:Repository ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:author ;
+        sh:name "authored by" ;
+        sh:description "User who authored the pull request, issue, or release." ;
+        sh:class gha:User ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in GH Archive Public GitHub Event Stream." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+gha:DeleteEventShape
+    a sh:NodeShape ;
+    sh:targetClass gha:DeleteEvent ;
+    sh:closed false ;
+    rdfs:label "Delete Event Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Delete Event nodes in GH Archive Public GitHub Event Stream."@en ;
+    sh:property [
+        sh:path gha:eventId ;
+        sh:name "event ID" ;
+        sh:description "Unique numeric identifier of the GH Archive event." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:atTime ;
+        sh:name "at time" ;
+        sh:description "UTC timestamp when the GitHub event occurred." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:actor ;
+        sh:name "actor" ;
+        sh:description "GitHub user or bot that triggered the event." ;
+        sh:class gha:User ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:repo ;
+        sh:name "repository" ;
+        sh:description "Repository in which the event occurred." ;
+        sh:class gha:Repository ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:action ;
+        sh:name "payload action" ;
+        sh:description "Action verb carried in the event payload (opened, closed, published, created, started)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:ref ;
+        sh:name "git ref" ;
+        sh:description "Git ref name affected by a push, create, or delete event." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:pullRequest ;
+        sh:name "pull request" ;
+        sh:description "Pull request targeted by the event." ;
+        sh:class gha:PullRequest ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:issue ;
+        sh:name "issue" ;
+        sh:description "Issue targeted by the event." ;
+        sh:class gha:Issue ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:release ;
+        sh:name "release" ;
+        sh:description "Release targeted by the event." ;
+        sh:class gha:Release ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:refType ;
+        sh:name "ref type" ;
+        sh:description "Kind of Git reference created or deleted in the event." ;
+        sh:class gha:GitRefTypeEnumeration
+    ] ;
+    sh:property [
+        sh:path gha:login ;
+        sh:name "GitHub login" ;
+        sh:description "GitHub account handle of the user or organization." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:inRepo ;
+        sh:name "in repository" ;
+        sh:description "Repository to which a PR, issue, commit, or release belongs." ;
+        sh:class gha:Repository ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:author ;
+        sh:name "authored by" ;
+        sh:description "User who authored the pull request, issue, or release." ;
+        sh:class gha:User ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in GH Archive Public GitHub Event Stream." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+gha:ReleaseEventShape
+    a sh:NodeShape ;
+    sh:targetClass gha:ReleaseEvent ;
+    sh:closed false ;
+    rdfs:label "Release Event Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Release Event nodes in GH Archive Public GitHub Event Stream."@en ;
+    sh:property [
+        sh:path gha:eventId ;
+        sh:name "event ID" ;
+        sh:description "Unique numeric identifier of the GH Archive event." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:atTime ;
+        sh:name "at time" ;
+        sh:description "UTC timestamp when the GitHub event occurred." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:actor ;
+        sh:name "actor" ;
+        sh:description "GitHub user or bot that triggered the event." ;
+        sh:class gha:User ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:repo ;
+        sh:name "repository" ;
+        sh:description "Repository in which the event occurred." ;
+        sh:class gha:Repository ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:action ;
+        sh:name "payload action" ;
+        sh:description "Action verb carried in the event payload (opened, closed, published, created, started)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:ref ;
+        sh:name "git ref" ;
+        sh:description "Git ref name affected by a push, create, or delete event." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:pullRequest ;
+        sh:name "pull request" ;
+        sh:description "Pull request targeted by the event." ;
+        sh:class gha:PullRequest ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:issue ;
+        sh:name "issue" ;
+        sh:description "Issue targeted by the event." ;
+        sh:class gha:Issue ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:release ;
+        sh:name "release" ;
+        sh:description "Release targeted by the event." ;
+        sh:class gha:Release ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:refType ;
+        sh:name "ref type" ;
+        sh:description "Kind of Git reference created or deleted in the event." ;
+        sh:class gha:GitRefTypeEnumeration
+    ] ;
+    sh:property [
+        sh:path gha:login ;
+        sh:name "GitHub login" ;
+        sh:description "GitHub account handle of the user or organization." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:inRepo ;
+        sh:name "in repository" ;
+        sh:description "Repository to which a PR, issue, commit, or release belongs." ;
+        sh:class gha:Repository ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:author ;
+        sh:name "authored by" ;
+        sh:description "User who authored the pull request, issue, or release." ;
+        sh:class gha:User ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in GH Archive Public GitHub Event Stream." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+gha:PullRequestReviewEventShape
+    a sh:NodeShape ;
+    sh:targetClass gha:PullRequestReviewEvent ;
+    sh:closed false ;
+    rdfs:label "Pull Request Review Event Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Pull Request Review Event nodes in GH Archive Public GitHub Event Stream."@en ;
+    sh:property [
+        sh:path gha:eventId ;
+        sh:name "event ID" ;
+        sh:description "Unique numeric identifier of the GH Archive event." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:atTime ;
+        sh:name "at time" ;
+        sh:description "UTC timestamp when the GitHub event occurred." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:actor ;
+        sh:name "actor" ;
+        sh:description "GitHub user or bot that triggered the event." ;
+        sh:class gha:User ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:repo ;
+        sh:name "repository" ;
+        sh:description "Repository in which the event occurred." ;
+        sh:class gha:Repository ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:action ;
+        sh:name "payload action" ;
+        sh:description "Action verb carried in the event payload (opened, closed, published, created, started)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:ref ;
+        sh:name "git ref" ;
+        sh:description "Git ref name affected by a push, create, or delete event." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:pullRequest ;
+        sh:name "pull request" ;
+        sh:description "Pull request targeted by the event." ;
+        sh:class gha:PullRequest ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:issue ;
+        sh:name "issue" ;
+        sh:description "Issue targeted by the event." ;
+        sh:class gha:Issue ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:release ;
+        sh:name "release" ;
+        sh:description "Release targeted by the event." ;
+        sh:class gha:Release ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:refType ;
+        sh:name "ref type" ;
+        sh:description "Kind of Git reference created or deleted in the event." ;
+        sh:class gha:GitRefTypeEnumeration
+    ] ;
+    sh:property [
+        sh:path gha:login ;
+        sh:name "GitHub login" ;
+        sh:description "GitHub account handle of the user or organization." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:inRepo ;
+        sh:name "in repository" ;
+        sh:description "Repository to which a PR, issue, commit, or release belongs." ;
+        sh:class gha:Repository ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:author ;
+        sh:name "authored by" ;
+        sh:description "User who authored the pull request, issue, or release." ;
+        sh:class gha:User ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in GH Archive Public GitHub Event Stream." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+gha:PullRequestReviewCommentEventShape
+    a sh:NodeShape ;
+    sh:targetClass gha:PullRequestReviewCommentEvent ;
+    sh:closed false ;
+    rdfs:label "Pull Request Review Comment Event Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Pull Request Review Comment Event nodes in GH Archive Public GitHub Event Stream."@en ;
+    sh:property [
+        sh:path gha:eventId ;
+        sh:name "event ID" ;
+        sh:description "Unique numeric identifier of the GH Archive event." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:atTime ;
+        sh:name "at time" ;
+        sh:description "UTC timestamp when the GitHub event occurred." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:actor ;
+        sh:name "actor" ;
+        sh:description "GitHub user or bot that triggered the event." ;
+        sh:class gha:User ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:repo ;
+        sh:name "repository" ;
+        sh:description "Repository in which the event occurred." ;
+        sh:class gha:Repository ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:action ;
+        sh:name "payload action" ;
+        sh:description "Action verb carried in the event payload (opened, closed, published, created, started)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:ref ;
+        sh:name "git ref" ;
+        sh:description "Git ref name affected by a push, create, or delete event." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:pullRequest ;
+        sh:name "pull request" ;
+        sh:description "Pull request targeted by the event." ;
+        sh:class gha:PullRequest ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:issue ;
+        sh:name "issue" ;
+        sh:description "Issue targeted by the event." ;
+        sh:class gha:Issue ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:release ;
+        sh:name "release" ;
+        sh:description "Release targeted by the event." ;
+        sh:class gha:Release ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:refType ;
+        sh:name "ref type" ;
+        sh:description "Kind of Git reference created or deleted in the event." ;
+        sh:class gha:GitRefTypeEnumeration
+    ] ;
+    sh:property [
+        sh:path gha:login ;
+        sh:name "GitHub login" ;
+        sh:description "GitHub account handle of the user or organization." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:inRepo ;
+        sh:name "in repository" ;
+        sh:description "Repository to which a PR, issue, commit, or release belongs." ;
+        sh:class gha:Repository ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:author ;
+        sh:name "authored by" ;
+        sh:description "User who authored the pull request, issue, or release." ;
+        sh:class gha:User ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in GH Archive Public GitHub Event Stream." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+gha:MemberEventShape
+    a sh:NodeShape ;
+    sh:targetClass gha:MemberEvent ;
+    sh:closed false ;
+    rdfs:label "Member Event Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Member Event nodes in GH Archive Public GitHub Event Stream."@en ;
+    sh:property [
+        sh:path gha:eventId ;
+        sh:name "event ID" ;
+        sh:description "Unique numeric identifier of the GH Archive event." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:atTime ;
+        sh:name "at time" ;
+        sh:description "UTC timestamp when the GitHub event occurred." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:actor ;
+        sh:name "actor" ;
+        sh:description "GitHub user or bot that triggered the event." ;
+        sh:class gha:User ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:repo ;
+        sh:name "repository" ;
+        sh:description "Repository in which the event occurred." ;
+        sh:class gha:Repository ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:action ;
+        sh:name "payload action" ;
+        sh:description "Action verb carried in the event payload (opened, closed, published, created, started)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:ref ;
+        sh:name "git ref" ;
+        sh:description "Git ref name affected by a push, create, or delete event." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:pullRequest ;
+        sh:name "pull request" ;
+        sh:description "Pull request targeted by the event." ;
+        sh:class gha:PullRequest ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:issue ;
+        sh:name "issue" ;
+        sh:description "Issue targeted by the event." ;
+        sh:class gha:Issue ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:release ;
+        sh:name "release" ;
+        sh:description "Release targeted by the event." ;
+        sh:class gha:Release ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:refType ;
+        sh:name "ref type" ;
+        sh:description "Kind of Git reference created or deleted in the event." ;
+        sh:class gha:GitRefTypeEnumeration
+    ] ;
+    sh:property [
+        sh:path gha:login ;
+        sh:name "GitHub login" ;
+        sh:description "GitHub account handle of the user or organization." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:inRepo ;
+        sh:name "in repository" ;
+        sh:description "Repository to which a PR, issue, commit, or release belongs." ;
+        sh:class gha:Repository ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:author ;
+        sh:name "authored by" ;
+        sh:description "User who authored the pull request, issue, or release." ;
+        sh:class gha:User ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in GH Archive Public GitHub Event Stream." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+gha:CommitCommentEventShape
+    a sh:NodeShape ;
+    sh:targetClass gha:CommitCommentEvent ;
+    sh:closed false ;
+    rdfs:label "Commit Comment Event Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Commit Comment Event nodes in GH Archive Public GitHub Event Stream."@en ;
+    sh:property [
+        sh:path gha:eventId ;
+        sh:name "event ID" ;
+        sh:description "Unique numeric identifier of the GH Archive event." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:atTime ;
+        sh:name "at time" ;
+        sh:description "UTC timestamp when the GitHub event occurred." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:actor ;
+        sh:name "actor" ;
+        sh:description "GitHub user or bot that triggered the event." ;
+        sh:class gha:User ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:repo ;
+        sh:name "repository" ;
+        sh:description "Repository in which the event occurred." ;
+        sh:class gha:Repository ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:action ;
+        sh:name "payload action" ;
+        sh:description "Action verb carried in the event payload (opened, closed, published, created, started)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:ref ;
+        sh:name "git ref" ;
+        sh:description "Git ref name affected by a push, create, or delete event." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:pullRequest ;
+        sh:name "pull request" ;
+        sh:description "Pull request targeted by the event." ;
+        sh:class gha:PullRequest ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:issue ;
+        sh:name "issue" ;
+        sh:description "Issue targeted by the event." ;
+        sh:class gha:Issue ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:release ;
+        sh:name "release" ;
+        sh:description "Release targeted by the event." ;
+        sh:class gha:Release ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:refType ;
+        sh:name "ref type" ;
+        sh:description "Kind of Git reference created or deleted in the event." ;
+        sh:class gha:GitRefTypeEnumeration
+    ] ;
+    sh:property [
+        sh:path gha:login ;
+        sh:name "GitHub login" ;
+        sh:description "GitHub account handle of the user or organization." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:inRepo ;
+        sh:name "in repository" ;
+        sh:description "Repository to which a PR, issue, commit, or release belongs." ;
+        sh:class gha:Repository ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:author ;
+        sh:name "authored by" ;
+        sh:description "User who authored the pull request, issue, or release." ;
+        sh:class gha:User ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in GH Archive Public GitHub Event Stream." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+gha:PublicEventShape
+    a sh:NodeShape ;
+    sh:targetClass gha:PublicEvent ;
+    sh:closed false ;
+    rdfs:label "Public Event Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Public Event nodes in GH Archive Public GitHub Event Stream."@en ;
+    sh:property [
+        sh:path gha:eventId ;
+        sh:name "event ID" ;
+        sh:description "Unique numeric identifier of the GH Archive event." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:atTime ;
+        sh:name "at time" ;
+        sh:description "UTC timestamp when the GitHub event occurred." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:actor ;
+        sh:name "actor" ;
+        sh:description "GitHub user or bot that triggered the event." ;
+        sh:class gha:User ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:repo ;
+        sh:name "repository" ;
+        sh:description "Repository in which the event occurred." ;
+        sh:class gha:Repository ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:action ;
+        sh:name "payload action" ;
+        sh:description "Action verb carried in the event payload (opened, closed, published, created, started)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:ref ;
+        sh:name "git ref" ;
+        sh:description "Git ref name affected by a push, create, or delete event." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:pullRequest ;
+        sh:name "pull request" ;
+        sh:description "Pull request targeted by the event." ;
+        sh:class gha:PullRequest ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:issue ;
+        sh:name "issue" ;
+        sh:description "Issue targeted by the event." ;
+        sh:class gha:Issue ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:release ;
+        sh:name "release" ;
+        sh:description "Release targeted by the event." ;
+        sh:class gha:Release ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:refType ;
+        sh:name "ref type" ;
+        sh:description "Kind of Git reference created or deleted in the event." ;
+        sh:class gha:GitRefTypeEnumeration
+    ] ;
+    sh:property [
+        sh:path gha:login ;
+        sh:name "GitHub login" ;
+        sh:description "GitHub account handle of the user or organization." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:inRepo ;
+        sh:name "in repository" ;
+        sh:description "Repository to which a PR, issue, commit, or release belongs." ;
+        sh:class gha:Repository ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:author ;
+        sh:name "authored by" ;
+        sh:description "User who authored the pull request, issue, or release." ;
+        sh:class gha:User ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in GH Archive Public GitHub Event Stream." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+gha:GollumEventShape
+    a sh:NodeShape ;
+    sh:targetClass gha:GollumEvent ;
+    sh:closed false ;
+    rdfs:label "Wiki (Gollum) Event Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Wiki (Gollum) Event nodes in GH Archive Public GitHub Event Stream."@en ;
+    sh:property [
+        sh:path gha:eventId ;
+        sh:name "event ID" ;
+        sh:description "Unique numeric identifier of the GH Archive event." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:atTime ;
+        sh:name "at time" ;
+        sh:description "UTC timestamp when the GitHub event occurred." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:actor ;
+        sh:name "actor" ;
+        sh:description "GitHub user or bot that triggered the event." ;
+        sh:class gha:User ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:repo ;
+        sh:name "repository" ;
+        sh:description "Repository in which the event occurred." ;
+        sh:class gha:Repository ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:action ;
+        sh:name "payload action" ;
+        sh:description "Action verb carried in the event payload (opened, closed, published, created, started)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:ref ;
+        sh:name "git ref" ;
+        sh:description "Git ref name affected by a push, create, or delete event." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:pullRequest ;
+        sh:name "pull request" ;
+        sh:description "Pull request targeted by the event." ;
+        sh:class gha:PullRequest ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:issue ;
+        sh:name "issue" ;
+        sh:description "Issue targeted by the event." ;
+        sh:class gha:Issue ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:release ;
+        sh:name "release" ;
+        sh:description "Release targeted by the event." ;
+        sh:class gha:Release ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:refType ;
+        sh:name "ref type" ;
+        sh:description "Kind of Git reference created or deleted in the event." ;
+        sh:class gha:GitRefTypeEnumeration
+    ] ;
+    sh:property [
+        sh:path gha:login ;
+        sh:name "GitHub login" ;
+        sh:description "GitHub account handle of the user or organization." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:inRepo ;
+        sh:name "in repository" ;
+        sh:description "Repository to which a PR, issue, commit, or release belongs." ;
+        sh:class gha:Repository ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:author ;
+        sh:name "authored by" ;
+        sh:description "User who authored the pull request, issue, or release." ;
+        sh:class gha:User ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in GH Archive Public GitHub Event Stream." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+gha:DiscussionEventShape
+    a sh:NodeShape ;
+    sh:targetClass gha:DiscussionEvent ;
+    sh:closed false ;
+    rdfs:label "Discussion Event Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Discussion Event nodes in GH Archive Public GitHub Event Stream."@en ;
+    sh:property [
+        sh:path gha:eventId ;
+        sh:name "event ID" ;
+        sh:description "Unique numeric identifier of the GH Archive event." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:atTime ;
+        sh:name "at time" ;
+        sh:description "UTC timestamp when the GitHub event occurred." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:actor ;
+        sh:name "actor" ;
+        sh:description "GitHub user or bot that triggered the event." ;
+        sh:class gha:User ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:repo ;
+        sh:name "repository" ;
+        sh:description "Repository in which the event occurred." ;
+        sh:class gha:Repository ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:action ;
+        sh:name "payload action" ;
+        sh:description "Action verb carried in the event payload (opened, closed, published, created, started)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:ref ;
+        sh:name "git ref" ;
+        sh:description "Git ref name affected by a push, create, or delete event." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:pullRequest ;
+        sh:name "pull request" ;
+        sh:description "Pull request targeted by the event." ;
+        sh:class gha:PullRequest ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:issue ;
+        sh:name "issue" ;
+        sh:description "Issue targeted by the event." ;
+        sh:class gha:Issue ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:release ;
+        sh:name "release" ;
+        sh:description "Release targeted by the event." ;
+        sh:class gha:Release ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:refType ;
+        sh:name "ref type" ;
+        sh:description "Kind of Git reference created or deleted in the event." ;
+        sh:class gha:GitRefTypeEnumeration
+    ] ;
+    sh:property [
+        sh:path gha:login ;
+        sh:name "GitHub login" ;
+        sh:description "GitHub account handle of the user or organization." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:inRepo ;
+        sh:name "in repository" ;
+        sh:description "Repository to which a PR, issue, commit, or release belongs." ;
+        sh:class gha:Repository ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:author ;
+        sh:name "authored by" ;
+        sh:description "User who authored the pull request, issue, or release." ;
+        sh:class gha:User ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in GH Archive Public GitHub Event Stream." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+gha:UserShape
+    a sh:NodeShape ;
+    sh:targetClass gha:User ;
+    sh:closed false ;
+    rdfs:label "GitHub User Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GitHub User nodes in GH Archive Public GitHub Event Stream."@en ;
+    sh:property [
+        sh:path gha:starred ;
+        sh:name "starred repository" ;
+        sh:description "Records that a user starred a repository." ;
+        sh:class gha:Repository
+    ] ;
+    sh:property [
+        sh:path gha:forked ;
+        sh:name "forked repository" ;
+        sh:description "Records that a user forked a repository." ;
+        sh:class gha:Repository
+    ] ;
+    sh:property [
+        sh:path gha:pushedTo ;
+        sh:name "pushed to repository" ;
+        sh:description "Records that a user pushed commits to a repository." ;
+        sh:class gha:Repository
+    ] ;
+    sh:property [
+        sh:path gha:login ;
+        sh:name "GitHub login" ;
+        sh:description "GitHub account handle of the user or organization." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:inRepo ;
+        sh:name "in repository" ;
+        sh:description "Repository to which a PR, issue, commit, or release belongs." ;
+        sh:class gha:Repository ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:author ;
+        sh:name "authored by" ;
+        sh:description "User who authored the pull request, issue, or release." ;
+        sh:class gha:User ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in GH Archive Public GitHub Event Stream." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+gha:BotShape
+    a sh:NodeShape ;
+    sh:targetClass gha:Bot ;
+    sh:closed false ;
+    rdfs:label "GitHub Bot Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GitHub Bot nodes in GH Archive Public GitHub Event Stream."@en ;
+    sh:property [
+        sh:path gha:starred ;
+        sh:name "starred repository" ;
+        sh:description "Records that a user starred a repository." ;
+        sh:class gha:Repository
+    ] ;
+    sh:property [
+        sh:path gha:forked ;
+        sh:name "forked repository" ;
+        sh:description "Records that a user forked a repository." ;
+        sh:class gha:Repository
+    ] ;
+    sh:property [
+        sh:path gha:pushedTo ;
+        sh:name "pushed to repository" ;
+        sh:description "Records that a user pushed commits to a repository." ;
+        sh:class gha:Repository
+    ] ;
+    sh:property [
+        sh:path gha:login ;
+        sh:name "GitHub login" ;
+        sh:description "GitHub account handle of the user or organization." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:inRepo ;
+        sh:name "in repository" ;
+        sh:description "Repository to which a PR, issue, commit, or release belongs." ;
+        sh:class gha:Repository ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:author ;
+        sh:name "authored by" ;
+        sh:description "User who authored the pull request, issue, or release." ;
+        sh:class gha:User ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in GH Archive Public GitHub Event Stream." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+gha:OrganizationShape
+    a sh:NodeShape ;
+    sh:targetClass gha:Organization ;
+    sh:closed false ;
+    rdfs:label "GitHub Organization Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GitHub Organization nodes in GH Archive Public GitHub Event Stream."@en ;
+    sh:property [
+        sh:path gha:login ;
+        sh:name "GitHub login" ;
+        sh:description "GitHub account handle of the user or organization." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:inRepo ;
+        sh:name "in repository" ;
+        sh:description "Repository to which a PR, issue, commit, or release belongs." ;
+        sh:class gha:Repository ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:author ;
+        sh:name "authored by" ;
+        sh:description "User who authored the pull request, issue, or release." ;
+        sh:class gha:User ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in GH Archive Public GitHub Event Stream." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+gha:RepositoryShape
+    a sh:NodeShape ;
+    sh:targetClass gha:Repository ;
+    sh:closed false ;
+    rdfs:label "GitHub Repository Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GitHub Repository nodes in GH Archive Public GitHub Event Stream."@en ;
+    sh:property [
+        sh:path gha:inOrg ;
+        sh:name "in organization" ;
+        sh:description "Organization owning the repository." ;
+        sh:class gha:Organization ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:forkOf ;
+        sh:name "fork of" ;
+        sh:description "Upstream repository from which this repository was forked." ;
+        sh:class gha:Repository ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:stars ;
+        sh:name "observed stars" ;
+        sh:description "Stargazer count observed in an event payload snapshot." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:forks ;
+        sh:name "observed forks" ;
+        sh:description "Fork count observed in an event payload snapshot." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:openIssues ;
+        sh:name "observed open issues" ;
+        sh:description "Open issue count observed in an event payload snapshot." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:sizeKB ;
+        sh:name "size in KB" ;
+        sh:description "Repository size in kilobytes observed in payload snapshot." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:pushedAt ;
+        sh:name "pushed at" ;
+        sh:description "Last push timestamp observed on the repository." ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:isFork ;
+        sh:name "is fork" ;
+        sh:description "Whether the repository is a fork." ;
+        sh:datatype xsd:boolean ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:archived ;
+        sh:name "archived" ;
+        sh:description "Whether the repository is archived." ;
+        sh:datatype xsd:boolean ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:defaultBranch ;
+        sh:name "default branch" ;
+        sh:description "Name of the default git branch." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:login ;
+        sh:name "GitHub login" ;
+        sh:description "GitHub account handle of the user or organization." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:inRepo ;
+        sh:name "in repository" ;
+        sh:description "Repository to which a PR, issue, commit, or release belongs." ;
+        sh:class gha:Repository ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:author ;
+        sh:name "authored by" ;
+        sh:description "User who authored the pull request, issue, or release." ;
+        sh:class gha:User ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in GH Archive Public GitHub Event Stream." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+gha:PullRequestShape
+    a sh:NodeShape ;
+    sh:targetClass gha:PullRequest ;
+    sh:closed false ;
+    rdfs:label "Pull Request Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Pull Request nodes in GH Archive Public GitHub Event Stream."@en ;
+    sh:property [
+        sh:path gha:merged ;
+        sh:name "merged" ;
+        sh:description "Whether the pull request was merged." ;
+        sh:datatype xsd:boolean ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:mergedBy ;
+        sh:name "merged by" ;
+        sh:description "User who merged the pull request." ;
+        sh:class gha:User ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:additions ;
+        sh:name "added lines" ;
+        sh:description "Lines of code added in the pull request." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:deletions ;
+        sh:name "deleted lines" ;
+        sh:description "Lines of code deleted in the pull request." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:changedFiles ;
+        sh:name "changed files" ;
+        sh:description "Number of files modified in the pull request." ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:login ;
+        sh:name "GitHub login" ;
+        sh:description "GitHub account handle of the user or organization." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:inRepo ;
+        sh:name "in repository" ;
+        sh:description "Repository to which a PR, issue, commit, or release belongs." ;
+        sh:class gha:Repository ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:author ;
+        sh:name "authored by" ;
+        sh:description "User who authored the pull request, issue, or release." ;
+        sh:class gha:User ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in GH Archive Public GitHub Event Stream." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+gha:IssueShape
+    a sh:NodeShape ;
+    sh:targetClass gha:Issue ;
+    sh:closed false ;
+    rdfs:label "Issue Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Issue nodes in GH Archive Public GitHub Event Stream."@en ;
+    sh:property [
+        sh:path gha:label ;
+        sh:name "issue label" ;
+        sh:description "Label string attached to an issue or pull request." ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path gha:login ;
+        sh:name "GitHub login" ;
+        sh:description "GitHub account handle of the user or organization." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:inRepo ;
+        sh:name "in repository" ;
+        sh:description "Repository to which a PR, issue, commit, or release belongs." ;
+        sh:class gha:Repository ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:author ;
+        sh:name "authored by" ;
+        sh:description "User who authored the pull request, issue, or release." ;
+        sh:class gha:User ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in GH Archive Public GitHub Event Stream." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+gha:CommitShape
+    a sh:NodeShape ;
+    sh:targetClass gha:Commit ;
+    sh:closed false ;
+    rdfs:label "Git Commit Shape"@en ;
+    rdfs:comment "Open SHACL shape validating Git Commit nodes in GH Archive Public GitHub Event Stream."@en ;
+    sh:property [
+        sh:path gha:authorName ;
+        sh:name "commit author name" ;
+        sh:description "Git commit author display name (emails are omitted for privacy)." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:commitSha ;
+        sh:name "commit SHA" ;
+        sh:description "40-character hexadecimal Git commit SHA." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:login ;
+        sh:name "GitHub login" ;
+        sh:description "GitHub account handle of the user or organization." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:inRepo ;
+        sh:name "in repository" ;
+        sh:description "Repository to which a PR, issue, commit, or release belongs." ;
+        sh:class gha:Repository ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:author ;
+        sh:name "authored by" ;
+        sh:description "User who authored the pull request, issue, or release." ;
+        sh:class gha:User ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in GH Archive Public GitHub Event Stream." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
+
+gha:ReleaseShape
+    a sh:NodeShape ;
+    sh:targetClass gha:Release ;
+    sh:closed false ;
+    rdfs:label "GitHub Release Shape"@en ;
+    rdfs:comment "Open SHACL shape validating GitHub Release nodes in GH Archive Public GitHub Event Stream."@en ;
+    sh:property [
+        sh:path gha:tag ;
+        sh:name "release tag" ;
+        sh:description "Git tag name associated with a GitHub release." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:login ;
+        sh:name "GitHub login" ;
+        sh:description "GitHub account handle of the user or organization." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:inRepo ;
+        sh:name "in repository" ;
+        sh:description "Repository to which a PR, issue, commit, or release belongs." ;
+        sh:class gha:Repository ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:author ;
+        sh:name "authored by" ;
+        sh:description "User who authored the pull request, issue, or release." ;
+        sh:class gha:User ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path gha:platformRecordId ;
+        sh:name "platform record identifier" ;
+        sh:description "Platform-scoped identifier or canonical URI key of a record in GH Archive Public GitHub Event Stream." ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] .
