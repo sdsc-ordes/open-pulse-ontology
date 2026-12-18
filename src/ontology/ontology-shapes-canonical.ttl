@@ -484,6 +484,7 @@ pulse:MembershipShape
     sh:property [
         sh:path time:hasBeginning ;
         sh:datatype xsd:date ;
+        sh:maxCount 1 ;
         sh:lessThanOrEquals time:hasEnd ;
         sh:name "Start Date"
     ] ;
