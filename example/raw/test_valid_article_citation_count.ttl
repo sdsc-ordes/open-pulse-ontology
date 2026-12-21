@@ -5,8 +5,8 @@
 pulse:OpenAlex a pulse:PlatformEnumeration .
 
 # VALID - what OpenAlex said about a paper in one run: its record (the
-# deposit), the citation count on the day it was read, and the count per
-# publication year of the citing works. The yearly nodes have no
+# deposit), its citation count with the date it was read, and the count per
+# publication year of the citing works. The count nodes have no
 # pulse:partOfRun of their own; they sit in the graph of the article slice
 # that names them. The run node is asserted here only so this single-file
 # fixture resolves prov:wasGeneratedBy.
@@ -22,9 +22,7 @@ pulse:Run2026W51OpenAlexOutput a pulse:ExtractionOutput ;
     schema:name "Tool: a toolkit for example science" ;
     pulse:doi "10.1000/tool-paper" ;
     pulse:hasDeposit <urn:pulse:deposit:openalex:W1234567890> ;
-    pulse:citationCount 42 ;
-    pulse:citationCountDate "2026-12-21"^^xsd:date ;
-    pulse:hasYearlyCitationCount <urn:pulse:citations:10.1000/tool-paper:2025> ;
+    pulse:hasCitationCount <urn:pulse:citations:10.1000/tool-paper> ;
     pulse:partOfRun pulse:Run2026W51OpenAlexOutput .
 
 <urn:pulse:deposit:openalex:W1234567890> a pulse:Deposit ;
@@ -33,6 +31,11 @@ pulse:Run2026W51OpenAlexOutput a pulse:ExtractionOutput ;
     pulse:depositOf <https://doi.org/10.1000/tool-paper> ;
     schema:datePublished "2024-03-01"^^xsd:date .
 
-<urn:pulse:citations:10.1000/tool-paper:2025> a pulse:CitationCount ;
+<urn:pulse:citations:10.1000/tool-paper> a pulse:CitationCount ;
+    pulse:citationCount 42 ;
+    pulse:citationCountDate "2026-12-21"^^xsd:date ;
+    pulse:hasYearlyCitationCount <urn:pulse:citations:10.1000/tool-paper:2025> .
+
+<urn:pulse:citations:10.1000/tool-paper:2025> a pulse:YearlyCitationCount ;
     pulse:citationYear 2025 ;
     pulse:citationCount 17 .

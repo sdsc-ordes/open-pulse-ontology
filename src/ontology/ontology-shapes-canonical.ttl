@@ -303,43 +303,12 @@ pulse:ArticleShape
         sh:description "Platform-specific deposits of this article (e.g. its Zenodo record, its Infoscience entry, its arXiv submission). Each carries that platform's own internal ID, access right, publisher and publication date."
     ] ;
     sh:property [
-        sh:path pulse:citationCount ;
-        sh:datatype xsd:integer ;
-        sh:minInclusive 0 ;
+        sh:path pulse:hasCitationCount ;
+        sh:class pulse:CitationCount ;
         sh:maxCount 1 ;
         sh:name "Citation Count" ;
-        sh:description "Works citing this article, as a bibliographic source reported it on the pulse:citationCountDate."
-    ] ;
-    sh:property [
-        sh:path pulse:citationCountDate ;
-        sh:datatype xsd:date ;
-        sh:maxCount 1 ;
-        sh:name "Citation Count Date" ;
-        sh:description "When the citation counts were read from the bibliographic source."
-    ] ;
-    sh:property [
-        sh:path pulse:hasYearlyCitationCount ;
-        sh:class pulse:CitationCount ;
-        sh:name "Yearly Citation Count" ;
-        sh:description "The citation count for one publication year of the citing works."
-    ] ;
-    # A count and its date come together: a count is a reading on a date,
-    # and a date is when a count was read.
-    sh:or (
-        [
-            sh:property [ sh:path pulse:citationCount ; sh:maxCount 0 ] ;
-            sh:property [ sh:path pulse:citationCountDate ; sh:maxCount 0 ]
-        ]
-        [
-            sh:property [ sh:path pulse:citationCount ; sh:minCount 1 ] ;
-            sh:property [ sh:path pulse:citationCountDate ; sh:minCount 1 ]
-        ]
-    ) ;
-    # Yearly counts are read with the total, on its date.
-    sh:or (
-        [ sh:property [ sh:path pulse:hasYearlyCitationCount ; sh:maxCount 0 ] ]
-        [ sh:property [ sh:path pulse:citationCount ; sh:minCount 1 ] ]
-    ) .
+        sh:description "How many works cite this article, and on what date that was read."
+    ] .
 
 pulse:DepositShape
     a sh:NodeShape ;
@@ -586,11 +555,42 @@ pulse:ProjectShape
     ] ;
     sh:property [ sh:path time:hasEnd ; sh:datatype xsd:date ; sh:maxCount 1 ; sh:name "End Date" ] .
 
-# One publication year's count of the works citing an article (the article's
-# pulse:hasYearlyCitationCount), read on the article's pulse:citationCountDate.
+# How many works cite an article (its pulse:hasCitationCount), as a
+# bibliographic source reported it on a date. A count never comes without
+# its date, nor a date without its count.
 pulse:CitationCountShape
     a sh:NodeShape ;
     sh:targetClass pulse:CitationCount ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [
+        sh:path pulse:citationCount ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:name "Citation Count" ;
+        sh:description "Works citing the article."
+    ] ;
+    sh:property [
+        sh:path pulse:citationCountDate ;
+        sh:datatype xsd:date ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:name "Citation Count Date" ;
+        sh:description "When the count was read from the bibliographic source."
+    ] ;
+    sh:property [
+        sh:path pulse:hasYearlyCitationCount ;
+        sh:class pulse:YearlyCitationCount ;
+        sh:name "Yearly Citation Count" ;
+        sh:description "The count for one publication year of the citing works, read on the same date."
+    ] .
+
+# One publication year of a CitationCount.
+pulse:YearlyCitationCountShape
+    a sh:NodeShape ;
+    sh:targetClass pulse:YearlyCitationCount ;
     sh:closed true ;
     sh:ignoredProperties ( rdf:type ) ;
     sh:property [

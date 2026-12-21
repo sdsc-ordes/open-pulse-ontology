@@ -2,6 +2,7 @@
 @prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 pulse:OpenAlex a pulse:PlatformEnumeration .
+pulse:JournalArticle a pulse:PublicationTypeEnumeration .
 
 # INVALID - Should FAIL validation
 # A citation count is a reading on a date: without pulse:citationCountDate
@@ -12,7 +13,7 @@ pulse:OpenAlex a pulse:PlatformEnumeration .
     pulse:doi "10.1000/tool-paper" ;
     schema:author <https://orcid.org/0000-0002-1825-0097> ;
     pulse:hasDeposit <urn:pulse:deposit:openalex:W1234567890> ;
-    pulse:citationCount 42 .
+    pulse:hasCitationCount <urn:pulse:citations:10.1000/tool-paper> .
 
 <https://orcid.org/0000-0002-1825-0097> a schema:Person ;
     schema:name "Josiah Carberry" ;
@@ -21,4 +22,10 @@ pulse:OpenAlex a pulse:PlatformEnumeration .
 <urn:pulse:deposit:openalex:W1234567890> a pulse:Deposit ;
     pulse:platform pulse:OpenAlex ;
     pulse:platformInternalId "W1234567890" ;
-    schema:datePublished "2024-03-01"^^xsd:date .
+    pulse:depositOf <https://doi.org/10.1000/tool-paper> ;
+    schema:datePublished "2024-03-01"^^xsd:date ;
+    schema:publisher "Journal of Example Software" ;
+    pulse:publicationType pulse:JournalArticle .
+
+<urn:pulse:citations:10.1000/tool-paper> a pulse:CitationCount ;
+    pulse:citationCount 42 .

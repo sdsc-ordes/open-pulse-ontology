@@ -5,17 +5,15 @@ pulse:OpenAlex a pulse:PlatformEnumeration .
 pulse:JournalArticle a pulse:PublicationTypeEnumeration .
 
 # INVALID - Should FAIL validation
-# Yearly citation counts without the total and its date: they are read with
-# the total, so without it nobody can tell how old they are.
+# An article has one citation count: the latest reading. Two would leave
+# readers to guess which one holds.
 
 <https://doi.org/10.1000/tool-paper> a schema:ScholarlyArticle ;
     schema:name "Tool: a toolkit for example science" ;
     pulse:doi "10.1000/tool-paper" ;
     schema:author <https://orcid.org/0000-0002-1825-0097> ;
     pulse:hasDeposit <urn:pulse:deposit:openalex:W1234567890> ;
-    pulse:hasYearlyCitationCount <urn:pulse:citations:10.1000/tool-paper:2025>,
-        <urn:pulse:citations:10.1000/tool-paper:2026> ;
-    <http://www.w3.org/2002/07/owl#sameAs> <https://doi.org/10.48550/arxiv.2401.01234> .
+    pulse:hasCitationCount <urn:pulse:citations:10.1000/tool-paper>, <urn:pulse:citations:10.1000/tool-paper:old> .
 
 <https://orcid.org/0000-0002-1825-0097> a schema:Person ;
     schema:name "Josiah Carberry" ;
@@ -29,10 +27,10 @@ pulse:JournalArticle a pulse:PublicationTypeEnumeration .
     schema:publisher "Journal of Example Software" ;
     pulse:publicationType pulse:JournalArticle .
 
-<urn:pulse:citations:10.1000/tool-paper:2025> a pulse:CitationCount ;
-    pulse:citationYear 2025 ;
-    pulse:citationCount 17 .
+<urn:pulse:citations:10.1000/tool-paper> a pulse:CitationCount ;
+    pulse:citationCount 42 ;
+    pulse:citationCountDate "2026-12-21"^^xsd:date .
 
-<urn:pulse:citations:10.1000/tool-paper:2026> a pulse:CitationCount ;
-    pulse:citationYear 2026 ;
-    pulse:citationCount 21 .
+<urn:pulse:citations:10.1000/tool-paper:old> a pulse:CitationCount ;
+    pulse:citationCount 30 ;
+    pulse:citationCountDate "2026-09-21"^^xsd:date .

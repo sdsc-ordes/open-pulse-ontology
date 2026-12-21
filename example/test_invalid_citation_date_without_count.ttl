@@ -5,7 +5,7 @@ pulse:OpenAlex a pulse:PlatformEnumeration .
 pulse:JournalArticle a pulse:PublicationTypeEnumeration .
 
 # INVALID - Should FAIL validation
-# A citation count date without a count: the date says when a count was
+# A citation count date without the count: the date says when a count was
 # read, so it never comes alone.
 
 <https://doi.org/10.1000/tool-paper> a schema:ScholarlyArticle ;
@@ -13,8 +13,7 @@ pulse:JournalArticle a pulse:PublicationTypeEnumeration .
     pulse:doi "10.1000/tool-paper" ;
     schema:author <https://orcid.org/0000-0002-1825-0097> ;
     pulse:hasDeposit <urn:pulse:deposit:openalex:W1234567890> ;
-    pulse:citationCountDate "2026-12-21"^^xsd:date ;
-    <http://www.w3.org/2002/07/owl#sameAs> <https://doi.org/10.48550/arxiv.2401.01234> .
+    pulse:hasCitationCount <urn:pulse:citations:10.1000/tool-paper> .
 
 <https://orcid.org/0000-0002-1825-0097> a schema:Person ;
     schema:name "Josiah Carberry" ;
@@ -27,3 +26,6 @@ pulse:JournalArticle a pulse:PublicationTypeEnumeration .
     schema:datePublished "2024-03-01"^^xsd:date ;
     schema:publisher "Journal of Example Software" ;
     pulse:publicationType pulse:JournalArticle .
+
+<urn:pulse:citations:10.1000/tool-paper> a pulse:CitationCount ;
+    pulse:citationCountDate "2026-12-21"^^xsd:date .
