@@ -13,7 +13,6 @@
 @prefix datacite: <http://purl.org/spar/datacite/> .
 @prefix coar-access: <http://purl.org/coar/access_right/> .
 @prefix coar-resource: <http://purl.org/coar/resource_type/> .
-@prefix prov:   <http://www.w3.org/ns/prov#> .
 
 # ---------------------------------------------------------
 # CLASS & PROPERTY SECTION (semantic aspect)
@@ -36,7 +35,7 @@ pulse:Contribution a rdfs:Class ; skos:prefLabel "Contribution" ; skos:definitio
 pulse:PlatformProfile a rdfs:Class ; skos:prefLabel "Platform Profile" ; skos:definition "An identity that a Person holds on a specific external platform (e.g. a GitHub account or an Infoscience author record), grouping the platform-scoped handle, display name and email that belong together." .
 pulse:OrganizationProfile a rdfs:Class ; skos:prefLabel "Organization Profile" ; skos:definition "An identity that an Organization holds on a specific external platform (e.g. a GitHub org or a Hugging Face org), grouping the platform-scoped handle, display name and URL that belong together." .
 pulse:Deposit a rdfs:Class ; skos:prefLabel "Deposit" ; skos:definition "A specific instance of a ScholarlyArticle deposited or registered on one external platform (e.g. a Zenodo record, an Infoscience entry, an arXiv submission), grouping that platform's own internal ID, access right, publisher and publication date." .
-pulse:CitationCount a rdfs:Class ; skos:prefLabel "Citation Count" ; skos:definition "One count of the works citing the works that describe a piece of software (its pulse:describedBy), made by one bibliographic source on one date. Counts are not part of graph:canonical: each count run is kept in its own dated graph, so their history stays readable." .
+pulse:CitationCount a rdfs:Class ; skos:prefLabel "Citation Count" ; skos:definition "The number of works citing a ScholarlyArticle that were published in one year (its pulse:citationYear), read from a bibliographic source on the article's pulse:citationCountDate." .
 
 # Properties
 schema:license a rdf:Property ; skos:prefLabel "license" ; skos:definition "A license document that applies to this content, typically indicated by URL." .
@@ -110,10 +109,10 @@ pulse:hasDeposit a rdf:Property ; skos:prefLabel "has deposit" ; skos:definition
 pulse:depositOf a rdf:Property ; skos:prefLabel "deposit of" ; skos:definition "Links a Deposit back to the ScholarlyArticle it is a deposit of." .
 
 # Citation count properties
-pulse:citationsOf a rdf:Property ; skos:prefLabel "citations of" ; skos:definition "Links a CitationCount to the software whose describing works it counts the citations of." .
-pulse:countedWork a rdf:Property ; skos:prefLabel "counted work" ; skos:definition "A work whose citations a CitationCount includes: one of the software's describing works, such as its preprint or its journal version. A work citing several of them is counted once." .
-pulse:citationCount a rdf:Property ; rdfs:range xsd:integer ; skos:prefLabel "citation count" ; skos:definition "The number of distinct works citing any of the counted works." .
-pulse:citationYear a rdf:Property ; rdfs:range xsd:integer ; skos:prefLabel "citation year" ; skos:definition "The publication year of the citing works a CitationCount is limited to. Absent, the count covers all years." .
+pulse:citationCount a rdf:Property ; rdfs:range xsd:integer ; skos:prefLabel "citation count" ; skos:definition "The number of works citing a ScholarlyArticle, as a bibliographic source (e.g. OpenAlex) reported it on the article's pulse:citationCountDate. A reading on that date, not a live figure. On a CitationCount, only the citing works published in its pulse:citationYear." .
+pulse:citationCountDate a rdf:Property ; rdfs:range xsd:date ; skos:prefLabel "citation count date" ; skos:definition "The date a ScholarlyArticle's citation counts (pulse:citationCount, pulse:hasYearlyCitationCount) were read from the bibliographic source." .
+pulse:hasYearlyCitationCount a rdf:Property ; skos:prefLabel "has yearly citation count" ; skos:definition "Links a ScholarlyArticle to its citation count for one publication year of the citing works, read on the same date as its pulse:citationCount." .
+pulse:citationYear a rdf:Property ; rdfs:range xsd:integer ; skos:prefLabel "citation year" ; skos:definition "The publication year of the citing works a CitationCount counts." .
 
 # Authorship properties
 pulse:hasAuthoredArticle a rdf:Property ; skos:prefLabel "has authored article" ; skos:definition "Links a Person to a ScholarlyArticle they authored." ; owl:inverseOf schema:author .
@@ -2138,7 +2137,33 @@ pulse:ArticleShape
         sh:minCount 1 ;
         sh:name "Has Deposit" ;
         sh:description "Platform-specific deposits of this article (e.g. its Zenodo record, its Infoscience entry, its arXiv submission). Each carries that platform's own internal ID, access right, publisher and publication date."
-    ] .
+    ] ;
+    sh:property [
+        sh:path pulse:citationCount ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1 ;
+        sh:name "Citation Count" ;
+        sh:description "Works citing this article, as a bibliographic source reported it on the pulse:citationCountDate."
+    ] ;
+    sh:property [
+        sh:path pulse:citationCountDate ;
+        sh:datatype xsd:date ;
+        sh:maxCount 1 ;
+        sh:name "Citation Count Date" ;
+        sh:description "When the citation counts were read from the bibliographic source."
+    ] ;
+    sh:property [
+        sh:path pulse:hasYearlyCitationCount ;
+        sh:class pulse:CitationCount ;
+        sh:name "Yearly Citation Count" ;
+        sh:description "The citation count for one publication year of the citing works."
+    ] ;
+    # A citation count is a reading on a date, so it never comes without one.
+    sh:or (
+        [ sh:property [ sh:path pulse:citationCount ; sh:maxCount 0 ] ]
+        [ sh:property [ sh:path pulse:citationCountDate ; sh:minCount 1 ] ]
+    ) .
 
 pulse:DepositShape
     a sh:NodeShape ;
@@ -2385,29 +2410,20 @@ pulse:ProjectShape
     ] ;
     sh:property [ sh:path time:hasEnd ; sh:datatype xsd:date ; sh:maxCount 1 ; sh:name "End Date" ] .
 
-# A citation count is not part of graph:canonical: the counts of one run live in
-# their own dated graph (e.g. https://open-pulse.epfl.ch/graph/citations/2026-12-21).
-# The shape documents and checks that graph on its own, so the software is an IRI
-# here, not a typed node.
+# One publication year's count of the works citing an article (the article's
+# pulse:hasYearlyCitationCount), read on the article's pulse:citationCountDate.
 pulse:CitationCountShape
     a sh:NodeShape ;
     sh:targetClass pulse:CitationCount ;
     sh:closed true ;
     sh:ignoredProperties ( rdf:type ) ;
     sh:property [
-        sh:path pulse:citationsOf ;
-        sh:nodeKind sh:IRI ;
+        sh:path pulse:citationYear ;
+        sh:datatype xsd:integer ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
-        sh:name "Citations Of" ;
-        sh:description "The software whose describing works are counted."
-    ] ;
-    sh:property [
-        sh:path pulse:countedWork ;
-        sh:nodeKind sh:IRI ;
-        sh:minCount 1 ;
-        sh:name "Counted Work" ;
-        sh:description "A describing work of the software (pulse:describedBy) whose citations are included."
+        sh:name "Citation Year" ;
+        sh:description "Publication year of the citing works counted."
     ] ;
     sh:property [
         sh:path pulse:citationCount ;
@@ -2416,27 +2432,5 @@ pulse:CitationCountShape
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:name "Citation Count" ;
-        sh:description "Distinct works citing any of the counted works."
-    ] ;
-    sh:property [
-        sh:path pulse:citationYear ;
-        sh:datatype xsd:integer ;
-        sh:maxCount 1 ;
-        sh:name "Citation Year" ;
-        sh:description "Publication year of the citing works counted. Absent: all years."
-    ] ;
-    sh:property [
-        sh:path prov:generatedAtTime ;
-        sh:datatype xsd:dateTime ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:name "Counted At"
-    ] ;
-    sh:property [
-        sh:path dct:source ;
-        sh:nodeKind sh:IRI ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:name "Source" ;
-        sh:description "The bibliographic source that made the count, e.g. <https://openalex.org/>."
+        sh:description "Works citing the article that were published in that year."
     ] .

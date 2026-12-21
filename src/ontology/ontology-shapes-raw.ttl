@@ -322,6 +322,23 @@ pulse:RawArticleShape
         sh:class schema:SoftwareSourceCode ;
         sh:name "Related Repository"
     ] ;
+    sh:property [ sh:path pulse:citationCount ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ; sh:name "Citation Count" ] ;
+    sh:property [ sh:path pulse:citationCountDate ; sh:datatype xsd:date ; sh:maxCount 1 ; sh:name "Citation Count Date" ] ;
+    sh:property [ sh:path pulse:hasYearlyCitationCount ; sh:class pulse:CitationCount ; sh:name "Yearly Citation Count" ] ;
+    sh:property [
+        sh:path pulse:partOfRun ;
+        sh:class pulse:ExtractionOutput ;
+        sh:maxCount 1 ;
+        sh:name "Part Of Run"
+    ] .
+
+pulse:RawCitationCountShape
+    a sh:NodeShape ;
+    sh:targetClass pulse:CitationCount ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type owl:sameAs ) ;
+    sh:property [ sh:path pulse:citationYear ; sh:datatype xsd:integer ; sh:maxCount 1 ; sh:name "Citation Year" ] ;
+    sh:property [ sh:path pulse:citationCount ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ; sh:name "Citation Count" ] ;
     sh:property [
         sh:path pulse:partOfRun ;
         sh:class pulse:ExtractionOutput ;

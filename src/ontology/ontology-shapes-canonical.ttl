@@ -8,7 +8,6 @@
 @prefix pulse:  <https://open-pulse.epfl.ch/ontology#> .
 @prefix owl:    <http://www.w3.org/2002/07/owl#> .
 @prefix dct:    <http://purl.org/dc/terms/> .
-@prefix prov:   <http://www.w3.org/ns/prov#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
 @prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
 
@@ -302,7 +301,33 @@ pulse:ArticleShape
         sh:minCount 1 ;
         sh:name "Has Deposit" ;
         sh:description "Platform-specific deposits of this article (e.g. its Zenodo record, its Infoscience entry, its arXiv submission). Each carries that platform's own internal ID, access right, publisher and publication date."
-    ] .
+    ] ;
+    sh:property [
+        sh:path pulse:citationCount ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1 ;
+        sh:name "Citation Count" ;
+        sh:description "Works citing this article, as a bibliographic source reported it on the pulse:citationCountDate."
+    ] ;
+    sh:property [
+        sh:path pulse:citationCountDate ;
+        sh:datatype xsd:date ;
+        sh:maxCount 1 ;
+        sh:name "Citation Count Date" ;
+        sh:description "When the citation counts were read from the bibliographic source."
+    ] ;
+    sh:property [
+        sh:path pulse:hasYearlyCitationCount ;
+        sh:class pulse:CitationCount ;
+        sh:name "Yearly Citation Count" ;
+        sh:description "The citation count for one publication year of the citing works."
+    ] ;
+    # A citation count is a reading on a date, so it never comes without one.
+    sh:or (
+        [ sh:property [ sh:path pulse:citationCount ; sh:maxCount 0 ] ]
+        [ sh:property [ sh:path pulse:citationCountDate ; sh:minCount 1 ] ]
+    ) .
 
 pulse:DepositShape
     a sh:NodeShape ;
@@ -549,29 +574,20 @@ pulse:ProjectShape
     ] ;
     sh:property [ sh:path time:hasEnd ; sh:datatype xsd:date ; sh:maxCount 1 ; sh:name "End Date" ] .
 
-# A citation count is not part of graph:canonical: the counts of one run live in
-# their own dated graph (e.g. https://open-pulse.epfl.ch/graph/citations/2026-12-21).
-# The shape documents and checks that graph on its own, so the software is an IRI
-# here, not a typed node.
+# One publication year's count of the works citing an article (the article's
+# pulse:hasYearlyCitationCount), read on the article's pulse:citationCountDate.
 pulse:CitationCountShape
     a sh:NodeShape ;
     sh:targetClass pulse:CitationCount ;
     sh:closed true ;
     sh:ignoredProperties ( rdf:type ) ;
     sh:property [
-        sh:path pulse:citationsOf ;
-        sh:nodeKind sh:IRI ;
+        sh:path pulse:citationYear ;
+        sh:datatype xsd:integer ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
-        sh:name "Citations Of" ;
-        sh:description "The software whose describing works are counted."
-    ] ;
-    sh:property [
-        sh:path pulse:countedWork ;
-        sh:nodeKind sh:IRI ;
-        sh:minCount 1 ;
-        sh:name "Counted Work" ;
-        sh:description "A describing work of the software (pulse:describedBy) whose citations are included."
+        sh:name "Citation Year" ;
+        sh:description "Publication year of the citing works counted."
     ] ;
     sh:property [
         sh:path pulse:citationCount ;
@@ -580,27 +596,5 @@ pulse:CitationCountShape
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:name "Citation Count" ;
-        sh:description "Distinct works citing any of the counted works."
-    ] ;
-    sh:property [
-        sh:path pulse:citationYear ;
-        sh:datatype xsd:integer ;
-        sh:maxCount 1 ;
-        sh:name "Citation Year" ;
-        sh:description "Publication year of the citing works counted. Absent: all years."
-    ] ;
-    sh:property [
-        sh:path prov:generatedAtTime ;
-        sh:datatype xsd:dateTime ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:name "Counted At"
-    ] ;
-    sh:property [
-        sh:path dct:source ;
-        sh:nodeKind sh:IRI ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:name "Source" ;
-        sh:description "The bibliographic source that made the count, e.g. <https://openalex.org/>."
+        sh:description "Works citing the article that were published in that year."
     ] .

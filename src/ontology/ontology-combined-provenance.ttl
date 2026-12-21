@@ -36,7 +36,7 @@ pulse:Contribution a rdfs:Class ; skos:prefLabel "Contribution" ; skos:definitio
 pulse:PlatformProfile a rdfs:Class ; skos:prefLabel "Platform Profile" ; skos:definition "An identity that a Person holds on a specific external platform (e.g. a GitHub account or an Infoscience author record), grouping the platform-scoped handle, display name and email that belong together." .
 pulse:OrganizationProfile a rdfs:Class ; skos:prefLabel "Organization Profile" ; skos:definition "An identity that an Organization holds on a specific external platform (e.g. a GitHub org or a Hugging Face org), grouping the platform-scoped handle, display name and URL that belong together." .
 pulse:Deposit a rdfs:Class ; skos:prefLabel "Deposit" ; skos:definition "A specific instance of a ScholarlyArticle deposited or registered on one external platform (e.g. a Zenodo record, an Infoscience entry, an arXiv submission), grouping that platform's own internal ID, access right, publisher and publication date." .
-pulse:CitationCount a rdfs:Class ; skos:prefLabel "Citation Count" ; skos:definition "One count of the works citing the works that describe a piece of software (its pulse:describedBy), made by one bibliographic source on one date. Counts are not part of graph:canonical: each count run is kept in its own dated graph, so their history stays readable." .
+pulse:CitationCount a rdfs:Class ; skos:prefLabel "Citation Count" ; skos:definition "The number of works citing a ScholarlyArticle that were published in one year (its pulse:citationYear), read from a bibliographic source on the article's pulse:citationCountDate." .
 
 # Properties
 schema:license a rdf:Property ; skos:prefLabel "license" ; skos:definition "A license document that applies to this content, typically indicated by URL." .
@@ -110,10 +110,10 @@ pulse:hasDeposit a rdf:Property ; skos:prefLabel "has deposit" ; skos:definition
 pulse:depositOf a rdf:Property ; skos:prefLabel "deposit of" ; skos:definition "Links a Deposit back to the ScholarlyArticle it is a deposit of." .
 
 # Citation count properties
-pulse:citationsOf a rdf:Property ; skos:prefLabel "citations of" ; skos:definition "Links a CitationCount to the software whose describing works it counts the citations of." .
-pulse:countedWork a rdf:Property ; skos:prefLabel "counted work" ; skos:definition "A work whose citations a CitationCount includes: one of the software's describing works, such as its preprint or its journal version. A work citing several of them is counted once." .
-pulse:citationCount a rdf:Property ; rdfs:range xsd:integer ; skos:prefLabel "citation count" ; skos:definition "The number of distinct works citing any of the counted works." .
-pulse:citationYear a rdf:Property ; rdfs:range xsd:integer ; skos:prefLabel "citation year" ; skos:definition "The publication year of the citing works a CitationCount is limited to. Absent, the count covers all years." .
+pulse:citationCount a rdf:Property ; rdfs:range xsd:integer ; skos:prefLabel "citation count" ; skos:definition "The number of works citing a ScholarlyArticle, as a bibliographic source (e.g. OpenAlex) reported it on the article's pulse:citationCountDate. A reading on that date, not a live figure. On a CitationCount, only the citing works published in its pulse:citationYear." .
+pulse:citationCountDate a rdf:Property ; rdfs:range xsd:date ; skos:prefLabel "citation count date" ; skos:definition "The date a ScholarlyArticle's citation counts (pulse:citationCount, pulse:hasYearlyCitationCount) were read from the bibliographic source." .
+pulse:hasYearlyCitationCount a rdf:Property ; skos:prefLabel "has yearly citation count" ; skos:definition "Links a ScholarlyArticle to its citation count for one publication year of the citing works, read on the same date as its pulse:citationCount." .
+pulse:citationYear a rdf:Property ; rdfs:range xsd:integer ; skos:prefLabel "citation year" ; skos:definition "The publication year of the citing works a CitationCount counts." .
 
 # Authorship properties
 pulse:hasAuthoredArticle a rdf:Property ; skos:prefLabel "has authored article" ; skos:definition "Links a Person to a ScholarlyArticle they authored." ; owl:inverseOf schema:author .

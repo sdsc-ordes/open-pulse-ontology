@@ -1,0 +1,28 @@
+@prefix schema: <http://schema.org/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+pulse:OpenAlex a pulse:PlatformEnumeration .
+
+# INVALID - Should FAIL validation
+# A yearly citation count needs its year, and cannot be below zero.
+
+<https://doi.org/10.1000/tool-paper> a schema:ScholarlyArticle ;
+    schema:name "Tool: a toolkit for example science" ;
+    pulse:doi "10.1000/tool-paper" ;
+    schema:author <https://orcid.org/0000-0002-1825-0097> ;
+    pulse:hasDeposit <urn:pulse:deposit:openalex:W1234567890> ;
+    pulse:citationCount 42 ;
+    pulse:citationCountDate "2026-12-21"^^xsd:date ;
+    pulse:hasYearlyCitationCount <urn:pulse:citations:10.1000/tool-paper:2025> .
+
+<https://orcid.org/0000-0002-1825-0097> a schema:Person ;
+    schema:name "Josiah Carberry" ;
+    pulse:orcidIdentifier "0000-0002-1825-0097" .
+
+<urn:pulse:deposit:openalex:W1234567890> a pulse:Deposit ;
+    pulse:platform pulse:OpenAlex ;
+    pulse:platformInternalId "W1234567890" ;
+    schema:datePublished "2024-03-01"^^xsd:date .
+
+<urn:pulse:citations:10.1000/tool-paper:2025> a pulse:CitationCount ;
+    pulse:citationCount -3 .
