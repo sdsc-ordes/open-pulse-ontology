@@ -332,19 +332,15 @@ pulse:RawArticleShape
         sh:name "Part Of Run"
     ] .
 
+# One year of an article's citations. Like a deposit, it has no run of its
+# own: it sits in the named graph of the article slice that names it.
 pulse:RawCitationCountShape
     a sh:NodeShape ;
     sh:targetClass pulse:CitationCount ;
     sh:closed true ;
     sh:ignoredProperties ( rdf:type owl:sameAs ) ;
     sh:property [ sh:path pulse:citationYear ; sh:datatype xsd:integer ; sh:maxCount 1 ; sh:name "Citation Year" ] ;
-    sh:property [ sh:path pulse:citationCount ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ; sh:name "Citation Count" ] ;
-    sh:property [
-        sh:path pulse:partOfRun ;
-        sh:class pulse:ExtractionOutput ;
-        sh:maxCount 1 ;
-        sh:name "Part Of Run"
-    ] .
+    sh:property [ sh:path pulse:citationCount ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ; sh:name "Citation Count" ] .
 
 pulse:RawContributionShape
     a sh:NodeShape ;

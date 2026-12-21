@@ -1,0 +1,38 @@
+@prefix schema: <http://schema.org/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+pulse:OpenAlex a pulse:PlatformEnumeration .
+
+# VALID - what OpenAlex said about a paper in one run: its record (the
+# deposit), the citation count on the day it was read, and the count per
+# publication year of the citing works. The yearly nodes have no
+# pulse:partOfRun of their own; they sit in the graph of the article slice
+# that names them. The run node is asserted here only so this single-file
+# fixture resolves prov:wasGeneratedBy.
+
+pulse:Run2026W51 a pulse:ExtractionRun .
+
+pulse:Run2026W51OpenAlexOutput a pulse:ExtractionOutput ;
+    prov:wasGeneratedBy pulse:Run2026W51 ;
+    pulse:platform pulse:OpenAlex ;
+    prov:generatedAtTime "2026-12-21T10:00:00"^^xsd:dateTime .
+
+<https://doi.org/10.1000/tool-paper> a schema:ScholarlyArticle ;
+    schema:name "Tool: a toolkit for example science" ;
+    pulse:doi "10.1000/tool-paper" ;
+    pulse:hasDeposit <urn:pulse:deposit:openalex:W1234567890> ;
+    pulse:citationCount 42 ;
+    pulse:citationCountDate "2026-12-21"^^xsd:date ;
+    pulse:hasYearlyCitationCount <urn:pulse:citations:10.1000/tool-paper:2025> ;
+    pulse:partOfRun pulse:Run2026W51OpenAlexOutput .
+
+<urn:pulse:deposit:openalex:W1234567890> a pulse:Deposit ;
+    pulse:platform pulse:OpenAlex ;
+    pulse:platformInternalId "W1234567890" ;
+    pulse:depositOf <https://doi.org/10.1000/tool-paper> ;
+    schema:datePublished "2024-03-01"^^xsd:date .
+
+<urn:pulse:citations:10.1000/tool-paper:2025> a pulse:CitationCount ;
+    pulse:citationYear 2025 ;
+    pulse:citationCount 17 .
