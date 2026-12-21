@@ -1,0 +1,9 @@
+# Invalid: a resource has two names (single values are replaced, never added).
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix pulse:  <https://open-pulse.epfl.ch/ontology#> .
+@prefix crawl:  <https://open-pulse.epfl.ch/ontology/crawl#> .
+
+<https://github.com/a/b> a crawl:Resource ;
+    schema:name "b" , "b-renamed" .

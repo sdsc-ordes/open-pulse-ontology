@@ -1,0 +1,231 @@
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix pulse:  <https://open-pulse.epfl.ch/ontology#> .
+@prefix crawl:  <https://open-pulse.epfl.ch/ontology/crawl#> .
+
+# ---------------------------------------------------------
+# CRAWL SHAPES
+#
+# Open shapes (sh:closed false): the crawler adds relation types over
+# time, and a crawl graph written by an older loader must keep
+# validating. What is checked: every node is an IRI, single values are
+# single, values have the right datatype, and each relation points at a
+# node of the right class.
+#
+# The account shapes target each concrete class: a login can be typed
+# both crawl:UserAccount and crawl:OrganizationAccount, and both shapes
+# then apply to it.
+# ---------------------------------------------------------
+
+crawl:UserAccountShape
+    a sh:NodeShape ;
+    sh:targetClass crawl:UserAccount ;
+    sh:nodeKind sh:IRI ;
+    sh:property crawl:NameProperty , crawl:PlatformIdProperty , crawl:PlatformProperty ,
+        crawl:PlatformNameProperty , crawl:SubkindProperty , crawl:ExploredAtProperty ;
+    sh:property [
+        sh:path crawl:memberOf ;
+        sh:nodeKind sh:IRI ;
+        sh:class crawl:OrganizationAccount ;
+        sh:name "Member Of"
+    ] ;
+    sh:property [
+        sh:path crawl:follows ;
+        sh:nodeKind sh:IRI ;
+        sh:class crawl:UserAccount ;
+        sh:name "Follows"
+    ] ;
+    sh:property [
+        sh:path crawl:owns ;
+        sh:nodeKind sh:IRI ;
+        sh:class crawl:Resource ;
+        sh:name "owns"
+    ] ;
+    sh:property [
+        sh:path crawl:contributesTo ;
+        sh:nodeKind sh:IRI ;
+        sh:class crawl:Resource ;
+        sh:name "contributesTo"
+    ] ;
+    sh:property [
+        sh:path crawl:starred ;
+        sh:nodeKind sh:IRI ;
+        sh:class crawl:Resource ;
+        sh:name "starred"
+    ] ;
+    sh:property [
+        sh:path crawl:watches ;
+        sh:nodeKind sh:IRI ;
+        sh:class crawl:Resource ;
+        sh:name "watches"
+    ] ;
+    sh:property [
+        sh:path crawl:openedIssueIn ;
+        sh:nodeKind sh:IRI ;
+        sh:class crawl:Resource ;
+        sh:name "openedIssueIn"
+    ] ;
+    sh:property [
+        sh:path crawl:openedPullRequestIn ;
+        sh:nodeKind sh:IRI ;
+        sh:class crawl:Resource ;
+        sh:name "openedPullRequestIn"
+    ] ;
+    sh:property [
+        sh:path crawl:reviewedPullRequestIn ;
+        sh:nodeKind sh:IRI ;
+        sh:class crawl:Resource ;
+        sh:name "reviewedPullRequestIn"
+    ] ;
+    sh:property [
+        sh:path crawl:commentedIn ;
+        sh:nodeKind sh:IRI ;
+        sh:class crawl:Resource ;
+        sh:name "commentedIn"
+    ] .
+
+crawl:OrganizationAccountShape
+    a sh:NodeShape ;
+    sh:targetClass crawl:OrganizationAccount ;
+    sh:nodeKind sh:IRI ;
+    sh:property crawl:NameProperty , crawl:PlatformIdProperty , crawl:PlatformProperty ,
+        crawl:PlatformNameProperty , crawl:SubkindProperty , crawl:ExploredAtProperty ;
+    sh:property [
+        sh:path crawl:owns ;
+        sh:nodeKind sh:IRI ;
+        sh:class crawl:Resource ;
+        sh:name "Owns"
+    ] .
+
+crawl:ResourceShape
+    a sh:NodeShape ;
+    sh:targetClass crawl:Resource ;
+    sh:nodeKind sh:IRI ;
+    sh:property crawl:NameProperty , crawl:PlatformIdProperty , crawl:PlatformProperty ,
+        crawl:PlatformNameProperty , crawl:SubkindProperty , crawl:ExploredAtProperty ;
+    sh:property [
+        sh:path crawl:ownerHandle ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:minLength 1 ;
+        sh:name "Owner Handle"
+    ] ;
+    sh:property [
+        sh:path crawl:contributorCount ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1 ;
+        sh:minInclusive 0 ;
+        sh:name "Contributor Count"
+    ] ;
+    sh:property [
+        sh:path crawl:forkOf ;
+        sh:nodeKind sh:IRI ;
+        sh:class crawl:Resource ;
+        sh:name "forkOf"
+    ] ;
+    sh:property [
+        sh:path crawl:dependsOn ;
+        sh:nodeKind sh:IRI ;
+        sh:class crawl:Resource ;
+        sh:name "dependsOn"
+    ] .
+
+crawl:CrawlRunShape
+    a sh:NodeShape ;
+    sh:targetClass crawl:CrawlRun ;
+    sh:property [
+        sh:path prov:startedAtTime ;
+        sh:datatype xsd:dateTime ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:name "Started At"
+    ] ;
+    sh:property [
+        sh:path crawl:seed ;
+        sh:datatype xsd:string ;
+        sh:name "Seed"
+    ] ;
+    sh:property [
+        sh:path crawl:quest ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:name "Quest"
+    ] ;
+    sh:property [
+        sh:path crawl:sourceFile ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:name "Source File"
+    ] ;
+    sh:property [
+        sh:path crawl:usersDescribed ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1 ;
+        sh:minInclusive 0 ;
+        sh:name "Users Described"
+    ] ;
+    sh:property [
+        sh:path crawl:orgsDescribed ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1 ;
+        sh:minInclusive 0 ;
+        sh:name "Organizations Described"
+    ] ;
+    sh:property [
+        sh:path crawl:reposDescribed ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1 ;
+        sh:minInclusive 0 ;
+        sh:name "Resources Described"
+    ] .
+
+# ---------------------------------------------------------
+# SHARED NODE VALUES
+# ---------------------------------------------------------
+
+crawl:NameProperty
+    a sh:PropertyShape ;
+    sh:path schema:name ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:name "Name" .
+
+crawl:PlatformIdProperty
+    a sh:PropertyShape ;
+    sh:path pulse:platformInternalId ;
+    sh:nodeKind sh:Literal ;
+    sh:maxCount 1 ;
+    sh:name "Platform Internal ID" .
+
+crawl:PlatformProperty
+    a sh:PropertyShape ;
+    sh:path pulse:platform ;
+    sh:nodeKind sh:IRI ;
+    sh:maxCount 1 ;
+    sh:in ( pulse:GitHub pulse:GitLab pulse:Bitbucket pulse:HuggingFace pulse:Zenodo
+            pulse:Infoscience pulse:ORCID pulse:ROR ) ;
+    sh:name "Platform" .
+
+crawl:PlatformNameProperty
+    a sh:PropertyShape ;
+    sh:path crawl:platformName ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:name "Platform Name" .
+
+crawl:SubkindProperty
+    a sh:PropertyShape ;
+    sh:path crawl:subkind ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:name "Subkind" .
+
+crawl:ExploredAtProperty
+    a sh:PropertyShape ;
+    sh:path crawl:exploredAt ;
+    sh:datatype xsd:dateTime ;
+    sh:maxCount 1 ;
+    sh:name "Explored At" .

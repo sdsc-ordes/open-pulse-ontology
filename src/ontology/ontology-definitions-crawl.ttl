@@ -1,0 +1,264 @@
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix org:    <http://www.w3.org/ns/org#> .
+@prefix foaf:   <http://xmlns.com/foaf/0.1/> .
+@prefix sioc:   <http://rdfs.org/sioc/ns#> .
+@prefix pulse:  <https://open-pulse.epfl.ch/ontology#> .
+@prefix crawl:  <https://open-pulse.epfl.ch/ontology/crawl#> .
+@prefix dct:    <http://purl.org/dc/terms/> .
+
+# ---------------------------------------------------------
+# ONTOLOGY HEADER
+# ---------------------------------------------------------
+
+<https://open-pulse.epfl.ch/ontology/crawl#> a owl:Ontology ;
+    dct:abstract "The crawl layer of the Open Pulse Ontology: the accounts, resources and relations the Open Pulse crawler discovers (who owns, contributes to, forks, depends on, follows or stars what), before any metadata is extracted. It describes platform accounts, not people: a crawl:UserAccount is a login on one platform, and the extractor's canonical graph links it to a schema:Person through pulse:PlatformProfile. Combined and validated as its own document." ;
+    dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;
+    dct:title "Open Pulse Ontology - Crawl" ;
+    owl:versionInfo "v3.1.0-develop"^^xsd:string .
+
+# ---------------------------------------------------------
+# THE CRAWL GRAPH
+#
+# One named graph, urn:pulse:graph:crawl, that accumulates across crawls:
+#   * nodes and relations are only ever added;
+#   * a node's single values (schema:name, pulse:platformInternalId,
+#     pulse:platform / crawl:platformName, crawl:subkind,
+#     crawl:ownerHandle, crawl:contributorCount) are replaced by each crawl
+#     that describes the node;
+#   * crawl:exploredAt is written only when the crawler explored the node,
+#     so a crawl that merely mentions an explored node never clears it.
+#
+# Node IRIs are the platform URLs (https://github.com/{login},
+# https://github.com/{owner}/{repo}, https://zenodo.org/records/{id}, ...),
+# so a crawl:Resource shares its IRI with the schema:SoftwareSourceCode
+# the extractor describes. Crawl classes and relations are deliberately
+# not declared as sub-classes or sub-properties of the canonical terms:
+# that would let an RDFS reasoner type every crawled repository as a
+# schema:SoftwareSourceCode. The skos:closeMatch links say what they
+# correspond to without that entailment.
+# ---------------------------------------------------------
+
+# ---------------------------------------------------------
+# CLASSES
+# ---------------------------------------------------------
+
+crawl:Account
+    a rdfs:Class ;
+    rdfs:subClassOf foaf:OnlineAccount ;
+    skos:closeMatch pulse:PlatformProfile ;
+    skos:prefLabel "Account" ;
+    skos:definition "A login on one platform (a GitHub user or organization, a Hugging Face user, a Zenodo or ORCID identity) as the crawler saw it." .
+
+crawl:UserAccount
+    a rdfs:Class ;
+    rdfs:subClassOf crawl:Account ;
+    skos:closeMatch pulse:PlatformProfile ;
+    skos:prefLabel "User Account" ;
+    skos:definition "An account that belongs to one person (or bot). The same login can also be typed crawl:OrganizationAccount when the crawler met it in both roles." .
+
+crawl:OrganizationAccount
+    a rdfs:Class ;
+    rdfs:subClassOf crawl:Account ;
+    skos:closeMatch pulse:OrganizationProfile ;
+    skos:prefLabel "Organization Account" ;
+    skos:definition "An account that belongs to an organization (a GitHub organization, a Hugging Face organization)." .
+
+crawl:Resource
+    a rdfs:Class ;
+    skos:closeMatch schema:SoftwareSourceCode ;
+    skos:prefLabel "Resource" ;
+    skos:definition "A thing the crawler found on a platform: a repository, a Zenodo record, a Hugging Face model, dataset or Space, an Infoscience item. crawl:subkind says which." .
+
+crawl:CrawlRun
+    a rdfs:Class ;
+    rdfs:subClassOf prov:Activity ;
+    skos:prefLabel "Crawl Run" ;
+    skos:definition "One load of a crawler result into the crawl graph. Provenance only: nodes do not point at the runs that saw them, and the graph keeps accumulating across runs." .
+
+# ---------------------------------------------------------
+# NODE VALUES
+# (schema:name, pulse:platformInternalId and pulse:platform are reused
+# from the canonical ontology.)
+# ---------------------------------------------------------
+
+crawl:exploredAt
+    a rdf:Property ;
+    rdfs:range xsd:dateTime ;
+    skos:prefLabel "explored at" ;
+    skos:definition "When the crawler last explored this node (fetched its own page and relations), as opposed to only meeting it as the end of a relation. Present means explored." .
+
+crawl:subkind
+    a rdf:Property ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "subkind" ;
+    skos:definition "The crawler's concrete node class, e.g. GitHubRepository, ZenodoRecord, HuggingFaceRepo, GitHubUser, InfosciencePerson." .
+
+crawl:platformName
+    a rdf:Property ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "platform name" ;
+    skos:definition "The platform a node lives on, for a platform that pulse:PlatformEnumeration has no member for (e.g. a self-hosted GitLab host such as gitlab.epfl.ch). Known platforms use pulse:platform instead." .
+
+crawl:ownerHandle
+    a rdf:Property ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "owner handle" ;
+    skos:definition "The handle of the account that owns a resource (the owner segment of owner/repo). Used to group repositories by owner, e.g. for GrimoireLab projects." .
+
+crawl:contributorCount
+    a rdf:Property ;
+    rdfs:range xsd:integer ;
+    skos:prefLabel "contributor count" ;
+    skos:definition "The number of contributors the platform reported for a resource when it was crawled; may exceed the number of crawl:contributesTo relations, which are capped." .
+
+# ---------------------------------------------------------
+# RELATIONS
+# ---------------------------------------------------------
+
+crawl:owns
+    a rdf:Property ;
+    rdfs:domain crawl:Account ;
+    rdfs:range crawl:Resource ;
+    skos:closeMatch pulse:owns ;
+    skos:prefLabel "owns" ;
+    skos:definition "An account owns (authored or forked into its namespace) a resource." .
+
+crawl:memberOf
+    a rdf:Property ;
+    rdfs:domain crawl:UserAccount ;
+    rdfs:range crawl:OrganizationAccount ;
+    skos:closeMatch org:memberOf ;
+    skos:prefLabel "member of" ;
+    skos:definition "A user account is a (public) member of an organization account." .
+
+crawl:contributesTo
+    a rdf:Property ;
+    rdfs:domain crawl:UserAccount ;
+    rdfs:range crawl:Resource ;
+    rdfs:seeAlso pulse:hasContribution ;
+    skos:prefLabel "contributes to" ;
+    skos:definition "A user account appears in a resource's contributor list. The extractor's canonical graph describes the same fact as a pulse:Contribution with counts and dates." .
+
+crawl:forkOf
+    a rdf:Property ;
+    rdfs:domain crawl:Resource ;
+    rdfs:range crawl:Resource ;
+    skos:closeMatch pulse:isForkOf ;
+    skos:prefLabel "fork of" ;
+    skos:definition "A resource is a fork of another resource." .
+
+crawl:dependsOn
+    a rdf:Property ;
+    rdfs:domain crawl:Resource ;
+    rdfs:range crawl:Resource ;
+    skos:closeMatch pulse:dependsOn ;
+    skos:prefLabel "depends on" ;
+    skos:definition "A resource depends on another resource, from the platform's dependency graph (seen from either side: the crawler's dependencies and dependents lists both produce this relation)." .
+
+crawl:follows
+    a rdf:Property ;
+    rdfs:domain crawl:UserAccount ;
+    rdfs:range crawl:UserAccount ;
+    skos:closeMatch sioc:follows ;
+    skos:prefLabel "follows" ;
+    skos:definition "A user account follows another user account." .
+
+crawl:starred
+    a rdf:Property ;
+    rdfs:domain crawl:UserAccount ;
+    rdfs:range crawl:Resource ;
+    skos:prefLabel "starred" ;
+    skos:definition "A user account starred a resource." .
+
+crawl:watches
+    a rdf:Property ;
+    rdfs:domain crawl:UserAccount ;
+    rdfs:range crawl:Resource ;
+    skos:prefLabel "watches" ;
+    skos:definition "A user account watches a resource." .
+
+crawl:openedIssueIn
+    a rdf:Property ;
+    rdfs:domain crawl:UserAccount ;
+    rdfs:range crawl:Resource ;
+    skos:prefLabel "opened issue in" ;
+    skos:definition "A user account opened at least one issue in a resource." .
+
+crawl:openedPullRequestIn
+    a rdf:Property ;
+    rdfs:domain crawl:UserAccount ;
+    rdfs:range crawl:Resource ;
+    skos:prefLabel "opened pull request in" ;
+    skos:definition "A user account opened at least one pull request in a resource." .
+
+crawl:reviewedPullRequestIn
+    a rdf:Property ;
+    rdfs:domain crawl:UserAccount ;
+    rdfs:range crawl:Resource ;
+    skos:prefLabel "reviewed pull request in" ;
+    skos:definition "A user account submitted at least one formal pull request review in a resource." .
+
+crawl:commentedIn
+    a rdf:Property ;
+    rdfs:domain crawl:UserAccount ;
+    rdfs:range crawl:Resource ;
+    skos:prefLabel "commented in" ;
+    skos:definition "A user account commented on at least one issue or pull request conversation in a resource." .
+
+# ---------------------------------------------------------
+# CRAWL RUN
+# ---------------------------------------------------------
+
+prov:startedAtTime
+    a rdf:Property ;
+    rdfs:range xsd:dateTime ;
+    skos:prefLabel "started at time" ;
+    skos:definition "When the crawl run started loading (reused from PROV-O)." .
+
+crawl:quest
+    a rdf:Property ;
+    rdfs:domain crawl:CrawlRun ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "quest" ;
+    skos:definition "The name of the Open Pulse quest that loaded the crawl." .
+
+crawl:seed
+    a rdf:Property ;
+    rdfs:domain crawl:CrawlRun ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "seed" ;
+    skos:definition "One of the seeds (an organization, user or repository handle) the crawl started from. Multi-valued." .
+
+crawl:sourceFile
+    a rdf:Property ;
+    rdfs:domain crawl:CrawlRun ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "source file" ;
+    skos:definition "The crawler result file the run loaded." .
+
+crawl:usersDescribed
+    a rdf:Property ;
+    rdfs:domain crawl:CrawlRun ;
+    rdfs:range xsd:integer ;
+    skos:prefLabel "users described" ;
+    skos:definition "How many user accounts the crawler result described (not counting accounts only met as the end of a relation)." .
+
+crawl:orgsDescribed
+    a rdf:Property ;
+    rdfs:domain crawl:CrawlRun ;
+    rdfs:range xsd:integer ;
+    skos:prefLabel "organizations described" ;
+    skos:definition "How many organization accounts the crawler result described." .
+
+crawl:reposDescribed
+    a rdf:Property ;
+    rdfs:domain crawl:CrawlRun ;
+    rdfs:range xsd:integer ;
+    skos:prefLabel "resources described" ;
+    skos:definition "How many resources the crawler result described." .

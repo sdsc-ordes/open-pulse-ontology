@@ -2,10 +2,11 @@
 Test runner for SHACL validation test suite.
 Validates that 'valid' test files pass (conforms=true) and 'invalid' test files fail (conforms=false).
 
-Runs three variants:
+Runs four variants:
   - canonical:   ontology-combined-canonical.ttl against example/
   - raw:         ontology-combined-raw.ttl against example/raw/
   - provenance:  ontology-combined-provenance.ttl against example/provenance/
+  - crawl:       ontology-combined-crawl.ttl against example/crawl/
 
 The provenance variant only covers the plain-RDF parts of graph:prov (pulse:ExtractionRun).
 The RDF-star winner-links (<<s p o>> prov:wasDerivedFrom ...) are NOT covered and can't be
@@ -94,6 +95,7 @@ def main():
         ("canonical", ontology_dir / "ontology-combined-canonical.ttl", project_root / "example"),
         ("raw", ontology_dir / "ontology-combined-raw.ttl", project_root / "example" / "raw"),
         ("provenance", ontology_dir / "ontology-combined-provenance.ttl", project_root / "example" / "provenance"),
+        ("crawl", ontology_dir / "ontology-combined-crawl.ttl", project_root / "example" / "crawl"),
     ]
 
     total_passed = 0

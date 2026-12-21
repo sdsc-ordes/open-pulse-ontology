@@ -1,0 +1,55 @@
+# Illustrative crawl graph (contents of the named graph urn:pulse:graph:crawl).
+# Two crawls: the first explored the org and r1; the second only met r1 as a
+# dependency target, so r1 keeps its crawl:exploredAt.
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix pulse:  <https://open-pulse.epfl.ch/ontology#> .
+@prefix crawl:  <https://open-pulse.epfl.ch/ontology/crawl#> .
+
+<https://github.com/sdsc-ordes> a crawl:OrganizationAccount ;
+    schema:name "Swiss Data Science Center - ORDES" ;
+    pulse:platformInternalId "1234567" ;
+    pulse:platform pulse:GitHub ;
+    crawl:subkind "GitHubOrganization" ;
+    crawl:exploredAt "2026-12-15T13:00:00Z"^^xsd:dateTime ;
+    crawl:owns <https://github.com/sdsc-ordes/gimie> .
+
+<https://github.com/alice> a crawl:UserAccount ;
+    schema:name "Alice Example" ;
+    pulse:platform pulse:GitHub ;
+    crawl:memberOf <https://github.com/sdsc-ordes> ;
+    crawl:contributesTo <https://github.com/sdsc-ordes/gimie> ;
+    crawl:starred <https://github.com/other/tool> ;
+    crawl:follows <https://github.com/bob> .
+
+<https://github.com/bob> a crawl:UserAccount .
+
+<https://github.com/sdsc-ordes/gimie> a crawl:Resource ;
+    schema:name "gimie" ;
+    pulse:platformInternalId "575353541" ;
+    pulse:platform pulse:GitHub ;
+    crawl:subkind "GitHubRepository" ;
+    crawl:ownerHandle "sdsc-ordes" ;
+    crawl:contributorCount 3 ;
+    crawl:exploredAt "2026-12-15T13:27:08Z"^^xsd:dateTime ;
+    crawl:dependsOn <https://github.com/psf/requests> .
+
+<https://github.com/other/tool> a crawl:Resource ;
+    crawl:forkOf <https://github.com/sdsc-ordes/gimie> .
+
+<https://github.com/psf/requests> a crawl:Resource .
+
+<https://gitlab.epfl.ch/lab/tool> a crawl:Resource ;
+    schema:name "tool" ;
+    crawl:platformName "gitlab.epfl.ch" ;
+    crawl:ownerHandle "lab" .
+
+<urn:pulse:crawl-run:0b3c2e1e-0000-4000-8000-000000000001> a crawl:CrawlRun ;
+    prov:startedAtTime "2026-12-15T13:00:00Z"^^xsd:dateTime ;
+    crawl:quest "sdsc-ordes" ;
+    crawl:seed "sdsc-ordes" ;
+    crawl:sourceFile ".quest-artifacts/crawler-json/crawler-graph.json" ;
+    crawl:usersDescribed 1 ;
+    crawl:orgsDescribed 1 ;
+    crawl:reposDescribed 3 .

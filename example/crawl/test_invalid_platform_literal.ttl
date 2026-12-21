@@ -1,0 +1,9 @@
+# Invalid: pulse:platform must be one of the platform members the crawler maps.
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix pulse:  <https://open-pulse.epfl.ch/ontology#> .
+@prefix crawl:  <https://open-pulse.epfl.ch/ontology/crawl#> .
+
+<https://github.com/a/b> a crawl:Resource ;
+    pulse:platform "github" .

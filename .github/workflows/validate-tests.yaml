@@ -35,5 +35,7 @@ jobs:
           path: |
             example/test_*.ttl
             example/raw/test_*.ttl
+            example/crawl/test_*.ttl
             src/ontology/ontology-combined-canonical.ttl
             src/ontology/ontology-combined-raw.ttl
+            src/ontology/ontology-combined-crawl.ttl

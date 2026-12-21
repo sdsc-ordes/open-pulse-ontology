@@ -1,0 +1,9 @@
+# Invalid: a crawl run needs exactly one start time.
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix pulse:  <https://open-pulse.epfl.ch/ontology#> .
+@prefix crawl:  <https://open-pulse.epfl.ch/ontology/crawl#> .
+
+<urn:pulse:crawl-run:1> a crawl:CrawlRun ;
+    crawl:seed "sdsc-ordes" .

@@ -1,0 +1,9 @@
+# Invalid: a contributor count must be a non-negative integer.
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix pulse:  <https://open-pulse.epfl.ch/ontology#> .
+@prefix crawl:  <https://open-pulse.epfl.ch/ontology/crawl#> .
+
+<https://github.com/a/b> a crawl:Resource ;
+    crawl:contributorCount -1 .

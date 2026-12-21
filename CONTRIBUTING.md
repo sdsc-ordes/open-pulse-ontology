@@ -7,7 +7,7 @@ Please read these guidelines before contributing.
 ## 0. Ontology Source Files
 
 This repo models **three separate ontologies**, one per stage of the extract → unify →
-canonical pipeline. They share a common base (`ontology-definitions-canonical.ttl` /
+canonical pipeline, plus the **crawl** ontology for the crawler's graph that comes before them. They share a common base (`ontology-definitions-canonical.ttl` /
 `ontology-enumerations-canonical.ttl`) but are combined and validated independently — never load two
 of them into the same SHACL shapes graph (see "Why raw is standalone" below).
 
@@ -18,10 +18,11 @@ of them into the same SHACL shapes graph (see "Why raw is standalone" below).
   by all three ontologies.
 - `src/ontology/ontology-enumerations-canonical.ttl` — the base enumeration classes and their instances (repository types, organization types, platforms, disciplines).
 
-Raw and provenance each declare their **own** `owl:Ontology` header, in their own definitions
-file (`<https://open-pulse.epfl.ch/ontology/raw#>`, `<https://open-pulse.epfl.ch/ontology/provenance#>`)
+Raw, provenance and crawl each declare their **own** `owl:Ontology` header, in their own definitions
+file (`<https://open-pulse.epfl.ch/ontology/raw#>`, `<https://open-pulse.epfl.ch/ontology/provenance#>`,
+`<https://open-pulse.epfl.ch/ontology/crawl#>`)
 rather than inheriting the canonical one — they're combined and released together, but they
-aren't the same ontology document. All three headers carry the same `owl:versionInfo`, bumped
+aren't the same ontology document. All four headers carry the same `owl:versionInfo`, bumped
 together in lockstep (see "Preparing the Next Version" below); the canonical header remains the
 source of truth the release bot reads.
 
@@ -76,15 +77,32 @@ as this repo's `owl:Ontology` header.
 
 `src/ontology/ontology-combined-provenance.ttl` is generated from the shared base + these two files.
 
+### Crawl ontology
+
+The crawler's graph of platform accounts and resources, loaded by Open Pulse into one
+accumulating named graph (`urn:pulse:graph:crawl`) before any metadata is extracted. Its own
+namespace (`crawl:` = `https://open-pulse.epfl.ch/ontology/crawl#`), because it describes
+accounts and what the crawler saw, not people and unified facts.
+
+- `src/ontology/ontology-definitions-crawl.ttl` — the vocabulary, plus crawl's own `owl:Ontology` header.
+- `src/ontology/ontology-shapes-crawl.ttl` — open shapes for accounts, resources and crawl runs.
+
+Crawl classes and relations are **not** sub-classes or sub-properties of canonical terms: an
+RDFS reasoner would otherwise type every crawled repository as `schema:SoftwareSourceCode` and
+every login as a profile. They point at their canonical counterparts with `skos:closeMatch`
+(or `rdfs:seeAlso` where the shapes differ, e.g. `crawl:contributesTo` vs `pulse:hasContribution`).
+
+`src/ontology/ontology-combined-crawl.ttl` is generated from the shared base + these two files.
+
 ### Regenerating
 
-After editing any source file, regenerate all three combined outputs in one step:
+After editing any source file, regenerate all four combined outputs in one step:
 
 ```bash
 uv run python tools/python/build/combine_ontology.py
 ```
 
-Commit the regenerated `ontology-combined-canonical.ttl`, `ontology-combined-raw.ttl`, and `ontology-combined-provenance.ttl` together with your source changes.
+Commit the regenerated `ontology-combined-canonical.ttl`, `ontology-combined-raw.ttl`, `ontology-combined-provenance.ttl` and `ontology-combined-crawl.ttl` together with your source changes.
 
 ## 1. Branching Strategy
 
@@ -114,13 +132,13 @@ We use **Conventional Commits**. Our CI/CD pipeline reads your commit messages t
 During normal development, you are just adding work to the `develop` bucket.
 
 1. Create a branch off `develop` (e.g., `git checkout -b feature/new-logic`).
-2. Make your changes (edit the shared base files, or the canonical/raw/provenance source files for the ontology you're changing — see [Section 0](#0-ontology-source-files) — add scripts, update `README`).
-3. Regenerate all three `ontology-combined*.ttl` files (see [Section 0](#0-ontology-source-files)) and include them in your commit.
+2. Make your changes (edit the shared base files, or the canonical/raw/provenance/crawl source files for the ontology you're changing — see [Section 0](#0-ontology-source-files) — add scripts, update `README`).
+3. Regenerate all four `ontology-combined*.ttl` files (see [Section 0](#0-ontology-source-files)) and include them in your commit.
 4. Open a Pull Request into `develop` and merge it.
 
 🛑 **CRITICAL:** Do **NOT** remove the `-develop` suffix from `owl:versionInfo` in
-`src/ontology/ontology-definitions-canonical.ttl`, `ontology-definitions-raw.ttl`, or
-`ontology-definitions-provenance.ttl` during this phase. Just merge your code. The release bot
+`src/ontology/ontology-definitions-canonical.ttl`, `ontology-definitions-raw.ttl`,
+`ontology-definitions-provenance.ttl` or `ontology-definitions-crawl.ttl` during this phase. Just merge your code. The release bot
 will handle versions and collect your commits later.
 
 ## 4. Preparing the Next Version (In Develop)
@@ -128,11 +146,11 @@ will handle versions and collect your commits later.
 After a production release is finished, or when starting a new milestone, ensure the `develop` branch reflects the *upcoming* version with a pre-release suffix.
 
 1. On the `develop` branch, open `src/ontology/ontology-definitions-canonical.ttl`,
-   `ontology-definitions-raw.ttl`, and `ontology-definitions-provenance.ttl`.
-2. Update the `owl:versionInfo` triple in **all three** files to the same next anticipated
+   `ontology-definitions-raw.ttl`, `ontology-definitions-provenance.ttl` and `ontology-definitions-crawl.ttl`.
+2. Update the `owl:versionInfo` triple in **all four** files to the same next anticipated
    version with a development suffix (e.g., bump `v2.2.0` to `v2.3.0-develop`). The canonical
    file is the source of truth the release bot reads, but all three must match.
-3. Regenerate all three `ontology-combined*.ttl` files (see [Section 0](#0-ontology-source-files)).
+3. Regenerate all four `ontology-combined*.ttl` files (see [Section 0](#0-ontology-source-files)).
 4. Commit these changes directly or via a quick PR to `develop`.
 
 ## 5. Promoting to Production (Stable Release)

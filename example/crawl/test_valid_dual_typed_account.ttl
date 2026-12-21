@@ -1,0 +1,15 @@
+# A user account can also be an organization account: the crawler met the
+# same login in both roles. Both shapes apply and both pass.
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix pulse:  <https://open-pulse.epfl.ch/ontology#> .
+@prefix crawl:  <https://open-pulse.epfl.ch/ontology/crawl#> .
+
+<https://github.com/dual> a crawl:UserAccount , crawl:OrganizationAccount ;
+    schema:name "Dual" ;
+    crawl:owns <https://github.com/dual/repo> ;
+    crawl:contributesTo <https://github.com/dual/repo> .
+
+<https://github.com/dual/repo> a crawl:Resource ;
+    crawl:ownerHandle "dual" .
