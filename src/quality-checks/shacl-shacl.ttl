@@ -13,8 +13,15 @@
 @prefix imag: <https://imaging-plaza.epfl.ch/ontology#> .
 
 
+# Every path is a declared property, or the inverse of one.
 ordes:pathShape a sh:NodeShape ;
 	sh:targetObjectsOf sh:path ;
+	sh:or (
+		ordes:declaredPropertyShape
+		[ sh:property [ sh:path sh:inversePath ; sh:minCount 1 ; sh:node ordes:declaredPropertyShape ] ]
+	) .
+
+ordes:declaredPropertyShape a sh:NodeShape ;
 	sh:property [
 		sh:path rdf:type ;
 		sh:hasValue rdf:Property ;

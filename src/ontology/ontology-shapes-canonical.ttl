@@ -381,7 +381,7 @@ pulse:RepositoryShape
     sh:property pulse:DisciplineShape ;
     sh:property pulse:PlatformInternalIdShape ;
     sh:property pulse:PlatformNodeIdShape ;
-    sh:property [ sh:path schema:author ; sh:class schema:Person ; sh:minCount 1 ; sh:name "Author"; sh:description "The author of this repository."   ] ;
+    sh:property [ sh:path schema:author ; sh:class schema:Person ; sh:name "Author"; sh:description "The author of this repository. Required unless the repository is a fork or the parent of one."   ] ;
     sh:property [
         sh:path pulse:platform ;
         sh:class pulse:PlatformEnumeration ;
@@ -419,7 +419,16 @@ pulse:RepositoryShape
         sh:maxCount 1 ;
         sh:name "Is Fork Of" ;
         sh:description "The repository this was forked from."
-    ] .
+    ] ;
+    # A repository names at least one author, with two exceptions. A fork lists
+    # only its own contributors, so a fork whose commits all came from its parent
+    # has none. A fork's parent is often known only through the fork and never
+    # extracted, so nothing names its authors.
+    sh:or (
+        [ sh:property [ sh:path schema:author ; sh:minCount 1 ] ]
+        [ sh:property [ sh:path pulse:isForkOf ; sh:minCount 1 ] ]
+        [ sh:property [ sh:path [ sh:inversePath pulse:isForkOf ] ; sh:minCount 1 ] ]
+    ) .
 
 pulse:ContributionShape
     a sh:NodeShape ;
