@@ -201,6 +201,12 @@ pulse:RawRepositoryShape
     ] ;
     sh:property [ sh:path schema:license ; sh:nodeKind sh:IRI ; sh:name "License" ] ;
     sh:property [ sh:path schema:citation ; sh:nodeKind sh:IRI ; sh:name "Citation" ] ;
+    sh:property [
+        sh:path pulse:describedBy ;
+        sh:nodeKind sh:IRI ;
+        sh:name "Described By" ;
+        sh:description "The work(s) that describe this software, which its authors ask to be cited for it (e.g. a CITATION.cff preferred-citation). Each is also a schema:citation."
+    ] ;
     sh:property [ sh:path schema:programmingLanguage ; sh:datatype xsd:string ] ;
     sh:property [
         sh:path pulse:ownedBy ;

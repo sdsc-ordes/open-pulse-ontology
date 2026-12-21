@@ -1,0 +1,30 @@
+@prefix schema: <http://schema.org/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+pulse:Software a pulse:RepositoryTypeEnumeration .
+wd:Q413 a pulse:DisciplineEnumeration .
+pulse:GitHub a pulse:PlatformEnumeration .
+
+# INVALID DESCRIBED-BY NODEKIND - Should FAIL (the describing work must be an IRI)
+
+pulse:InvalidDescribedByRepo a schema:SoftwareSourceCode ;
+    schema:name "Literal Described-By Repo" ;
+    schema:dateCreated "2024-04-01T09:00:00"^^xsd:dateTime ;
+    pulse:repositoryHandle "example/literal-described-by" ;
+    pulse:platform pulse:GitHub ;
+    pulse:describedBy "10.1000/foo" ;  # invalid: expected IRI
+    schema:author pulse:LiteralAuthor ;
+    pulse:repositoryType pulse:Software ;
+    pulse:discipline wd:Q413 .
+
+pulse:LiteralAuthor a schema:Person ;
+    schema:name "Casey Literal" ;
+    pulse:orcidIdentifier "0000-0001-2345-6789" ;
+    pulse:hasProfile pulse:LiteralAuthorGitHubProfile .
+
+pulse:LiteralAuthorGitHubProfile a pulse:PlatformProfile ;
+    pulse:platform pulse:GitHub ;
+    pulse:platformUsername "cliteral" ;
+    schema:email "casey.literal@example.com" .

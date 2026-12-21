@@ -8,6 +8,7 @@
 @prefix pulse:  <https://open-pulse.epfl.ch/ontology#> .
 @prefix owl:    <http://www.w3.org/2002/07/owl#> .
 @prefix dct:    <http://purl.org/dc/terms/> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
 @prefix wd: <http://www.wikidata.org/entity/> .
 @prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
 
@@ -395,6 +396,12 @@ pulse:RepositoryShape
     sh:property pulse:RepositoryHandleShape ;
     sh:property [ sh:path schema:license ; sh:nodeKind sh:IRI ; sh:name "License" ] ;
     sh:property [ sh:path schema:citation ; sh:nodeKind sh:IRI ; sh:name "Citation" ] ;
+    sh:property [
+        sh:path pulse:describedBy ;
+        sh:nodeKind sh:IRI ;
+        sh:name "Described By" ;
+        sh:description "The work(s) that describe this software, which its authors ask to be cited for it (e.g. a CITATION.cff preferred-citation). Each is also a schema:citation."
+    ] ;
     sh:property [ sh:path schema:programmingLanguage ; sh:datatype xsd:string ] ;
     sh:property [
         sh:path pulse:ownedBy ;
@@ -532,3 +539,59 @@ pulse:ProjectShape
         sh:name "Start Date"
     ] ;
     sh:property [ sh:path time:hasEnd ; sh:datatype xsd:date ; sh:maxCount 1 ; sh:name "End Date" ] .
+
+# A citation count is not part of graph:canonical: the counts of one run live in
+# their own dated graph (e.g. https://open-pulse.epfl.ch/graph/citations/2026-12-21).
+# The shape documents and checks that graph on its own, so the software is an IRI
+# here, not a typed node.
+pulse:CitationCountShape
+    a sh:NodeShape ;
+    sh:targetClass pulse:CitationCount ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [
+        sh:path pulse:citationsOf ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:name "Citations Of" ;
+        sh:description "The software whose describing works are counted."
+    ] ;
+    sh:property [
+        sh:path pulse:countedWork ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+        sh:name "Counted Work" ;
+        sh:description "A describing work of the software (pulse:describedBy) whose citations are included."
+    ] ;
+    sh:property [
+        sh:path pulse:citationCount ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:name "Citation Count" ;
+        sh:description "Distinct works citing any of the counted works."
+    ] ;
+    sh:property [
+        sh:path pulse:citationYear ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1 ;
+        sh:name "Citation Year" ;
+        sh:description "Publication year of the citing works counted. Absent: all years."
+    ] ;
+    sh:property [
+        sh:path prov:generatedAtTime ;
+        sh:datatype xsd:dateTime ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:name "Counted At"
+    ] ;
+    sh:property [
+        sh:path dct:source ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:name "Source" ;
+        sh:description "The bibliographic source that made the count, e.g. <https://openalex.org/>."
+    ] .
