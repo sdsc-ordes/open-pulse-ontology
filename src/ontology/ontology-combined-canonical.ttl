@@ -2159,10 +2159,22 @@ pulse:ArticleShape
         sh:name "Yearly Citation Count" ;
         sh:description "The citation count for one publication year of the citing works."
     ] ;
-    # A citation count is a reading on a date, so it never comes without one.
+    # A count and its date come together: a count is a reading on a date,
+    # and a date is when a count was read.
     sh:or (
-        [ sh:property [ sh:path pulse:citationCount ; sh:maxCount 0 ] ]
-        [ sh:property [ sh:path pulse:citationCountDate ; sh:minCount 1 ] ]
+        [
+            sh:property [ sh:path pulse:citationCount ; sh:maxCount 0 ] ;
+            sh:property [ sh:path pulse:citationCountDate ; sh:maxCount 0 ]
+        ]
+        [
+            sh:property [ sh:path pulse:citationCount ; sh:minCount 1 ] ;
+            sh:property [ sh:path pulse:citationCountDate ; sh:minCount 1 ]
+        ]
+    ) ;
+    # Yearly counts are read with the total, on its date.
+    sh:or (
+        [ sh:property [ sh:path pulse:hasYearlyCitationCount ; sh:maxCount 0 ] ]
+        [ sh:property [ sh:path pulse:citationCount ; sh:minCount 1 ] ]
     ) .
 
 pulse:DepositShape
