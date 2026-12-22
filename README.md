@@ -59,17 +59,13 @@ relate and how each is combined):
   the raw substrate graph it names, not inside `graph:prov`. Source files:
   `ontology-definitions-provenance.ttl`, `ontology-shapes-provenance.ttl` → generated
   `ontology-combined-provenance.ttl`.
-- **Crawl** — the crawler's graph of platform accounts and resources (`urn:pulse:graph:crawl`),
-  before any metadata is extracted: `crawl:UserAccount` / `crawl:OrganizationAccount` /
-  `crawl:Resource` linked by `crawl:owns`, `crawl:memberOf`, `crawl:contributesTo`,
-  `crawl:forkOf`, `crawl:dependsOn`, `crawl:follows`, `crawl:starred`, `crawl:watches` and the
-  issue / pull-request participation relations, plus `crawl:CrawlRun` for load provenance.
-  Namespace `https://open-pulse.epfl.ch/ontology/crawl#`. The graph accumulates across crawls
-  (relations are only added; single values are replaced; `crawl:exploredAt` is never cleared).
-  Its terms map to canonical ones with `skos:closeMatch` rather than sub-classing, so a reasoner
-  never types a crawled repository as `schema:SoftwareSourceCode`. Open shapes. Source files:
-  `ontology-definitions-crawl.ttl`, `ontology-shapes-crawl.ttl` → generated
-  `ontology-combined-crawl.ttl`.
+- **Crawl** — what the crawler saw: platform accounts, resources and how they relate
+  (`urn:pulse:graph:crawl`), loaded before any metadata is extracted. Namespace
+  `https://open-pulse.epfl.ch/ontology/crawl#`. The graph grows across crawls: relations are
+  only added, single values are replaced. Terms point to canonical ones with `skos:closeMatch`
+  instead of sub-classing them, so a reasoner never treats a crawled repository as
+  `schema:SoftwareSourceCode`. Open shapes. Source files: `ontology-definitions-crawl.ttl`,
+  `ontology-shapes-crawl.ttl` → generated `ontology-combined-crawl.ttl`.
 
 All four share the base classes/properties/enumerations declared in
 `ontology-definitions-canonical.ttl` / `ontology-enumerations-canonical.ttl`.

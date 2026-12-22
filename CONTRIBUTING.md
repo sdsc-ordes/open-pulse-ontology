@@ -149,7 +149,7 @@ After a production release is finished, or when starting a new milestone, ensure
    `ontology-definitions-raw.ttl`, `ontology-definitions-provenance.ttl` and `ontology-definitions-crawl.ttl`.
 2. Update the `owl:versionInfo` triple in **all four** files to the same next anticipated
    version with a development suffix (e.g., bump `v2.2.0` to `v2.3.0-develop`). The canonical
-   file is the source of truth the release bot reads, but all three must match.
+   file is the source of truth the release bot reads, but all four must match.
 3. Regenerate all four `ontology-combined*.ttl` files (see [Section 0](#0-ontology-source-files)).
 4. Commit these changes directly or via a quick PR to `develop`.
 
