@@ -201,6 +201,12 @@ pulse:RawRepositoryShape
     ] ;
     sh:property [ sh:path schema:license ; sh:nodeKind sh:IRI ; sh:name "License" ] ;
     sh:property [ sh:path schema:citation ; sh:nodeKind sh:IRI ; sh:name "Citation" ] ;
+    sh:property [
+        sh:path pulse:describedBy ;
+        sh:nodeKind sh:IRI ;
+        sh:name "Described By" ;
+        sh:description "The work(s) that describe this software, which its authors ask to be cited for it (e.g. a CITATION.cff preferred-citation). Each is also a schema:citation."
+    ] ;
     sh:property [ sh:path schema:programmingLanguage ; sh:datatype xsd:string ] ;
     sh:property [
         sh:path pulse:ownedBy ;
@@ -316,12 +322,36 @@ pulse:RawArticleShape
         sh:class schema:SoftwareSourceCode ;
         sh:name "Related Repository"
     ] ;
+    sh:property [ sh:path pulse:hasCitationCount ; sh:class pulse:CitationCount ; sh:maxCount 1 ; sh:name "Citation Count" ] ;
     sh:property [
         sh:path pulse:partOfRun ;
         sh:class pulse:ExtractionOutput ;
         sh:maxCount 1 ;
         sh:name "Part Of Run"
     ] .
+
+# An article's citation count and its yearly parts. Like a deposit, they
+# have no run of their own: they sit in the named graph of the article slice
+# that names them. No sh:minCount, as on every raw shape: each slice is checked
+# with the types of the whole substrate, so a node is also checked in slices
+# that hold none of its statements. CitationCountShape requires the count and
+# its date together in canonical.
+pulse:RawCitationCountShape
+    a sh:NodeShape ;
+    sh:targetClass pulse:CitationCount ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type owl:sameAs ) ;
+    sh:property [ sh:path pulse:citationCount ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ; sh:name "Citation Count" ] ;
+    sh:property [ sh:path pulse:citationCountDate ; sh:datatype xsd:date ; sh:maxCount 1 ; sh:name "Citation Count Date" ] ;
+    sh:property [ sh:path pulse:hasYearlyCitationCount ; sh:class pulse:YearlyCitationCount ; sh:name "Yearly Citation Count" ] .
+
+pulse:RawYearlyCitationCountShape
+    a sh:NodeShape ;
+    sh:targetClass pulse:YearlyCitationCount ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type owl:sameAs ) ;
+    sh:property [ sh:path pulse:citationYear ; sh:datatype xsd:integer ; sh:maxCount 1 ; sh:name "Citation Year" ] ;
+    sh:property [ sh:path pulse:citationCount ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ; sh:name "Citation Count" ] .
 
 pulse:RawContributionShape
     a sh:NodeShape ;

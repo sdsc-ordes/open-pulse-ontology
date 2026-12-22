@@ -1,0 +1,15 @@
+# Edge-only nodes carry nothing but their type.
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix pulse:  <https://open-pulse.epfl.ch/ontology#> .
+@prefix crawl:  <https://open-pulse.epfl.ch/ontology/crawl#> .
+
+<https://github.com/x> a crawl:UserAccount ;
+    crawl:openedIssueIn <https://github.com/y/z> ;
+    crawl:openedPullRequestIn <https://github.com/y/z> ;
+    crawl:reviewedPullRequestIn <https://github.com/y/z> ;
+    crawl:commentedIn <https://github.com/y/z> ;
+    crawl:watches <https://github.com/y/z> .
+
+<https://github.com/y/z> a crawl:Resource .

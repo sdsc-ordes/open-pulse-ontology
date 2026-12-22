@@ -59,8 +59,15 @@ relate and how each is combined):
   the raw substrate graph it names, not inside `graph:prov`. Source files:
   `ontology-definitions-provenance.ttl`, `ontology-shapes-provenance.ttl` → generated
   `ontology-combined-provenance.ttl`.
+- **Crawl** — what the crawler saw: platform accounts, resources and how they relate
+  (`urn:pulse:graph:crawl`), loaded before any metadata is extracted. Namespace
+  `https://open-pulse.epfl.ch/ontology/crawl#`. The graph grows across crawls: relations are
+  only added, single values are replaced. Terms point to canonical ones with `skos:closeMatch`
+  instead of sub-classing them, so a reasoner never treats a crawled repository as
+  `schema:SoftwareSourceCode`. Open shapes. Source files: `ontology-definitions-crawl.ttl`,
+  `ontology-shapes-crawl.ttl` → generated `ontology-combined-crawl.ttl`.
 
-All three share the base classes/properties/enumerations declared in
+All four share the base classes/properties/enumerations declared in
 `ontology-definitions-canonical.ttl` / `ontology-enumerations-canonical.ttl`.
 
 ## Validation
@@ -68,10 +75,10 @@ All three share the base classes/properties/enumerations declared in
 ### Running Validation
 
 ```bash
-# Validate test data against any one of the three ontologies
+# Validate test data against any one of the four ontologies
 uv run python tools/python/checks/shacl.py example/test_dataset_large_example.ttl src/ontology/ontology-combined-canonical.ttl
 
-# Run the full test suite (all three ontologies)
+# Run the full test suite (all four ontologies)
 uv run python tools/python/checks/test_validation.py
 ```
 
@@ -82,9 +89,10 @@ The `example/` directory contains test files demonstrating both valid and invali
 - `test_valid_*.ttl` - Valid data conforming to the ontology
 - `test_invalid_*.ttl` - Invalid data triggering specific validation errors
 
-`example/` (canonical), `example/raw/`, and `example/provenance/` each follow this same
-convention, validated against their respective combined file. `test_validation.py` runs all
-three and reports a combined summary. The RDF-star winner-links in `graph:prov` have no
+`example/` (canonical), `example/raw/`, `example/provenance/` and `example/crawl/` each follow
+this same convention, validated against their respective combined file. `test_validation.py`
+runs all four and reports a combined summary. `example/crawl/example_crawl_graph.ttl` is an
+illustrative crawl graph. The RDF-star winner-links in `graph:prov` have no
 fixtures here — they can't be SHACL-validated (see above) — but `example/provenance/` does
 cover the plain-RDF `pulse:ExtractionRun` shape, and there's a separate, explicitly
 non-parseable illustrative file (`example_provenance_graph.ttl`) showing the full RDF-star

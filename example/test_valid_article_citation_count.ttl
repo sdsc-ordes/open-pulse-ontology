@@ -1,0 +1,45 @@
+@prefix schema: <http://schema.org/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+pulse:OpenAlex a pulse:PlatformEnumeration .
+pulse:JournalArticle a pulse:PublicationTypeEnumeration .
+
+# VALID - Should PASS validation
+# The paper a repository names as its own (pulse:describedBy), with its citation
+# count: how many works cite it and the date OpenAlex reported that, plus the
+# count per publication year of the citing works. A preprint OpenAlex merged
+# into the same work is the same article (owl:sameAs).
+
+<https://doi.org/10.1000/tool-paper> a schema:ScholarlyArticle ;
+    schema:name "Tool: a toolkit for example science" ;
+    pulse:doi "10.1000/tool-paper" ;
+    schema:author <https://orcid.org/0000-0002-1825-0097> ;
+    pulse:hasDeposit <urn:pulse:deposit:openalex:W1234567890> ;
+    <http://www.w3.org/2002/07/owl#sameAs> <https://doi.org/10.48550/arxiv.2401.01234> ;
+    pulse:hasCitationCount <urn:pulse:citations:10.1000/tool-paper> .
+
+<https://orcid.org/0000-0002-1825-0097> a schema:Person ;
+    schema:name "Josiah Carberry" ;
+    pulse:orcidIdentifier "0000-0002-1825-0097" .
+
+<urn:pulse:deposit:openalex:W1234567890> a pulse:Deposit ;
+    pulse:platform pulse:OpenAlex ;
+    pulse:platformInternalId "W1234567890" ;
+    pulse:depositOf <https://doi.org/10.1000/tool-paper> ;
+    schema:datePublished "2024-03-01"^^xsd:date ;
+    schema:publisher "Journal of Example Software" ;
+    pulse:publicationType pulse:JournalArticle .
+
+<urn:pulse:citations:10.1000/tool-paper> a pulse:CitationCount ;
+    pulse:citationCount 42 ;
+    pulse:citationCountDate "2026-12-21"^^xsd:date ;
+    pulse:hasYearlyCitationCount <urn:pulse:citations:10.1000/tool-paper:2025>,
+        <urn:pulse:citations:10.1000/tool-paper:2026> .
+
+<urn:pulse:citations:10.1000/tool-paper:2025> a pulse:YearlyCitationCount ;
+    pulse:citationYear 2025 ;
+    pulse:citationCount 17 .
+
+<urn:pulse:citations:10.1000/tool-paper:2026> a pulse:YearlyCitationCount ;
+    pulse:citationYear 2026 ;
+    pulse:citationCount 21 .

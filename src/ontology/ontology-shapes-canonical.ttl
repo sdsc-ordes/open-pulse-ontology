@@ -301,6 +301,13 @@ pulse:ArticleShape
         sh:minCount 1 ;
         sh:name "Has Deposit" ;
         sh:description "Platform-specific deposits of this article (e.g. its Zenodo record, its Infoscience entry, its arXiv submission). Each carries that platform's own internal ID, access right, publisher and publication date."
+    ] ;
+    sh:property [
+        sh:path pulse:hasCitationCount ;
+        sh:class pulse:CitationCount ;
+        sh:maxCount 1 ;
+        sh:name "Citation Count" ;
+        sh:description "How many works cite this article, and on what date that was read."
     ] .
 
 pulse:DepositShape
@@ -380,7 +387,7 @@ pulse:RepositoryShape
     sh:property pulse:DisciplineShape ;
     sh:property pulse:PlatformInternalIdShape ;
     sh:property pulse:PlatformNodeIdShape ;
-    sh:property [ sh:path schema:author ; sh:class schema:Person ; sh:minCount 1 ; sh:name "Author"; sh:description "The author of this repository."   ] ;
+    sh:property [ sh:path schema:author ; sh:class schema:Person ; sh:name "Author"; sh:description "The author of this repository. Required unless the repository is a fork or the parent of one."   ] ;
     sh:property [
         sh:path pulse:platform ;
         sh:class pulse:PlatformEnumeration ;
@@ -395,6 +402,12 @@ pulse:RepositoryShape
     sh:property pulse:RepositoryHandleShape ;
     sh:property [ sh:path schema:license ; sh:nodeKind sh:IRI ; sh:name "License" ] ;
     sh:property [ sh:path schema:citation ; sh:nodeKind sh:IRI ; sh:name "Citation" ] ;
+    sh:property [
+        sh:path pulse:describedBy ;
+        sh:nodeKind sh:IRI ;
+        sh:name "Described By" ;
+        sh:description "The work(s) that describe this software, which its authors ask to be cited for it (e.g. a CITATION.cff preferred-citation). Each is also a schema:citation."
+    ] ;
     sh:property [ sh:path schema:programmingLanguage ; sh:datatype xsd:string ] ;
     sh:property [
         sh:path pulse:ownedBy ;
@@ -412,7 +425,16 @@ pulse:RepositoryShape
         sh:maxCount 1 ;
         sh:name "Is Fork Of" ;
         sh:description "The repository this was forked from."
-    ] .
+    ] ;
+    # A repository names at least one author, with two exceptions. A fork lists
+    # only its own contributors, so a fork whose commits all came from its parent
+    # has none. A fork's parent is often known only through the fork and never
+    # extracted, so nothing names its authors.
+    sh:or (
+        [ sh:property [ sh:path schema:author ; sh:minCount 1 ] ]
+        [ sh:property [ sh:path pulse:isForkOf ; sh:minCount 1 ] ]
+        [ sh:property [ sh:path [ sh:inversePath pulse:isForkOf ] ; sh:minCount 1 ] ]
+    ) .
 
 pulse:ContributionShape
     a sh:NodeShape ;
@@ -484,6 +506,7 @@ pulse:MembershipShape
     sh:property [
         sh:path time:hasBeginning ;
         sh:datatype xsd:date ;
+        sh:maxCount 1 ;
         sh:lessThanOrEquals time:hasEnd ;
         sh:name "Start Date"
     ] ;
@@ -531,3 +554,59 @@ pulse:ProjectShape
         sh:name "Start Date"
     ] ;
     sh:property [ sh:path time:hasEnd ; sh:datatype xsd:date ; sh:maxCount 1 ; sh:name "End Date" ] .
+
+# How many works cite an article (its pulse:hasCitationCount), as a
+# bibliographic source reported it on a date. A count never comes without
+# its date, nor a date without its count.
+pulse:CitationCountShape
+    a sh:NodeShape ;
+    sh:targetClass pulse:CitationCount ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [
+        sh:path pulse:citationCount ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:name "Citation Count" ;
+        sh:description "Works citing the article."
+    ] ;
+    sh:property [
+        sh:path pulse:citationCountDate ;
+        sh:datatype xsd:date ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:name "Citation Count Date" ;
+        sh:description "When the count was read from the bibliographic source."
+    ] ;
+    sh:property [
+        sh:path pulse:hasYearlyCitationCount ;
+        sh:class pulse:YearlyCitationCount ;
+        sh:name "Yearly Citation Count" ;
+        sh:description "The count for one publication year of the citing works, read on the same date."
+    ] .
+
+# One publication year of a CitationCount.
+pulse:YearlyCitationCountShape
+    a sh:NodeShape ;
+    sh:targetClass pulse:YearlyCitationCount ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [
+        sh:path pulse:citationYear ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:name "Citation Year" ;
+        sh:description "Publication year of the citing works counted."
+    ] ;
+    sh:property [
+        sh:path pulse:citationCount ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:name "Citation Count" ;
+        sh:description "Works citing the article that were published in that year."
+    ] .

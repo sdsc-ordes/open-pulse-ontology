@@ -1,0 +1,11 @@
+@prefix schema: <http://schema.org/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+pulse:GitHub a pulse:PlatformEnumeration .
+
+# INVALID REPOSITORY - Should FAIL validation
+# Neither a fork nor a fork's parent, so it needs at least one schema:author.
+
+<https://github.com/example-lab/standalone-tool> a schema:SoftwareSourceCode ;
+    schema:name "standalone-tool" ;
+    pulse:repositoryHandle "example-lab/standalone-tool" ;
+    pulse:platform pulse:GitHub .

@@ -1,4 +1,4 @@
-"""Regenerate the combined ontology files (canonical, raw, provenance) from the split source files.
+"""Regenerate the combined ontology files (canonical, raw, provenance, crawl) from the split source files.
 
 ontology-combined*.ttl are generated artifacts kept for tools and CI that expect a single
 file per ontology (SHACL validation, releases). Never edit by hand.
@@ -37,10 +37,19 @@ PROVENANCE_FILES = SHARED_FILES + PROVENANCE_VOCAB + [
     "ontology-shapes-provenance.ttl",
 ]
 
+# The crawl graph's own vocabulary and open shapes. It reuses a few base terms
+# (schema:name, pulse:platform, pulse:platformInternalId) and its skos:closeMatch
+# links point at canonical terms, so it is combined with the shared base only.
+CRAWL_FILES = SHARED_FILES + [
+    "ontology-definitions-crawl.ttl",
+    "ontology-shapes-crawl.ttl",
+]
+
 VARIANTS = {
     "ontology-combined-canonical.ttl": CANONICAL_FILES,
     "ontology-combined-raw.ttl": RAW_FILES,
     "ontology-combined-provenance.ttl": PROVENANCE_FILES,
+    "ontology-combined-crawl.ttl": CRAWL_FILES,
 }
 
 

@@ -20,6 +20,8 @@ pulse:CompleteRepo a schema:SoftwareSourceCode ;
     pulse:platform pulse:GitHub ;
     schema:license <https://spdx.org/licenses/BSD-3-Clause.html> ;
     schema:citation <https://doi.org/10.5281/zenodo.1234567> ;
+    schema:citation <https://doi.org/10.1000/tool-paper> ;
+    pulse:describedBy <https://doi.org/10.1000/tool-paper> ;
     schema:programmingLanguage "Python" ;
     pulse:repositoryStars "128"^^xsd:integer ;
     pulse:repositoryForks "14"^^xsd:integer ;

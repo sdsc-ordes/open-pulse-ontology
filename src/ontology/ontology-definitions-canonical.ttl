@@ -33,6 +33,8 @@ pulse:Contribution a rdfs:Class ; skos:prefLabel "Contribution" ; skos:definitio
 pulse:PlatformProfile a rdfs:Class ; skos:prefLabel "Platform Profile" ; skos:definition "An identity that a Person holds on a specific external platform (e.g. a GitHub account or an Infoscience author record), grouping the platform-scoped handle, display name and email that belong together." .
 pulse:OrganizationProfile a rdfs:Class ; skos:prefLabel "Organization Profile" ; skos:definition "An identity that an Organization holds on a specific external platform (e.g. a GitHub org or a Hugging Face org), grouping the platform-scoped handle, display name and URL that belong together." .
 pulse:Deposit a rdfs:Class ; skos:prefLabel "Deposit" ; skos:definition "A specific instance of a ScholarlyArticle deposited or registered on one external platform (e.g. a Zenodo record, an Infoscience entry, an arXiv submission), grouping that platform's own internal ID, access right, publisher and publication date." .
+pulse:CitationCount a rdfs:Class ; skos:prefLabel "Citation Count" ; skos:definition "The number of works citing a ScholarlyArticle, as a bibliographic source (e.g. OpenAlex) reported it on one date: a reading on that date, not a live figure." .
+pulse:YearlyCitationCount a rdfs:Class ; skos:prefLabel "Yearly Citation Count" ; skos:definition "The part of a CitationCount made up of the citing works published in one year (its pulse:citationYear), read on the same date." .
 
 # Properties
 schema:license a rdf:Property ; skos:prefLabel "license" ; skos:definition "A license document that applies to this content, typically indicated by URL." .
@@ -52,6 +54,7 @@ schema:sourceOrganization a rdf:Property ; skos:prefLabel "source organization" 
 schema:publisher a rdf:Property ; skos:prefLabel "publisher" ; skos:definition "The entity that holds, archives, publishes, prints, distributes, releases, issues, or produces the resource (e.g. a journal publisher)." .
 schema:description a rdf:Property ; skos:prefLabel "description" ; skos:definition "A description of the item." .
 schema:citation a rdf:Property ; skos:prefLabel "citation" ; skos:definition "A citation or reference to a creative work such as a publication or dataset." .
+pulse:describedBy a rdf:Property ; rdfs:subPropertyOf schema:citation ; skos:prefLabel "described by" ; skos:definition "A work that describes or introduces this software, which its authors ask to be cited for it (e.g. the preferred-citation of a CITATION.cff). Unlike schema:citation, which also links related work the repository refers to, it names the software's own paper." .
 schema:member a rdf:Property ; skos:prefLabel "member" ; skos:definition "A member of an Organization or a Project." .
 schema:funder a rdf:Property ; skos:prefLabel "funder" ; skos:definition "An organization that supports (sponsors) something through some kind of financial contribution." .
 org:hasUnit a rdf:Property ; skos:prefLabel "has unit"; skos:definition "Indicates a unit which is part of this Organization, e.g. a Department within a larger Organization.".
@@ -103,6 +106,13 @@ pulse:accessRight a rdf:Property ; skos:prefLabel "access right" ; skos:definiti
 # Deposit properties
 pulse:hasDeposit a rdf:Property ; skos:prefLabel "has deposit" ; skos:definition "Links a ScholarlyArticle to a platform-specific deposit or registration of it (e.g. its Zenodo record, its Infoscience entry, its arXiv submission)." .
 pulse:depositOf a rdf:Property ; skos:prefLabel "deposit of" ; skos:definition "Links a Deposit back to the ScholarlyArticle it is a deposit of." .
+
+# Citation count properties
+pulse:hasCitationCount a rdf:Property ; skos:prefLabel "has citation count" ; skos:definition "Links a ScholarlyArticle to its CitationCount: how many works cite it, and on what date that was read." .
+pulse:citationCount a rdf:Property ; rdfs:range xsd:integer ; skos:prefLabel "citation count" ; skos:definition "The number of citing works a CitationCount or YearlyCitationCount counts." .
+pulse:citationCountDate a rdf:Property ; rdfs:range xsd:date ; skos:prefLabel "citation count date" ; skos:definition "The date a CitationCount was read from the bibliographic source." .
+pulse:hasYearlyCitationCount a rdf:Property ; skos:prefLabel "has yearly citation count" ; skos:definition "Links a CitationCount to its count for one publication year of the citing works." .
+pulse:citationYear a rdf:Property ; rdfs:range xsd:integer ; skos:prefLabel "citation year" ; skos:definition "The publication year of the citing works a YearlyCitationCount counts." .
 
 # Authorship properties
 pulse:hasAuthoredArticle a rdf:Property ; skos:prefLabel "has authored article" ; skos:definition "Links a Person to a ScholarlyArticle they authored." ; owl:inverseOf schema:author .

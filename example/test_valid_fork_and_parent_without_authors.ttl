@@ -1,0 +1,26 @@
+@prefix schema: <http://schema.org/> .
+@prefix pulse: <https://open-pulse.epfl.ch/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+pulse:GitHub a pulse:PlatformEnumeration .
+
+# VALID - Should PASS validation
+# A fork lists only its own contributors, so a fork whose commits all came from
+# its parent has no author. Its parent is known only through the fork (a stub
+# with name, handle and platform) and has no author either. Both are exempt
+# from the author minCount through the sh:or on pulse:RepositoryShape.
+
+<https://github.com/example-lab/upstream-tool> a schema:SoftwareSourceCode ;
+    schema:name "upstream-tool" ;
+    pulse:repositoryHandle "example-lab/upstream-tool" ;
+    pulse:isForkOf <https://github.com/someone/upstream-tool> ;
+    pulse:ownedBy <https://github.com/example-lab> ;
+    pulse:platform pulse:GitHub .
+
+<https://github.com/someone/upstream-tool> a schema:SoftwareSourceCode ;
+    schema:name "upstream-tool" ;
+    pulse:repositoryHandle "someone/upstream-tool" ;
+    pulse:platform pulse:GitHub .
+
+<https://github.com/example-lab> a org:Organization ;
+    schema:name "Example Lab" ;
+    pulse:ror "https://ror.org/012345678" .

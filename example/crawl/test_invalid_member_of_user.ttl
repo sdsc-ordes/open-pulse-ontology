@@ -1,0 +1,11 @@
+# Invalid: memberOf points at a user account.
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix pulse:  <https://open-pulse.epfl.ch/ontology#> .
+@prefix crawl:  <https://open-pulse.epfl.ch/ontology/crawl#> .
+
+<https://github.com/alice> a crawl:UserAccount ;
+    crawl:memberOf <https://github.com/bob> .
+
+<https://github.com/bob> a crawl:UserAccount .
